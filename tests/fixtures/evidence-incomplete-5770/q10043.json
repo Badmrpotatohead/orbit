@@ -1,0 +1,14 @@
+{
+  "schemaVersion": 1,
+  "queueRowId": 10043,
+  "promptNumber": "5761",
+  "project": "orbit",
+  "commits": [
+    {
+      "hash": "__IMPLEMENTATION_COMMIT__",
+      "message": "[Orbit] Prompt #5761 — Add needs-review resolution actions"
+    }
+  ],
+  "agentSummary": null,
+  "completionReport": null
+}

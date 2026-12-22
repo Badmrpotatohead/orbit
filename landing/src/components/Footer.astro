@@ -1,0 +1,65 @@
+---
+import { startCopy } from '../content/start-copy.mjs';
+// Marketing footer — below the window per README §Marketing footer.
+---
+<footer class="marketing-footer">
+  <div class="mf-inner">
+    <span class="dot" aria-hidden="true"></span>
+    <span>Orbit</span>
+    <span class="sep">·</span>
+    <span>alpha</span>
+    <span class="sep">·</span>
+    <a href="/start">{startCopy.newHere}</a>
+    <span class="sep">·</span>
+    <a href="/features">Features</a>
+    <span class="sep">·</span>
+    <a href="/demo">Live demo</a>
+    <span class="sep">·</span>
+    <a href="/pricing">Pricing</a>
+    <span class="sep">·</span>
+    <a href="/faq">FAQ</a>
+    <span class="sep">·</span>
+    <a href="/compare">Compare</a>
+    <span class="sep">·</span>
+    <a href="/vs/conductor">vs Conductor</a>
+    <span class="sep">·</span>
+    <a href="/vs/claude-squad">vs Claude Squad</a>
+    <span class="sep">·</span>
+    <a href="/changelog">Changelog</a>
+    <span class="sep">·</span>
+    <a href="/terms">Terms</a>
+    <span class="sep">·</span>
+    <a href="/privacy">Privacy</a>
+    <span class="sep">·</span>
+    <a href="/license">License</a>
+    <span class="sep">·</span>
+    <span>© 2026 Sivants LLC · Orlando, FL</span>
+  </div>
+</footer>
+
+<style>
+  .marketing-footer {
+    padding: 24px 32px 40px;
+  }
+  .mf-inner {
+    max-width: 1280px;
+    margin: 0 auto;
+    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .mf-inner .dot {
+    width: 6px; height: 6px; border-radius: var(--radius-pill);
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse var(--dur-pulse) ease-in-out infinite;
+  }
+  .mf-inner .sep { color: var(--dim); }
+  .mf-inner a {
+    color: var(--muted);
+    text-decoration: none;
+  }
+  .mf-inner a:hover { color: var(--fg); }
+</style>

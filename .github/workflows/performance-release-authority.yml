@@ -1,0 +1,134 @@
+name: Performance Release Authority
+
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "Exact existing Orbit version tag to qualify"
+        required: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: performance-release-authority-${{ inputs.ref }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: Bind version tag to one candidate commit
+    runs-on: ubuntu-latest
+    outputs:
+      sha: ${{ steps.bind.outputs.sha }}
+      tag: ${{ steps.bind.outputs.tag }}
+    steps:
+      - name: Require trusted workflow head and exact version tag
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_REF: ${{ github.ref }}
+          CANDIDATE_TAG: ${{ inputs.ref }}
+        run: |
+          set -euo pipefail
+          [ "$WORKFLOW_REF" = "refs/heads/master" ] || {
+            echo "Performance authority must run from the trusted master workflow." >&2
+            exit 1
+          }
+          [[ "$CANDIDATE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || {
+            echo "Performance authority requires an existing version tag." >&2
+            exit 1
+          }
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$CANDIDATE_TAG" >/dev/null
+          candidate_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$CANDIDATE_TAG" --jq .sha)"
+          [[ "$candidate_sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          {
+            echo "sha=$candidate_sha"
+            echo "tag=$CANDIDATE_TAG"
+          } >> "$GITHUB_OUTPUT"
+
+  qualify-windows:
+    name: Tier C cold and warm Windows authority
+    needs: authorize
+    runs-on: windows-latest
+    timeout-minutes: 150
+    steps:
+      - name: Checkout exact candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.authorize.outputs.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Bind checkout to authorized commit
+        shell: pwsh
+        env:
+          AUTHORIZED_SHA: ${{ needs.authorize.outputs.sha }}
+        run: |
+          $actual = git rev-parse HEAD
+          if ($actual -ne $env:AUTHORIZED_SHA) { throw "Checkout resolved to $actual instead of $env:AUTHORIZED_SHA." }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Setup .NET 8 runtime
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '8.0.x'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run exact-head Tier C authority
+        run: npm run performance:qualify:release -- --output=.orbit/performance-authority/tier-c.json
+
+      - name: Revalidate exact-head evidence
+        env:
+          ORBIT_PERFORMANCE_RELEASE_EVIDENCE: .orbit/performance-authority/tier-c.json
+        run: npm run gate:performance:release
+
+      - name: Upload qualification evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-performance-tier-c
+          path: .orbit/performance-authority/
+          if-no-files-found: warn
+          retention-days: 30
+
+  trusted-revalidation:
+    name: Revalidate evidence with trusted workflow code
+    needs: [authorize, qualify-windows]
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout trusted authority code
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: authority
+          persist-credentials: false
+
+      - name: Checkout exact candidate separately
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.authorize.outputs.sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download Tier C evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: orbit-performance-tier-c
+          path: evidence
+
+      - name: Verify exact candidate using trusted gate
+        shell: bash
+        run: |
+          set -euo pipefail
+          node authority/scripts/performance-release-authority-gate.mjs \
+            --evidence="$GITHUB_WORKSPACE/evidence/tier-c.json" \
+            --candidate-root="$GITHUB_WORKSPACE/candidate"

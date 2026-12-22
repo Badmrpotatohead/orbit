@@ -1,0 +1,148 @@
+name: Release
+
+# MANUAL ONLY. Installers are built and published by Dispatch
+# (`orbit-release.json`). This workflow exists only to grant full-suite and
+# performance authority for a release commit.
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Existing version tag to build & release (e.g. v2.162.16)"
+        required: true
+      performance_run_id:
+        description: "Successful Performance Release Authority workflow run id for this exact tag commit"
+        required: true
+
+permissions:
+  actions: read
+  contents: read
+
+jobs:
+  resolve-release:
+    name: Bind version tag to one release commit
+    runs-on: ubuntu-latest
+    outputs:
+      release_sha: ${{ steps.release.outputs.sha }}
+      release_tag: ${{ steps.release.outputs.tag }}
+    steps:
+      - name: Resolve exact release tag
+        id: release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_REF: ${{ github.ref }}
+          RELEASE_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          [ "$WORKFLOW_REF" = "refs/heads/master" ] || {
+            echo "Release authority must run from the trusted master workflow." >&2
+            exit 1
+          }
+          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || {
+            echo "Release authority requires an existing version tag." >&2
+            exit 1
+          }
+          gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$RELEASE_TAG" >/dev/null
+          release_sha="$(gh api "repos/$GITHUB_REPOSITORY/commits/$RELEASE_TAG" --jq .sha)"
+          package_version="$(gh api "repos/$GITHUB_REPOSITORY/contents/package.json?ref=$release_sha" --jq .content | base64 --decode | jq -r .version)"
+          [ "v$package_version" = "$RELEASE_TAG" ] || {
+            echo "Tag $RELEASE_TAG does not match package version $package_version." >&2
+            exit 1
+          }
+          {
+            echo "sha=$release_sha"
+            echo "tag=$RELEASE_TAG"
+          } >> "$GITHUB_OUTPUT"
+
+  full-suite-authority:
+    name: Require exact-head full-suite authority
+    needs: resolve-release
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      contents: read
+    steps:
+      - name: Require a green full-suite run for the exact release commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_SHA: ${{ needs.resolve-release.outputs.release_sha }}
+        run: |
+          set -euo pipefail
+          tested_ref="tags/ci-full-suite/$RELEASE_SHA"
+          if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$tested_ref" --jq .object.sha 2>/dev/null || true)" = "$RELEASE_SHA" ]; then
+            echo "Release commit already has full-suite authority."
+            exit 0
+          fi
+
+          gh api --method POST "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/dispatches" \
+            -f ref=master \
+            -f "inputs[full_suite_ref]=$RELEASE_SHA"
+
+          for attempt in $(seq 1 240); do
+            if [ "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$tested_ref" --jq .object.sha 2>/dev/null || true)" = "$RELEASE_SHA" ]; then
+              echo "Exact-head full-suite authority was recorded."
+              exit 0
+            fi
+            sleep 15
+          done
+          echo "Timed out waiting for a successful full suite on $RELEASE_SHA." >&2
+          exit 1
+
+  performance-authority:
+    name: Verify exact-head performance authority
+    needs: resolve-release
+    runs-on: windows-latest
+    steps:
+      - name: Validate performance run id
+        shell: pwsh
+        env:
+          PERFORMANCE_RUN_ID: ${{ inputs.performance_run_id }}
+        run: |
+          if ($env:PERFORMANCE_RUN_ID -notmatch '^[1-9][0-9]*$') { throw "Performance run id must be numeric." }
+
+      - name: Verify qualification workflow identity
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PERFORMANCE_RUN_ID: ${{ inputs.performance_run_id }}
+          EXPECTED_AUTHORITY_SHA: ${{ github.sha }}
+        run: |
+          $run = gh api "repos/$env:GITHUB_REPOSITORY/actions/runs/$env:PERFORMANCE_RUN_ID" | ConvertFrom-Json
+          if ($run.name -ne "Performance Release Authority") { throw "Run id is not a Performance Release Authority run." }
+          if ($run.path -ne ".github/workflows/performance-release-authority.yml") { throw "Performance authority workflow path differs." }
+          if ($run.event -ne "workflow_dispatch") { throw "Performance authority was not manually dispatched." }
+          if ($run.head_branch -ne "master") { throw "Performance authority did not use the trusted master workflow." }
+          if ($run.head_sha -ne $env:EXPECTED_AUTHORITY_SHA) { throw "Performance authority used a different workflow revision." }
+          if ($run.conclusion -ne "success") { throw "Performance authority did not complete successfully." }
+
+      - name: Checkout trusted release gate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          path: authority
+          persist-credentials: false
+
+      - name: Checkout exact release candidate
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.resolve-release.outputs.release_sha }}
+          path: candidate
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Download exact-head Tier C evidence
+        uses: actions/download-artifact@v4
+        with:
+          name: orbit-performance-tier-c
+          path: evidence
+          github-token: ${{ github.token }}
+          repository: ${{ github.repository }}
+          run-id: ${{ inputs.performance_run_id }}
+
+      - name: Verify exact-head Tier C evidence with trusted gate
+        shell: pwsh
+        run: |
+          node authority/scripts/performance-release-authority-gate.mjs `
+            --evidence="$env:GITHUB_WORKSPACE/evidence/tier-c.json" `
+            --candidate-root="$env:GITHUB_WORKSPACE/candidate"

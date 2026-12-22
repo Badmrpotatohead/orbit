@@ -1,0 +1,25 @@
+# CLA Assistant configuration
+# https://github.com/cla-assistant/cla-assistant
+
+# Path to the CLA document in this repository
+claDocument: CLA.md
+
+# GitHub usernames that are exempt from CLA signing (repo owner / SIVANTS LLC accounts)
+allowlist:
+  - Badmrpotatohead
+
+# Where signed CLA records are stored
+# CLA Assistant stores signatures as a gist by default; configure below to use a repo file instead.
+# signatures:
+#   branch: main
+#   path: .github/cla-signatures.json
+
+# Message shown to contributors who have not yet signed
+message: |
+  Thank you for your contribution! Before this PR can be reviewed or merged,
+  you must sign the Contributor License Agreement (CLA).
+
+  Please sign via the link above. The full CLA text is available at:
+  https://github.com/Badmrpotatohead/code-orbit/blob/master/CLA.md
+
+  Questions? Leave a comment on this PR.

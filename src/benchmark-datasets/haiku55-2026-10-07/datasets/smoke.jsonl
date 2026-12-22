@@ -1,0 +1,1 @@
+{"task":"smoke","id":"s1","system":"Reply with a JSON object only.","messages":[{"role":"user","content":[{"type":"text","text":"Return {\"capital\": <capital of Australia>, \"n\": <17*23>}"}]}],"max_tokens":200,"output":"json","expected":{"capital":"Canberra","n":391},"grader":"exact_fields"}

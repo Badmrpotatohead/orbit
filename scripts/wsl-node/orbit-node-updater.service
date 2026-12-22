@@ -1,0 +1,22 @@
+[Unit]
+Description=Orbit Linux Helper Update Manager
+After=network-online.target orbit-credential-broker.service
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+User=root
+Group=root
+Environment=ELECTRON_RUN_AS_NODE=1
+Environment=ORBIT_NODE_APP_ROOT=/opt/orbit-node/current/app
+ExecStart=/opt/orbit-node/current/runtime/electron/electron /opt/orbit-node/current/updater/orbit-node-update-worker.mjs
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectHome=yes
+ProtectSystem=strict
+ReadWritePaths=/opt/orbit-node /var/lib/orbit-node/.orbit /etc/orbit-node /usr/bin /etc/systemd/system
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes
+TimeoutStartSec=360
+Restart=on-failure
+RestartSec=2

@@ -1,0 +1,739 @@
+{
+  "_meta": {
+    "source": "LiteLLM model_prices_and_context_window.json",
+    "license": "MIT",
+    "schema_version": 1
+  },
+  "claude-fable-5-2": {
+    "provider": "anthropic",
+    "input_cost_per_token": 0.000008,
+    "cache_read_input_token_cost": 0.0000002,
+    "cache_write_input_token_cost": 0.00001,
+    "cache_write_1h_input_token_cost": 0.000016,
+    "output_cost_per_token": 0.00004,
+    "context_window": 1000000,
+    "max_output_tokens": 128000,
+    "pricing_tiers": {
+      "standard": {
+        "input_cost_per_token": 0.000008,
+        "cache_read_input_token_cost": 0.0000002,
+        "cache_write_input_token_cost": 0.00001,
+        "cache_write_1h_input_token_cost": 0.000016,
+        "output_cost_per_token": 0.00004
+      },
+      "batch": {
+        "input_cost_per_token": 0.000004,
+        "output_cost_per_token": 0.00002
+      },
+      "fast_mode": {
+        "input_cost_per_token": 0.000016,
+        "cache_read_input_token_cost": 0.0000004,
+        "cache_write_input_token_cost": 0.00002,
+        "cache_write_1h_input_token_cost": 0.000032,
+        "output_cost_per_token": 0.00008
+      }
+    }
+  },
+  "claude-fable-5-1": {
+    "provider": "anthropic",
+    "input_cost_per_token": 0.000010,
+    "cache_read_input_token_cost": 0.00000025,
+    "output_cost_per_token": 0.000050
+  },
+  "deepseek-flash": {
+    "provider": "deepseek",
+    "input_cost_per_token": 0.00000015,
+    "cache_read_input_token_cost": 0.000000003,
+    "output_cost_per_token": 0.0000006,
+    "aliases": [
+      "deepseek-v4-flash",
+      "deepseek-v4-flash-vision-exp",
+      "deepseek-chat",
+      "deepseek-reasoner"
+    ]
+  },
+  "deepseek-v4-pro": {
+    "provider": "deepseek",
+    "input_cost_per_token": 0.00000066,
+    "cache_read_input_token_cost": 0.000000022,
+    "output_cost_per_token": 0.00000198
+  },
+  "gemini-3-flash-preview": {
+    "provider": "google",
+    "input_cost_per_token": 0.0000005,
+    "cache_read_input_token_cost": 0.00000005,
+    "output_cost_per_token": 0.000003,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing (Standard tier, text/image/video input; audio input is $1.00/1M and is not modeled)",
+    "updated_at": "2026-09-24"
+  },
+  "gemini-4-argon": {
+    "provider": "google",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000001,
+    "output_cost_per_token": 0.00001,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "context_window_tokens": 1048576,
+    "pricing_tiers": {
+      "standard_introductory": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.00001, "effective_through": "2026-11-30" },
+      "standard": { "input_cost_per_token": 0.000004, "cache_read_input_token_cost": 0.0000002, "output_cost_per_token": 0.00002, "effective_from": "2026-12-01" },
+      "batch_introductory": { "input_cost_per_token": 0.000001, "cache_read_input_token_cost": 0.00000005, "output_cost_per_token": 0.000005, "effective_through": "2026-11-30" },
+      "batch": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.00001, "effective_from": "2026-12-01" },
+      "flex_introductory": { "input_cost_per_token": 0.000001, "cache_read_input_token_cost": 0.00000005, "output_cost_per_token": 0.000005, "effective_through": "2026-11-30" },
+      "flex": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.00001, "effective_from": "2026-12-01" },
+      "priority_introductory": { "input_cost_per_token": 0.0000036, "cache_read_input_token_cost": 0.00000018, "output_cost_per_token": 0.000018, "effective_through": "2026-11-30" },
+      "priority": { "input_cost_per_token": 0.0000072, "cache_read_input_token_cost": 0.00000036, "output_cost_per_token": 0.000036, "effective_from": "2026-12-01" },
+      "contributor_introductory": { "input_cost_per_token": 0.000001, "cache_read_input_token_cost": 0.00000005, "output_cost_per_token": 0.000005, "effective_through": "2026-11-30" },
+      "contributor": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.00001, "effective_from": "2026-12-01" }
+    }
+  },
+  "gemini-4-carbon": {
+    "provider": "google",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000001,
+    "output_cost_per_token": 0.00001,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "pricing_schedule": {
+      "effective_at": "2026-12-01T00:00:00.000Z",
+      "rates": {
+        "input_cost_per_token": 0.000004,
+        "cache_read_input_token_cost": 0.0000002,
+        "output_cost_per_token": 0.00002
+      }
+    },
+    "pricing_tiers": {
+      "batch_introductory": { "input_cost_per_token": 0.000001, "cache_read_input_token_cost": 0.00000005, "output_cost_per_token": 0.000005, "effective_through": "2026-11-30" },
+      "batch_standard": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.00001, "effective_from": "2026-12-01" },
+      "flex_introductory": { "input_cost_per_token": 0.000001, "cache_read_input_token_cost": 0.00000005, "output_cost_per_token": 0.000005, "effective_through": "2026-11-30" },
+      "flex_standard": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.00001, "effective_from": "2026-12-01" },
+      "priority_introductory": { "input_cost_per_token": 0.0000036, "cache_read_input_token_cost": 0.00000018, "output_cost_per_token": 0.000018, "effective_through": "2026-11-30" },
+      "priority_standard": { "input_cost_per_token": 0.0000072, "cache_read_input_token_cost": 0.00000036, "output_cost_per_token": 0.000036, "effective_from": "2026-12-01" }
+    }
+  },
+  "gemini-helium": {
+    "provider": "google",
+    "input_cost_per_token": 0.0000015,
+    "cache_read_input_token_cost": 0.000000075,
+    "output_cost_per_token": 0.0000075,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "pricing_tiers": {
+      "batch": { "input_cost_per_token": 0.00000075, "cache_read_input_token_cost": 0.0000000375, "output_cost_per_token": 0.00000375 },
+      "flex": { "input_cost_per_token": 0.00000075, "cache_read_input_token_cost": 0.0000000375, "output_cost_per_token": 0.00000375 },
+      "priority": { "input_cost_per_token": 0.0000027, "cache_read_input_token_cost": 0.000000135, "output_cost_per_token": 0.0000135 }
+    }
+  },
+  "gemini-4-hydrogen": {
+    "provider": "google",
+    "input_cost_per_token": 0.0000015,
+    "cache_read_input_token_cost": 0.000000075,
+    "output_cost_per_token": 0.0000075,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "pricing_tiers": {
+      "batch": { "input_cost_per_token": 0.00000075, "cache_read_input_token_cost": 0.0000000375, "output_cost_per_token": 0.00000375 },
+      "flex": { "input_cost_per_token": 0.00000075, "cache_read_input_token_cost": 0.0000000375, "output_cost_per_token": 0.00000375 },
+      "priority": { "input_cost_per_token": 0.0000027, "cache_read_input_token_cost": 0.000000135, "output_cost_per_token": 0.0000135 }
+    }
+  },
+  "gemini-4-neon": {
+    "provider": "google",
+    "input_cost_per_token": 0.000003,
+    "cache_read_input_token_cost": 0.00000015,
+    "output_cost_per_token": 0.000015,
+    "source": "https://ai.google.dev/gemini-api/docs/pricing",
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 65536,
+    "pricing_tiers": {
+      "batch": { "input_cost_per_token": 0.0000015, "cache_read_input_token_cost": 0.000000075, "output_cost_per_token": 0.0000075 },
+      "flex": { "input_cost_per_token": 0.0000015, "cache_read_input_token_cost": 0.000000075, "output_cost_per_token": 0.0000075 },
+      "priority": { "input_cost_per_token": 0.0000054, "cache_read_input_token_cost": 0.00000027, "output_cost_per_token": 0.000027 }
+    }
+  },
+  "gpt-4o": {
+    "provider": "openai",
+    "input_cost_per_token": 0.0000025,
+    "cache_read_input_token_cost": 0.00000125,
+    "output_cost_per_token": 0.00001
+  },
+  "gpt-4o-mini": {
+    "provider": "openai",
+    "input_cost_per_token": 0.00000015,
+    "cache_read_input_token_cost": 0.000000075,
+    "output_cost_per_token": 0.0000006
+  },
+  "o3": {
+    "provider": "openai",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000005,
+    "output_cost_per_token": 0.000008
+  },
+  "o3-mini": {
+    "provider": "openai",
+    "input_cost_per_token": 0.0000011,
+    "cache_read_input_token_cost": 0.00000055,
+    "output_cost_per_token": 0.0000044
+  },
+  "o4-mini": {
+    "provider": "openai",
+    "input_cost_per_token": 0.0000011,
+    "cache_read_input_token_cost": 0.000000275,
+    "output_cost_per_token": 0.0000044
+  },
+  "gpt-5": {
+    "provider": "openai",
+    "input_cost_per_token": 0.00000125,
+    "cache_read_input_token_cost": 0.000000125,
+    "output_cost_per_token": 0.00001
+  },
+  "gpt-5-mini": {
+    "provider": "openai",
+    "input_cost_per_token": 0.00000025,
+    "cache_read_input_token_cost": 0.000000025,
+    "output_cost_per_token": 0.000002
+  },
+  "gpt-5-nano": {
+    "provider": "openai",
+    "input_cost_per_token": 0.00000005,
+    "cache_read_input_token_cost": 0.000000005,
+    "output_cost_per_token": 0.0000004
+  },
+  "gpt-5.6-sol": {
+    "provider": "openai",
+    "input_cost_per_token": 0.000004,
+    "cache_read_input_token_cost": 0.0000004,
+    "output_cost_per_token": 0.00002
+  },
+  "gpt-5.6-terra": {
+    "provider": "openai",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000002,
+    "output_cost_per_token": 0.000012
+  },
+  "gpt-5.6-luna": {
+    "provider": "openai",
+    "input_cost_per_token": 0.0000002,
+    "cache_read_input_token_cost": 0.00000002,
+    "output_cost_per_token": 0.0000012
+  },
+  "gpt-6-sol": {
+    "provider": "openai",
+    "long_context_threshold_tokens": 272000,
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000002,
+    "cache_write_input_token_cost": 0.0000025,
+    "output_cost_per_token": 0.00001,
+    "pricing_tiers": {
+      "long_context": {
+        "input_cost_per_token": 0.000004,
+        "cache_read_input_token_cost": 0.0000004,
+        "cache_write_input_token_cost": 0.000005,
+        "output_cost_per_token": 0.000015
+      },
+      "batch_short_context": {
+        "input_cost_per_token": 0.000001,
+        "cache_read_input_token_cost": 0.0000001,
+        "cache_write_input_token_cost": 0.00000125,
+        "output_cost_per_token": 0.000005
+      },
+      "batch_long_context": {
+        "input_cost_per_token": 0.000002,
+        "cache_read_input_token_cost": 0.0000002,
+        "cache_write_input_token_cost": 0.0000025,
+        "output_cost_per_token": 0.0000075
+      },
+      "flex_short_context": {
+        "input_cost_per_token": 0.000001,
+        "cache_read_input_token_cost": 0.0000001,
+        "cache_write_input_token_cost": 0.00000125,
+        "output_cost_per_token": 0.000005
+      },
+      "flex_long_context": {
+        "input_cost_per_token": 0.000002,
+        "cache_read_input_token_cost": 0.0000002,
+        "cache_write_input_token_cost": 0.0000025,
+        "output_cost_per_token": 0.0000075
+      },
+      "fast_short_context": {
+        "input_cost_per_token": 0.000004,
+        "cache_read_input_token_cost": 0.0000004,
+        "cache_write_input_token_cost": 0.000005,
+        "output_cost_per_token": 0.00002
+      },
+      "fast_long_context": {
+        "input_cost_per_token": 0.000008,
+        "cache_read_input_token_cost": 0.0000008,
+        "cache_write_input_token_cost": 0.00001,
+        "output_cost_per_token": 0.00003
+      },
+      "regional_short_context": {
+        "input_cost_per_token": 0.0000022,
+        "cache_read_input_token_cost": 0.00000022,
+        "cache_write_input_token_cost": 0.00000275,
+        "output_cost_per_token": 0.000011
+      },
+      "regional_long_context": {
+        "input_cost_per_token": 0.0000044,
+        "cache_read_input_token_cost": 0.00000044,
+        "cache_write_input_token_cost": 0.0000055,
+        "output_cost_per_token": 0.0000165
+      }
+    }
+  },
+  "gpt-6.1-sol": {
+    "provider": "openai",
+    "pricing_tier": "standard_short_context",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000001,
+    "cache_write_input_token_cost": 0.0000025,
+    "output_cost_per_token": 0.00001,
+    "pricing_tiers": {
+      "standard_short_context": {
+        "input_cost_per_token": 0.000002,
+        "cache_read_input_token_cost": 0.0000001,
+        "cache_write_input_token_cost": 0.0000025,
+        "output_cost_per_token": 0.00001
+      },
+      "long_context": {
+        "input_cost_per_token": 0.000004,
+        "cache_read_input_token_cost": 0.0000002,
+        "cache_write_input_token_cost": 0.000005,
+        "output_cost_per_token": 0.000015
+      }
+    }
+  },
+  "gpt-6.1-terra": {
+    "provider": "openai",
+    "pricing_tier": "standard_short_context",
+    "long_context_threshold_tokens": 272000,
+    "input_cost_per_token": 0.000001,
+    "cache_read_input_token_cost": 0.00000005,
+    "cache_write_input_token_cost": 0.00000125,
+    "cache_write_12h_input_token_cost": 0.0000025,
+    "output_cost_per_token": 0.000005,
+    "pricing_tiers": {
+      "standard_short_context": {
+        "input_cost_per_token": 0.000001,
+        "cache_read_input_token_cost": 0.00000005,
+        "cache_write_input_token_cost": 0.00000125,
+        "cache_write_12h_input_token_cost": 0.0000025,
+        "output_cost_per_token": 0.000005
+      },
+      "long_context": {
+        "input_cost_per_token": 0.000002,
+        "cache_read_input_token_cost": 0.0000001,
+        "cache_write_input_token_cost": 0.0000025,
+        "cache_write_12h_input_token_cost": 0.000005,
+        "output_cost_per_token": 0.0000075
+      },
+      "batch_short_context": {
+        "input_cost_per_token": 0.0000005,
+        "cache_read_input_token_cost": 0.000000025,
+        "cache_write_input_token_cost": 0.000000625,
+        "cache_write_12h_input_token_cost": 0.00000125,
+        "output_cost_per_token": 0.0000025
+      },
+      "batch_long_context": {
+        "input_cost_per_token": 0.000001,
+        "cache_read_input_token_cost": 0.00000005,
+        "cache_write_input_token_cost": 0.00000125,
+        "cache_write_12h_input_token_cost": 0.0000025,
+        "output_cost_per_token": 0.00000375
+      },
+      "flex_short_context": {
+        "input_cost_per_token": 0.0000005,
+        "cache_read_input_token_cost": 0.000000025,
+        "cache_write_input_token_cost": 0.000000625,
+        "cache_write_12h_input_token_cost": 0.00000125,
+        "output_cost_per_token": 0.0000025
+      },
+      "flex_long_context": {
+        "input_cost_per_token": 0.000001,
+        "cache_read_input_token_cost": 0.00000005,
+        "cache_write_input_token_cost": 0.00000125,
+        "cache_write_12h_input_token_cost": 0.0000025,
+        "output_cost_per_token": 0.00000375
+      },
+      "fast_short_context": {
+        "input_cost_per_token": 0.000002,
+        "cache_read_input_token_cost": 0.0000001,
+        "cache_write_input_token_cost": 0.0000025,
+        "cache_write_12h_input_token_cost": 0.000005,
+        "output_cost_per_token": 0.00001
+      },
+      "fast_long_context": {
+        "input_cost_per_token": 0.000004,
+        "cache_read_input_token_cost": 0.0000002,
+        "cache_write_input_token_cost": 0.000005,
+        "cache_write_12h_input_token_cost": 0.00001,
+        "output_cost_per_token": 0.000015
+      },
+      "regional_short_context": {
+        "input_cost_per_token": 0.0000011,
+        "cache_read_input_token_cost": 0.000000055,
+        "cache_write_input_token_cost": 0.000001375,
+        "cache_write_12h_input_token_cost": 0.00000275,
+        "output_cost_per_token": 0.0000055
+      },
+      "regional_long_context": {
+        "input_cost_per_token": 0.0000022,
+        "cache_read_input_token_cost": 0.00000011,
+        "cache_write_input_token_cost": 0.00000275,
+        "cache_write_12h_input_token_cost": 0.0000055,
+        "output_cost_per_token": 0.00000825
+      },
+      "background_2h": { "multiplier": 0.7 },
+      "background_8h": { "multiplier": 0.6 }
+    }
+  },
+  "gpt-6-luna": {
+    "provider": "openai",
+    "long_context_threshold_tokens": 272000,
+    "input_cost_per_token": 0.0000001,
+    "cache_read_input_token_cost": 0.00000001,
+    "cache_write_input_token_cost": 0.000000125,
+    "cache_write_12h_input_token_cost": 0.00000025,
+    "output_cost_per_token": 0.0000005,
+    "pricing_tiers": {
+      "long_context": {
+        "input_cost_per_token": 0.0000002,
+        "cache_read_input_token_cost": 0.00000002,
+        "cache_write_input_token_cost": 0.00000025,
+        "cache_write_12h_input_token_cost": 0.0000005,
+        "output_cost_per_token": 0.00000075
+      },
+      "background_2h": {
+        "input_cost_per_token": 0.00000007,
+        "cache_read_input_token_cost": 0.000000007,
+        "cache_write_input_token_cost": 0.0000000875,
+        "cache_write_12h_input_token_cost": 0.000000175,
+        "output_cost_per_token": 0.00000035
+      },
+      "background_8h": {
+        "input_cost_per_token": 0.00000006,
+        "cache_read_input_token_cost": 0.000000006,
+        "cache_write_input_token_cost": 0.000000075,
+        "cache_write_12h_input_token_cost": 0.00000015,
+        "output_cost_per_token": 0.0000003
+      },
+      "batch_short_context": {
+        "input_cost_per_token": 0.00000005,
+        "cache_read_input_token_cost": 0.000000005,
+        "cache_write_input_token_cost": 0.0000000625,
+        "output_cost_per_token": 0.00000025
+      },
+      "batch_long_context": {
+        "input_cost_per_token": 0.0000001,
+        "cache_read_input_token_cost": 0.00000001,
+        "cache_write_input_token_cost": 0.000000125,
+        "output_cost_per_token": 0.000000375
+      },
+      "flex_short_context": {
+        "input_cost_per_token": 0.00000005,
+        "cache_read_input_token_cost": 0.000000005,
+        "cache_write_input_token_cost": 0.0000000625,
+        "output_cost_per_token": 0.00000025
+      },
+      "flex_long_context": {
+        "input_cost_per_token": 0.0000001,
+        "cache_read_input_token_cost": 0.00000001,
+        "cache_write_input_token_cost": 0.000000125,
+        "output_cost_per_token": 0.000000375
+      },
+      "fast_short_context": {
+        "input_cost_per_token": 0.0000002,
+        "cache_read_input_token_cost": 0.00000002,
+        "cache_write_input_token_cost": 0.00000025,
+        "output_cost_per_token": 0.000001
+      },
+      "fast_long_context": {
+        "input_cost_per_token": 0.0000004,
+        "cache_read_input_token_cost": 0.00000004,
+        "cache_write_input_token_cost": 0.0000005,
+        "output_cost_per_token": 0.0000015
+      },
+      "regional_short_context": {
+        "input_cost_per_token": 0.00000011,
+        "cache_read_input_token_cost": 0.000000011,
+        "cache_write_input_token_cost": 0.0000001375,
+        "output_cost_per_token": 0.00000055
+      },
+      "regional_long_context": {
+        "input_cost_per_token": 0.00000022,
+        "cache_read_input_token_cost": 0.000000022,
+        "cache_write_input_token_cost": 0.000000275,
+        "output_cost_per_token": 0.000000825
+      }
+    }
+  },
+  "gpt-5.4-mini": {
+    "provider": "openai",
+    "input_cost_per_token": 0.00000075,
+    "cache_read_input_token_cost": 0.000000075,
+    "output_cost_per_token": 0.0000045
+  },
+  "gpt-5.5": {
+    "provider": "openai",
+    "input_cost_per_token": 0.000005,
+    "cache_read_input_token_cost": 0.0000005,
+    "output_cost_per_token": 0.00003
+  },
+  "claude-opus-5-5": {
+    "provider": "anthropic",
+    "input_cost_per_token": 0.000004,
+    "cache_read_input_token_cost": 0.0000002,
+    "cache_write_input_token_cost": 0.000005,
+    "cache_write_1h_input_token_cost": 0.000008,
+    "output_cost_per_token": 0.00002
+  },
+  "claude-sonnet-5-5": {
+    "provider": "anthropic",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000001,
+    "cache_write_input_token_cost": 0.0000025,
+    "cache_write_1h_input_token_cost": 0.000004,
+    "output_cost_per_token": 0.00001
+  },
+  "muse-wonder-1.0": {
+    "provider": "meta",
+    "input_cost_per_token": 0.000004,
+    "cache_read_input_token_cost": 0.0000002,
+    "output_cost_per_token": 0.00002,
+    "source": "https://dev.meta.ai/docs/pricing-rate-limits (Muse Wonder standard mode; cached input $0.20, input $4.00, output $20.00 per 1M tokens)",
+    "context_window_tokens": 1048576
+  },
+  "muse-spark-1.3": {
+    "provider": "meta",
+    "input_cost_per_token": 0.00000125,
+    "cache_read_input_token_cost": 0.00000015,
+    "output_cost_per_token": 0.00000425,
+    "source": "https://dev.meta.ai/docs/pricing-rate-limits (Muse Spark 1.3 Standard mode; input $1.25, cached input $0.15, output $4.25 per 1M tokens)",
+    "context_window_tokens": 1048576
+  },
+  "muse-spark-1.3-contributor": {
+    "provider": "meta",
+    "input_cost_per_token": 0.0000001,
+    "cache_read_input_token_cost": 0.000000002,
+    "output_cost_per_token": 0.0000002,
+    "source": "https://dev.meta.ai/docs/pricing-rate-limits (Muse Spark 1.3 Contributor mode; input $0.10, cached input $0.002, output $0.20 per 1M tokens)",
+    "context_window_tokens": 1048576
+  },
+  "muse-ember-1.1": {
+    "provider": "meta",
+    "input_cost_per_token": 0.00000007,
+    "cache_read_input_token_cost": 0.000000002,
+    "output_cost_per_token": 0.00000035,
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 524288,
+    "source": "https://dev.meta.ai/docs/pricing-rate-limits"
+  },
+  "MiniMax-M4": {
+    "provider": "minimax",
+    "input_cost_per_token": 0.0000008,
+    "cache_read_input_token_cost": 0.00000005,
+    "output_cost_per_token": 0.0000031,
+    "context_window_tokens": 1000000,
+    "source": "https://platform.minimax.io/docs/pricing/overview"
+  },
+  "MiniMax-M4-Highspeed": {
+    "provider": "minimax",
+    "input_cost_per_token": 0.0000016,
+    "cache_read_input_token_cost": 0.0000001,
+    "output_cost_per_token": 0.0000062,
+    "context_window_tokens": 1000000,
+    "source": "https://platform.minimax.io/docs/pricing/overview"
+  },
+  "glm-5.4": {
+    "provider": "zhipu",
+    "input_cost_per_token": 0.0000014,
+    "cache_read_input_token_cost": 0.00000026,
+    "output_cost_per_token": 0.0000044,
+    "context_window_tokens": 1000000,
+    "max_output_tokens": 128000,
+    "source": "https://docs.z.ai/guides/overview/pricing"
+  },
+  "muse-ember-1.0": {
+    "provider": "meta",
+    "input_cost_per_token": 0.0000001,
+    "cache_read_input_token_cost": 0.000000004,
+    "output_cost_per_token": 0.0000005,
+    "context_window_tokens": 1048576,
+    "max_output_tokens": 524288,
+    "long_context_threshold_tokens": 200000,
+    "pricing_tiers": {
+      "long_context": {
+        "input_cost_per_token": 0.0000003,
+        "cache_read_input_token_cost": 0.000000012,
+        "output_cost_per_token": 0.0000015
+      }
+    },
+    "source": "https://dev.meta.ai/docs/muse-ember and https://dev.meta.ai/docs/pricing-rate-limits (Muse Ember API standard: <=200K input $0.10/cached $0.004/output $0.50 per 1M; >200K input $0.30/cached $0.012/output $1.50)"
+  },
+  "glm-5.3-flashx": {
+    "provider": "zhipu",
+    "input_cost_per_token": 0.00000037,
+    "cache_read_input_token_cost": 0.000000075,
+    "output_cost_per_token": 0.00000125,
+    "source": "https://docs.z.ai/guides/overview/pricing (GLM-5.3-FlashX; input $0.37, cached input $0.075, output $1.25 per 1M tokens; cached storage listed limited-time free)"
+  },
+  "claude-haiku-5-5": {
+    "provider": "anthropic",
+    "pricing_tier": "standard_short_context",
+    "input_cost_per_token": 0.0000001,
+    "cache_read_input_token_cost": 0.00000001,
+    "cache_write_input_token_cost": 0.000000125,
+    "cache_write_1h_input_token_cost": 0.0000002,
+    "output_cost_per_token": 0.0000005,
+    "pricing_tiers": {
+      "standard_short_context": {
+        "input_cost_per_token": 0.0000001,
+        "cache_read_input_token_cost": 0.00000001,
+        "cache_write_input_token_cost": 0.000000125,
+        "cache_write_1h_input_token_cost": 0.0000002,
+        "output_cost_per_token": 0.0000005
+      },
+      "long_context": {
+        "input_cost_per_token": 0.0000005,
+        "cache_read_input_token_cost": 0.00000005,
+        "cache_write_input_token_cost": 0.000000625,
+        "cache_write_1h_input_token_cost": 0.000001,
+        "output_cost_per_token": 0.0000025
+      },
+      "batch_short_context": {
+        "input_cost_per_token": 0.00000005,
+        "cache_read_input_token_cost": 0.000000005,
+        "cache_write_input_token_cost": 0.0000000625,
+        "cache_write_1h_input_token_cost": 0.0000001,
+        "output_cost_per_token": 0.00000025
+      },
+      "batch_long_context": {
+        "input_cost_per_token": 0.00000025,
+        "cache_read_input_token_cost": 0.000000025,
+        "cache_write_input_token_cost": 0.0000003125,
+        "cache_write_1h_input_token_cost": 0.0000005,
+        "output_cost_per_token": 0.00000125
+      }
+    }
+  },
+  "gpt-6.3-astra": {
+    "provider": "openai",
+    "input_cost_per_token": 8e-06,
+    "cache_read_input_token_cost": 4e-07,
+    "cache_write_input_token_cost": 1e-05,
+    "cache_write_12h_input_token_cost": 2e-05,
+    "output_cost_per_token": 4e-05,
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "pricing_tiers": {
+      "standard_short_context": {
+        "input_cost_per_token": 8e-06,
+        "cache_read_input_token_cost": 4e-07,
+        "cache_write_input_token_cost": 1e-05,
+        "cache_write_12h_input_token_cost": 2e-05,
+        "output_cost_per_token": 4e-05
+      },
+      "standard_long_context": {
+        "input_cost_per_token": 1.6e-05,
+        "cache_read_input_token_cost": 8e-07,
+        "cache_write_input_token_cost": 2e-05,
+        "cache_write_12h_input_token_cost": 4e-05,
+        "output_cost_per_token": 6e-05
+      },
+      "fast_short_context": {
+        "input_cost_per_token": 1.6e-05,
+        "cache_read_input_token_cost": 8e-07,
+        "output_cost_per_token": 8e-05
+      },
+      "fast_long_context": {
+        "input_cost_per_token": 3.2e-05,
+        "cache_read_input_token_cost": 1.6e-06,
+        "output_cost_per_token": 0.00012
+      },
+      "regional": {
+        "multiplier": 1.1
+      },
+      "fedramp": {
+        "multiplier": 1.1
+      },
+      "background_2h": {
+        "multiplier": 0.7
+      },
+      "background_8h": {
+        "multiplier": 0.6
+      },
+      "batch_short_context": {
+        "input_cost_per_token": 4e-06,
+        "cache_read_input_token_cost": 2.0000000000000002e-07,
+        "cache_write_input_token_cost": 5e-06,
+        "cache_write_12h_input_token_cost": 1e-05,
+        "output_cost_per_token": 2e-05
+      },
+      "batch_long_context": {
+        "input_cost_per_token": 8e-06,
+        "cache_read_input_token_cost": 4.0000000000000003e-07,
+        "cache_write_input_token_cost": 1e-05,
+        "cache_write_12h_input_token_cost": 2e-05,
+        "output_cost_per_token": 3e-05
+      },
+      "regional_long_context": {
+        "input_cost_per_token": 1.76e-05,
+        "cache_read_input_token_cost": 8.8e-07,
+        "cache_write_input_token_cost": 2.2e-05,
+        "cache_write_12h_input_token_cost": 4.4e-05,
+        "output_cost_per_token": 6.6e-05
+      }
+    },
+    "long_context_threshold_tokens": 272000
+  },
+  "gpt-6.2-astra": {
+    "provider": "openai",
+    "input_cost_per_token": 0.000008,
+    "cache_read_input_token_cost": 0.0000004,
+    "cache_write_input_token_cost": 0.00001,
+    "cache_write_12h_input_token_cost": 0.00002,
+    "output_cost_per_token": 0.00004,
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "pricing_tiers": {
+      "standard_short_context": { "input_cost_per_token": 0.000008, "cache_read_input_token_cost": 0.0000004, "cache_write_input_token_cost": 0.00001, "cache_write_12h_input_token_cost": 0.00002, "output_cost_per_token": 0.00004 },
+      "standard_long_context": { "input_cost_per_token": 0.000016, "cache_read_input_token_cost": 0.0000008, "cache_write_input_token_cost": 0.00002, "cache_write_12h_input_token_cost": 0.00004, "output_cost_per_token": 0.00006 },
+      "batch_flex_short_context": { "input_cost_per_token": 0.000004, "cache_read_input_token_cost": 0.0000002, "output_cost_per_token": 0.00002 },
+      "batch_flex_long_context": { "input_cost_per_token": 0.000008, "cache_read_input_token_cost": 0.0000004, "output_cost_per_token": 0.00003 },
+      "fast_short_context": { "input_cost_per_token": 0.000016, "cache_read_input_token_cost": 0.0000008, "output_cost_per_token": 0.00008 },
+      "fast_long_context": { "input_cost_per_token": 0.000032, "cache_read_input_token_cost": 0.0000016, "output_cost_per_token": 0.00012 },
+      "regional": { "multiplier": 1.1 },
+      "fedramp": { "multiplier": 1.1 },
+      "background_2h": { "multiplier": 0.7 },
+      "background_8h": { "multiplier": 0.6 },
+      "ultrafast_until_2027_02_28": { "multiplier": 3 },
+      "ultrafast_from_2027_03_01": { "multiplier": 6, "timezone": "America/Los_Angeles" }
+    }
+  },
+  "gpt-6.2-sol": {
+    "provider": "openai",
+    "input_cost_per_token": 0.000002,
+    "cache_read_input_token_cost": 0.0000001,
+    "cache_write_input_token_cost": 0.0000025,
+    "cache_write_12h_input_token_cost": 0.000005,
+    "output_cost_per_token": 0.00001,
+    "context_window": 1050000,
+    "max_output_tokens": 128000,
+    "pricing_tiers": {
+      "standard_short_context": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "cache_write_input_token_cost": 0.0000025, "cache_write_12h_input_token_cost": 0.000005, "output_cost_per_token": 0.00001 },
+      "standard_long_context": { "input_cost_per_token": 0.000004, "cache_read_input_token_cost": 0.0000002, "cache_write_input_token_cost": 0.000005, "cache_write_12h_input_token_cost": 0.00001, "output_cost_per_token": 0.000015 },
+      "batch_flex_short_context": { "input_cost_per_token": 0.000001, "cache_read_input_token_cost": 0.00000005, "output_cost_per_token": 0.000005 },
+      "batch_flex_long_context": { "input_cost_per_token": 0.000002, "cache_read_input_token_cost": 0.0000001, "output_cost_per_token": 0.0000075 },
+      "fast_short_context": { "input_cost_per_token": 0.000004, "cache_read_input_token_cost": 0.0000002, "output_cost_per_token": 0.00002 },
+      "fast_long_context": { "input_cost_per_token": 0.000008, "cache_read_input_token_cost": 0.0000004, "output_cost_per_token": 0.00003 },
+      "regional": { "multiplier": 1.1 },
+      "fedramp": { "multiplier": 1.1 },
+      "background_2h": { "multiplier": 0.7 },
+      "background_8h": { "multiplier": 0.6 },
+      "ultrafast_until_2027_02_28": { "multiplier": 3 },
+      "ultrafast_from_2027_03_01": { "multiplier": 6, "timezone": "America/Los_Angeles" }
+    }
+  }
+}

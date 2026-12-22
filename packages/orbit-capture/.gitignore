@@ -1,0 +1,10 @@
+node_modules/
+dist/
+*.js.map
+.DS_Store
+Pods/
+*.xcworkspace
+DerivedData/
+build/
+.gradle/
+*.class

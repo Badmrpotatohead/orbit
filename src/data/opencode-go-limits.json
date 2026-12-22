@@ -1,0 +1,13 @@
+{
+  "_meta": {
+    "source": "OpenCode Go plan page (logged-in console), which lists each model's monthly USD usage limit. Usage limits are defined as monthly dollar amounts; the 5-hour window is 20% of the monthly limit, the weekly window is 50%, and the monthly window is 100% (https://opencode.ai/docs/go, read 2026-09-18): \"Each model has the following usage limits: 5-hour - 20% of the monthly limit; weekly - 50%; and monthly - 100%\".",
+    "sourceUrl": "https://opencode.ai/auth",
+    "readDate": "2026-09-18",
+    "unit": "monthlyLimitUsd is the model's published monthly dollar limit; the drawer derives the 5-hour (20%) and weekly (50%) limits from it.",
+    "operatorEditable": true,
+    "note": "Only models the operator has actually read off the plan page are listed. A model absent here shows usage with no limit/headroom comparison rather than a guessed limit. Add a model by copying its monthly figure from https://opencode.ai/auth."
+  },
+  "deepseek-v4.1-flash": { "monthlyLimitUsd": 60 },
+  "kimi-k3": { "monthlyLimitUsd": 15 },
+  "glm-5.3-flash": { "monthlyLimitUsd": 60 }
+}

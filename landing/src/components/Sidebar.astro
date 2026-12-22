@@ -1,0 +1,421 @@
+---
+// Left sidebar — Mission / Panels · try them / Live status mini-card.
+// Per README §Left sidebar. 192px wide, sticky.
+export interface Props {
+  appIcon?: string;
+  appName?: string;
+  appSubtitle?: string;
+}
+
+const {
+  appIcon = '/assets/orbit-icon-512.png',
+  appName = 'Orbit',
+  appSubtitle = 'Mission Control',
+} = Astro.props;
+
+const missionNav = [
+  { href: '#about',    icon: 'info',          label: 'About' },
+  { href: '#features', icon: 'apps',          label: 'Features', badge: '21' },
+  { href: '#phases',   icon: 'timeline',      label: 'Roadmap' },
+  { href: '#field',    icon: 'forum',         label: 'From the field' },
+];
+
+const panels = [
+  { key: 'project-window', icon: 'desktop_windows',              label: 'Project window', title: 'Orbit · Project Window', size: 'full' },
+  { key: 'apollo',         icon: 'rocket_launch',                        label: 'Apollo',         title: 'Apollo · Orbit',              size: 'apollo', primary: true },
+  { key: 'memtrace',       icon: 'network_intelligence_history', label: 'Memtrace',       title: 'Memtrace · Code Intelligence', size: 'compact' },
+  { key: 'vault',          icon: 'vpn_key',                      label: 'Vault',          title: 'Vault',                       size: 'medium' },
+  { key: 'image-studio',   icon: 'image',                        label: 'Image Studio',   title: 'Image Studio',                size: 'wide' },
+  { key: 'sandbox',        icon: 'science',                      label: 'Sandbox',        title: 'Sandbox Sessions',            size: 'medium' },
+  { key: 'mobile',         icon: 'smartphone',                   label: 'Mobile Setup',   title: 'Mobile Setup',                size: 'compact' },
+];
+---
+<aside class="sidebar" id="orbitSidebar" aria-label="Navigation">
+  <div class="side-id">
+    <div class="side-id-row">
+      <span class="side-id-icon" aria-hidden="true">
+        <img src={appIcon} alt="" />
+      </span>
+      <span class="side-id-name">{appName}</span>
+    </div>
+    <div class="side-id-subtitle">{appSubtitle}</div>
+  </div>
+
+  <div class="side-section">Mission</div>
+  {missionNav.map((item) => (
+    <a class="nav-btn" href={item.href} title={item.label}>
+      <span class="material-symbols-rounded" aria-hidden="true">{item.icon}</span>
+      <span class="lbl">{item.label}</span>
+      {item.badge && <span class="badge">{item.badge}</span>}
+    </a>
+  ))}
+
+  <div class="docs-section-separator"></div>
+  <a class="docs-destination" href="/pricing" title="Pricing">
+    <span class="material-symbols-rounded" aria-hidden="true">payments</span>
+    <span class="lbl">Pricing</span>
+    <span class="material-symbols-rounded dest-icon" aria-hidden="true">arrow_forward</span>
+  </a>
+  <a class="docs-destination" href="/docs/start/what-is-orbit/" title="Open Docs">
+    <span class="material-symbols-rounded" aria-hidden="true">menu_book</span>
+    <span class="lbl">Docs</span>
+    <span class="material-symbols-rounded dest-icon" aria-hidden="true">open_in_new</span>
+  </a>
+  <a class="docs-destination" href="/docs/glossary/" title="Open the Glossary and Learning Atlas">
+    <span class="material-symbols-rounded" aria-hidden="true">school</span>
+    <span class="lbl">Glossary</span>
+    <span class="material-symbols-rounded dest-icon" aria-hidden="true">open_in_new</span>
+  </a>
+
+  <div class="side-section">Panels · try them</div>
+  {panels.map((p) => (
+    <button
+      class={`nav-btn${p.primary ? ' nav-btn-primary apollo-action' : ''}`}
+      type="button"
+      data-sheet={p.key}
+      data-sheet-title={p.title}
+      data-sheet-icon={p.icon}
+      data-sheet-size={p.size}
+      title={`Open ${p.label} panel`}
+      aria-haspopup="dialog"
+    >
+      {p.primary ? (
+        <svg class="apollo-rocket" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M12.9 3.1c2.4-.9 5.1-.7 7.3.6.7 2.2.5 4.9-.4 7.3-.9 2.3-2.7 4.5-5.2 6.4l-.7 3.1a1 1 0 0 1-.7.7l-3.6 1a.9.9 0 0 1-1.1-1.1l.8-3.1-3.2-3.2-3.1.8a.9.9 0 0 1-1.1-1.1l1-3.6a1 1 0 0 1 .7-.7l3.1-.7c1.8-2.6 3.9-4.4 6.2-5.4Zm1.3 2.2c-1.8.7-3.5 2.2-5.1 4.5l-.2.3 4.9 4.9.3-.2c2.2-1.6 3.7-3.4 4.4-5.2.6-1.6.8-3.3.4-4.8-1.4-.4-3.1-.2-4.7.5Zm1.6 4.8a1.5 1.5 0 1 0-2.1-2.1 1.5 1.5 0 0 0 2.1 2.1ZM5.3 17.7c.6.6.6 1.6 0 2.2-.5.5-2.6 1.1-3.5 1.3.2-.9.8-3 1.3-3.5.6-.6 1.6-.6 2.2 0Z" fill="currentColor" />
+        </svg>
+      ) : (
+        <span class="material-symbols-rounded" aria-hidden="true">{p.icon}</span>
+      )}
+      <span class="lbl">{p.label}</span>
+      <span class="open-ic" aria-hidden="true">›</span>
+    </button>
+  ))}
+
+  <div class="side-status">
+    <div class="ss-h">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Live</span>
+      <span class="sep">·</span>
+      <span class="ts">2m ago</span>
+    </div>
+    <div class="ss-row">
+      <span class="sw" aria-hidden="true"></span>
+      <span class="nm">Orbit</span>
+      <span class="id">#2597</span>
+    </div>
+    <div class="ss-desc">Apollo tool surface cleanup</div>
+  </div>
+
+  <div class="side-footer">
+    Reading<br/>
+    <span class="kbd-row"><span class="kbd">⌘</span><span class="kbd">K</span> to search</span>
+  </div>
+</aside>
+
+<button class="sidebar-toggle" id="sidebarToggle" type="button" aria-label="Open navigation" aria-controls="orbitSidebar">
+  <span class="material-symbols-rounded">menu</span>
+</button>
+
+<style>
+  .sidebar {
+    background: var(--bg-raised);
+    border-right: 1px solid var(--border);
+    padding: 12px 8px;
+    display: flex; flex-direction: column; gap: 1px;
+    position: sticky; top: 0;
+    align-self: start;
+    height: calc(100vh - var(--tb-h));
+    overflow-y: auto;
+    width: var(--sb-w);
+    flex-shrink: 0;
+  }
+
+  .side-id {
+    padding: 6px 10px 14px; margin-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .side-id-row { display: flex; align-items: center; gap: 9px; }
+  .side-id-icon {
+    width: 32px; height: 32px; border-radius: 9px;
+    background: var(--bg-deep);
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px var(--border-hi);
+    display: grid; place-items: center;
+  }
+  .side-id-icon img {
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: cover;
+  }
+  .side-id-name {
+    font-size: 13px; font-weight: var(--fw-semibold);
+    color: var(--text-hi); letter-spacing: -0.1px;
+  }
+  .side-id-subtitle {
+    margin-left: 41px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.2px;
+  }
+
+  .side-section {
+    padding: 10px 10px 4px;
+    color: var(--muted);
+    font-size: 10px; font-weight: var(--fw-bold);
+    letter-spacing: 1.1px; text-transform: uppercase;
+  }
+
+  .nav-btn {
+    display: flex; align-items: center; gap: 10px;
+    padding: 7px 10px; margin: 0 0 1px;
+    background: transparent;
+    border: none; border-radius: var(--radius-input);
+    color: var(--text);
+    font-family: var(--font-sans); font-size: 12.5px; font-weight: var(--fw-medium);
+    text-align: left; cursor: pointer; width: 100%;
+    transition: background var(--dur-quick) var(--ease-snap),
+                color var(--dur-quick) var(--ease-snap);
+    text-decoration: none;
+  }
+  .nav-btn:hover {
+    background: var(--surface-hi);
+    color: var(--text-hi);
+  }
+  .nav-btn:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 1px;
+  }
+  .nav-btn.active {
+    background: var(--amber-dim);
+    color: var(--amber);
+    font-weight: var(--fw-semibold);
+    box-shadow: inset 2px 0 0 var(--amber);
+  }
+  .nav-btn .lbl { flex: 1; }
+  .nav-btn .material-symbols-rounded { font-size: 16px; opacity: 0.75; }
+  .nav-btn.active .material-symbols-rounded { opacity: 1; }
+
+  .nav-btn .badge {
+    background: var(--green-dim);
+    color: var(--green);
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: var(--fw-bold);
+    padding: 1px 6px; border-radius: var(--radius-pill);
+    letter-spacing: 0.3px;
+  }
+  .nav-btn .open-ic {
+    font-family: var(--font-mono); font-size: 13px; color: var(--dim);
+    opacity: 0.7;
+  }
+
+  .docs-section-separator {
+    height: 1px;
+    background: var(--border);
+    margin: 8px 10px;
+  }
+
+  .docs-destination {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    margin: 0 0 8px;
+    padding: 8px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    color: var(--text-hi);
+    font-family: var(--font-sans);
+    font-size: 12.5px;
+    font-weight: var(--fw-semibold);
+    box-shadow: var(--shadow-sm);
+    text-align: left;
+    text-decoration: none;
+    transition: background var(--dur-quick) var(--ease-snap),
+                border-color var(--dur-quick) var(--ease-snap),
+                color var(--dur-quick) var(--ease-snap);
+  }
+
+  .docs-destination:hover {
+    background: var(--surface-hi);
+    border-color: var(--amber-line, var(--border-hi));
+    color: var(--amber);
+  }
+
+  .docs-destination:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 1px;
+  }
+
+  .docs-destination .lbl { flex: 1; }
+  .docs-destination .material-symbols-rounded { font-size: 16px; opacity: 0.85; }
+
+  .docs-destination .dest-icon {
+    font-size: 14px !important;
+    opacity: 0.6;
+    transition: opacity var(--dur-quick) var(--ease-snap),
+                transform var(--dur-quick) var(--ease-snap);
+  }
+
+  .docs-destination:hover .dest-icon {
+    opacity: 1;
+    transform: translate(1px, -1px);
+    color: var(--amber);
+  }
+  .nav-btn-primary.apollo-action {
+    --apollo-action-bg: var(--apollo-green, #22c55e);
+    --apollo-action-fg: var(--on-green, #ffffff);
+    background: var(--apollo-action-bg);
+    color: var(--apollo-action-fg);
+    font-weight: var(--fw-semibold);
+    box-shadow: 0 8px 18px rgba(34, 197, 94, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+    transition: filter var(--dur-quick) var(--ease-snap),
+                transform var(--dur-snap) var(--ease-snap),
+                box-shadow var(--dur-quick) var(--ease-snap);
+  }
+  .nav-btn-primary.apollo-action:hover {
+    background: var(--apollo-action-bg);
+    color: var(--apollo-action-fg);
+    filter: brightness(0.9);
+  }
+  .nav-btn-primary.apollo-action:active {
+    transform: scale(0.98);
+  }
+  .nav-btn-primary.apollo-action:focus-visible {
+    outline-color: var(--apollo-action-bg);
+    outline-offset: 2px;
+  }
+  .nav-btn-primary.apollo-action .apollo-rocket {
+    width: 16px;
+    height: 16px;
+    flex: 0 0 16px;
+    color: currentColor;
+  }
+  .nav-btn-primary.apollo-action .open-ic {
+    color: currentColor;
+    opacity: 0.85;
+  }
+
+  .side-status {
+    margin: 0 4px 8px;
+    padding: 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .ss-h {
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.3px;
+  }
+  .ss-h .dot {
+    width: 6px; height: 6px; border-radius: var(--radius-pill);
+    background: var(--green);
+    box-shadow: 0 0 5px var(--green);
+    animation: pulse var(--dur-pulse) ease-in-out infinite;
+  }
+  .ss-h .sep { color: var(--dim); }
+  .ss-h .ts  { color: var(--dim); }
+  .ss-row { display: flex; align-items: center; gap: 6px; font-size: 11px; }
+  .ss-row .sw {
+    width: 8px; height: 8px; border-radius: 2px;
+    background: var(--amber);
+  }
+  .ss-row .nm { color: var(--text-hi); font-weight: var(--fw-semibold); }
+  .ss-row .id {
+    font-family: var(--font-mono);
+    color: var(--amber-hi);
+    margin-left: auto;
+    font-size: 10px;
+    font-weight: var(--fw-semibold);
+  }
+  .ss-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.4;
+  }
+
+  .side-footer {
+    padding: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 10.5px; color: var(--muted); line-height: 1.5;
+  }
+  .side-footer code {
+    font-family: var(--font-mono);
+    color: var(--text-hi);
+    background: var(--surface);
+    padding: 1px 5px;
+    border-radius: 3px;
+    border: 1px solid var(--border);
+  }
+  .side-footer .kbd-row {
+    display: inline-flex; align-items: center; gap: 4px; margin-top: 4px;
+  }
+  .side-footer .kbd {
+    display: inline-grid; place-items: center;
+    min-width: 16px; height: 16px; padding: 0 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+
+  .sidebar-toggle {
+    display: none;
+    position: fixed;
+    top: calc(var(--pt-h) + 8px);
+    right: 12px;
+    z-index: 119;
+    width: 36px; height: 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    color: var(--text-hi);
+    cursor: pointer;
+    display: none;
+    align-items: center; justify-content: center;
+    box-shadow: var(--shadow-card);
+  }
+  .sidebar-toggle .material-symbols-rounded { font-size: 18px; }
+
+  @media (max-width: 1024px) {
+    .sidebar {
+      position: fixed;
+      top: var(--tb-h); left: 0; bottom: 0;
+      transform: translateX(-100%);
+      transition: transform var(--dur-slow) var(--ease-swift);
+      z-index: 118;
+      height: calc(100vh - var(--tb-h));
+      box-shadow: var(--shadow-sheet);
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-toggle { display: flex; }
+  }
+</style>
+
+<script>
+  const toggle = document.getElementById('sidebarToggle') as HTMLButtonElement | null;
+  const sidebar = document.getElementById('orbitSidebar') as HTMLElement | null;
+  if (toggle && sidebar) {
+    toggle.setAttribute('aria-expanded', String(sidebar.classList.contains('open')));
+
+    toggle.addEventListener('click', () => {
+      const isOpen = sidebar.classList.toggle('open');
+      toggle.setAttribute('aria-expanded', String(isOpen));
+      sidebar.dataset.userExpanded = String(isOpen);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sidebar.classList.contains('open')) {
+        sidebar.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+        sidebar.dataset.userExpanded = 'false';
+      }
+    });
+  }
+</script>

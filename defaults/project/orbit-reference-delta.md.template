@@ -1,0 +1,28 @@
+# {{PROJECT_NAME}} Reference - Delta Log
+_Pending user-facing capabilities for the next registry reconciliation._
+_Project slug: `{{SLUG}}`._
+_Written by Orbit's reference-curation writer. Do not hand-append entries; do not edit the latest highest `context/core/{{SLUG}}-reference-vN.md` snapshot directly._
+
+## How entries get here
+
+Every completed prompt is filed as a provisional capability candidate, and agents may add their own with `POST /api/reference-curation/propose`. A periodic review decides each candidate on meaning: a new capability, an update folded into a capability that already exists, a rejection with a substantive reason, or a deferral pending evidence. Only the curation writer appends, and every block it writes carries an `orbit-curated` marker naming the candidate, the exact inputs, the review and the model that decided it. A block without that marker was written by hand.
+
+## What belongs here
+
+Add only a new capability or user-facing surface that helps answer "does this project do X?" or "where do I find X?" Do not add refactors, performance work, cosmetic or copy changes, or restorative bug fixes. A change that extends a capability already in the registry is kept as an `— update` block naming its target, not discarded and not duplicated as a second capability.
+
+The reconciler must resolve the latest highest vN snapshot instead of assuming v1. Pending-delta count, shipped prompts since reconciliation, and reconciliation age are staleness diagnostics; they are operational signals, not a hard rule that automatically invents a new version.
+
+Entry schema (copy this block per new shipped user-facing feature):
+
+```md
+### [Feature Name]
+- **UI location:** [where in the dashboard]
+- **MCP tool:** [tool name or "none"]
+- **Status:** Shipped (#NNNN)
+- **Summary:** [1-2 sentences max - what it does, not how]
+- **Condensed:** [optional one-line Reference-browser summary]
+- **Deep dive:** [link to a Tier 2 spec file, or "spec needed"]
+```
+
+## Pending entries

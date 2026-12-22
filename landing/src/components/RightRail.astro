@@ -1,0 +1,398 @@
+---
+// Right rail — mini Pipeline panel. Decorative; hardcoded sample data per README §Right rail.
+const history = [
+  { id: '#2596', proj: 'Orbit',        title: 'Daily summary + Activity panel fix', tone: 'amber',  ok: true,  tm: '14m' },
+  { id: '#0148', proj: 'DanceOS',      title: 'Contact list pagination',            tone: 'orange', ok: true,  tm: '1h'  },
+  { id: '#1373', proj: 'HereForIt',    title: 'Ghost ship: tunnel-health',          tone: 'fail',   ok: false, tm: '2h'  },
+  { id: '#0142', proj: 'Tellsafe',     title: 'Vault rotation prep',                tone: 'blue',   ok: true,  tm: '3h'  },
+  { id: '#0034', proj: 'StudioAnchor', title: 'Mobile lift QA pass',                tone: 'green',  ok: true,  tm: '5h'  },
+];
+---
+<aside class="rail" aria-label="Pipeline">
+  <div class="mini-pipeline">
+    <div class="mp-header">
+      <span class="mp-h-proj">
+        <span class="sw" aria-hidden="true"></span>
+        All
+        <span class="chev">▾</span>
+      </span>
+      <span class="mp-h-spacer"></span>
+      <span class="mp-h-live">
+        <span class="dot" aria-hidden="true"></span>
+        <span>Live</span>
+        <span class="q">·</span>
+        <span class="q">3</span>
+        <span>→</span>
+        <span class="r">1</span>
+      </span>
+      <button class="mp-h-icon" type="button" tabindex="-1" aria-label="Refresh">
+        <span class="material-symbols-rounded">refresh</span>
+      </button>
+    </div>
+
+    <div class="mp-section-h">
+      Awaiting approval
+      <span class="count">3</span>
+      <span class="hr"></span>
+    </div>
+
+    <div class="mp-pending">
+      <div class="mp-p-row1">
+        <span class="pdot amber" aria-hidden="true"></span>
+        <span class="pname">Orbit</span>
+        <span class="id">#2598</span>
+        <span class="await"><span class="pulse-dot" aria-hidden="true"></span>AWAIT</span>
+        <span class="cost md">$$</span>
+        <span class="time">2m</span>
+      </div>
+      <div class="mp-p-title">Re-thread queue toasts through the new completion-card SSE.</div>
+      <div class="mp-p-signals">
+        <span class="mp-p-sig eta">ETA 4m</span>
+        <span class="mp-p-sig">touches 6</span>
+        <span class="mp-p-sig">complexity med</span>
+      </div>
+      <div class="mp-p-actions">
+        <span class="review"><span class="material-symbols-rounded">description</span>Review</span>
+        <span class="runin"><span class="material-symbols-rounded">play_arrow</span>Live</span>
+        <span class="sp"></span>
+        <span class="action-pill go"><span class="material-symbols-rounded">check</span></span>
+        <span class="action-pill"><span class="material-symbols-rounded">edit</span></span>
+        <span class="action-pill cx"><span class="material-symbols-rounded">close</span></span>
+      </div>
+    </div>
+
+    <div class="mp-pending risky">
+      <div class="mp-p-row1">
+        <span class="pdot blue" aria-hidden="true"></span>
+        <span class="pname">Tellsafe</span>
+        <span class="id">#142</span>
+        <span class="await red"><span class="pulse-dot red" aria-hidden="true"></span>RISKY</span>
+        <span class="cost hi">$$$</span>
+        <span class="time">5m</span>
+      </div>
+      <div class="mp-p-title">Rotate Stripe prod key + re-sign webhooks across both billing environments.</div>
+      <div class="mp-p-signals">
+        <span class="mp-p-sig warn">vault touch</span>
+        <span class="mp-p-sig eta">ETA 8m</span>
+      </div>
+      <div class="mp-p-actions">
+        <span class="review"><span class="material-symbols-rounded">description</span>Review</span>
+        <span class="runin sandbox"><span class="material-symbols-rounded">science</span>Sandbox</span>
+        <span class="sp"></span>
+        <span class="action-pill go"><span class="material-symbols-rounded">check</span></span>
+        <span class="action-pill"><span class="material-symbols-rounded">edit</span></span>
+        <span class="action-pill cx"><span class="material-symbols-rounded">close</span></span>
+      </div>
+    </div>
+
+    <div class="mp-section-h purple">
+      Patterns noticed
+      <span class="hr"></span>
+    </div>
+
+    <div class="mp-pattern">
+      <span class="ic" aria-hidden="true"><span class="material-symbols-rounded">graph_3</span></span>
+      <div class="body">
+        Three prompts this week touched the same SSE worker. Consider consolidating before the next ship.
+        <span class="action">REVIEW PATTERN</span>
+      </div>
+    </div>
+
+    <div class="mp-section-h">
+      History
+      <span class="hr"></span>
+    </div>
+
+    {history.map((h) => (
+      <div class={`mp-history ${h.tone}`}>
+        <span class={`stat-ic ${h.ok ? 'ok' : 'bad'}`}>
+          <span class="material-symbols-rounded">{h.ok ? 'check' : 'close'}</span>
+        </span>
+        <span class="id">{h.id}</span>
+        <span class="pn">{h.proj}</span>
+        <span class="ttl">{h.title}</span>
+        <span class="tm">{h.tm}</span>
+      </div>
+    ))}
+
+    <div class="mp-footer">
+      <span class="lab">WHEN</span>
+      <span class="seg">
+        <span class="active">Today</span><span>Week</span>
+      </span>
+      <span class="spacer"></span>
+      <span class="lab">SHOW</span>
+      <span class="seg">
+        <span class="active">All</span><span>Active</span><span>Errors</span>
+      </span>
+    </div>
+  </div>
+</aside>
+
+<style>
+  .rail {
+    width: var(--rail-w);
+    flex-shrink: 0;
+    padding: 14px;
+    position: sticky;
+    top: 0;
+    align-self: start;
+    max-height: calc(100vh - var(--tb-h));
+    overflow-y: auto;
+    background: var(--bg);
+    border-left: 1px solid var(--border);
+  }
+
+  .mini-pipeline {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-card);
+  }
+
+  .mp-header {
+    display: flex; align-items: center; gap: 5px;
+    padding: 7px 8px;
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--border);
+  }
+  .mp-h-proj {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 0 8px; height: 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-size: 10.5px; font-weight: var(--fw-semibold);
+    color: var(--text-hi);
+  }
+  .mp-h-proj .sw { width: 7px; height: 7px; border-radius: 2px; background: var(--amber); }
+  .mp-h-proj .chev { color: var(--dim); font-size: 8px; margin-left: 2px; }
+  .mp-h-spacer { flex: 1; }
+  .mp-h-live {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-family: var(--font-mono); font-size: 9px; font-weight: var(--fw-semibold);
+    color: var(--muted); letter-spacing: 0.3px;
+    padding: 0 6px;
+  }
+  .mp-h-live .dot {
+    width: 5px; height: 5px; border-radius: var(--radius-pill);
+    background: var(--green);
+    box-shadow: 0 0 5px var(--green);
+    animation: pulse var(--dur-pulse) ease-in-out infinite;
+  }
+  .mp-h-live .q { color: var(--amber-hi); font-weight: var(--fw-bold); }
+  .mp-h-live .r { color: var(--green);    font-weight: var(--fw-bold); }
+  .mp-h-icon {
+    width: 22px; height: 22px; padding: 0;
+    background: transparent; border: none;
+    color: var(--muted);
+    display: grid; place-items: center;
+  }
+  .mp-h-icon .material-symbols-rounded { font-size: 13px; }
+
+  .mp-section-h {
+    display: flex; align-items: center; gap: 6px;
+    padding: 10px 10px 6px;
+    font-size: 9px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    letter-spacing: 1.1px; text-transform: uppercase;
+  }
+  .mp-section-h::before {
+    content: ""; width: 5px; height: 5px; border-radius: var(--radius-pill);
+    background: var(--amber); flex-shrink: 0;
+  }
+  .mp-section-h.purple::before { background: var(--purple); }
+  .mp-section-h .count {
+    background: var(--amber-dim);
+    color: var(--amber);
+    font-family: var(--font-mono); font-size: 9px; font-weight: var(--fw-bold);
+    padding: 1px 5px; border-radius: 3px; letter-spacing: 0.3px;
+  }
+  .mp-section-h .hr {
+    flex: 1; height: 1px; background: var(--border); margin-left: 4px;
+  }
+
+  .mp-pending {
+    margin: 0 8px 5px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: 7px;
+    padding: 7px 9px;
+    display: flex; flex-direction: column; gap: 5px;
+  }
+  .mp-pending.risky {
+    border-left-color: var(--red);
+    border-color: rgba(178, 58, 58, 0.30);
+  }
+  .mp-p-row1 { display: flex; align-items: center; gap: 5px; min-width: 0; flex-wrap: wrap; }
+  .mp-p-row1 .pdot { width: 6px; height: 6px; border-radius: var(--radius-pill); }
+  .mp-p-row1 .pdot.amber { background: var(--amber); }
+  .mp-p-row1 .pdot.blue  { background: var(--blue); }
+  .mp-p-row1 .pname { font-size: 10px; font-weight: var(--fw-semibold); color: var(--text-hi); }
+  .mp-p-row1 .id { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-hi); }
+  .mp-p-row1 .await {
+    display: inline-flex; align-items: center; gap: 3px;
+    background: var(--amber-dim);
+    color: var(--amber);
+    font-family: var(--font-mono); font-size: 8.5px; font-weight: var(--fw-bold);
+    padding: 1px 5px; border-radius: 3px; letter-spacing: 0.4px;
+  }
+  .mp-p-row1 .await.red { background: var(--red-dim); color: var(--red); }
+  .mp-p-row1 .await .pulse-dot {
+    width: 4px; height: 4px; border-radius: var(--radius-pill);
+    background: var(--amber);
+    animation: pulse var(--dur-pulse) ease-in-out infinite;
+  }
+  .mp-p-row1 .await .pulse-dot.red { background: var(--red); }
+  .mp-p-row1 .cost {
+    font-family: var(--font-mono); font-size: 8.5px; font-weight: var(--fw-bold);
+    padding: 1px 5px; border-radius: 3px; letter-spacing: 0.3px;
+  }
+  .mp-p-row1 .cost.md { background: var(--yellow-dim); color: var(--yellow); }
+  .mp-p-row1 .cost.hi { background: var(--red-dim);    color: var(--red); }
+  .mp-p-row1 .time {
+    margin-left: auto;
+    font-family: var(--font-mono); font-size: 8.5px; color: var(--dim);
+    white-space: nowrap;
+  }
+  .mp-p-title {
+    font-size: 11.5px; line-height: 1.4;
+    color: var(--text-hi);
+    font-weight: var(--fw-medium);
+  }
+  .mp-p-signals { display: flex; gap: 4px; flex-wrap: wrap; }
+  .mp-p-sig {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-family: var(--font-mono); font-size: 8.5px; font-weight: var(--fw-medium);
+    color: var(--purple);
+    background: var(--purple-dim);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .mp-p-sig.warn { color: var(--red);    background: var(--red-dim); }
+  .mp-p-sig.eta  { color: var(--amber-hi); background: var(--amber-dim); }
+
+  .mp-p-actions {
+    display: flex; align-items: center; gap: 4px;
+    padding-top: 5px;
+    border-top: 1px dashed var(--border);
+  }
+  .mp-p-actions .review {
+    font-size: 9.5px; font-weight: var(--fw-medium); color: var(--muted);
+    display: inline-flex; align-items: center; gap: 3px;
+  }
+  .mp-p-actions .review .material-symbols-rounded { font-size: 11px; }
+  .mp-p-actions .runin {
+    font-size: 9.5px; font-weight: var(--fw-semibold);
+    color: var(--green);
+    background: var(--green-dim);
+    padding: 2px 6px; border-radius: var(--radius-chip);
+    display: inline-flex; align-items: center; gap: 3px;
+    margin-left: 4px;
+  }
+  .mp-p-actions .runin.sandbox { color: var(--purple); background: var(--purple-dim); }
+  .mp-p-actions .runin .material-symbols-rounded { font-size: 10px; }
+  .mp-p-actions .sp { flex: 1; }
+  .mp-p-actions .action-pill {
+    width: 22px; height: 22px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-chip);
+    display: grid; place-items: center;
+    background: var(--surface);
+    color: var(--text);
+  }
+  .mp-p-actions .action-pill.go { background: var(--green-dim); color: var(--green); border-color: var(--green-line); }
+  .mp-p-actions .action-pill.cx { background: var(--red-dim);   color: var(--red);   border-color: var(--red-line); }
+  .mp-p-actions .action-pill .material-symbols-rounded { font-size: 12px; font-weight: var(--fw-bold); }
+
+  .mp-pattern {
+    margin: 0 8px 5px;
+    background: var(--purple-dim);
+    border: 1px solid rgba(124, 74, 142, 0.20);
+    border-radius: var(--radius-input);
+    padding: 7px 9px;
+    display: flex; align-items: flex-start; gap: 7px;
+  }
+  .mp-pattern .ic {
+    width: 16px; height: 16px; border-radius: var(--radius-chip);
+    background: rgba(124, 74, 142, 0.18);
+    color: var(--purple);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .mp-pattern .ic .material-symbols-rounded { font-size: 11px; }
+  .mp-pattern .body {
+    flex: 1; min-width: 0;
+    font-size: 10.5px; line-height: 1.4; color: var(--text);
+  }
+  .mp-pattern .action {
+    font-family: var(--font-mono); font-size: 8.5px; font-weight: var(--fw-bold);
+    color: var(--purple); letter-spacing: 0.4px;
+    margin-top: 3px; display: inline-block;
+  }
+
+  .mp-history {
+    margin: 0 8px 4px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--amber);
+    border-radius: var(--radius-input);
+    padding: 6px 9px;
+    display: flex; align-items: center; gap: 6px;
+    min-width: 0;
+  }
+  .mp-history.fail   { border-left-color: var(--red); }
+  .mp-history.blue   { border-left-color: var(--blue); }
+  .mp-history.green  { border-left-color: var(--green); }
+  .mp-history.purple { border-left-color: var(--purple); }
+  .mp-history.orange { border-left-color: var(--orange); }
+  .mp-history .stat-ic {
+    width: 14px; height: 14px; border-radius: var(--radius-chip);
+    display: grid; place-items: center; flex-shrink: 0;
+  }
+  .mp-history .stat-ic.ok  { background: var(--green-dim); color: var(--green); }
+  .mp-history .stat-ic.bad { background: var(--red-dim);   color: var(--red); }
+  .mp-history .stat-ic .material-symbols-rounded { font-size: 10px; font-weight: var(--fw-bold); }
+  .mp-history .id { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-hi); font-weight: var(--fw-semibold); }
+  .mp-history .pn { font-size: 10px; color: var(--muted); font-weight: var(--fw-semibold); }
+  .mp-history .ttl {
+    flex: 1; min-width: 0;
+    font-size: 10.5px; color: var(--text-hi); font-weight: var(--fw-medium);
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .mp-history .tm { font-family: var(--font-mono); font-size: 8.5px; color: var(--dim); }
+
+  .mp-footer {
+    margin-top: 6px;
+    padding: 7px 10px;
+    background: var(--bg-raised);
+    border-top: 1px solid var(--border);
+    display: flex; align-items: center; gap: 6px;
+    font-family: var(--font-mono); font-size: 9px;
+    color: var(--muted);
+    letter-spacing: 0.5px;
+  }
+  .mp-footer .lab { font-weight: var(--fw-bold); }
+  .mp-footer .seg {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 5px; padding: 1px;
+  }
+  .mp-footer .seg span {
+    padding: 2px 6px; border-radius: 3px;
+    font-size: 9px; font-weight: var(--fw-semibold);
+    letter-spacing: 0.3px;
+    color: var(--muted);
+  }
+  .mp-footer .seg span.active {
+    background: var(--amber);
+    color: var(--on-amber);
+  }
+  .mp-footer .spacer { flex: 1; }
+
+  @media (max-width: 1024px) {
+    .rail { display: none; }
+  }
+</style>

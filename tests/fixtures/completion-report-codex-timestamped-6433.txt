@@ -1,0 +1,25 @@
+[11:30:09] <completion_report>
+[11:30:09] STATUS: Shipped
+[11:30:09] SUMMARY: Consolidated completion-report parsing.
+[11:30:09] FILES: src/completion-log.js, src/completion-report-ingestion.js
+[11:30:09] COMMIT: abcdef12
+[11:30:09] NOTES: none
+[11:30:09] VERIFICATION:
+[11:30:09] - PASS | check 1 | evidence 1
+[11:30:09] - PASS | check 2 | evidence 2
+[11:30:09] - PASS | check 3 | evidence 3
+[11:30:09] › Implement completion parsing
+[11:30:09] - PASS | check 4 | evidence 4
+[11:30:09] - PASS | check 5 | evidence 5
+[11:30:09] - PASS | check 6 | evidence 6
+[11:30:09] - PASS | check 7 | evidence 7
+[11:30:09] - NOT-RUN | check 8 | reason 8
+[11:30:09] › Implement completion parsing
+[11:30:09] - NOT-RUN | check 9 | reason 9
+[11:30:09] - NOT-RUN | check 10 | reason 10
+[11:30:09] - NOT-RUN | check 11 | reason 11
+[11:30:09] - NOT-RUN | check 12 | reason 12
+[11:30:09] - NOT-RUN | check 13 | reason 13
+[11:30:09] - PASS | check 7 | evidence 7
+[11:30:09] - NOT-RUN | check 13 | reason 13
+[11:30:09] </completion_report>

@@ -1,0 +1,41 @@
+{
+  "currency": "USD",
+  "sources": ["https://neon.com/docs/introduction/usage-calculations", "https://neon.com/pricing"],
+  "metrics": {
+    "compute_unit_seconds": {"unit":"CU-seconds","divisor":3600},
+    "root_branch_bytes_month": {"unit":"byte-months","divisor":1000000000},
+    "child_branch_bytes_month": {"unit":"byte-months","divisor":1000000000},
+    "instant_restore_bytes_month": {"unit":"byte-months","divisor":1000000000},
+    "snapshot_storage_bytes_month": {"unit":"byte-months","divisor":1000000000},
+    "public_network_transfer_bytes": {"unit":"bytes","divisor":1000000000},
+    "private_network_transfer_bytes": {"unit":"bytes","divisor":1000000000},
+    "extra_branches_month": {"unit":"branch-hours","divisor":744},
+    "compute_time_seconds": {"unit":"CPU-seconds","divisor":3600},
+    "logical_size_bytes_hour": {"unit":"byte-hours","divisor":744000000000}
+  },
+  "rates": [
+    {
+      "version":"neon-launch-2026-10-17-v1", "effective_date":"2026-10-17", "endpoint":"v2", "plans":["launch"],
+      "branches":10, "transfer_allowance_bytes":500000000000,
+      "note":"Published list rates; daily branch allowance and per-row minor-unit rounding can differ from invoices. Excludes taxes, credits and negotiated discounts. v2 storage is byte-months, not byte-hours.",
+      "prices":{"compute_unit_seconds":"0.106","root_branch_bytes_month":"0.35","child_branch_bytes_month":"0.35","instant_restore_bytes_month":"0.20","snapshot_storage_bytes_month":"0.09","public_network_transfer_bytes":"0.10","private_network_transfer_bytes":"0","extra_branches_month":"1.50"}
+    },
+    {
+      "version":"neon-scale-2026-10-17-v1", "effective_date":"2026-10-17", "endpoint":"v2", "plans":["scale"],
+      "branches":25, "transfer_allowance_bytes":500000000000,
+      "note":"Published list rates; daily branch allowance and per-row minor-unit rounding can differ from invoices. Excludes taxes, credits and negotiated discounts. v2 storage is byte-months, not byte-hours.",
+      "prices":{"compute_unit_seconds":"0.222","root_branch_bytes_month":"0.35","child_branch_bytes_month":"0.35","instant_restore_bytes_month":"0.20","snapshot_storage_bytes_month":"0.09","public_network_transfer_bytes":"0.10","private_network_transfer_bytes":"0.01","extra_branches_month":"1.50"}
+    },
+    {
+      "version":"neon-agent-2026-10-17-v1", "effective_date":"2026-10-17", "endpoint":"v2", "plans":["agent"],
+      "branches":25, "transfer_allowance_bytes":500000000000,
+      "note":"Published Agent list rates (Scale with Launch compute); custom rates require a separate dated rate. Daily allowances and per-row rounding can differ from invoices.",
+      "prices":{"compute_unit_seconds":"0.106","root_branch_bytes_month":"0.35","child_branch_bytes_month":"0.35","instant_restore_bytes_month":"0.20","snapshot_storage_bytes_month":"0.09","public_network_transfer_bytes":"0.10","private_network_transfer_bytes":"0.01","extra_branches_month":"1.50"}
+    },
+    {
+      "version":"neon-legacy-scale-list-proxy-2026-10-17-v1", "effective_date":"2026-10-17", "endpoint":"v1", "plans":["scale"],
+      "note":"Legacy metrics do not match invoices. Only compute and logical storage are priced using current Scale list rates as a metered proxy; this is not a legacy invoice total and excludes legacy plan fees, allowances and other charges.",
+      "prices":{"compute_time_seconds":"0.222","logical_size_bytes_hour":"0.35"}
+    }
+  ]
+}

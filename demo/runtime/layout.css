@@ -1,0 +1,11 @@
+/* Demo shell uses the app's right-panel width/resize authority. */
+#right-panel-overlay { max-width: min(1180px, 60vw); }
+body.demo-landing-scene.sidebar-collapsed .sb-empty { display: none; }
+body.demo-landing-single #right-panel-overlay.open {
+  right: calc((100vw - var(--sidebar-width, 48px)) / 2);
+  transform: translateX(50%);
+}
+#electron-titlebar .coord-mode-switcher { min-width: 0; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; }
+#electron-titlebar .coord-mode-btn { flex-shrink: 0; white-space: nowrap; }
+#image-studio-restart-btn,
+button[onclick*="restartSivantsStudioBackendFromUi"] { display: none; }

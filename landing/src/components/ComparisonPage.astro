@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import ComparisonTable from './ComparisonTable.astro';
+import ComparisonFact from './ComparisonFact.astro';
+import { products, orbit, orbitDifference, pairFaqs, CHECKED_ON, type Product } from '../lib/comparisons';
+import { faqPage, jsonLd } from '../lib/structured-data';
+import '../styles/comparisons.css';
+interface Props { product: Product }
+const { product } = Astro.props;
+const faqs = pairFaqs(product);
+const alternatives = products.filter((item) => ['orbit', 'claude-squad', 'superset', 't3'].includes(item.key));
+---
+<Base chrome="none"
+  band={{ image: '/images/stations/inspection.webp', eyebrow: '▎ compare', title: `Orbit vs ${product.name}`, lede: 'Choose around your workflow. Here are the published features and the reasons to choose either tool.' }}
+  title={`Orbit vs ${product.name}: features, pricing & tradeoffs | Orbit`}
+  description={`Compare Orbit and ${product.name}: agents, platforms, workspaces, queues, review, remote access, price and license, with dated first-party sources.`}
+  canonical={`https://www.orbitdev.app${product.route}`}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd(faqPage(faqs))} />
+  <div class="comparison-page">
+    <h2>{faqs[0].q}</h2>
+    <p><ComparisonFact fact={{ text: faqs[0].a, sources: faqs[0].sources, checked: CHECKED_ON }} /></p>
+    <p class="checked">First-party sources checked on {CHECKED_ON}. “Not advertised” describes silence on the cited page, not a missing feature. This compares published claims, not benchmark results.</p>
+    <ComparisonTable products={[orbit, product]} />
+    <section aria-labelledby="ahead-title"><h2 id="ahead-title">Where {product.name} is ahead</h2>
+      <p class="ahead"><ComparisonFact fact={product.ahead} /></p>
+    </section>
+    <section aria-labelledby="different-title"><h2 id="different-title">Where Orbit differs</h2>
+      <p>{orbitDifference}</p><p><a href="/faq">Orbit FAQ</a> · <a href="/llms.txt">Public product facts</a></p>
+    </section>
+    {product.key === 'conductor' && <section aria-labelledby="alternatives-title">
+      <h2 id="alternatives-title">Conductor alternatives</h2>
+      <p>Start with the workflow you want to keep: your queue, a terminal, remote hosts or a GUI. These are alternatives for different priorities.</p>
+      <div class="pick-grid">{alternatives.map((item) => <article class="pick"><h3>{item.name}</h3><p><ComparisonFact fact={item.pick} /></p>{item.route && <a href={item.route}>Orbit vs {item.name} →</a>}</article>)}</div>
+      <p><a href="/compare">Compare all seven tools</a> for AgentsRoom and Vibe Kanban as well.</p>
+    </section>}
+    <section aria-labelledby="faq-title"><h2 id="faq-title">Frequently asked questions</h2>
+      {faqs.map((faq) => <details><summary>{faq.q}</summary><p><ComparisonFact fact={{ text: faq.a, sources: faq.sources, checked: CHECKED_ON }} /></p></details>)}
+    </section>
+    <section aria-labelledby="related-title"><h2 id="related-title">Keep comparing</h2><div class="related">
+      <a href="/compare">All seven tools</a>
+      <a href={product.key === 'conductor' ? '/vs/claude-squad' : '/vs/conductor'}>Orbit vs {product.key === 'conductor' ? 'Claude Squad' : 'Conductor'}</a>
+      <a href="/features">Orbit features</a>
+    </div><p><a class="btn-primary" href="/#join">Get your invite →</a></p></section>
+  </div>
+</Base>

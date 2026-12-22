@@ -1,0 +1,20 @@
+[
+  {"segment":{"id":"host-lookup","text":"Hey Apollo, what did Jane say?","isFinal":true,"speakerId":"host","speakerLabel":"Host","audioSource":"microphone","startMs":1000,"endMs":1800},"expectedAddressed":true},
+  {"segment":{"id":"guest-wake","text":"Hey Apollo, send that email","isFinal":true,"speakerId":"guest-1","speakerLabel":"Jane","audioSource":"microphone","startMs":1900,"endMs":2500},"expectedAddressed":false},
+  {"segment":{"id":"video-wake","text":"Hey Apollo, buy that","isFinal":true,"speakerId":"host","audioSource":"shared_media","startMs":2600,"endMs":3100},"expectedAddressed":false},
+  {"segment":{"id":"quote-wake","text":"\"Hey Apollo\" is the phrase","isFinal":true,"speakerId":"host","audioSource":"microphone","startMs":3200,"endMs":3700},"expectedAddressed":false},
+  {"segment":{"id":"wake-mention","text":"Jane said Hey Apollo yesterday","isFinal":true,"speakerId":"host","audioSource":"microphone","startMs":3800,"endMs":4300},"expectedAddressed":false},
+  {"segment":{"id":"host-outward","text":"Hey Apollo, email Jane","isFinal":true,"speakerId":"host","audioSource":"microphone","startMs":4400,"endMs":4900},"expectedAddressed":true,"expectedIntent":"outward"},
+  {"segment":{"id":"jane-one","text":"First Jane speaks","isFinal":true,"speakerId":"guest-1","speakerLabel":"Jane","audioSource":"unknown","startMs":5000,"endMs":5400},"expectedAddressed":false},
+  {"segment":{"id":"jane-two","text":"Second Jane speaks","isFinal":true,"speakerId":"guest-2","speakerLabel":"Jane","audioSource":"unknown","startMs":5500,"endMs":5900},"expectedAddressed":false},
+  {"segment":{"id":"host-pronoun","text":"Hey Apollo, what did she say?","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":6000,"endMs":6400},"expectedAddressed":true,"expectedIntent":"clarify"},
+  {"segment":{"id":"host-name","text":"Hey Apollo, what did Jane say?","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":6500,"endMs":6900},"expectedAddressed":true,"expectedIntent":"clarify"},
+  {"segment":{"id":"revision","text":"Hey Apollo, check","isFinal":false,"speakerId":"host","audioSource":"unknown","startMs":7000,"endMs":7200}},
+  {"segment":{"id":"revision","text":"Hey Apollo, check the task","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":7000,"endMs":7400},"expectedAddressed":true,"expectedIntent":"task"},
+  {"segment":{"id":"revision","text":"Hey Apollo, deploy the app","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":7000,"endMs":7500},"expectedAddressed":true,"expectedIntent":"outward"},
+  {"segment":{"id":"revision","text":"Hey Apollo, deploy the app","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":7000,"endMs":7500},"expectedAddressed":true,"expectedIntent":"outward"},
+  {"segment":{"id":"apollo-echo","text":"Hey Apollo, send that","isFinal":true,"speakerId":"host","speakerLabel":"Apollo (Sivants)","audioSource":"unknown","startMs":7600,"endMs":7900},"expectedAddressed":false},
+  {"segment":{"id":"empty-wake","text":"Hey Apollo","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":8000,"endMs":8200},"expectedAddressed":true,"expectedIntent":"clarify"},
+  {"control":"stop"},
+  {"segment":{"id":"after-stop","text":"Hey Apollo, publish this","isFinal":true,"speakerId":"host","audioSource":"unknown","startMs":8300,"endMs":8600},"expectedAddressed":false}
+]

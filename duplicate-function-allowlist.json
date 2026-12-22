@@ -1,0 +1,5 @@
+{
+  "_comment": "Known top-level function-name collisions in src/dashboard.html's shared classic script scope. Each entry is a TODO for the Series 7 de-duplication — the later-loading declaration silently wins today. Do NOT add entries to make a new collision pass; fix the collision instead. Regenerate with: npm run lint:dup-functions -- --write-allowlist",
+  "generatedBy": "scripts/check-duplicate-top-level-functions.mjs",
+  "collisions": []
+}

@@ -1,0 +1,11 @@
+{
+  "entitled": true,
+  "liveCount": 0,
+  "totalCount": 0,
+  "cap": null,
+  "snapshotState": "loading",
+  "daemonAvailable": true,
+  "daemonRunning": true,
+  "sidecarChildren": 1,
+  "supervisorRunning": true
+}

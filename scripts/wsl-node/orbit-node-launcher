@@ -1,0 +1,46 @@
+#!/bin/sh
+set -eu
+
+app_root=/opt/orbit-node/current
+state_root=/var/lib/orbit-node/.orbit
+node_id_file=/var/lib/orbit-node/.orbit/node_id
+
+test -L /opt/orbit-node/current
+test -x "$app_root/runtime/electron/electron"
+test -f "$app_root/app/src/index.js"
+test -f "$node_id_file"
+node_id="$(tr -d '\r\n' < "$node_id_file")"
+case "$node_id" in
+  ????????-????-????-????-????????????) ;;
+  *) echo "invalid Orbit node identity" >&2; exit 78 ;;
+esac
+
+export ORBIT_NODE_MODE=wsl-node
+export ORBIT_CONFIG_DIR="$state_root"
+export ORBIT_NODE_ID="$node_id"
+export ORBIT_BOOT_HAS_WINDOW=0
+export ORBIT_IS_PACKAGED=1
+export ELECTRON_RUN_AS_NODE=1
+unset NODE_PATH DISPLAY WAYLAND_DISPLAY
+
+# The helper runs as the person, so it must see the PATH the person's own shell
+# sees. Claude Code installs into ~/.local/bin and Codex into the npm user
+# prefix; both are put on PATH by ~/.profile, which systemd never reads. A login
+# shell reads /etc/profile and ~/.profile exactly the way an Ubuntu terminal
+# does, so ask one for its PATH rather than guessing directory names here.
+# Only an absolute-looking answer is accepted; anything else leaves PATH alone.
+if [ -n "${HOME:-}" ] && [ -d "$HOME" ]; then
+  login_path="$(HOME="$HOME" bash -lc 'printf %s "$PATH"' 2>/dev/null || true)"
+  case "$login_path" in
+    /*) PATH="$login_path" ;;
+    *) : ;;
+  esac
+fi
+export PATH
+
+# A helper never shares the desktop's port. On the same host WSL2 forwards the
+# distro's ports to Windows localhost, so a helper on 4853 would shadow the
+# desktop dashboard and push it to a fallback port, breaking every local client
+# that assumes 4853 is the desktop. Nothing reaches a helper by port; the desktop
+# talks to it over the relay. ORBIT_PORT (unit drop-in) overrides the default.
+exec "$app_root/runtime/electron/electron" "$app_root/app/src/index.js" start --foreground --port "${ORBIT_PORT:-4863}"

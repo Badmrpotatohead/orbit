@@ -1,0 +1,72 @@
+{
+  "fixtureVersion": 1,
+  "provenance": {
+    "queueRow": "read-only SELECT * FROM canonical queue.db WHERE id=9599",
+    "runResult": "C:\\Sivants Projects\\Orbit\\.orbit\\runs\\9599.result.json",
+    "timeline": "canonical orbit.log lines 95367-95423 for q9599",
+    "agentReport": "assistant final_answer in anchored Codex session JSONL X:\\Profiles\\tester\\.codex\\sessions\\2026\\07\\18\\rollout-2026-07-18T12-45-27-019f761e-5589-7050-a6ab-ec5c9a1a3c18.jsonl"
+  },
+  "liveRow": {
+    "id": 9599,
+    "project": "orbit",
+    "prompt_number": "5453",
+    "authoritative_prompt_number": "5453",
+    "status": "completed",
+    "verdict": "shipped",
+    "verdict_source": "manual",
+    "report_status": "Shipped",
+    "reported_commit_hash": null,
+    "commit_verified_hash": null,
+    "error": null,
+    "stderr": null,
+    "started_at": "2026-07-18 16:45:20",
+    "completed_at": "2026-07-18 16:51:06",
+    "initial_head": "7b25b7235ed7cbdac15864074785278a478f018a",
+    "log_path": "X:\\Profiles\\tester\\.orbit\\logs\\prompts\\prompts\\5453-orbit--q9599.log"
+  },
+  "runResult": {
+    "schemaVersion": 1,
+    "queueRowId": 9599,
+    "promptNumber": "5453",
+    "exitCode": 1,
+    "signal": null,
+    "headBefore": "7b25b723",
+    "headAfter": "9bcb189a",
+    "commits": [],
+    "expectsCommit": true,
+    "needsInput": { "pending": false, "question": null },
+    "agentSummary": "No git commit belonging to this prompt was detected; completion rejected.",
+    "completionReport": "<completion_report>\nSTATUS: Shipped\nSUMMARY: Completed desktop cards now show duration plus relative finish time with timestamp validation.\nFILES: src/modules/pipeline.js, COMPLETION_LOG.archive.md\nCOMMIT: f4f9dc18\nNOTES: Mobile parity skipped; static checks passed. Archive entry committed separately as 9fff3dd3.\nTOKENS: unknown\n</completion_report>",
+    "spawnMode": "pty",
+    "ptyFallbackReason": null,
+    "timestamp": "2026-07-18T16:50:58.053Z"
+  },
+  "timeline": [
+    "[agent-pty] orbit: q9599 completion report found in scrollback fallback — finalizing",
+    "[agent-pty] orbit: q9599 attributed commit landed while parked-alive — finalizing now (no need to wait for the interactive shell's true exit)",
+    "[codex-report] orbit: recovered clean completion_report from codex-session-jsonl session=019f761e-5589-7050-a6ab-ec5c9a1a3c18 queueRow=9599",
+    "[run-result] orbit: parked-pty-safety-net wrote C:\\Sivants Projects\\Orbit\\.orbit\\runs\\9599.result.json (exit=1 commits=0 expectsCommit=true needsInput=false)",
+    "[agent-pty] codex PTY shell exited code=1 signal=none queueRow=9599",
+    "[codex-pty-exit] orbit q9599: code=0 stderrTail=(unavailable: PTY stream is combined)",
+    "[run-result] orbit: wrote C:\\Sivants Projects\\Orbit\\.orbit\\runs\\9599.result.json (exit=0 commits=3 expectsCommit=true needsInput=false)",
+    "[finalize] orbit: finalization lock busy for queueRow=9599 (process exit) â€” another finalizer owns it",
+    "[agent-pty] orbit: parked PTY session orbit--q9599 finalized 'failed' through git verdict gate (queueRow=9599, model=gpt-5.6-luna); PTY held alive for grace-window viewing",
+    "[finalizeRun] append failed row=9599 status=failed"
+  ],
+  "agentReport": {
+    "source": "codex-session-jsonl assistant final_answer",
+    "raw": "<completion_report>\nSTATUS: Shipped\nSUMMARY: Completed desktop cards now show duration plus relative finish time with timestamp validation.\nFILES: src/modules/pipeline.js, COMPLETION_LOG.archive.md\nCOMMIT: f4f9dc18\nNOTES: Mobile parity skipped; static checks passed. Archive entry committed separately as 9fff3dd3.\nTOKENS: unknown\n</completion_report>",
+    "parsed": {
+      "status": "Shipped",
+      "commit": "f4f9dc18",
+      "summary": "Completed desktop cards now show duration plus relative finish time with timestamp validation.",
+      "files": ["src/modules/pipeline.js", "COMPLETION_LOG.archive.md"],
+      "notes": "Mobile parity skipped; static checks passed. Archive entry committed separately as 9fff3dd3.",
+      "tokens": "unknown"
+    }
+  },
+  "attributedCommit": {
+    "hash": "f4f9dc18b30714e600a2f3fd8170762f1e3681cb",
+    "subject": "[Orbit] Prompt #5453 — Show completed prompt finish time"
+  }
+}

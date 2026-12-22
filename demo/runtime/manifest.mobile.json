@@ -1,0 +1,13 @@
+{
+  "comment": "Injected into <head> of orbit-mobile/dist/index.html (the real PWA), before its module bundle. Served under /demo-runtime/. Load order = every script of manifest.json (shim, fixtures, CLI replay, scenario) minus `omit`, then `scripts`. `omit` names files or prefixes ending in '*': features/* are the desktop dashboard's extra windows (Sweep, Image Studio, Security, ...), which the PWA never opens. demo-chrome.js (the demo pill, 'simulated' toast, ?autoplay / embedded-visibility timeline policy) is shared with the desktop demo and registers the catch-all route, which must come AFTER every other route, so it is moved to the end. mobile/chrome.js adds the PWA-specific scenes and polish. See demo/README.md, section Mobile.",
+  "extends": "manifest.json",
+  "omit": ["features/*", "demo-chrome.js", "tour.js"],
+  "scripts": [
+    "mobile/pwa-boot.js",
+    "mobile/routes.js",
+    "mobile/chat.js",
+    "mobile/captures.js",
+    "mobile/chrome.js",
+    "demo-chrome.js"
+  ]
+}

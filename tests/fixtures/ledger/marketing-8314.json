@@ -1,0 +1,14 @@
+{
+  "contractCommit": "adecb7680b62ae6af1dea0169197ca2d9702c767",
+  "contractVersion": "Marketing #63, docs/advertising-spend-feed.md (unversioned document pinned by commit)",
+  "provenance": "Offline replay of the published redacted record and Marketing advertising-spend.test.ts snapshot() inputs at the pinned commit. Not a customer capture. LIVE is a protocol field under test, not a live-account claim.",
+  "account": {"provider":"REDDIT","accountRef":"REDDIT:a2_allowed","label":"Selected client account"},
+  "otherAccount": {"provider":"REDDIT","accountRef":"REDDIT:a2_second","label":"Another account"},
+  "day": "2026-09-30",
+  "timezone": "America/New_York",
+  "currency": "CAD",
+  "observedAt": "2026-10-01T12:00:00.000Z",
+  "campaigns": [["external_1","1000000",100],["external_2","2000000",200]],
+  "remainder": {"sourceAmount":"500000","amountMinor":50},
+  "accountTotalMinor": 350
+}

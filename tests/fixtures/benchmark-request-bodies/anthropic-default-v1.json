@@ -1,0 +1,96 @@
+{
+  "mappingVersion": "2026-07-25",
+  "provider": "anthropic",
+  "fixtures": [
+    {
+      "name": "streaming-text",
+      "endpoint": "/v1/messages",
+      "body": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 8096,
+        "stream": true,
+        "system": "You are a helpful assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Run the benchmark task."
+          }
+        ]
+      }
+    },
+    {
+      "name": "streaming-image",
+      "endpoint": "/v1/messages",
+      "body": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 8096,
+        "stream": true,
+        "system": "You are a helpful assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Inspect the attached image."
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "aW1hZ2U="
+                }
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "non-streaming-text",
+      "endpoint": "/v1/messages",
+      "body": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 8096,
+        "stream": false,
+        "system": "You are a helpful assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": "Run the benchmark task."
+          }
+        ]
+      }
+    },
+    {
+      "name": "non-streaming-image",
+      "endpoint": "/v1/messages",
+      "body": {
+        "model": "claude-sonnet-4-6",
+        "max_tokens": 8096,
+        "stream": false,
+        "system": "You are a helpful assistant.",
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Inspect the attached image."
+              },
+              {
+                "type": "image",
+                "source": {
+                  "type": "base64",
+                  "media_type": "image/png",
+                  "data": "aW1hZ2U="
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

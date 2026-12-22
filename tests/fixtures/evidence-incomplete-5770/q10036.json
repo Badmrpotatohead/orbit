@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "queueRowId": 10036,
+  "promptNumber": "5749",
+  "project": "orbit",
+  "commits": [],
+  "agentSummary": "Implemented the requested change, but concurrent edits removed it before a safe commit could be created.",
+  "completionReport": "<completion_report>\nSTATUS: Partial\nSUMMARY: Work could not be preserved.\nFILES: src/protected-run.js, tests/file-write-commit-isolation-5274.test.mjs\nCOMMIT: none\nNOTES: The candidate work is no longer present.\nTOKENS: unknown\n</completion_report>"
+}

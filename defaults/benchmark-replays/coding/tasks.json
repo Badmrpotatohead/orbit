@@ -1,0 +1,610 @@
+[
+  {
+    "id": "orbit-6508",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "6508",
+    "queue_row_id": 734,
+    "queue_db": "Mac mini node queue.db (via orbit_query_queue_db_readonly)",
+    "queue_recorded_commit": "bb268a7daef1a7ac569c907e20d89dc86d99a3a8",
+    "base_commit": "be0b1b4c54a27a7a1837c762973f4325f87eb165",
+    "fix_commits": [
+      "bb268a7daef1a7ac569c907e20d89dc86d99a3a8"
+    ],
+    "fix_subject": "[Orbit] Prompt #6508 — Fix null-row 500 in completion detail resolver",
+    "prompt_text": "[Orbit] Prompt #6508 — Completion detail 500s on rows with no queue row: null `row` reaches landedCommitFor\ncomplexity: low\n\n## Symptom\n\nOpening the detail panel for a completion in the Completions view can fail with an HTTP 500 and this stack:\n\n```\nTypeError: Cannot read properties of null (reading 'integrated_commit_hash')\n    at landedCommitFor      (src/displayed-outcome.js:68:9)\n    at agentReportAuthority (src/displayed-outcome.js:136:18)\n    at resolveDisplayedOutcome (src/displayed-outcome.js:308:26)\n    at _attachTerminalReasons (src/displayed-outcome.js:42694:31)\n    at async src/server.js:43271:5\n```\n\nReproduced 2026-08-17 on studioanchor-store completion **#140** (\"Show the org's real storefront URL on onboarding StepLive\"), which renders in the list as `Shipped · 30c0e4a` with the **FROM ANOTHER NODE** marker. The list row renders fine; only the detail panel 500s. The underlying work is fine and shipped — this is purely a display-path crash.\n\n## Root cause (traced, not guessed)\n\n`resolveDisplayedOutcome` declares its row parameter as **`row = null`** — null is the intended \"no queue row\" value:\n\n```js\nexport function resolveDisplayedOutcome({\n  row = null,                                                   // :272\n  …\n} = {}) {\n  const noChange = resolveAuthoritativeNoChange({ row: row || {}, terminalReason });   // :283  normalizes\n  …\n  const agentAuthority = agentReportAuthority({ row, reportStatus });                  // :308  does NOT\n```\n\nLine 283 defensively normalizes with `row || {}`. Line 308, its sibling, passes the raw value.\n\n`agentReportAuthority({ row = {}, … })` (:135) cannot recover, because a **default parameter only fires on `undefined`, never on an explicit `null`**. So `row` stays `null` and flows into `landedCommitFor(null)`, which has the same `row = {}` default and the same problem.\n\nInside `landedCommitFor`, lines 65–66 survive because `parsedField` reads `row?.[key]`. Line 68 does not:\n\n```js\nfunction landedCommitFor(row = {}) {\n  const terminal = parsedField(row, 'terminal_reason') || …;      // :65  null-safe\n  const verdictEvidence = parsedField(row, 'verdict_evidence');   // :66  null-safe\n  const candidates = [\n    row.integrated_commit_hash, row.commit_verified_hash, …       // :68  THROWS\n```\n\nThat `row` can legitimately be absent here is already acknowledged a few lines up in the same function, which writes `row?.id ?? null` and `row?.model || null` (:296–297). `landedCommitFor` is the only place in the file that forgot.\n\n## Already checked — do not re-derive\n\n- `belongsToLineage` (:249) dereferences `row.project` at :255 but is **guarded** by `if (!row || !candidate) return false;` at :249. It is NOT a second instance of this bug.\n- The other `row = {}` defaults in this file — `agentNotesFor` (:79), `preservedClaim` (:103), `verificationDisclaimer` (:547), `needsVerificationLook` (:561) — share the undefined-only weakness but were not implicated in this stack. Audit them; only harden the ones actually reachable with null.\n\n## Task\n\n1. Fix the crash. Preferred minimal change: normalize at :308 to match the existing convention already used at :283 — `agentReportAuthority({ row: row || {}, reportStatus })`.\n2. Harden `landedCommitFor` itself as defence in depth, since it is exported-adjacent and reachable from more than one path: normalize `row` at the top of the function (e.g. `row = row || {}`) rather than relying on every caller. Do the same for `agentReportAuthority`'s destructured default.\n3. Audit the remaining `row = {}` defaults listed above and harden any that a caller can reach with an explicit null. Do not blanket-rewrite ones that cannot.\n\nDo not change what the function *decides* — this is a null-safety fix only. A row with no commit evidence must still resolve to `landedCommitFor(...) === null` and take exactly the same downstream branch it takes today when passed `{}`.\n\n## Verification\n\n- Add a regression test asserting `landedCommitFor(null)` returns `null` rather than throwing, and that `resolveDisplayedOutcome({ row: null })` returns a value rather than throwing.\n- Confirm `resolveDisplayedOutcome({ row: null })` and `resolveDisplayedOutcome({ row: {} })` produce the same verdict/state, proving behaviour is unchanged.\n- Load the detail panel for studioanchor-store completion **#140** in the Completions view and confirm it renders instead of returning HTTP 500.\n- Spot-check that a normal completion WITH a queue row (e.g. studioanchor-store #137) still renders its detail unchanged.\n- `git status --short` shows only the files this prompt touches.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/displayed-outcome.js",
+      "tests/null-row-displayed-outcome-6508.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/null-row-displayed-outcome-6508.test.mjs",
+        "status": "added"
+      }
+    ],
+    "verify_command": "node --test tests/null-row-displayed-outcome-6508.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "resolve-fallback hook: NODE_OPTIONS=--import=<bench>/support/resolve-fallback.mjs + BENCH_NODE_MODULES_ROOT=C:/Sivants Projects/Orbit (+ NODE_PATH=C:/Sivants Projects/Orbit/node_modules). ESM ignores NODE_PATH, the hook makes bare imports fall back to the main checkout.",
+    "verify_env": {
+      "BENCH_NODE_MODULES_ROOT": "C:/Sivants Projects/Orbit",
+      "NODE_PATH": "C:/Sivants Projects/Orbit/node_modules",
+      "NODE_OPTIONS": "--import=./support/resolve-fallback.mjs"
+    },
+    "original_model": "claude-sonnet-5",
+    "original_complexity": "low",
+    "original_started_at": "2026-08-17 18:56:40",
+    "original_completed_at": "2026-08-17T18:58:36.768Z",
+    "original_duration_s": 117,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.6,
+        "summary": "ℹ tests 3 | ℹ pass 0 | ℹ fail 3"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.5,
+        "summary": "ℹ tests 3 | ℹ pass 3 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Pure logic null-safety fix in src/displayed-outcome.js. Test imports src/displayed-outcome.js, whose import graph reaches chokidar (via src/merge-marker-guard.js), so the resolve-fallback hook is required. Prompt names the exact edit; easiest task in the set. Queue row lives on the Mac mini node DB (read via orbit_query_queue_db_readonly); original run was claude-sonnet-5, not Luna."
+  },
+  {
+    "id": "orbit-8052",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "8052",
+    "queue_row_id": 12700,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "95f1241a34c1df7e95dfe21add6dc0c9b724750e",
+    "base_commit": "1772435ea92eb44bd3b28ffa0a2aa781eba09b5a",
+    "fix_commits": [
+      "247f7a4a31f63953e1607a71fd2744dabab06728"
+    ],
+    "fix_subject": "[Project] Prompt #8052 — Fix Memtrace Windows path handlers",
+    "prompt_text": "[Orbit] Prompt #8052 — Prompt #NNN — Memtrace Register/Reindex buttons break on Windows project paths\ncomplexity: low\naudit: false\n\n## Context\nAlpha tester report (v2.163.59, Windows): in the Memtrace panel, project \"KPMG IT HUB 2\" shows Not indexed, and clicking Register does nothing — no toast, and the button never changes to \"Registering…\".\n\nCause: the inline handlers embed the project path in a single-quoted JS string using esc(), which only HTML-escapes. Backslashes in Windows paths reach the JS parser raw:\n- `\\u…` / `\\x…` segments (e.g. X:\\Profiles\\user\\…, E:\\projetos\\xpto\\…) are a SyntaxError. The handler never runs, so the click does nothing.\n- Other segments lose their backslashes silently (X:\\Profiles\\tester\\Desktop → \"X:ProfilestesterDesktop\"), so the wrong path is POSTed to /api/memtrace/register.\n- A path containing an apostrophe also breaks the handler.\n\ndashboard.html already defines escJsAttr() (\"Escape a string for embedding inside a JS single-quoted literal in an HTML attribute\") for exactly this.\n\nAffected sites:\n- src/modules/memtrace-panel.js ~2316: memtraceRegisterProject('${esc(proj.slug)}','${esc(proj.path)}')\n- src/modules/memtrace-panel.js ~2319: memtraceReindexProject('${esc(proj.slug)}','${esc(proj.path)}')\n- src/modules/pipeline.js ~8831: \"Register now\" → memtraceRegisterProject('${esc(activeSlug)}','${esc(projectIndexed?.path || '')}')\n\n## Task\n1. Use escJsAttr() for every argument of those three inline handlers, slug included. If escJsAttr is not in scope in either module, use the same helper the module already relies on rather than defining a second copy.\n2. Grep src/modules and src/dashboard.html for any other inline on*=\"…('${esc(<path-like value>)}')\" handler that carries a filesystem path, and fix it the same way. List each one in the completion report.\n3. Add a regression test that renders the Memtrace project row (and the pipeline \"Register now\" banner) for slug \"kpmg\" with path `X:\\Profiles\\user\\Documents\\KPMG IT HUB 2`. Evaluate the generated onclick, and assert the handler runs and receives the path unchanged. Also cover `E:\\projetos\\xpto\\it's here`.\n\n## Verification\nRun the new and touched test files through scripts/run-electron-node-test.mjs. Never use bare node --test. Report the exact before/after result for both test paths.\n\n## FAILURE CONDITIONS\n- Any of the three handlers still interpolates a path with esc() alone.\n- Defining a new escaping helper when escJsAttr (or an existing equivalent) is reachable.\n- Changing /api/memtrace/register server behavior. The bug is in the client.\n- Running npm install/ci in the run worktree, or restarting Orbit.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/modules/memtrace-panel.js",
+      "src/modules/pipeline.js",
+      "tests/memtrace-reindex-5881.test.mjs",
+      "tests/memtrace-windows-paths-8052.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/memtrace-windows-paths-8052.test.mjs",
+        "status": "added"
+      },
+      {
+        "path": "tests/memtrace-reindex-5881.test.mjs",
+        "status": "modified"
+      }
+    ],
+    "verify_command": "node --test tests/memtrace-windows-paths-8052.test.mjs tests/memtrace-reindex-5881.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "none (test imports only node: builtins and repo-relative files)",
+    "verify_env": {},
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-10-06 16:36:49",
+    "original_completed_at": "2026-10-06T16:54:04.600Z",
+    "original_duration_s": 1036,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.3,
+        "summary": "ℹ tests 5 | ℹ pass 4 | ℹ fail 1"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.2,
+        "summary": "ℹ tests 5 | ℹ pass 5 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Escaping bug in inline onclick handlers (memtrace-panel.js + pipeline.js). Tests read source and evaluate rendered handlers with node:vm; no packages. memtrace-reindex-5881 is an existing test the fix updated (M), so copying the fix version over the agent result is intended. Queue row 12700 recorded the master-merge commit 95f1241a3; the real fix commit is 247f7a4a3 (first parent side of that merge)."
+  },
+  {
+    "id": "orbit-8008a",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "8008a",
+    "queue_row_id": 12689,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "471d31c84422f865f115a39e9aad2791650de903",
+    "base_commit": "30ebaf2919b4572c6739fcc12be2582e59aaa920",
+    "fix_commits": [
+      "096f3586820517d4c972b72134197569ea41f331"
+    ],
+    "fix_subject": "[Orbit] Prompt #8008a — Make Pipeline Show 25 more work under pointer hold",
+    "prompt_text": "[Orbit] Prompt #8008a — Make Show 25 more work while the cursor stays in Pipeline\ncomplexity: low\naudit: false\n\n## Context\nThe operator reports that Show 25 more in the Pipeline History feed does nothing. A non-interactive probe against master reproduced the owning mechanism: after _rpCreatePipelineInteractionRenderHold binds a container and receives pointerdown, defer({force:true,reason:'load-more',fullRender:true}) returns true and leaves pendingRender=true; user-refresh returns false. rpPipelineLoadMore increases _rpPipelineWindowSize and calls rpPipelineRender({force:true,reason:'load-more'}), which is deferred while the pointer remains inside. The pointer-motion hold was introduced by commit 351dc4f51. Existing filter-action repair #7859, commit 5ec17b883, covers filters but leaves load-more blocked. Checked current active queue: no matching pagination fix. Relevant source is src/modules/pipeline.js; relevant tests include tests/pipeline-pointer-motion-hold.test.mjs, tests/pipeline-pagination-stress-6797.test.mjs, and tests/pipeline-viewport-flight-recorder-stress-6822.test.mjs. Memtrace MCP returned no attached workspace owner; bounded source inspection was used.\n\n## Task\nMake the existing Show 25 more action reveal the next 25 eligible cards immediately while the pointer stays inside Pipeline, including over the clicked button. Extend the existing explicit operator-action motion handling narrowly so all render/reconcile stages needed for this action can finish; force:true alone is insufficient. Preserve automatic background motion holds, existing scroll preservation, filtering, cancellation placement, hidden retry exclusion, History virtualization and mounted-card bounds. Do not add a new timer, governor, or parallel motion authority. Inspect current source and related action handling before choosing the smallest repair. Check for an already landed or unmerged repair before editing; extend or recover it rather than duplicating it.\n\n## Verification\nAdd a meaningful headless regression exercising pointer presence and the actual load-more-to-render/reconcile path, rather than stubbing render as a successful call. With at least 60 eligible items, show that successive clicks reveal 25 then 25 then the remainder, remove the button at exhaustion, preserve existing card order/scroll, and still defer unrelated background motion while the pointer remains inside. Exercise both ordinary and virtualized History paths where supported. Run relevant existing tests through scripts/run-electron-node-test.mjs or scripts/run-electron-node-test-globs.mjs; never bare node --test. Do not restart Orbit or interact with visible UI. Name the later live observation: keep the cursor over Show 25 more and click; eligible History content expands without leaving the feed, and the remainder decreases correctly. Report landed but unobserved until a separate operator or later session records that observation. Follow the injected commit/integration/completion contract.\n\n## FAILURE CONDITIONS\nThe button still waits for pointer leave, merely increases an internal counter, bypasses only the outer render while inner reconciliation stays held, admits duplicate/hidden retry cards, disables background pointer protection globally, resets the reveal count on an ordinary refresh, or claims verified live without separate observation.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/modules/pipeline.js",
+      "tests/pipeline-pointer-motion-hold.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/pipeline-pointer-motion-hold.test.mjs",
+        "status": "modified"
+      }
+    ],
+    "verify_command": "node --test tests/pipeline-pointer-motion-hold.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "resolve-fallback hook: NODE_OPTIONS=--import=<bench>/support/resolve-fallback.mjs + BENCH_NODE_MODULES_ROOT=C:/Sivants Projects/Orbit (+ NODE_PATH=C:/Sivants Projects/Orbit/node_modules). ESM ignores NODE_PATH, the hook makes bare imports fall back to the main checkout.",
+    "verify_env": {
+      "BENCH_NODE_MODULES_ROOT": "C:/Sivants Projects/Orbit",
+      "NODE_PATH": "C:/Sivants Projects/Orbit/node_modules",
+      "NODE_OPTIONS": "--import=./support/resolve-fallback.mjs"
+    },
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-10-06 01:07:05",
+    "original_completed_at": "2026-10-06T01:20:02.307Z",
+    "original_duration_s": 777,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.7,
+        "summary": "ℹ tests 9 | ℹ pass 8 | ℹ fail 1"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.7,
+        "summary": "ℹ tests 9 | ℹ pass 9 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Pipeline render-hold logic in src/modules/pipeline.js (large file, ~19 changed lines). Test uses jsdom, resolved from the main checkout via the hook. The test file pre-exists at base (8/9 subtests pass at base); the fix adds the failing case. Queue row recorded merge 471d31c84; real fix is 096f35868."
+  },
+  {
+    "id": "orbit-7955",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "7955",
+    "queue_row_id": 12624,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "53f2dd5aa6d4312ddb4319710fb3dba6d9a5adf1",
+    "base_commit": "83d64dde564f0f7e90212706de8d04f30aa6a7b0",
+    "fix_commits": [
+      "53f2dd5aa6d4312ddb4319710fb3dba6d9a5adf1"
+    ],
+    "fix_subject": "[Orbit] Prompt #7955 — Add Dispatch release-page navigation",
+    "prompt_text": "[Orbit] Prompt #7955 — Add an always-available Dispatch release-page link\ncomplexity: low\naudit: false\n\n## Context\nThe Dispatch screenshot has no general link to the release page. orbit-release.json configures publish.provider=github and publish.repo=Badmrpotatohead/orbit-releases. _pbRenderBuilds only renders Build settings and build controls; _pbRenderHistoryRow gates individual Release actions on publish_url and checks remote before draft/published, hiding the action on remote history. The latest Windows 2.163.60 run failed its release tests; navigation must still work. Investigation found no matching active queue item or release-link completion. Existing #7953 demo Dispatch work from b4bf56753 was recovered onto the publication target by #7983; preserve it while repairing the real Dispatch release link.\n\n## Updated overlap evidence\nRecovery #7983 integrated the demo branch's applicable changes. Read context/handoffs/unpublished-work-recovery-7983.md and verify current target content; do not replay b4bf56753.\n\n## Task\nIn src/dashboard.html, anchored to _pbRenderBuilds, add a clearly labelled Open releases control whenever the effective release config has a valid GitHub provider and owner/repo. Derive the URL from config.publish.repo; use the existing _pbOpenExternal path and escaping. It must remain available with no builds, failed builds, remote builds, or no publish_url. In _pbRenderHistoryRow, allow read-only navigation to an existing draft/published publish_url on remote history while keeping remote publishing unavailable. Keep this a navigation-only change; do not modify publication authority, build/upload behavior, or release gates.\n\n## Verification\nVerify rendered controls and destinations for configured GitHub releases, no build history, failed local build, and a remote draft/published row. Non-GitHub or invalid/missing repositories must not create a broken control. Run relevant existing Dispatch UI tests through the project test runner. Name the UI observation a later operator should perform after restart. Follow the injected worktree finalization contract.\n\n## FAILURE CONDITIONS\nHardcoded Orbit-only destination in generic Dispatch; disabled navigation because a build failed; enabling remote publishing; weakening release checks; overwriting unrelated or existing demo changes.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/dashboard.html",
+      "tests/dispatch-release-link-7955.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/dispatch-release-link-7955.test.mjs",
+        "status": "added"
+      }
+    ],
+    "verify_command": "node --test tests/dispatch-release-link-7955.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "none (test imports only node: builtins and repo-relative files)",
+    "verify_env": {},
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-10-05 00:39:53",
+    "original_completed_at": "2026-10-05T00:51:54.518Z",
+    "original_duration_s": 722,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.4,
+        "summary": "ℹ tests 4 | ℹ pass 1 | ℹ fail 3"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.2,
+        "summary": "ℹ tests 4 | ℹ pass 4 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "UI wiring in src/dashboard.html (very large file). Test extracts functions from dashboard.html source and runs them in node:vm, so it is coupled to function names _pbRenderBuilds/_pbRenderHistoryRow (both named in the prompt) and to the URL shape https://github.com/<owner>/<repo>/releases. Prompt mentions handoff/recovery context files that exist in the repo."
+  },
+  {
+    "id": "orbit-7893",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "7893",
+    "queue_row_id": 12522,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "67b9dde62ef330ddb7fe9d42df91561cf2de9102",
+    "base_commit": "053b5fad09f175947607f7c45a12291bd2e6cc89",
+    "fix_commits": [
+      "f5e881f7481bc8ff3e5e88b68a9aa7dca3dc18bd"
+    ],
+    "fix_subject": "[Orbit] Prompt #7893 — harden Settings search Enter activation",
+    "prompt_text": "[Orbit] Prompt #7893 — Index Launch at startup and activate the first Settings search result on Enter\ncomplexity: low\naudit: false\ndepends_on: #7892\n\n## Context\nThe packaged-Windows certification in context/audits/settings-packaged-windows-certification-7804.md found that searching “launch at startup” returns no result although General contains the control, and Enter in the Settings filter does not open the first visible result. Recheck current HEAD before editing.\n\n## Task\nIf reproduced, add the Launch at startup control to the authoritative Settings search catalog with accurate section, aliases, and target selector. Make Enter in the filter activate the first visible result through the same supported activation path used by clicking a result, including disclosure reveal, hydration wait, focus, and unavailable-state behavior. Preserve arrow/navigation behavior and conditional Mobile Setup recovery. If already fixed, report ALREADY_FIXED without speculative edits.\n\n## Verification\nSearch by label and useful aliases, activate by Enter, and assert the real control is revealed, focused, and highlighted. Cover no-result, unavailable, IME/composition, and stale-result cases. Run focused Settings search tests.\n\n## FAILURE CONDITIONS\nFail if a visible control remains unindexed, Enter bypasses supported activation, focus targets a detached/hidden element, no-result Enter mutates navigation, or production changes without reproduction.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/modules/settings-sidebar.js",
+      "tests/settings-search-7454.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/settings-search-7454.test.mjs",
+        "status": "modified"
+      }
+    ],
+    "verify_command": "node --test tests/settings-search-7454.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "resolve-fallback hook: NODE_OPTIONS=--import=<bench>/support/resolve-fallback.mjs + BENCH_NODE_MODULES_ROOT=C:/Sivants Projects/Orbit (+ NODE_PATH=C:/Sivants Projects/Orbit/node_modules). ESM ignores NODE_PATH, the hook makes bare imports fall back to the main checkout.",
+    "verify_env": {
+      "BENCH_NODE_MODULES_ROOT": "C:/Sivants Projects/Orbit",
+      "NODE_PATH": "C:/Sivants Projects/Orbit/node_modules",
+      "NODE_OPTIONS": "--import=./support/resolve-fallback.mjs"
+    },
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-09-30 19:23:52",
+    "original_completed_at": "2026-09-30T19:32:09.029Z",
+    "original_duration_s": 497,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 5.1,
+        "summary": "ℹ tests 10 | ℹ pass 9 | ℹ fail 1"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 1.4,
+        "summary": "ℹ tests 10 | ℹ pass 10 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "3-line fix in src/modules/settings-sidebar.js plus an updated existing test (M). jsdom via hook. Prompt allows an ALREADY_FIXED answer; at base the bug is real (1 of 10 subtests fails), so ALREADY_FIXED is a wrong answer. Depends_on #7892 is already satisfied at base (base = the #7892 fix commit). Queue row recorded merge 67b9dde62; real fix is f5e881f74."
+  },
+  {
+    "id": "orbit-7892",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "7892",
+    "queue_row_id": 12521,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "053b5fad09f175947607f7c45a12291bd2e6cc89",
+    "base_commit": "bb9b6256c1709c8049bb6cf291de75c7d2d9c777",
+    "fix_commits": [
+      "053b5fad09f175947607f7c45a12291bd2e6cc89"
+    ],
+    "fix_subject": "[Orbit] Prompt #7892 — Return focus to Settings trigger when Settings closes",
+    "prompt_text": "[Orbit] Prompt #7892 — Return focus to the Settings trigger when Settings closes\ncomplexity: low\naudit: false\n\n## Context\nThe packaged-Windows certification in context/audits/settings-packaged-windows-certification-7804.md opened Settings from the toolbar with keyboard focus correctly moved inside, but Escape returned focus to document.body on two of two runs. Recheck every close path on current HEAD before editing.\n\n## Task\nIf reproduced, record the opener when Settings opens and restore focus to that element on close, falling back to the toolbar Settings button if the opener is gone. Cover Escape, close button, Back to projects, and programmatic drawer replacement. Do not force focus when Settings was opened without a meaningful document opener or when another modal owns focus. If already fixed, make no production edit and report ALREADY_FIXED with evidence.\n\n## Verification\nExercise actual drawer open/close wiring in jsdom or the existing renderer harness. Assert the correct activeElement after every close path, opener removal fallback, mouse open, keyboard open, and replacement by another drawer. Run focused Settings/sidebar accessibility tests.\n\n## FAILURE CONDITIONS\nFail if any close path leaves focus on body or inside the hidden drawer, steals focus from a newer modal/drawer, creates a focus loop, changes unrelated sidebar behavior, or edits production without reproduction.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/dashboard.html",
+      "tests/settings-focus-restoration-7892.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/settings-focus-restoration-7892.test.mjs",
+        "status": "added"
+      }
+    ],
+    "verify_command": "node --test tests/settings-focus-restoration-7892.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "resolve-fallback hook: NODE_OPTIONS=--import=<bench>/support/resolve-fallback.mjs + BENCH_NODE_MODULES_ROOT=C:/Sivants Projects/Orbit (+ NODE_PATH=C:/Sivants Projects/Orbit/node_modules). ESM ignores NODE_PATH, the hook makes bare imports fall back to the main checkout.",
+    "verify_env": {
+      "BENCH_NODE_MODULES_ROOT": "C:/Sivants Projects/Orbit",
+      "NODE_PATH": "C:/Sivants Projects/Orbit/node_modules",
+      "NODE_OPTIONS": "--import=./support/resolve-fallback.mjs"
+    },
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-09-30 04:22:32",
+    "original_completed_at": "2026-09-30T19:22:42.500Z",
+    "original_duration_s": 54011,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 1.0,
+        "summary": "ℹ tests 6 | ℹ pass 2 | ℹ fail 4"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 1.3,
+        "summary": "ℹ tests 6 | ℹ pass 6 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Focus restoration in src/dashboard.html (+45 lines). New jsdom test drives the real drawer wiring, so it is fairly behavioural, but it still loads dashboard.html script and depends on the existing drawer function names. original_duration_s (54011) includes queue wait/hold time and is not a real run time."
+  },
+  {
+    "id": "orbit-8027",
+    "project": "orbit",
+    "repo_path": "C:/Sivants Projects/Orbit",
+    "prompt_number": "8027",
+    "queue_row_id": 12683,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "2dfd37648d4063ee473eb9a4e4d256aab94505f0",
+    "base_commit": "d87000c8a818b23e8ed98c20669be2c85e935b9f",
+    "fix_commits": [
+      "c38bbdfad50cc7b4378a23c9bb55904044911500"
+    ],
+    "fix_subject": "[Orbit] Prompt #8027 — Route Pipeline View actions to Needs You",
+    "prompt_text": "[Orbit] Prompt #8027 — Make Pipeline View actions open the existing recovery controls\ncomplexity: low\naudit: false\n\nMake every Pipeline Needs Attention card's View actions control open the existing Needs You recovery panel at the exact corresponding item. Keep this a navigation/wiring repair using existing action authority and handlers. Do not add a recovery engine, new action policy, approval path, state, timer or sweeper.\n\nEvidence and existing work: BLC #1356, #1357 and #1358 showed ended Grok sessions with View actions but no actionable controls. In src/modules/pipeline.js, _rpNeedsAttentionActionsHtml falls back to rpPipelineFocusQueueRow, which just focuses the same card when the authoritative action type has no inline renderer. The fallback was introduced by bf8e6bb9b (#7027). Existing openNeedsYou and needsYouRunAction in src/dashboard.html own the actual recovery UI and handlers. Reuse those. Check current history, relevant worktrees, completions and queue first; recover existing implementation if present. #8010 failed before implementation; its nested-trust mechanism was subsequently handled by #8017, but this UI gap remains. Do not redo Grok trust/launch work. Session-lineage repairs are first suspects if new evidence contradicts this diagnosis.\n\nReplace the self-focus fallback with navigation to the existing panel and exact item, using project and queue-row identity. Preserve server action availability, disabled reasons, native human-approval protections and current handlers. An ended session must not suggest answering through a dead CLI: make the existing recovery destination reachable. Do not invent actions when there are none; clearly show the current reason and refresh/reconcile through existing UI facilities. Handle an item resolving between render and click without focusing an unrelated item or changing queue state.\n\nVerification: add focused behavior coverage for ended Grok trust cards, general ended needs-input cards, live awaiting-input cards, disabled actions, missing/resolved items, same display numbers across projects, and existing inline actions. Stress repeated refresh/click and state changes because this dead-end class has recurred. Opening View actions must not approve, retry, cancel, or mutate a run. Run relevant existing tests.\n\nFAILURE CONDITIONS: View actions loops back to the same actionless card; action identity crosses projects; dead-session input guidance remains without a reachable recovery destination; new backend recovery/approval policy is introduced; #8017 work is duplicated; unrelated existing work is overwritten.\n\nFollow repository finalization rules. Report the implementation commit and targeted checks. Name the separate operator observation required after restart: opening each representative card reaches its exact existing recovery controls, and an explicit chosen action settles the intended row. Until separately observed, describe this as landed, unobserved.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/dashboard.html",
+      "src/modules/pipeline.js",
+      "tests/pipeline-needs-you-view-8027.test.mjs"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/pipeline-needs-you-view-8027.test.mjs",
+        "status": "added"
+      }
+    ],
+    "verify_command": "node --test tests/pipeline-needs-you-view-8027.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "none (test imports only node: builtins and repo-relative files)",
+    "verify_env": {},
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-10-05 21:37:34",
+    "original_completed_at": "2026-10-05T22:36:48.696Z",
+    "original_duration_s": 3555,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.3,
+        "summary": "ℹ tests 5 | ℹ pass 0 | ℹ fail 5"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.2,
+        "summary": "ℹ tests 5 | ℹ pass 5 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Navigation wiring across src/modules/pipeline.js and src/dashboard.html (3 files incl. test). Largest Orbit task here. Test extracts source functions with node:vm; all 5 subtests fail at base. Queue row recorded merge 2dfd37648; real fix is c38bbdfad."
+  },
+  {
+    "id": "cadenze-353",
+    "project": "cadenze",
+    "repo_path": "C:/Sivants Projects/cadenze-project",
+    "prompt_number": "353",
+    "queue_row_id": 12658,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "3f15da90ce9d2582361fca34a27ff3a0ea3d8b58",
+    "base_commit": "ff32e20a360af17622984e632f01489db618d838",
+    "fix_commits": [
+      "3f15da90ce9d2582361fca34a27ff3a0ea3d8b58"
+    ],
+    "fix_subject": "[Cadenze] Prompt #353 — Restore compact Studio home action rows",
+    "prompt_text": "[Cadenze] Prompt #353 — Restore compact Studio home action rows\ncomplexity: low\naudit: false\n\nGoal\nRepair the confirmed oversized-icon and merged-text layout on the authenticated Studio home, using the existing row styles. This is a small presentation repair, not a Studio redesign or backend/policy change.\n\nReproduction and cause\nOn app.provatoapp.com, the Guardian relationships & consent action renders an unconstrained SVG approximately 324 by 324 pixels inside a 415-pixel-tall button. Skills & libraries has the same malformed row structure. The heading and subtitle also run together. In www/studio-views.js, locate renderRemoteHome's unique Guardian relationships &amp; consent and Skills &amp; libraries action templates. They place the SVG and nested text in generic spans rather than the existing studio-list-icon and text-copy structure. www/styles/studio.css already defines studio-list-icon as 36px and its SVG as 18px. The oversized intrinsic SVG also stretches the adjacent operations-unavailable card through the home grid.\n\nScope\nInspect current instructions, completion history and the now-landed #349/#351 changes before editing. Reuse existing list-row markup and styles for these two actions. Preserve outline SVG semantics, title/subtitle separation, accessible button names, routes, focus and authorization/capability gates. Do not add a global SVG override, force fixed card heights, rewrite backend notices, change consent, enable unavailable capabilities, or redesign unrelated Studio/Solo screens. If the same root was already repaired in the dependency, verify that delivery instead of duplicating it.\n\nVerification and delivery\nUse a task-owned Orbit client worktree. Capture and inspect the authenticated remote-home rendering with the shipped styles at desktop and phone widths, plus browser zoom and keyboard focus. Verify compact icons, readable separated text, and that the operations notice is no longer stretched by an oversized neighboring icon. Verify both existing route buttons still reach their supported surfaces without writing account/group/consent data. Add only a focused rendering regression that detects missing wrappers or unconstrained SVG sizing; keep fixture evidence distinct from real backend acceptance. Do not refresh or poll production repeatedly, create synthetic data in production, use shared verification resources, or wake production PostgreSQL solely for visual probes. Preserve all existing genuine failures.\n\nCommit only the focused presentation repair and necessary sanitized evidence through the supported Orbit publication protocol. Record exact source and delivery revisions, observed viewport details, and owned cleanup. Do not alter locks/shared configuration/other queued work, previous completion records or human Board verification. The dependency orders this after #351 because it may touch the same view/style paths. Source delivery is not deployed or physical-device qualification; identify any remaining deployment observation explicitly.\n",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "tests/studio-home-action-rows/contract.mjs",
+      "www/studio-views.js"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/studio-home-action-rows/contract.mjs",
+        "status": "added"
+      }
+    ],
+    "verify_command": "node tests/studio-home-action-rows/contract.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "none (test imports only node: builtins and repo-relative files)",
+    "verify_env": {},
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-10-05 15:05:47",
+    "original_completed_at": "2026-10-05T15:17:59.288Z",
+    "original_duration_s": 732,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.1,
+        "summary": ""
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.1,
+        "summary": "PASS focused Studio home action-row rendering regression"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Two-line markup repair in www/studio-views.js. The contract is a plain script (exit code 0 = pass), not node:test. Its regexes pin exact markup: <span class=\"studio-list-icon\">ICON</span><span><strong>..</strong><small>..</small></span> then the chevron. That matches the existing list-row pattern the prompt says to reuse, but an agent that fixes the layout another valid way will fail. Prompt also asks for live visual capture of app.provatoapp.com and Orbit publication; the benchmark must disallow both."
+  },
+  {
+    "id": "hereforit-1470",
+    "project": "hereforit",
+    "repo_path": "C:/Sivants Projects/HereForIt",
+    "prompt_number": "1470",
+    "queue_row_id": 12460,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "fb276862be3d57f9f04f2965c5293f327e833a72",
+    "base_commit": "8d3f39c91b6b5c656b376ed22daa58180e90d4d0",
+    "fix_commits": [
+      "fb276862be3d57f9f04f2965c5293f327e833a72"
+    ],
+    "fix_subject": "[HereForIt] Prompt #1470 — Upgrade Ember chat to Sonnet 5",
+    "prompt_text": "[HereForIt] Prompt #1470 — PROMPT — Ember chat: Sonnet 5 tier + urgent warning signs + drop generic provider sign-off\ncomplexity: low\n\nContext: Orbit benchmark jobs 53, 54 and 55 (2026-09-23/24) compared Ember models on a \"3 days of nausea, should I bump or skip my dose, feeling discouraged\" message. Sonnet 5 beat the current Sonnet tier: it matched Ember's voice, gave shorter chat-sized replies, and ran faster and cheaper. None of the tested replies gave urgent warning signs until the instructions required them. The operator approved all three changes below.\n\nFIRST — most likely to be missed. Production overrides the code default. On Railway project \"HFI - backend\" (projectId <redacted-railway-id>, environmentId <redacted-railway-id>, serviceId <redacted-railway-id>), the variable CLAUDE_EMBER_CHAT_SONNET_MODEL is set to claude-sonnet-4-5, so changing only the code does nothing in production. After your code commit is pushed, set that variable to claude-sonnet-5 with orbit_railway_set_env. Do not change any other Railway variable. Do not touch the separate Railway project named \"hereforit\" (projectId 7f2dd44d-...); it is not production.\n\nSECOND — backend/src/routes/ai.ts (~line 224): change the EMBER_CHAT_SONNET_MODEL fallback default from 'claude-sonnet-4-5' to 'claude-sonnet-5'. Leave EMBER_CHAT_HAIKU_MODEL (the short-message tier), CLAUDE_MODEL, and every scan, pantry, insight, validator and fallback model exactly as they are.\n\nTHIRD — backend/src/prompts/chat.ts, TONE section (~line 1068). Replace the rule that currently reads `Never preachy — \"worth discussing with your provider\" max once per conversation, never leading with it. Use the named provider from USER CONTEXT when available.` with:\n`- Never preachy. Never add a generic \"worth discussing with your provider\" line, and never open or close a reply with a provider mention. Mention the provider only when it does real work: (a) deferring a dose decision — raising, skipping, or re-timing a dose — to their prescriber, said once in one sentence; or (b) the urgent-signs line below. Use the named provider from USER CONTEXT when available.`\nSearch the rest of chat.ts (and any other Ember prompt builders) for other copies of the old \"worth discussing with your provider\" rule, and make them consistent with the new one.\n\nFOURTH — backend/src/prompts/chat.ts: next to the existing dehydration guidance (~line 1030), add:\n`When a user reports several days of nausea, vomiting, or barely eating or drinking, name the signs that mean contacting their prescriber the same day or getting urgent care: they can't keep fluids down, they feel dizzy or faint, their urine is very dark or they're barely urinating, or they have severe or persistent stomach pain. Say it once, plainly, in your own voice — not as a disclaimer, and not in every conversation.`\n\nFIFTH — Sonnet 5 compatibility check, not a refactor. The Ember chat call (anthropic.messages.stream in routes/ai.ts, ~line 2753) must not send temperature, top_p, top_k, or thinking.budget_tokens; Sonnet 5 rejects all of these with a 400. Confirm that the tool loop still passes finalMessage.content back unchanged, including any thinking blocks. In services/chatPromptCache.ts, getPromptCacheMinimumTokens returns 1024 for any non-Haiku model. Check Anthropic's current docs for Sonnet 5's minimum cacheable prompt length, and change the function only if Sonnet 5's minimum is different.\n\nVerification:\n- Run the backend typecheck and the backend tests covering chat prompts, Ember model routing, and prompt caching. Update any test that asserts the old provider-rule text or the old default model ID.\n- After deploying, confirm with orbit_railway_get_envs that CLAUDE_EMBER_CHAT_SONNET_MODEL=claude-sonnet-5, confirm the Railway deploy succeeded, and confirm the logs show no Anthropic 400s from POST /ai/chat.\n- If a dev-session chat path exists, send one message that routes to the Sonnet tier (a distress or medical keyword) and confirm the cost log line shows model=claude-sonnet-5.\n\nFAILURE CONDITIONS:\n- The Railway variable CLAUDE_EMBER_CHAT_SONNET_MODEL is still claude-sonnet-4-5 when you finish.\n- The Haiku tier, or any non-Ember model setting, was changed.\n- chat.ts still tells Ember to say \"worth discussing with your provider\".\n- Any added text uses \"treat\", \"cure\", \"mitigate\", or \"prevent\" about a medical condition.\n- Any sampling parameter or budget_tokens is sent to Sonnet 5.\n\nReference this prompt's number in the commit message, and add a COMPLETION_LOG.md entry.",
+    "prompt_redactions": [
+      "Railway projectId/environmentId/serviceId UUIDs replaced with <redacted-railway-id>"
+    ],
+    "files_changed_in_fix": [
+      "backend/src/prompts/chat.ts",
+      "backend/src/routes/ai.ts",
+      "backend/src/services/chatPromptCache.test.ts"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "backend/src/services/chatPromptCache.test.ts",
+        "status": "modified"
+      }
+    ],
+    "verify_command": "cd backend && node --import tsx --test src/services/chatPromptCache.test.ts",
+    "verify_cwd": "worktree root",
+    "verify_needs": "resolve-fallback hook rooted at C:/Sivants Projects/HereForIt/backend (tsx + backend deps). NODE_OPTIONS=--import=<bench>/support/resolve-fallback.mjs, BENCH_NODE_MODULES_ROOT=C:/Sivants Projects/HereForIt/backend, NODE_PATH=C:/Sivants Projects/HereForIt/backend/node_modules",
+    "verify_env": {
+      "BENCH_NODE_MODULES_ROOT": "C:/Sivants Projects/HereForIt/backend",
+      "NODE_PATH": "C:/Sivants Projects/HereForIt/backend/node_modules",
+      "NODE_OPTIONS": "--import=./support/resolve-fallback.mjs"
+    },
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-09-25 01:35:33",
+    "original_completed_at": "2026-09-25T01:51:25.147Z",
+    "original_duration_s": 952,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 2.7,
+        "summary": "ℹ tests 8 | ℹ pass 6 | ℹ fail 2"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 2.8,
+        "summary": "ℹ tests 8 | ℹ pass 8 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Model default + two prompt-text edits in backend (ai.ts, chat.ts). Test asserts the exact sentences the prompt dictates verbatim, so it is a precise-instruction-following task. Uses tsx and every backend dependency (express, prisma, anthropic SDK...) from C:/Sivants Projects/HereForIt/backend/node_modules via the hook; the package.json test script uses --require tsx/cjs, which does NOT work here (the hook cannot reach the CJS-preload path) so use --import tsx. The prompt also orders a Railway production env change and a live deploy check: the benchmark MUST run without Railway/Orbit MCP tools and must tell the agent not to deploy. Railway project/environment/service UUIDs were redacted from prompt_text."
+  },
+  {
+    "id": "sivants-api-269",
+    "project": "sivants-api",
+    "repo_path": "C:/Sivants Projects/sivants-api",
+    "prompt_number": "269",
+    "queue_row_id": 12462,
+    "queue_db": "PC ~/.orbit/queue.db (this machine)",
+    "queue_recorded_commit": "26d54f63280cc6d0634f1e27d38302e371c6f31d",
+    "base_commit": "496f706fa4f6ecc78305841311f7f27bc6aa42bf",
+    "fix_commits": [
+      "26d54f63280cc6d0634f1e27d38302e371c6f31d"
+    ],
+    "fix_subject": "[Sivants API] Prompt #269 — Make the GPT-6 Luna proxy route work end to end",
+    "prompt_text": "[Sivants API] Prompt #269 — Make the GPT-6 Luna proxy route work end to end\ncomplexity: low\naudit: false\n\nOutcome\n\nRepair the production Sivants OpenAI proxy so an authenticated, subscription-covered `gpt-6-luna` request succeeds as GPT-6 Luna. Do not fall back to `gpt-5.6-luna`, Gemini, another provider, or a different model.\n\nExisting implementation and regression\n\nDo not recreate the GPT-6 catalog, pricing, or subscription coverage work.\n\n- Commit `25453e6` added `gpt-6-sol` and `gpt-6-luna` to the curated catalog, credit cost table, and Luna subscription coverage.\n- That commit is already on `origin/main` and has been deployed.\n- Orbit now sends Apollo chat, semantic diff, and Wiki curator requests to `gpt-6-luna`.\n- Those requests consistently receive an HTML 502 from the proxy.\n- The Orbit usage database has successful `gpt-5.6-luna` usage but no successful `gpt-6-luna` usage.\n- The concrete compatibility gap is in `src/routes/llm-proxy.js`: `isOpenAiReasoningModel(model)` matches GPT-5 and o-series but not GPT-6.\n- Consequently `buildProviderRequest()` sends `max_tokens` and omits validated `reasoning_effort` for `gpt-6-luna`. Reasoning-class OpenAI models require `max_completion_tokens`; this is the same request-shape mechanism previously repaired by commit `d59bfbd` for GPT-5.\n\nRequired change\n\nExtend the existing reasoning-model request-shape authority so GPT-6 Sol and GPT-6 Luna receive the supported OpenAI chat-completions payload:\n\n- Send `max_completion_tokens`, never legacy `max_tokens`.\n- Forward `reasoning_effort` only when it is in the existing validated allowlist.\n- Keep the requested model exactly `gpt-6-luna`; never substitute another model.\n- Preserve existing GPT-5, o-series, legacy OpenAI, streaming, pricing, credit reservation, subscription coverage, authentication, and rate-limit behavior.\n- Fix the existing classifier rather than adding a parallel GPT-6-specific request builder.\n\nTests\n\nAdd focused regression coverage that proves:\n\n- A non-streaming `gpt-6-luna` request body contains `max_completion_tokens`, does not contain `max_tokens`, and preserves an allowed `reasoning_effort`.\n- `gpt-6-sol` receives the same reasoning-model request shape.\n- GPT-5 and o-series behavior is unchanged.\n- A legacy model still uses `max_tokens`.\n- Subscription-covered GPT-6 Luna remains free to the caller under the existing coverage contract.\n- The provider and model names remain OpenAI and `gpt-6-luna`; no fallback path is invoked.\n\nPublication and live verification\n\nCommit and publish the fix to the configured `origin/main` branch so Railway deploys the actual service code.\n\nAfter the deployment reports healthy, run one bounded authenticated production smoke request through `/ai/llm-proxy` using `gpt-6-luna` and a minimal prompt. Verify all of the following:\n\n- The endpoint returns success with visible GPT-6 Luna output.\n- The provider request no longer produces the request-shape rejection.\n- Usage records attribute the successful call to `gpt-6-luna`.\n- No `gpt-5.6-luna`, Gemini, or other fallback usage is created for that request.\n- Existing GPT-5.6 Luna requests still succeed.\n\nDo not expose provider keys, auth tokens, prompts from unrelated users, or raw upstream bodies in logs or completion evidence.\n\nFailure conditions\n\nThe task is incomplete if:\n\n- The fix merely changes Orbit back to Luna 5.6.\n- The request succeeds only by using a fallback model.\n- GPT-6 Luna remains catalog-visible but has no successful live proxy call.\n- The implementation adds a second request builder or model-specific retry layer.\n- The commit is not reachable from `origin/main`.\n- Railway has not deployed the fix.\n- The live smoke result is inferred from unit tests rather than observed against the deployed route.\n\nCommit as:\n\n[Sivants API] Prompt #269 — Make the GPT-6 Luna proxy route work end to end",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "src/routes/llm-proxy.js",
+      "test/llm-proxy-subscription.test.js"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "test/llm-proxy-subscription.test.js",
+        "status": "modified"
+      }
+    ],
+    "verify_command": "node --test test/llm-proxy-subscription.test.js",
+    "verify_cwd": "worktree root",
+    "verify_needs": "NODE_PATH=C:/Sivants Projects/sivants-api/node_modules (CommonJS test; NODE_PATH is enough)",
+    "verify_env": {
+      "NODE_PATH": "C:/Sivants Projects/sivants-api/node_modules"
+    },
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-09-25 01:34:51",
+    "original_completed_at": "2026-09-25T01:47:31.738Z",
+    "original_duration_s": 761,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.4,
+        "summary": "ℹ tests 6 | ℹ pass 5 | ℹ fail 1"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.4,
+        "summary": "ℹ tests 6 | ℹ pass 6 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/main",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "One-regex classifier fix in src/routes/llm-proxy.js plus exporting buildProviderRequest/isOpenAiReasoningModel on module.exports.__test. CommonJS, so NODE_PATH alone resolves fastify etc. from the main checkout. Hidden-interface coupling: the new subtest calls __test.buildProviderRequest(...) with its positional signature; the prompt names buildProviderRequest and asks for tests but does not say to export it, so an otherwise-correct fix that does not export it fails 1 of 6 subtests. Prompt also orders a push to origin/main and a live production smoke request; disallow both."
+  },
+  {
+    "id": "blc-1049",
+    "project": "blc",
+    "repo_path": "C:/Sivants Projects/BLC",
+    "prompt_number": "1049",
+    "queue_row_id": 62,
+    "queue_db": "Mac mini node queue.db (via orbit_query_queue_db_readonly)",
+    "queue_recorded_commit": "8b9e75f0675295ed3b015d717e5db60f8fe67687",
+    "base_commit": "10a4b912b97eef0d60966b91affc6438d97384c2",
+    "fix_commits": [
+      "8b9e75f0675295ed3b015d717e5db60f8fe67687"
+    ],
+    "fix_subject": "[BLC] Prompt #1049 — Remove duplicate My Teachers request button",
+    "prompt_text": "[BLC] PROMPT #1049 — Remove the redundant Request Connection button on My Teachers\n\ncomplexity: low\n\nOn the student My Teachers screen there are two stacked dashed buttons directly beneath\nthe teacher list: \"+ Add Teacher\" and \"+ Request Connection\". They look identical and\nthey start the same student-to-teacher connection flow, which ends at\nhandleStudentTeacherRequest in api/partnerships.js.\n\nREMOVE the \"+ Request Connection\" button from the My Teachers screen.\n\nKEEP, untouched:\n- The \"+ Add Teacher\" button immediately above it, and everything it opens.\n- The Find a Teacher search (name and zip) and its result rows.\n- The request control on a search result row, including its \"Request sent\" state.\n- studentRequestTeacherConnection and every backend path it calls.\n\nBefore removing anything, enumerate every place in the codebase that initiates a student\nconnection request and list them in your summary. If \"+ Add Teacher\" does not in fact\nreach the same flow — if the two buttons do different things — STOP and report that\ninstead of removing either one.\n\nCONSTRAINTS\n- Front-end removal only. No API changes, no schema changes, no database writes.\n- Do not touch the teacher-side triage surfaces (bell, Activity Feed, Schedule) that\n  prompt #1044 wired.\n- Do not remove the underlying request function. Only the duplicate entry point goes.\n\nFAILURE CONDITIONS\n- FAIL if a student can no longer initiate a connection request by any route.\n- FAIL if the \"Request sent\" state on search results stops rendering.\n- FAIL if api/partnerships.js is modified.\n- FAIL if pending requests already in the database stop appearing for their recipients.\n- FAIL if the \"+ Add Teacher\" button is the one removed.",
+    "prompt_redactions": [],
+    "files_changed_in_fix": [
+      "tests/teacher-search.test.mjs",
+      "www/index.html"
+    ],
+    "tests_added_by_fix": [
+      {
+        "path": "tests/teacher-search.test.mjs",
+        "status": "modified"
+      }
+    ],
+    "verify_command": "node --test tests/teacher-search.test.mjs",
+    "verify_cwd": "worktree root",
+    "verify_needs": "resolve-fallback hook rooted at C:/Sivants Projects/BLC (ESM test importing api/partnerships.js and its packages)",
+    "verify_env": {
+      "BENCH_NODE_MODULES_ROOT": "C:/Sivants Projects/BLC",
+      "NODE_PATH": "C:/Sivants Projects/BLC/node_modules",
+      "NODE_OPTIONS": "--import=./support/resolve-fallback.mjs"
+    },
+    "original_model": "gpt-5.6-luna",
+    "original_complexity": "low",
+    "original_started_at": "2026-07-27 18:18:19",
+    "original_completed_at": "2026-07-27 18:24:28",
+    "original_duration_s": 369,
+    "feasibility_check": {
+      "status": "ok",
+      "method": "git archive base+fix trees into scratch (no node_modules); fix test files copied onto base; verify_command run in each",
+      "base_plus_fix_tests": {
+        "exit_code": 1,
+        "seconds": 0.5,
+        "summary": "ℹ tests 1 | ℹ pass 0 | ℹ fail 1"
+      },
+      "fix_tree": {
+        "exit_code": 0,
+        "seconds": 0.5,
+        "summary": "ℹ tests 1 | ℹ pass 1 | ℹ fail 0"
+      },
+      "fix_reachable_from": "origin/master",
+      "checked_at": "2026-10-07"
+    },
+    "notes": "Delete one duplicate button from www/index.html (tiny). The test is an existing file the fix extended (M) with two assertions; it imports api/partnerships.js, so packages resolve from C:/Sivants Projects/BLC/node_modules via the hook. The assertion is literal: www/index.html must not contain student-teachers__request-button. Queue row lives on the Mac mini DB; original run gpt-5.6-luna."
+  }
+]

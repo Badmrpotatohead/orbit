@@ -1,0 +1,155 @@
+---
+// Sandbox Sessions panel (medium). Per README §Panel content #6.
+---
+<span class="sheet-placeholder">
+  <span class="material-symbols-rounded" aria-hidden="true">image</span>
+  Mocked — real screenshots coming
+</span>
+
+<div class="sandbox-server">
+  <div class="h">
+    <span class="dot" aria-hidden="true"></span>
+    Server Sandbox
+    <span class="pill">healthy</span>
+  </div>
+  <div class="meta">Port 4857 · PID 61928</div>
+  <div class="meta">
+    Branch <span class="branch">orbit-sandbox-2026-05-25</span>
+  </div>
+  <div class="p-btn-row">
+    <button class="p-btn blue" type="button"><span class="material-symbols-rounded">north</span>Promote to Live</button>
+    <button class="p-btn" type="button"><span class="material-symbols-rounded">delete_sweep</span>Discard</button>
+    <button class="p-btn red" type="button"><span class="material-symbols-rounded">stop</span>Stop</button>
+  </div>
+</div>
+
+<div class="sandbox-pipe">
+  <div class="h">
+    <span class="material-symbols-rounded" aria-hidden="true">conversion_path</span>
+    Sandbox Pipeline
+    <span class="pill">port 4857</span>
+  </div>
+  <div class="loading">Loading sandbox pipeline…</div>
+  <div class="p-btn-row">
+    <button class="p-btn blue" type="button"><span class="material-symbols-rounded">refresh</span>Refresh</button>
+    <button class="p-btn blue" type="button"><span class="material-symbols-rounded">stack</span>Queue to sandbox</button>
+    <button class="p-btn blue" type="button"><span class="material-symbols-rounded">description</span>View log</button>
+  </div>
+</div>
+
+<div>
+  <div class="sb-h">
+    <span class="lbl">Active Sessions</span>
+    <span class="proj-pick">
+      Orbit
+      <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+    </span>
+  </div>
+  <div class="sb-empty">No active sandbox sessions for this project.</div>
+</div>
+
+<style is:global>
+  .sandbox-server {
+    border: 1.5px solid rgba(58, 135, 88, 0.5);
+    background: rgba(58, 135, 88, 0.04);
+    border-radius: var(--radius-card);
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .sandbox-server .h {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 13.5px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+  }
+  .sandbox-server .h .dot {
+    width: 8px; height: 8px;
+    border-radius: var(--radius-pill);
+    background: var(--green);
+    box-shadow: 0 0 8px var(--green);
+    animation: pulse var(--dur-pulse) ease-in-out infinite;
+  }
+  .sandbox-server .h .pill {
+    margin-left: auto;
+    background: rgba(58, 135, 88, 0.14);
+    color: var(--green);
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.4px;
+    text-transform: uppercase;
+  }
+  .sandbox-server .meta {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+  .sandbox-server .branch {
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: var(--radius-chip);
+    color: var(--text-hi);
+  }
+
+  .sandbox-pipe {
+    border-left: 3px solid var(--blue);
+    background: rgba(46, 93, 168, 0.04);
+    border-radius: 0 var(--radius-card) var(--radius-card) 0;
+    padding: 12px 14px;
+  }
+  .sandbox-pipe .h {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: var(--fw-semibold);
+    color: var(--text-hi);
+    margin-bottom: 8px;
+  }
+  .sandbox-pipe .h .material-symbols-rounded {
+    font-size: 16px;
+    color: var(--blue);
+  }
+  .sandbox-pipe .h .pill {
+    margin-left: auto;
+    background: var(--blue-dim);
+    color: var(--blue);
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    padding: 2px 7px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.4px;
+  }
+  .sandbox-pipe .loading {
+    font-style: italic;
+    font-size: 11.5px;
+    color: var(--dim);
+    padding: 14px 0 18px;
+  }
+
+  .sb-h {
+    display: flex; align-items: center; gap: 8px;
+    padding-bottom: 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .sb-h .lbl {
+    font-size: 13px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+  }
+  .sb-h .proj-pick {
+    margin-left: auto;
+    font-size: 11px; color: var(--muted);
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .sb-h .proj-pick .material-symbols-rounded { font-size: 13px; }
+
+  .sb-empty {
+    margin-top: 14px;
+    padding: 22px 12px;
+    text-align: center;
+    background: var(--surface);
+    border: 1px dashed var(--border-hi);
+    border-radius: var(--radius-input-lg);
+    font-size: 12px;
+    color: var(--muted);
+    font-style: italic;
+  }
+</style>

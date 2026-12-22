@@ -1,0 +1,10 @@
+{
+  "fixtures": [
+    { "file": "write-on-read-path.js", "hotfix": "d422c6dc3b60f6c5adc9f285491a38ceedbbcc72", "parent": "bc9595d6b86120e9bcb6597375bef4762c7f0289", "sourcePath": "src/vault.js", "needle": "saveVault(vault);" },
+    { "file": "unbounded-needs-you-query.js", "hotfix": "baaa40c1b4be0afbee35951b0ac2b97cf0d2ce11", "parent": "d422c6dc3b60f6c5adc9f285491a38ceedbbcc72", "sourcePath": "src/server.js", "needle": "SELECT * FROM prompts ORDER BY project, id" },
+    { "file": "unmemoized-scrypt.js", "hotfix": "42235f5778e469a4cf5dcb492eb1fbd880de6261", "parent": "baaa40c1b4be0afbee35951b0ac2b97cf0d2ce11", "sourcePath": "src/vault-cipher.js", "needle": "return scryptSync(password, salt, 32, { ...SCRYPT_PARAMS });" },
+    { "file": "unthrottled-poll-sweep.js", "hotfix": "977c55e60c47f8ad1e8bdb0b8330bff7d433d077", "parent": "42235f5778e469a4cf5dcb492eb1fbd880de6261", "sourcePath": "src/server.js", "needle": "const _au1Refresh = await app._autonomyStallDetector?.cycle();" },
+    { "file": "unthrottled-startup-sweep.js", "hotfix": "be1c5dedd0e79a78e2da6353eed21ef345dea445", "parent": "259339f1eef263d97eb02a0805b22cc039fc3b1c", "sourcePath": "src/server.js", "needle": "const _earlyMechanicalHealing = await _runMechanicalStallHealSweep(_earlyMechanicalHealOptions);" },
+    { "file": "transitive-reconcile-fanout.js", "hotfix": "0552e687988ab7f94e294c0d34968599fa47ea3f", "parent": "9b9f320c6f34e9b0531d3cf7e73fcfa5889d67ad", "sourcePath": "src/server.js", "needle": "salvageRefsByProject[slug] = reconcileRunBranches({ projectSlug: slug, project, db }).salvageRefs || [];" }
+  ]
+}

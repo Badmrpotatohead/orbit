@@ -1,0 +1,17 @@
+# Flow-test schema
+
+Store the application schema used by the disposable flow-test database as `schema.sql` in this directory. Keep project-specific types, functions, foreign keys and other DDL that cannot be recovered from the catalog alongside the generated snapshot.
+
+Refresh from a read-only source database with:
+
+```sh
+SCHEMA_SOURCE_URL=postgres://... node tools/twins-kit/schema/refresh-from-db.mjs tests/e2e/schema
+```
+
+To rebuild from the checked-in catalog without a database connection, run:
+
+```sh
+node tools/twins-kit/schema/build-schema.mjs tests/e2e/schema
+```
+
+Pass required extension names after the directory, such as `vector unaccent pgcrypto`.

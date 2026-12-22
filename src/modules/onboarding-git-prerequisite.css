@@ -1,0 +1,64 @@
+/* Shared by the onboarding artifact and New Project wizard. Uses the existing
+ * Material palette so controls follow both light and dark theme overrides. */
+.onboarding-git-prerequisite.onboarding-git-prerequisite {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  min-width: 0;
+  font-family: inherit;
+  font-size: 13.5px;
+  line-height: 1.5;
+  color: var(--theme-color-on-surface);
+  background: var(--theme-color-surface-container);
+  border: 1px solid var(--theme-color-outline-variant);
+  border-radius: 12px;
+}
+.onboarding-git-prerequisite.onboarding-git-prerequisite p {
+  margin: 0;
+  font-size: inherit;
+  line-height: inherit;
+}
+.onboarding-git-prerequisite label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  font-weight: 600;
+}
+.onboarding-git-prerequisite input {
+  box-sizing: border-box;
+  width: 100%;
+  min-width: 0;
+  padding: 9px 12px;
+  border: 1px solid var(--theme-color-outline-variant);
+  border-radius: 10px;
+  background: var(--theme-color-surface);
+  color: var(--theme-color-on-surface);
+  font: inherit;
+  font-weight: 400;
+}
+.onboarding-git-prerequisite input::placeholder { color: var(--theme-color-on-surface-variant); }
+.onboarding-git-prerequisite .onboarding-git-prerequisite-action {
+  padding: 8px 20px;
+  border: none;
+  border-radius: 10px;
+  background: var(--theme-color-primary);
+  color: var(--theme-color-on-primary);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.onboarding-git-prerequisite-action:hover { filter: brightness(.93); }
+.onboarding-git-prerequisite-action:disabled { opacity: .45; cursor: not-allowed; }
+.onboarding-git-prerequisite :is(input, button):focus-visible {
+  outline: 2px solid var(--theme-color-primary);
+  outline-offset: 2px;
+}
+.onboarding-git-prerequisite a { color: var(--theme-color-primary); }
+.onboarding-git-prerequisite [data-git-prerequisite-error] {
+  min-height: 1.5em;
+  color: var(--theme-color-error);
+  overflow-wrap: anywhere;
+}

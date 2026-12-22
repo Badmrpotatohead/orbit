@@ -1,0 +1,508 @@
+{
+    "name": "orbit",
+    "version": "2.163.87",
+    "description": "Give Claude chat real-time visibility into your Claude Code sessions.",
+    "homepage": "https://orbitdev.app",
+    "license": "AGPL-3.0-only",
+    "author": "Chris Rupp",
+    "keywords": [
+        "claude",
+        "claude-code",
+        "orchestrator",
+        "developer-tools",
+        "cli"
+    ],
+    "main": "electron/main.js",
+    "bin": {
+        "orbit": "./src/index.js"
+    },
+    "type": "module",
+    "engines": {
+        "node": ">=18"
+    },
+    "files": [
+        "src/",
+        "electron/",
+        "assets/images/startup/",
+        "defaults/plugins/",
+        "defaults/benchmark-replays/",
+        "defaults/skills/",
+        "scripts/rebuild-declared-native-modules.mjs",
+        "scripts/deliver-report.mjs",
+        "scripts/touch-run-heartbeat.mjs",
+        "README.md",
+        "LICENSE"
+    ],
+    "scripts": {
+        "perf:journeys": "node scripts/journey-perf-summary.mjs",
+        "test": "npm run test:default && npm run test:security && npm run test:pipeline-conformance",
+        "test:security": "node scripts/test-security.mjs",
+        "setup:security-tests": "node scripts/provision-security-test-tools.mjs",
+        "test:default": "node scripts/run-electron-node-test-globs.mjs test/*.test.js tests/*.test.js",
+        "test:stress": "node scripts/run-electron-node-test-globs.mjs tests/launch-timeout-absent.test.js tests/launch-timeout-leftover-chain.test.js tests/launch-timeout-provisioned-none.test.js tests/launch-timeout-provisioned-pool-bootstrap.test.js tests/launch-timeout-provisioned-pool-runner.test.js tests/repository-snapshot-4990.test.js tests/slot-leak-8368-rounds.test.js tests/slot-leak-8368.test.js",
+        "test:release-gate": "node scripts/release-test-gate.mjs",
+        "test:full": "node scripts/run-electron-node-test-globs.mjs \"test/*.test.js\" \"tests/*.test.js\" --require-full-coverage",
+        "test:pipeline-foundation": "node scripts/verify-pipeline-foundation-5813.mjs",
+        "test:pipeline-conformance": "node scripts/verify-pipeline-conformance-5962.mjs",
+        "lint": "node scripts/lint-all.mjs",
+        "lint:globals": "node scripts/derive-classic-script-globals.mjs --write",
+        "lint:globals:check": "node scripts/derive-classic-script-globals.mjs",
+        "gate:performance": "node scripts/performance-hotpath-gate.mjs --all --explain",
+        "gate:performance:tier-a": "node scripts/performance-qualification-tier-a.mjs",
+        "test:performance-qualification": "node --test tests/performance-qualification-exact-head.test.mjs",
+        "performance:qualify:routine": "node scripts/performance-qualification-runtime.mjs --tier=B",
+        "performance:qualify:release": "node scripts/performance-qualification-runtime.mjs --tier=C",
+        "gate:performance:release": "node scripts/performance-release-authority-gate.mjs",
+        "prepublish:release": "npm run gate:performance:release",
+        "inventory:truth-surface": "node scripts/generate-truth-surface-inventory.mjs",
+        "prestart": "node scripts/check-dependency-integrity.mjs && node scripts/dev-workspace-sync.mjs && node scripts/update-sw-cache-version.mjs && node scripts/build-css-if-stale.mjs",
+        "start": "electron .",
+        "predev": "node scripts/dev-workspace-sync.mjs && node scripts/update-sw-cache-version.mjs",
+        "dev": "electron . --dev",
+        "kill-stale-orbit": "node scripts/kill-stale-orbit.mjs",
+        "rollback": "node scripts/rollback-orbit.mjs",
+        "build": "electron-builder",
+        "prebuild": "node scripts/update-sw-cache-version.mjs && node scripts/verify-provider-icons.mjs && node electron/make-icon.mjs && node scripts/stage-dist-assets.mjs",
+        "verify:provider-icons": "node scripts/verify-provider-icons.mjs",
+        "qubic:eval": "node tools/qubic-theme-eval.mjs",
+        "verify:screen-mirror": "node scripts/run-electron-node-script.mjs scripts/verify-screen-mirror.mjs",
+        "verify:server-imports": "node scripts/run-electron-node-script.mjs scripts/verify-server-imports.mjs",
+        "artifact:image-studio:build": "node scripts/bundle-image-studio.mjs",
+        "artifact:image-studio:consume": "node scripts/consume-image-studio-artifact.mjs",
+        "verify:image-studio-artifact": "node scripts/verify-image-studio-build-input.mjs",
+        "test:image-studio-artifact": "node --test tests/image-studio-artifact.test.mjs",
+        "build:css": "tailwindcss -i ./src/dashboard.tailwind.css -o ./src/dashboard.generated.css --minify",
+        "watch:css": "tailwindcss -i ./src/dashboard.tailwind.css -o ./src/dashboard.generated.css --watch",
+        "orbit": "node scripts/run-electron-node-script.mjs src/index.js",
+        "electron:dev": "electron electron/main.js",
+        "electron:build": "electron-builder",
+        "rebuild": "node scripts/fix-better-sqlite3.cjs",
+        "sqlite:plain-node": "node scripts/prepare-plain-node-sqlite.mjs",
+        "rebuild:pty": "powershell -ExecutionPolicy Bypass -File scripts/rebuild-native.ps1",
+        "postinstall": "node -e \"const { spawnSync } = require('./src/managed-child-process.cjs'); const { dirname, join } = require('node:path'); const result = spawnSync(process.execPath, [join(dirname(process.env.npm_package_json), 'scripts', 'rebuild-declared-native-modules.mjs'), ...process.argv.slice(1)], { stdio: 'inherit' }); process.exit(result.status ?? 1)\"",
+        "tunnel:install": "node scripts/install-tunnel-service.js",
+        "tunnel:uninstall": "node scripts/uninstall-tunnel-service.js",
+        "glossary:build": "node src/glossary/build-data.js && node src/glossary/build-bundle.js",
+        "glossary:check": "node src/glossary/build-data.js --check && node src/glossary/build-bundle.js --check",
+        "docs:data:build": "node scripts/build-public-docs-data.mjs",
+        "docs:data:check": "node scripts/build-public-docs-data.mjs --check && node scripts/validate-public-docs-data.mjs",
+        "docs:data:validate": "node scripts/validate-public-docs-data.mjs",
+        "smoke-test:full": "node scripts/smoke/orbit-full-smoke-test.mjs",
+        "smoke:build-gate": "node scripts/smoke/build-gate-smoke.mjs",
+        "smoke:packaged-sidecar": "node scripts/smoke/build-gate-smoke.mjs --port 4853 --json dist/packaged-sidecar-smoke.json",
+        "verify:packaged-runtime-imports": "node scripts/verify-packaged-runtime-imports.cjs --app-out dist/win-unpacked",
+        "completion:classify": "node scripts/run-electron-node-script.mjs scripts/completion-classification-dryrun.mjs",
+        "completion:reconcile": "node scripts/run-electron-node-script.mjs scripts/reconcile-completions.mjs",
+        "completion:audit-projection": "node scripts/run-electron-node-script.mjs scripts/completion-projection-audit.mjs",
+        "diagnostics:publication-shadow": "node scripts/run-electron-node-script.mjs scripts/publication-shadow-report.mjs",
+        "diagnostics:publication-workspace": "node scripts/run-electron-node-script.mjs scripts/publication-workspace-report.mjs",
+        "diagnostics:publication-authority-readiness": "node scripts/run-electron-node-script.mjs scripts/publication-authority-phase3b-readiness.mjs",
+        "sweep:canonical-root-links": "node scripts/reconcile-canonical-root-links.mjs",
+        "windows-publication-broker:readiness": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/windows-publication-broker.ps1 -Mode Readiness",
+        "windows-publication-broker:certify": "powershell -NoProfile -NonInteractive -ExecutionPolicy Bypass -File scripts/windows-publication-broker.ps1 -Mode Certify",
+        "test:windows-publication-broker": "dotnet publish tools/windows-publication-broker/OrbitPublicationBroker.csproj -c Release -r win-x64 --self-contained false -o .orbit/tmp/windows-publication-broker-build /p:ContinuousIntegrationBuild=true && node --test tests/publication-windows-broker-6629.test.mjs tests/publication-windows-broker-6635.test.mjs tests/publication-windows-powershell-6639.test.mjs",
+        "reconcile": "node scripts/run-electron-node-script.mjs src/index.js reconcile",
+        "vault:scrub": "node scripts/scrub-vault-secrets.mjs",
+        "git:install-prompt-number-hook": "node scripts/prompt-number-commit-msg-hook.mjs --install",
+        "git:claim": "node scripts/run-electron-node-script.mjs scripts/prompt-number-claim.mjs",
+        "diagnostics:prompt-number-drift": "node scripts/run-electron-node-script.mjs scripts/prompt-number-drift.mjs",
+        "glossary:install-hook": "node scripts/install-glossary-precommit.mjs",
+        "mcp:schema:install-hook": "node scripts/install-mcp-schema-precommit.mjs",
+        "lint:catch-collapse": "node scripts/lint-catch-collapse.mjs",
+        "lint:no-direct-git-spawn": "node scripts/lint-no-direct-git-spawn.mjs",
+        "lint:windows-cmd-launches": "node scripts/lint-windows-cmd-launches.mjs",
+        "lint:test-portable-roots": "node scripts/lint-test-portable-roots.mjs",
+        "lint:dup-functions": "node scripts/check-duplicate-top-level-functions.mjs",
+        "lint:catch-collapse:comment": "node -e \"console.log('Catches catch blocks that collapse failures to bare null, empty objects, empty arrays, or generic strings.')\"",
+        "test:apollo-tools": "node scripts/test-apollo-tools.mjs",
+        "test:db": "node scripts/run-electron-node-test.mjs tests/git-import-entry-exclusion-5565.test.mjs tests/git-bootstrap-5566.test.mjs tests/git-bootstrap-reference-pass-5567.test.mjs",
+        "test:coordinator-full-smoke": "node scripts/run-electron-node-test.mjs tests/coordinator-full-smoke.test.mjs",
+        "test:startup-smoke": "node scripts/run-electron-node-script.mjs scripts/smoke/startup-create-app-smoke-5068.mjs",
+        "server-supervisor:disarm": "node scripts/server-supervisor-maintenance.mjs disarm",
+        "server-supervisor:rearm": "node scripts/server-supervisor-maintenance.mjs rearm",
+        "server-supervisor:status": "node scripts/server-supervisor-maintenance.mjs status",
+        "test:shared-worktree": "node --test tests/clean-worktree-requirement-resolver-5048.test.mjs tests/clean-worktree-execution-gate-5068.test.mjs && node scripts/qa/qa-shared-worktree-lifecycle-5068.mjs && node --test --test-force-exit tests/chain-lifecycle-6020.test.mjs tests/chain-eligibility-6021.test.mjs tests/chain-workspace-6022.test.mjs tests/chain-recovery-6023.test.mjs tests/chain-integration-6024.test.mjs tests/chain-execution-6025.test.mjs",
+        "build:wake-receiver": "pkg wake-receiver/index.js --output dist/wake-receiver.exe --targets node18-win-x64",
+        "wake:install": "node scripts/install-wake-service.js",
+        "wake:uninstall": "node scripts/uninstall-wake-service.js",
+        "predist": "node scripts/fix-better-sqlite3.cjs && node scripts/stage-dist-assets.mjs && npm run build:wake-receiver && node -e \"require('fs').existsSync('dist/wake-receiver.exe') || (console.error('FAIL: dist/wake-receiver.exe not found'), process.exit(1))\"",
+        "predist:mac": "node scripts/fix-better-sqlite3.cjs && node scripts/stage-dist-assets.mjs",
+        "predist:linux": "node scripts/fix-better-sqlite3.cjs && node scripts/stage-dist-assets.mjs",
+        "predist:win": "node scripts/ensure-cloudflared.mjs && node scripts/fix-better-sqlite3.cjs && node scripts/stage-dist-assets.mjs && npm run build:wake-receiver && node -e \"require('fs').existsSync('dist/wake-receiver.exe') || (console.error('FAIL: dist/wake-receiver.exe not found'), process.exit(1))\"",
+        "predist:all": "node scripts/fix-better-sqlite3.cjs && node scripts/stage-dist-assets.mjs && npm run build:wake-receiver && node -e \"require('fs').existsSync('dist/wake-receiver.exe') || (console.error('FAIL: dist/wake-receiver.exe not found'), process.exit(1))\"",
+        "build:mac": "electron-builder --mac",
+        "release:mac": "bash scripts/build-mac-release.sh",
+        "release:linux": "bash scripts/build-linux-release.sh",
+        "verify:linux-package": "node scripts/verify-linux-package.mjs",
+        "release:mac:click": "bash scripts/click-build-mac-release.sh",
+        "uninstall:mac": "bash scripts/uninstall-mac-orbit.sh",
+        "uninstall:mac:purge": "bash scripts/uninstall-mac-orbit.sh --purge",
+        "package:linux-helper": "node scripts/wsl-node/package-release-asset.mjs",
+    "publish:release": "node scripts/sync-release-defaults.mjs --commit && node scripts/run-electron-node-script.mjs scripts/publish-release.mjs",
+        "dist": "electron-builder --win",
+        "dist:mac": "electron-builder --mac --arm64",
+        "dist:linux": "electron-builder --linux --x64",
+        "dist:win": "electron-builder --win",
+        "release:win": "scripts\\release-tests.cmd && npm run dist:win",
+        "dist:all": "electron-builder --mac --arm64 && electron-builder --win",
+        "build:wsl-node": "node scripts/wsl-node/build-artifact.mjs",
+        "check:deps": "node scripts/check-dependency-integrity.mjs",
+        "watch:npm": "node scripts/watch-npm-installs.mjs --watch",
+        "scan:npm": "node scripts/watch-npm-installs.mjs --scan"
+    },
+    "dependencies": {
+        "@anthropic-ai/claude-agent-sdk": "0.3.299",
+        "@electron/rebuild": "^3.7.2",
+        "@iarna/toml": "^2.2.5",
+        "@lmnr-ai/lmnr": "^0.8.25",
+        "@modelcontextprotocol/sdk": "^1.28.0",
+        "@muse-code/sdk": "1.4.7",
+        "@runpod/mcp-server": "2.0.0",
+        "@sentry/browser-utils": "^10.62.0",
+        "@sentry/electron": "^7.15.0",
+        "@xterm/addon-serialize": "^0.14.0",
+        "@xterm/addon-webgl": "^0.19.0",
+        "@xterm/headless": "^6.0.0",
+        "acorn": "^8.16.0",
+        "bcryptjs": "^3.0.3",
+        "better-sqlite3": "^12.8.0",
+        "chokidar": "^4.0.0",
+        "chrome-remote-interface": "^0.34.0",
+        "clipboardy": "^5.3.1",
+        "commander": "^13.0.0",
+        "dotenv": "^17.4.2",
+        "electron-updater": "^6.8.3",
+        "express": "^5.0.0",
+        "express-rate-limit": "^8.2.1",
+        "extract-zip": "^2.0.1",
+        "firebase-admin": "^12.7.0",
+        "heic-convert": "^2.1.0",
+        "highlight.js": "^11.11.1",
+        "http-proxy-middleware": "^3.0.7",
+        "keytar": "^7.9.0",
+        "multer": "^2.1.1",
+        "node-cron": "^4.2.1",
+        "node-pty": "^1.1.0",
+        "proper-lockfile": "^4.1.2",
+        "qrcode": "^1.5.4",
+        "sharp": "^0.34.5",
+        "simple-icons": "^16.24.1",
+        "tiktoken": "^1.0.22",
+        "typescript": "5.9.3",
+        "undici": "^6.25.0",
+        "web-push": "^3.6.7",
+        "ws": "^8.20.0",
+        "xterm": "^5.3.0",
+        "xterm-addon-fit": "^0.8.0",
+        "yaml": "^2.9.0",
+        "zip-stream": "^7.0.5"
+    },
+    "devDependencies": {
+        "@electron/asar": "^3.4.1",
+        "@electron/notarize": "^2.5.0",
+        "@tailwindcss/forms": "~0.5.0",
+        "electron": "^33.4.11",
+        "electron-builder": "^25.1.8",
+        "emulate": "0.15.0",
+        "eslint": "^9.39.5",
+        "globals": "^15.15.0",
+        "jsdom": "26.1.0",
+        "pg": "^8.23.1",
+        "postcss": "^8.4.0",
+        "tailwindcss": "~3.4.0"
+    },
+    "pkg": {
+        "assets": [],
+        "targets": [
+            "node18-win-x64"
+        ]
+    },
+    "build": {
+        "appId": "com.sivants.orbit",
+        "productName": "Orbit by Sivants",
+        "beforePack": "scripts/before-pack.cjs",
+        "afterPack": "scripts/prune-foreign-arch.cjs",
+        "afterSign": "scripts/after-sign.cjs",
+        "afterAllArtifactBuild": "scripts/after-all-artifact-build.cjs",
+        "forceCodeSigning": false,
+        "publish": [
+            {
+                "provider": "github",
+                "owner": "Badmrpotatohead",
+                "repo": "orbit-releases",
+                "releaseType": "release"
+            }
+        ],
+        "files": [
+            "src/**/*",
+            "defaults/plugins/orbit-apollo-live/codex-chat-relay.js",
+            "defaults/plugins/orbit-apollo-live/package.json",
+            "scripts/**/*",
+            "electron/**/*",
+            "assets/icons/**/*",
+            "assets/images/*.png",
+            "assets/images/startup/**/*",
+            "vendor/**/*",
+            "schema-version.json",
+            "node_modules/@sentry/**/*"
+        ],
+        "npmRebuild": false,
+        "includeSubNodeModules": true,
+        "asarUnpack": [
+            "node_modules/@anthropic-ai/claude-agent-sdk*/**",
+            "node_modules/@img/**",
+            "node_modules/node-pty/**",
+            "src/compute/launcher/*.ps1",
+            "src/compute/launcher/posix/**",
+            "src/compute/launcher/OrbitComputeLauncher.cs",
+            "src/jobs/templates/blender/**",
+            "src/jobs/templates/unreal_frame.py",
+            "src/jobs/templates/node-worker.mjs",
+            "scripts/deliver-report.mjs",
+            "scripts/touch-run-heartbeat.mjs",
+            "scripts/orbit-agent-browser.mjs",
+            "scripts/orbit-agent-host.mjs",
+            "scripts/runner-pipe-host.ps1",
+            "src/run-report-file.js",
+            "src/agent-browser-preload.cjs",
+            "src/managed-child-process.cjs",
+            "src/managed-child-process.js",
+            "src/git-execution-contract.cjs",
+            "src/test-process-termination-guard.cjs",
+            "node_modules/better-sqlite3/**",
+            "node_modules/keytar/**",
+            "src/process-tree-job-holder.ps1",
+            "src/runpod-mcp-bridge.cjs",
+            "src/codex-mcp-bridge.cjs",
+            "src/runpod-mcp-policy.cjs"
+        ],
+        "extraResources": [
+            {
+                "from": "security-tools",
+                "to": "security-tools"
+            },
+            {
+                "from": "src/security/rules",
+                "to": "security-tools/rules"
+            },
+            {
+                "from": "resources/image-studio-pack",
+                "to": "image-studio"
+            },
+            {
+                "from": "resources/perfwidget-sampler-pack",
+                "to": "perfwidget-sampler"
+            },
+            {
+                "from": "resources/sweep",
+                "to": "sweep"
+            },
+            {
+                "from": "resources/memtrace",
+                "to": "memtrace"
+            },
+            {
+                "from": "resources/docs",
+                "to": "docs"
+            },
+            {
+                "from": "scripts/reset-orbit.cmd",
+                "to": "reset-orbit.cmd"
+            },
+            {
+                "from": "scripts/rollback-orbit.cmd",
+                "to": "rollback-orbit.cmd"
+            },
+            {
+                "from": "scripts/install-tunnel-service.js",
+                "to": "install-tunnel-service.js"
+            },
+            {
+                "from": "scripts/uninstall-tunnel-service.js",
+                "to": "uninstall-tunnel-service.js"
+            },
+            {
+                "from": "scripts/install-wake-service.js",
+                "to": "install-wake-service.js"
+            },
+            {
+                "from": "scripts/uninstall-wake-service.js",
+                "to": "uninstall-wake-service.js"
+            },
+            {
+                "from": "defaults",
+                "to": "defaults"
+            },
+            {
+                "from": "defaults/plugins",
+                "to": "defaults/plugins"
+            },
+            {
+                "from": "defaults/core",
+                "to": "core-context"
+            }
+        ],
+        "win": {
+            "target": "nsis",
+            "icon": "assets/icons/win/icon.ico",
+            "requestedExecutionLevel": "asInvoker",
+            "signtoolOptions": {
+                "sign": "./scripts/sign-windows.cjs",
+                "signingHashAlgorithms": [
+                    "sha256"
+                ]
+            },
+            "extraResources": [
+                {
+                    "from": "dist/compute-runtime",
+                    "to": "compute-runtime",
+                    "filter": ["node.exe", "LICENSE"]
+                },
+                {
+                    "from": "dist/wake-receiver.exe",
+                    "to": "wake-receiver.exe"
+                },
+                {
+                    "from": "cloudflared.exe",
+                    "to": "cloudflared.exe"
+                }
+            ]
+        },
+        "nsis": {
+            "oneClick": false,
+            "artifactName": "Orbit-by-Sivants-Setup-${version}.${ext}",
+            "allowToChangeInstallationDirectory": true,
+            "installerIcon": "assets/icons/win/icon.ico",
+            "uninstallerIcon": "assets/icons/win/icon.ico",
+            "include": "scripts/nsis-after-install.nsh",
+            "customNsisBinary": null
+        },
+        "mac": {
+            "target": [
+                {
+                    "target": "dmg",
+                    "arch": [
+                        "arm64"
+                    ]
+                }
+            ],
+            "category": "public.app-category.developer-tools",
+            "icon": "assets/icons/mac/icon.icns",
+            "hardenedRuntime": true,
+            "gatekeeperAssess": false,
+            "notarize": false,
+            "entitlements": "build/entitlements.mac.plist",
+            "entitlementsInherit": "build/entitlements.mac.inherit.plist",
+            "extraResources": [
+                {
+                    "from": "dist/compute-runtime",
+                    "to": "compute-runtime",
+                    "filter": ["node", "LICENSE"]
+                },
+                {
+                    "from": "wake-receiver/index.js",
+                    "to": "wake-receiver.js"
+                }
+            ]
+        },
+        "dmg": {
+            "title": "Orbit",
+            "artifactName": "Orbit-by-Sivants-${version}-${arch}.${ext}",
+            "window": {
+                "width": 540,
+                "height": 380
+            },
+            "iconSize": 80,
+            "contents": [
+                {
+                    "x": 130,
+                    "y": 180,
+                    "type": "file"
+                },
+                {
+                    "x": 410,
+                    "y": 180,
+                    "type": "link",
+                    "path": "/Applications"
+                },
+                {
+                    "x": 270,
+                    "y": 320,
+                    "type": "file",
+                    "path": "scripts/reset-orbit.command"
+                }
+            ]
+        },
+        "linux": {
+            "target": [
+                {
+                    "target": "AppImage",
+                    "arch": [
+                        "x64"
+                    ]
+                },
+                {
+                    "target": "deb",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "icon": "assets/icons/png/512x512.png",
+            "executableName": "orbit-by-sivants",
+            "artifactName": "Orbit-by-Sivants-${version}-${arch}.${ext}",
+            "category": "Development",
+            "synopsis": "Mission control for your AI coding agents",
+            "description": "Orbit connects Claude, Codex and your other coding agents to your projects so they share one picture of the work.",
+            "maintainer": "Sivants <support@sivants.com>",
+            "vendor": "Sivants",
+            "desktop": {
+                "Keywords": "AI;Claude;Codex;agents;developer;"
+            },
+            "extraResources": [
+                {
+                    "from": "wake-receiver/index.js",
+                    "to": "wake-receiver.js"
+                },
+                {
+                    "from": "scripts/reset-orbit.sh",
+                    "to": "reset-orbit.sh"
+                },
+                {
+                    "from": "scripts/rollback-orbit.sh",
+                    "to": "rollback-orbit.sh"
+                }
+            ]
+        },
+        "deb": {
+            "packageName": "orbit-by-sivants",
+            "afterInstall": "build/linux/after-install.sh",
+            "afterRemove": "build/linux/after-remove.sh",
+            "depends": [
+                "libgtk-3-0",
+                "libnotify4",
+                "libnss3",
+                "libxss1",
+                "libxtst6",
+                "xdg-utils",
+                "libatspi2.0-0",
+                "libuuid1",
+                "libsecret-1-0",
+                "libasound2 | libasound2t64",
+                "libgbm1"
+            ],
+            "recommends": [
+                "git",
+                "gnome-keyring | kwalletmanager",
+                "libappindicator3-1 | libayatana-appindicator3-1"
+            ]
+        },
+        "appImage": {
+            "license": "LICENSE"
+        }
+    },
+    "overrides": {
+        "path-to-regexp": ">=8.4.0",
+        "jsdom": "26.1.0"
+    }
+}

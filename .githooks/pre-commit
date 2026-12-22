@@ -1,0 +1,140 @@
+#!/bin/sh
+# .githooks/pre-commit
+#
+# Orbit canonical-branch and parse guards plus dependency-backed scope,
+# duplicate-function, performance, and prompt-status writer checks. The parse
+# guard blocks unparseable JavaScript, including smart-quote syntax errors.
+# With dependencies installed, the other guards check staged source and shared
+# classic scripts. Without dependencies, they report SKIPPED below.
+#
+# Enable for your clone:   node scripts/install-git-hooks.mjs
+#   (equivalently)          git config core.hooksPath .githooks
+#
+# Bypass intentionally (developers only):   git commit --no-verify
+# The Orbit queue runner MUST NOT bypass this check.
+
+# Resolve the repository root so the hook works from any subdirectory.
+REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -z "$REPO_ROOT" ]; then
+  REPO_ROOT="."
+fi
+
+CANONICAL_BRANCH_GUARD="$REPO_ROOT/scripts/precommit-canonical-branch-guard.mjs"
+
+if [ ! -f "$CANONICAL_BRANCH_GUARD" ]; then
+  echo "[canonical-branch-guard] WARNING: $CANONICAL_BRANCH_GUARD not found — skipping canonical branch guard" >&2
+else
+  node "$CANONICAL_BRANCH_GUARD"
+  STATUS=$?
+  if [ $STATUS -ne 0 ]; then
+    exit $STATUS
+  fi
+fi
+
+GUARD="$REPO_ROOT/scripts/precommit-parse-guard.mjs"
+
+if [ ! -f "$GUARD" ]; then
+  echo "[parse-guard] WARNING: $GUARD not found — skipping parse guard" >&2
+else
+  node "$GUARD"
+  STATUS=$?
+  if [ $STATUS -ne 0 ]; then
+    exit $STATUS
+  fi
+fi
+
+# The staged index is the only source for this offline credential gate.
+node "$REPO_ROOT/scripts/precommit-secret-gate.mjs"
+STATUS=$?
+if [ $STATUS -ne 0 ]; then
+  exit $STATUS
+fi
+
+NODE_MODULES="$REPO_ROOT/node_modules"
+
+# Orbit's own completion-log projection (src/worktree-run-integration.js
+# ensureIntegrationWorktree, checked out under .worktrees/integration) commits
+# through this same shared hooksPath, but that worktree is deliberately
+# dependency-free -- it exists only to stage and commit COMPLETION_LOG.md /
+# COMPLETION_LOG.archive.md, never src/ or electron/ files, so it has never
+# had node_modules installed and must not get one (see the linked-dependency
+# mutation gate). When dependencies are absent, dependency-backed checks report
+# SKIPPED and the commit can proceed. Pre-push and CI run their own source
+# checks before publication. Completion-log-only commits skip these checks because
+# they do not touch the source surfaces being inspected.
+COMPLETION_LOG_ONLY=1
+STAGED_FILES=$(git diff --cached --name-only)
+if [ -z "$STAGED_FILES" ]; then
+  COMPLETION_LOG_ONLY=0
+else
+  while IFS= read -r STAGED_FILE; do
+    case "$STAGED_FILE" in
+      */COMPLETION_LOG.md|COMPLETION_LOG.md|*/COMPLETION_LOG.archive.md|COMPLETION_LOG.archive.md) ;;
+      *) COMPLETION_LOG_ONLY=0 ;;
+    esac
+  done <<EOF_STAGED
+$STAGED_FILES
+EOF_STAGED
+fi
+
+SCOPE_GUARD="$REPO_ROOT/scripts/precommit-scope-guard.mjs"
+
+if [ ! -f "$SCOPE_GUARD" ]; then
+  echo "[scope-guard] WARNING: $SCOPE_GUARD not found — skipping scope guard" >&2
+elif [ "$COMPLETION_LOG_ONLY" = "1" ]; then
+  : # completion-log-only commit — nothing src/electron guards check, and this
+    # worktree is intentionally dependency-free
+elif [ ! -d "$NODE_MODULES" ]; then
+  echo "[scope-guard] SKIPPED: node_modules is missing; run dependency-backed checks before publication." >&2
+else
+  node "$SCOPE_GUARD"
+  STATUS=$?
+  if [ $STATUS -ne 0 ]; then
+    exit $STATUS
+  fi
+fi
+
+DUP_GUARD="$REPO_ROOT/scripts/check-duplicate-top-level-functions.mjs"
+
+if [ ! -f "$DUP_GUARD" ]; then
+  echo "[dup-functions] WARNING: $DUP_GUARD not found — skipping duplicate-function guard" >&2
+elif [ "$COMPLETION_LOG_ONLY" = "1" ]; then
+  :
+elif [ ! -d "$NODE_MODULES" ]; then
+  echo "[dup-functions] SKIPPED: node_modules is missing; run dependency-backed checks before publication." >&2
+else
+  node "$DUP_GUARD"
+  STATUS=$?
+  if [ $STATUS -ne 0 ]; then
+    exit $STATUS
+  fi
+fi
+
+PERFORMANCE_GUARD="$REPO_ROOT/scripts/performance-hotpath-gate.mjs"
+
+if [ ! -f "$PERFORMANCE_GUARD" ]; then
+  echo "[performance-gate] WARNING: $PERFORMANCE_GUARD not found — skipping performance guard" >&2
+elif [ "$COMPLETION_LOG_ONLY" = "1" ]; then
+  :
+elif [ ! -d "$NODE_MODULES" ]; then
+  echo "[performance-gate] SKIPPED: node_modules is missing; run dependency-backed checks before publication." >&2
+else
+  node "$PERFORMANCE_GUARD" --warn-truth-surface
+  STATUS=$?
+  if [ $STATUS -ne 0 ]; then
+    exit $STATUS
+  fi
+fi
+
+PROMPT_STATUS_WRITER_TEST="$REPO_ROOT/tests/prompt-status-writer-inventory-6163.test.mjs"
+
+if [ ! -f "$PROMPT_STATUS_WRITER_TEST" ]; then
+  echo "[prompt-status-writers] WARNING: $PROMPT_STATUS_WRITER_TEST not found — skipping prompt status writer inventory" >&2
+elif [ "$COMPLETION_LOG_ONLY" = "1" ]; then
+  :
+elif [ ! -d "$NODE_MODULES" ]; then
+  echo "[prompt-status-writers] SKIPPED: node_modules is missing; run dependency-backed checks before publication." >&2
+else
+  node "$REPO_ROOT/scripts/run-electron-node-test.mjs" "$PROMPT_STATUS_WRITER_TEST"
+  exit $?
+fi

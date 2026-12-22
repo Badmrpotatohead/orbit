@@ -1,0 +1,78 @@
+{
+  "manifestVersion": "1.0",
+  "rules": [
+    {
+      "id": "agent-operating-rules",
+      "path": "global/agent-operating-rules.md",
+      "scope": "global",
+      "loadPolicy": "always_inject",
+      "description": "Core operational and safety boundaries for Orbit agents"
+    },
+    {
+      "id": "orbit-workflow",
+      "path": "global/orbit-workflow.md",
+      "scope": "global",
+      "loadPolicy": "workflow_specific",
+      "classifications": ["queued", "workflow"],
+      "description": "Standardized prompt and execution lifecycle workflow rules"
+    },
+    {
+      "id": "ux-rubric",
+      "path": "global/ux-rubric.md",
+      "scope": "global",
+      "loadPolicy": "ui_specific",
+      "classifications": ["ui"],
+      "description": "User experience guidelines and UI quality rubric"
+    },
+    {
+      "id": "orbit-product-defaults",
+      "path": "global/orbit-product-defaults.md",
+      "scope": "global",
+      "loadPolicy": "always_inject",
+      "description": "General Orbit product behavior and prompt routing defaults"
+    },
+    {
+      "id": "sivants-design-principles",
+      "path": "global/sivants-design-principles.md",
+      "scope": "global",
+      "loadPolicy": "ui_specific",
+      "classifications": ["ui"],
+      "description": "High-level visual design philosophy and principles"
+    },
+    {
+      "id": "orbit-reference",
+      "path": "core/orbit-reference.md",
+      "scope": "core",
+      "loadPolicy": "on_demand",
+      "description": "Locked canonical reference for product features"
+    },
+    {
+      "id": "orbit-prompt-review-guide",
+      "path": "core/orbit-prompt-review-guide.md",
+      "scope": "core",
+      "loadPolicy": "on_demand",
+      "description": "Review and safety protocols for staged prompts"
+    },
+    {
+      "id": "orbit-writing-style",
+      "path": "core/orbit-writing-style.md",
+      "scope": "core",
+      "loadPolicy": "on_demand",
+      "description": "Guidelines for AI communication style"
+    },
+    {
+      "id": "apollo-is-integration",
+      "path": "core/apollo-is-integration.md",
+      "scope": "core",
+      "loadPolicy": "on_demand",
+      "description": "Integration documentation for Sivants Studio"
+    },
+    {
+      "id": "apollo-onboarding-planner",
+      "path": "core/apollo-onboarding-planner.md",
+      "scope": "core",
+      "loadPolicy": "on_demand",
+      "description": "Onboarding system implementation and planning details"
+    }
+  ]
+}

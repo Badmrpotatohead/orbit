@@ -1,0 +1,6 @@
+[[rule]]
+name = "Allow all tools for headless automation"
+toolName = "*"
+subagent = "*"
+decision = "allow"
+priority = 999

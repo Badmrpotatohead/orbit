@@ -1,0 +1,11 @@
+---
+// Return page after a cancelled subscription checkout (#8604). Nothing to refresh: no charge was made.
+import BillingReturn from '../../components/BillingReturn.astro';
+export const prerender = true;
+---
+<BillingReturn
+  title="Checkout cancelled"
+  heading="Checkout cancelled."
+  lines={["No charge was made. You are still on your current plan."]}
+  link={{ href: "/pricing", label: "See pricing →" }}
+/>

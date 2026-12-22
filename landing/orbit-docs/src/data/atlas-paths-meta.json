@@ -1,0 +1,146 @@
+{
+  "$comment": "Website-only metadata per Atlas path, keyed by path slug. description: the page's meta description (140-160 characters: who it is for and what they will learn). youtubeId: the 11-character YouTube video id for this path's Atlas video; leave empty until the video is uploaded. uploadDate: YYYY-MM-DD the video was published, required for the VideoObject rich result. A transcript, if any, goes in src/data/atlas-transcripts/<slug>.txt. A full entry in atlas-videos.json overrides youtubeId here.",
+  "version": 1,
+  "paths": {
+    "git-first-sync": {
+      "description": "New to Git? Follow one change from your working directory through staging, a commit and a push, and learn how a local repository syncs with a remote.",
+      "youtubeId": "t-jyqsX6F_Q",
+      "uploadDate": "2026-10-16"
+    },
+    "branch-to-review": {
+      "description": "For developers starting to collaborate: learn how branches, merges, conflicts and pull requests turn solo work into reviewed changes on GitHub.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "ai-provider-model-choice": {
+      "description": "For anyone choosing an AI model: learn when a fast chat model is enough, when a reasoning model earns its cost, and how effort and token budgets fit in.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "claude-capability-ladder": {
+      "description": "Compare the Claude and GPT model families rung by rung, from Haiku and Luna up to Fable and Astra, and see where Claude Code and Codex CLI fit on top.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "retrieval-memory-stack": {
+      "description": "For builders giving AI long-term memory: learn how embeddings, RAG and vector databases like Pinecone and Chroma work around a model's context window.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "orbit-agent-tool-loop": {
+      "description": "See how an Orbit agent works: Apollo, MCP, tool use and function calling, and the agentic loop that keeps a coding agent going within a token budget.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "coding-harness-landscape": {
+      "description": "A tour of AI coding agents for developers picking one: Codex CLI, Claude Code, Aider, Cline, Cursor, Windsurf and Devin, and how each one works.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "vibe-to-ui-deploy": {
+      "description": "For vibe coders: go from an app prompt in Bolt, Lovable or v0 to shadcn/ui and Tailwind components, a Next.js app, and a live deployment on Vercel.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "running-your-first-local-model": {
+      "description": "Run your first AI model on your own computer: learn Ollama, llama.cpp, GGUF files and quantization, plus when vLLM and Hugging Face come into play.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "mobile-release-tracks": {
+      "description": "For app developers shipping to phones: learn Capacitor, React Native and Expo, then automate releases with Fastlane to TestFlight and Play Store testing.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "frontend-edge-deploy": {
+      "description": "For web developers: follow a React and Next.js frontend onto edge hosting, compare Vercel, Netlify and Cloudflare Pages, and see how DNS ties it together.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "container-backend-deploy": {
+      "description": "For backend developers: learn Linux, Docker, Dockerfiles and Compose, then compare running containers on Kubernetes with hosted Railway and Render.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "visual-generation-pipeline": {
+      "description": "For creators new to AI images: learn how DALL-E, FLUX, Stable Diffusion and ComfyUI work, and what diffusion models, latent space and GANs actually are.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "design-to-web-prototype": {
+      "description": "For designers moving into the web: go from a Figma or Spline canvas to Framer and Webflow sites, then Bubble and Retool apps with real logic behind them.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "operations-automation-stack": {
+      "description": "For teams automating internal work: learn how Retool, Make, Zapier, Airtable, Notion and Coda connect into internal tools and no-code workflows.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "mobile-nocode-database": {
+      "description": "Build a mobile app without much code: compare Glide, Adalo and FlutterFlow, then learn the hosted backends behind them, from Firebase and Supabase on.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "notebook-to-model-hub": {
+      "description": "For data and ML learners: move from Jupyter and Google Colab experiments to Hugging Face, then pack a model as a GGUF file and run it in LM Studio.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "notebook-publishing-flow": {
+      "description": "For analysts sharing results: turn notebook work in Jupyter, marimo or Observable into readable documents with Markdown, MDX and React components.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "collaboration-planning-lane": {
+      "description": "A map of the tools around the code for small teams: GitLab and Bitbucket, Jira, Linear, Asana and Trello for planning, and Slack and Discord for talk.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "qa-signal-lane": {
+      "description": "Learn the automated checks that catch bugs before shipping: QA scripts, static analysis, linting and type-checking, wired into CI/CD and GitHub Actions.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "windows-linux-shell-lane": {
+      "description": "For developers switching operating systems: learn Windows, PowerShell and Bash, run Linux inside Windows with WSL, and find your way around macOS and Zsh.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "api-auth-traffic-lane": {
+      "description": "For developers calling their first APIs: learn REST, HTTP and HTTPS, why CORS blocks requests, and how OAuth, JWTs and sessions keep users signed in.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "secret-to-least-privilege": {
+      "description": "Learn to handle secrets safely: API keys and environment variables, .gitignore and Git history leaks, revoking and rotating keys, and least privilege.",
+      "youtubeId": "KjMvdIRuxmA",
+      "uploadDate": "2026-10-16"
+    },
+    "prompting-detailed-vs-loose": {
+      "description": "For anyone working with coding agents: learn when to chat, when to let an agent loop, and when to write a full spec with failure conditions and a done check.",
+      "youtubeId": "GYnoFOoWpIA",
+      "uploadDate": "2026-10-12"
+    },
+    "traffic-scaling-lane": {
+      "description": "For new app builders: learn caches, rate limits, load balancers, reverse proxies and API gateways as your app starts handling more visitors.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "failure-retry-lane": {
+      "description": "Learn how timeouts, retries, backoff, circuit breakers, idempotency and webhooks help a checkout handle failures without charging someone twice.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "async-queue-lane": {
+      "description": "For new app builders: move slow work out of signup and checkout with background jobs, message queues, publish/subscribe messaging, events and webhooks.",
+      "youtubeId": "",
+      "uploadDate": ""
+    },
+    "services-split-lane": {
+      "description": "Compare one deployable app with separate services, then learn service discovery, Kubernetes, distributed transactions and saga compensation.",
+      "youtubeId": "",
+      "uploadDate": ""
+    }
+  }
+}

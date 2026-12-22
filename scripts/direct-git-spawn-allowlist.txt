@@ -1,0 +1,1 @@
+# COLD entries are added only after HOT-path migration and inventory review.

@@ -1,0 +1,379 @@
+---
+// Copy editor for orbitdev.app.
+//
+// Client-rendered on purpose: nothing here is public, nothing is indexable, and
+// the page holds no secrets — it signs in against api.sivants.com, reads the
+// live site.json from the repo, and PUTs edits back. The API does the
+// authorisation, the validation, and the commit.
+export const prerender = false;
+
+import '../styles/tokens.css';
+
+const apiBaseUrl = 'https://api.sivants.com';
+// In `npm run dev` the editor talks to src/pages/api/site-copy.ts, which reads
+// and writes your working copy directly — no sign-in, no GitHub, instant
+// hot-reload. Deployed builds always use the API and its auth.
+const isDev = import.meta.env.DEV;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Copy editor — Orbit</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="head">
+        <div>
+          <div class="eyebrow">▎ copy editor</div>
+          <h1>Site copy</h1>
+        </div>
+        <div class="head-actions" data-when="editor" hidden>
+          <span class="status" data-status></span>
+          <button type="button" class="btn-ghost" data-reload>Reload</button>
+          <button type="button" class="btn-primary" data-save>Publish</button>
+        </div>
+      </header>
+
+      <section data-when="signin">
+        <p class="lede">Sign in with your Sivants account.</p>
+        <form class="signin" data-signin>
+          <input type="email" placeholder="you@yourdomain.com" autocomplete="username" data-email required />
+          <input type="password" placeholder="password" autocomplete="current-password" data-password required />
+          <button type="submit" class="btn-primary">Sign in</button>
+        </form>
+        <p class="msg" data-signin-msg hidden></p>
+      </section>
+
+      <section data-when="editor" hidden>
+        <p class="local-banner" data-local-banner hidden>
+          <strong>Local mode.</strong> Saving writes straight to <code>src/content/site.json</code> in your working copy
+          and the dev site reloads with it. Nothing is published until you commit.
+        </p>
+        <p class="lede">
+          Edits commit to <code>landing/src/content/site.json</code> and the site rebuilds — live in about a minute.
+          Use <code>*text*</code> for accent emphasis, <code>**text**</code> for bold, and
+          <code>[label](/path)</code> for a link. Everything else is shown as plain text.
+        </p>
+        <div class="fields" data-fields></div>
+        <div class="save-row">
+          <input type="text" placeholder="What changed? (optional — becomes the commit message)" data-note maxlength="72" />
+          <button type="button" class="btn-primary" data-save-bottom>Publish</button>
+        </div>
+        <p class="msg" data-editor-msg hidden></p>
+      </section>
+    </main>
+
+    <script define:vars={{ apiBaseUrl, isDev }}>
+      const $ = (sel, root = document) => root.querySelector(sel);
+      const show = (name) => {
+        document.querySelectorAll('[data-when]').forEach((el) => {
+          el.hidden = el.dataset.when !== name;
+        });
+      };
+
+      const TOKEN_KEY = 'orbit-admin-token';
+      let token = null;
+      try { token = sessionStorage.getItem(TOKEN_KEY); } catch { token = null; }
+
+      let doc = null;   // the working copy being edited
+      let sha = null;   // git blob sha the working copy came from
+
+      // Human labels for the sections; anything not listed falls back to its key.
+      const SECTION_LABELS = {
+        meta: 'Page title & search description',
+        hero: 'Hero',
+        scenes: 'Narrative scenes',
+        office: 'The shop floor',
+        features: 'Features',
+        more: 'Ten more',
+        roadmap: 'Roadmap',
+        cta: 'Waitlist call to action',
+      };
+
+      const message = (sel, text, tone) => {
+        const el = $(sel);
+        if (!el) return;
+        el.textContent = text || '';
+        el.hidden = !text;
+        el.className = 'msg' + (tone ? ' ' + tone : '');
+      };
+
+      const setStatus = (text) => { const el = $('[data-status]'); if (el) el.textContent = text || ''; };
+
+      // Local mode swaps the whole backend for the dev-only file route.
+      const endpoint = (path) => (isDev && path === '/admin/site-copy' ? '/api/site-copy' : apiBaseUrl + path);
+
+      async function api(path, options = {}) {
+        const res = await fetch(endpoint(path), {
+          ...options,
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: 'Bearer ' + token } : {}),
+            ...(options.headers || {}),
+          },
+        });
+        let body = null;
+        try { body = await res.json(); } catch { body = null; }
+        return { ok: res.ok, status: res.status, body };
+      }
+
+      // ── rendering ────────────────────────────────────────────────────────
+      // Walks the document and emits a labelled textarea per string leaf. The
+      // shape comes from the data, so new copy fields appear here automatically
+      // without touching this page.
+      function fieldsFor(node, path, container) {
+        Object.entries(node).forEach(([key, value]) => {
+          if (key === '$comment') return;
+          const here = path ? path + '.' + key : key;
+
+          if (typeof value === 'string') {
+            container.appendChild(textField(here, key, value));
+            return;
+          }
+
+          if (Array.isArray(value)) {
+            const group = document.createElement('div');
+            group.className = 'group';
+            const h = document.createElement('h3');
+            h.textContent = key;
+            group.appendChild(h);
+            value.forEach((entry, i) => {
+              const row = document.createElement('div');
+              row.className = 'row';
+              if (entry && typeof entry === 'object') {
+                fieldsFor(entry, here + '.' + i, row);
+              }
+              group.appendChild(row);
+            });
+            container.appendChild(group);
+            return;
+          }
+
+          if (value && typeof value === 'object') {
+            const group = document.createElement('div');
+            group.className = 'group';
+            const h = document.createElement('h3');
+            h.textContent = SECTION_LABELS[key] || key;
+            group.appendChild(h);
+            fieldsFor(value, here, group);
+            container.appendChild(group);
+          }
+        });
+      }
+
+      function textField(path, label, value) {
+        const wrap = document.createElement('label');
+        wrap.className = 'field';
+        const name = document.createElement('span');
+        name.className = 'field-label';
+        name.textContent = label;
+        const area = document.createElement('textarea');
+        area.value = value;
+        area.rows = Math.min(8, Math.max(1, Math.ceil(value.length / 78)));
+        area.dataset.path = path;
+        area.addEventListener('input', () => {
+          setAt(doc, path, area.value);
+          area.style.height = 'auto';
+          area.style.height = area.scrollHeight + 'px';
+          setStatus('unsaved changes');
+        });
+        wrap.append(name, area);
+        return wrap;
+      }
+
+      function setAt(root, path, value) {
+        const parts = path.split('.');
+        let node = root;
+        for (let i = 0; i < parts.length - 1; i += 1) node = node[parts[i]];
+        node[parts[parts.length - 1]] = value;
+      }
+
+      function render() {
+        const host = $('[data-fields]');
+        host.textContent = '';
+        fieldsFor(doc, '', host);
+        host.querySelectorAll('textarea').forEach((a) => {
+          a.style.height = 'auto';
+          a.style.height = a.scrollHeight + 'px';
+        });
+      }
+
+      // ── actions ──────────────────────────────────────────────────────────
+      async function load() {
+        setStatus('loading…');
+        const res = await api('/admin/site-copy');
+        if (res.status === 401) { token = null; try { sessionStorage.removeItem(TOKEN_KEY); } catch {} show('signin'); return; }
+        if (!res.ok) {
+          show('editor');
+          message('[data-editor-msg]', 'Could not load copy: ' + (res.body?.error || res.status), 'bad');
+          return;
+        }
+        doc = res.body.content;
+        sha = res.body.sha;
+        show('editor');
+        render();
+        setStatus('up to date');
+        message('[data-editor-msg]', '', null);
+      }
+
+      async function save() {
+        if (!doc) return;
+        setStatus('publishing…');
+        message('[data-editor-msg]', '', null);
+        const note = $('[data-note]')?.value || '';
+        const res = await api('/admin/site-copy', {
+          method: 'PUT',
+          body: JSON.stringify({ content: doc, sha, note }),
+        });
+        if (res.ok) {
+          sha = res.body.sha || sha;
+          if (isDev) {
+            setStatus('saved to your working copy');
+            message('[data-editor-msg]', 'Saved to src/content/site.json. The dev site reloads with it; commit when you are happy.', 'good');
+          } else {
+            setStatus('published — the site rebuilds in about a minute');
+            message('[data-editor-msg]', 'Published. Give Vercel a minute, then reload orbitdev.app.', 'good');
+          }
+          const noteEl = $('[data-note]'); if (noteEl) noteEl.value = '';
+          return;
+        }
+        if (res.status === 409) {
+          setStatus('out of date');
+          message('[data-editor-msg]', 'The file changed since you loaded it — someone or something else committed. Hit Reload and reapply your edit.', 'bad');
+          return;
+        }
+        if (res.status === 400 && res.body?.problems) {
+          setStatus('rejected');
+          message('[data-editor-msg]', 'Rejected: ' + res.body.problems.join('; '), 'bad');
+          return;
+        }
+        setStatus('failed');
+        message('[data-editor-msg]', 'Publish failed: ' + (res.body?.error || res.status), 'bad');
+      }
+
+      $('[data-signin]')?.addEventListener('submit', async (event) => {
+        event.preventDefault();
+        message('[data-signin-msg]', 'Signing in…', null);
+        const res = await api('/auth/login', {
+          method: 'POST',
+          body: JSON.stringify({ email: $('[data-email]').value, password: $('[data-password]').value }),
+        });
+        const jwt = res.body?.token || res.body?.jwt || res.body?.accessToken;
+        if (!res.ok || !jwt) {
+          message('[data-signin-msg]', 'Sign in failed.', 'bad');
+          return;
+        }
+        token = jwt;
+        try { sessionStorage.setItem(TOKEN_KEY, token); } catch {}
+        message('[data-signin-msg]', '', null);
+        load();
+      });
+
+      $('[data-save]')?.addEventListener('click', save);
+      $('[data-save-bottom]')?.addEventListener('click', save);
+      $('[data-reload]')?.addEventListener('click', load);
+
+      if (isDev) {
+        const banner = $('[data-local-banner]');
+        if (banner) banner.hidden = false;
+        load();
+      } else if (token) {
+        load();
+      } else {
+        show('signin');
+      }
+    </script>
+
+    <!-- is:global — the form fields are built by the client script, so they
+         carry none of Astro's scope attributes and scoped rules would not match
+         them. This page is standalone, so nothing else can be affected. -->
+    <style is:global>
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--text-hi);
+        font-family: var(--font-sans);
+      }
+      .wrap { max-width: 860px; margin: 0 auto; padding: 48px 24px 96px; }
+      .head { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
+      .eyebrow {
+        color: var(--amber); font-family: var(--font-mono); font-size: var(--fs-eyebrow);
+        font-weight: var(--fw-bold); letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+      }
+      h1 { margin: 8px 0 0; font-size: 34px; letter-spacing: -0.9px; }
+      .head-actions { display: flex; align-items: center; gap: 10px; }
+      .status { font-family: var(--font-mono); font-size: 11.5px; color: var(--muted); }
+      .lede { font-size: 14.5px; line-height: 1.65; color: var(--text); max-width: 62ch; }
+      .lede code {
+        font-family: var(--font-mono); font-size: 12.5px;
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 5px; padding: 1px 5px;
+      }
+      .signin { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0 0; }
+      .signin input { flex: 1 1 220px; }
+      input, textarea {
+        font-family: inherit; font-size: 14px; color: var(--text-hi);
+        background: var(--surface); border: 1px solid var(--border);
+        border-radius: 8px; padding: 9px 11px; width: 100%; box-sizing: border-box;
+      }
+      textarea { resize: vertical; line-height: 1.55; overflow: hidden; }
+      input:focus, textarea:focus { outline: 2px solid var(--amber); outline-offset: -1px; }
+      .btn-primary, .btn-ghost {
+        font-family: inherit; font-size: 13.5px; font-weight: var(--fw-semibold);
+        border-radius: 8px; padding: 9px 16px; cursor: pointer; white-space: nowrap;
+      }
+      .btn-primary { background: var(--amber); color: var(--on-amber); border: 1px solid var(--amber); }
+      .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+      .fields { margin-top: 28px; }
+      .group {
+        border: 1px solid var(--border); border-radius: 11px;
+        padding: 16px 18px; margin-bottom: 16px; background: var(--surface);
+      }
+      .group h3 {
+        margin: 0 0 12px; font-size: 12px; text-transform: uppercase;
+        letter-spacing: 0.7px; color: var(--amber); font-family: var(--font-mono);
+      }
+      .group .group { background: transparent; }
+      .row {
+        display: grid; gap: 10px; padding: 10px 0;
+        border-top: 1px solid var(--border);
+      }
+      .field { display: block; margin-bottom: 12px; }
+      .field-label {
+        display: block; font-family: var(--font-mono); font-size: 11px;
+        color: var(--muted); margin-bottom: 5px;
+      }
+      .save-row { display: flex; gap: 10px; margin-top: 20px; flex-wrap: wrap; }
+      .save-row input { flex: 1 1 320px; }
+      .msg { margin-top: 14px; font-size: 13.5px; }
+      .msg.bad { color: #b3261e; }
+      .msg.good { color: #1f7a45; }
+      .local-banner {
+        margin: 0 0 18px; padding: 10px 14px;
+        border: 1px solid var(--amber-line, var(--border)); border-radius: 9px;
+        background: var(--amber-dim, var(--surface));
+        font-size: 13.5px; line-height: 1.6; color: var(--text);
+      }
+      .local-banner code {
+        font-family: var(--font-mono); font-size: 12.5px;
+      }
+      [hidden] { display: none !important; }
+
+      @media (max-width: 640px) {
+        .wrap { padding: 32px 16px 72px; }
+        h1 { font-size: 27px; }
+        .head-actions { width: 100%; }
+      }
+    </style>
+  </body>
+</html>

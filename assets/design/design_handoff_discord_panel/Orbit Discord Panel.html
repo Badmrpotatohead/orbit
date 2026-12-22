@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Orbit · Discord Panel</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" />
+<style>
+  :root {
+    --sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'JetBrains Mono', monospace;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: #ECE3CF;
+    font-family: var(--sans);
+    color: #2A2117;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    height: 100%;
+  }
+  body { overflow: hidden; }
+  #root { width: 100vw; height: 100vh; }
+
+  /* Card shadow tuned for cream bg — softer, no harsh dark drop */
+  .dc-card {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6),
+      0 8px 24px rgba(60,40,15,0.10),
+      0 0 0 1px rgba(60,40,15,0.06) !important;
+    border-radius: 12px;
+  }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script type="text/babel" src="discord-panel.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel">
+  const { useEffect, useState } = React;
+
+  // Live header showing project context, like Orbit's chrome would
+  const ContextHeader = () => (
+    <div style={{
+      position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
+      padding: "10px 22px",
+      background: "rgba(245,240,232,0.85)",
+      backdropFilter: "blur(14px)",
+      borderBottom: "1px solid rgba(60,40,15,0.10)",
+      display: "flex", alignItems: "center", gap: 14,
+      fontFamily: "var(--sans)",
+    }}>
+      <div style={{
+        width: 24, height: 24, borderRadius: 7,
+        background: "#7B4F1E",
+        display: "grid", placeItems: "center",
+        boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.15), 0 1px 2px rgba(60,40,15,0.2)",
+      }}>
+        <span style={{ color: "#F5E6CC", fontSize: 11, fontWeight: 700 }}>O</span>
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <span style={{ color: "#2A2117", fontSize: 12, fontWeight: 600, letterSpacing: -0.1 }}>Orbit · Discord plugin panel</span>
+        <span style={{ color: "#8A7E66", fontSize: 10.5, fontFamily: "var(--mono)" }}>v0.4.2 · 4 tabs · 360 × 820</span>
+      </div>
+      <span style={{ flex: 1 }} />
+      <span style={{
+        color: "#7B4F1E", fontSize: 10.5, fontFamily: "var(--mono)",
+        background: "rgba(123,79,30,0.10)", border: "1px solid rgba(123,79,30,0.20)",
+        padding: "3px 9px", borderRadius: 999, letterSpacing: 0.3, fontWeight: 600,
+      }}>HI-FI · mockup</span>
+      <span style={{ color: "#B5A788", fontSize: 10.5, fontFamily: "var(--mono)" }}>
+        drag · zoom · click any artboard to focus
+      </span>
+    </div>
+  );
+
+  // Wrapper that draws a faux Orbit dashboard to the LEFT of the panel,
+  // so reviewers see the panel in its real right-rail context.
+  const InContext = ({ children, focusedTab = "Monitor" }) => (
+    <div style={{
+      display: "flex", height: "100%", background: "#F5F0E8",
+      borderRadius: 12, overflow: "hidden", border: "1px solid #E2D7BD",
+    }}>
+      <FauxOrbitSidebar />
+      <div style={{ flex: 1, position: "relative", display: "flex", minWidth: 0 }}>
+        <FauxMainContent focusedTab={focusedTab} />
+        {children}
+      </div>
+    </div>
+  );
+
+  const FauxOrbitSidebar = () => (
+    <div style={{
+      width: 180, background: "#EDE5D2", borderRight: "1px solid #E2D7BD",
+      padding: "12px 10px", display: "flex", flexDirection: "column", gap: 3,
+      fontFamily: "var(--sans)", fontSize: 12, flexShrink: 0,
+    }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8, padding: "4px 6px 10px" }}>
+        <div style={{ width: 22, height: 22, borderRadius: 6, background: "#7B4F1E", display: "grid", placeItems: "center" }}>
+          <span style={{ color: "#F5E6CC", fontSize: 11, fontWeight: 700 }}>O</span>
+        </div>
+        <div>
+          <div style={{ color: "#2A2117", fontWeight: 600, fontSize: 12 }}>Orbit</div>
+          <div style={{ color: "#B5A788", fontSize: 9, letterSpacing: 0.7 }}>MISSION CONTROL</div>
+        </div>
+      </div>
+      <button style={{
+        background: "#7B4F1E", color: "#FFFFFF", border: "none",
+        padding: "7px 10px", borderRadius: 7, fontSize: 11.5, fontWeight: 600,
+        display: "flex", alignItems: "center", gap: 6, marginBottom: 8,
+        boxShadow: "inset 0 1px 0 rgba(255,255,255,0.12)",
+      }}>
+        <span className="material-symbols-rounded" style={{ fontSize: 14 }}>add</span>
+        New Project
+      </button>
+      <div style={{ color: "#8A7E66", fontSize: 9, letterSpacing: 0.9, padding: "8px 8px 4px", textTransform: "uppercase", fontWeight: 600 }}>Active · 5</div>
+      {[
+        ["Orbit", "#3A8758", true],
+        ["HereForG…", "#B23A3A"],
+        ["Image Stu…", "#5865F2"],
+        ["sivants-s…", "#B58A2E"],
+        ["DanceOS", "#3A8758"],
+      ].map(([name, dot, active], i) => (
+        <div key={i} style={{
+          display: "flex", alignItems: "center", gap: 8,
+          padding: "6px 8px", borderRadius: 6,
+          background: active ? "rgba(123,79,30,0.10)" : "transparent",
+          color: active ? "#2A2117" : "#52483A",
+        }}>
+          <span style={{ width: 6, height: 6, borderRadius: 999, background: dot }} />
+          <span style={{ fontSize: 11.5, fontWeight: active ? 600 : 500 }}>{name}</span>
+          {active && (
+            <span style={{
+              marginLeft: "auto",
+              fontSize: 9, fontFamily: "var(--mono)",
+              background: "rgba(123,79,30,0.12)", color: "#7B4F1E",
+              padding: "1px 5px", borderRadius: 3, fontWeight: 600,
+            }}>master</span>
+          )}
+        </div>
+      ))}
+      <div style={{ color: "#8A7E66", fontSize: 9, letterSpacing: 0.9, padding: "12px 8px 4px", textTransform: "uppercase", fontWeight: 600 }}>Tools</div>
+      {[["settings","Settings"], ["check_box","Audits"], ["dashboard","Sandbox"], ["image","Image Studio"], ["key","Vault"]].map(([icon, t],i)=>(
+        <div key={i} style={{ display: "flex", alignItems: "center", gap: 8, padding: "5px 8px", color: "#52483A", fontSize: 11.5 }}>
+          <span className="material-symbols-rounded" style={{ fontSize: 14, color: "#8A7E66" }}>{icon}</span>
+          {t}
+        </div>
+      ))}
+    </div>
+  );
+
+  const FauxMainContent = ({ focusedTab }) => (
+    <div style={{ flex: 1, padding: "14px 16px", display: "flex", flexDirection: "column", gap: 10, fontFamily: "var(--sans)", minWidth: 0, background: "#F5F0E8" }}>
+      <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
+        <span style={{ color: "#2A2117", fontSize: 14, fontWeight: 600 }}>Orbit</span>
+        <span style={{
+          color: "#7B4F1E", fontSize: 9, fontFamily: "var(--mono)",
+          background: "rgba(123,79,30,0.12)", padding: "1px 6px", borderRadius: 3, fontWeight: 600,
+        }}>master</span>
+        <span style={{ color: "#8A7E66", fontSize: 10.5, fontFamily: "var(--mono)" }}>· completions</span>
+        <div style={{ flex: 1 }} />
+        <span style={{
+          color: "#7B4F1E", fontSize: 10, fontFamily: "var(--mono)",
+          background: "rgba(123,79,30,0.10)", padding: "2px 8px", borderRadius: 4,
+          border: "1px solid rgba(123,79,30,0.20)", fontWeight: 600,
+        }}>discord · {focusedTab.toLowerCase()}</span>
+      </div>
+      <div style={{
+        display: "flex", gap: 14, fontSize: 11, padding: "0 0 6px",
+        borderBottom: "1px solid #E2D7BD",
+      }}>
+        {["Status","Completions","Queue","CLI","Docs","Roadmap"].map((t,i)=>(
+          <span key={i} style={{
+            color: i===1 ? "#2563eb" : "#8A7E66",
+            fontWeight: i===1 ? 600 : 500,
+            paddingBottom: 6, marginBottom: -7,
+            borderBottom: i===1 ? "2px solid #2563eb" : "none",
+          }}>{t}</span>
+        ))}
+      </div>
+      {[
+        ["#2162", "Replace sidebar CSS and row template", "completed"],
+        ["#2161", "Fix: Top bar bell placement", "failed"],
+        ["#2160", "Fix: Apollo button icon — Gemini PNG", "failed"],
+        ["#2158", "Apollo Observatory UI: post-ship fixes", "completed"],
+        ["#2157", "Discord plugin panel: migrate to native", "completed"],
+      ].map(([id, title, status], i) => (
+        <div key={i} style={{
+          background: "#FFFFFF", border: "1px solid #E2D7BD", borderRadius: 8,
+          padding: "10px 12px", display: "flex", alignItems: "center", gap: 10,
+          fontSize: 11.5,
+        }}>
+          <span style={{ color: "#8A7E66", fontFamily: "var(--mono)", fontSize: 11 }}>{id}</span>
+          <span style={{ color: "#2A2117", flex: 1, fontWeight: 500 }}>{title}</span>
+          {status === "completed" ? (
+            <span style={{
+              fontSize: 9, fontWeight: 700, letterSpacing: 0.4,
+              color: "#3A8758", background: "rgba(58,135,88,0.12)",
+              padding: "2px 6px", borderRadius: 3,
+            }}>COMPLETED</span>
+          ) : (
+            <span style={{
+              fontSize: 9, fontWeight: 700, letterSpacing: 0.4,
+              color: "#B23A3A", background: "rgba(178,58,58,0.10)",
+              padding: "2px 6px", borderRadius: 3,
+            }}>× 1</span>
+          )}
+          <span style={{ color: "#B5A788", fontSize: 10, fontFamily: "var(--mono)" }}>local</span>
+        </div>
+      ))}
+      <div style={{ flex: 1 }} />
+      <div style={{
+        display: "flex", alignItems: "center", gap: 10,
+        paddingTop: 8, borderTop: "1px solid #E2D7BD",
+      }}>
+        <span style={{ color: "#8A7E66", fontSize: 11 }}>Today</span>
+        <span style={{ color: "#B5A788", fontSize: 11 }}>This Week</span>
+        <span style={{ color: "#B5A788", fontSize: 11 }}>All Time</span>
+        <span style={{
+          color: "#FFFFFF", fontSize: 11, fontWeight: 600,
+          background: "#7B4F1E", padding: "3px 9px", borderRadius: 999,
+        }}>All</span>
+        <div style={{ flex: 1 }} />
+        <span style={{
+          color: "#FFFFFF", fontSize: 11, fontWeight: 600,
+          background: "#7B4F1E", padding: "4px 12px", borderRadius: 5,
+          display: "flex", alignItems: "center", gap: 5,
+        }}>
+          <span className="material-symbols-rounded" style={{ fontSize: 12 }}>view_stream</span>
+          Sequential
+        </span>
+      </div>
+    </div>
+  );
+
+  const App = () => (
+    <>
+      <ContextHeader />
+      <div style={{ paddingTop: 50, height: "100%", boxSizing: "border-box" }}>
+        <DesignCanvas storageKey="orbit-discord-panel">
+
+          <DCSection id="primary" title="Discord plugin" subtitle="four-tab side panel · 360px wide · drops into the right-rail like Captures & File Browser">
+            <DCArtboard id="monitor"   label="01 · Monitor"        width={360} height={820}>
+              <DiscordPanel initialTab="monitor" />
+            </DCArtboard>
+            <DCArtboard id="digest"    label="02 · Digest"         width={360} height={820}>
+              <DiscordPanel initialTab="digest" />
+            </DCArtboard>
+            <DCArtboard id="notify"    label="03 · Notifications"  width={360} height={820}>
+              <DiscordPanel initialTab="notify" />
+            </DCArtboard>
+            <DCArtboard id="settings"  label="04 · Settings"       width={360} height={820}>
+              <DiscordPanel initialTab="settings" />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="states" title="State variants" subtitle="hover, empty & disconnected states">
+            <DCArtboard id="monitor-hover" label="Monitor · row hover" width={360} height={820}>
+              <DiscordPanel initialTab="monitor" hoverFirstRow />
+            </DCArtboard>
+            <DCArtboard id="monitor-empty" label="Monitor · empty" width={360} height={820}>
+              <DiscordPanel initialTab="monitor" empty />
+            </DCArtboard>
+            <DCArtboard id="digest-hover" label="Digest · row hover" width={360} height={820}>
+              <DiscordPanel initialTab="digest" hoverDigestIdx={0} />
+            </DCArtboard>
+            <DCArtboard id="digest-empty" label="Digest · all caught up" width={360} height={820}>
+              <DiscordPanel initialTab="digest" empty />
+            </DCArtboard>
+            <DCArtboard id="settings-off" label="Settings · disconnected" width={360} height={820}>
+              <DiscordPanel initialTab="settings" disconnected />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="context" title="In context" subtitle="panel docked into Orbit's right rail next to the Completions view">
+            <DCArtboard id="ctx-monitor" label="Mounted in Orbit · Monitor" width={1020} height={820}>
+              <InContext focusedTab="Monitor">
+                <DiscordPanel initialTab="monitor" />
+              </InContext>
+            </DCArtboard>
+            <DCArtboard id="ctx-digest" label="Mounted in Orbit · Digest" width={1020} height={820}>
+              <InContext focusedTab="Digest">
+                <DiscordPanel initialTab="digest" />
+              </InContext>
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="notes" title="Design notes">
+            <DCPostIt id="n1" width={240} height={150}>
+              <strong>Warm cream, not Discord-branded.</strong> Blurple only appears
+              on Discord-specific glyphs (#, the brand mark, webhook URL).
+              Everything else uses Orbit's amber.
+            </DCPostIt>
+            <DCPostIt id="n2" width={240} height={150}>
+              <strong>Tab counts</strong> use Orbit's amber capsule badge style —
+              same treatment as the "5" on Audits in the sidebar.
+            </DCPostIt>
+            <DCPostIt id="n3" width={240} height={150}>
+              <strong>Density.</strong> Channel rows fit ~6 per panel without
+              scrolling, digest rows ~4–5. Built for power-user scanning.
+            </DCPostIt>
+            <DCPostIt id="n4" width={240} height={150}>
+              <strong>Surfaces:</strong> cards & inputs are white on the cream
+              panel — same hierarchy as Orbit's completion rows on the dashboard.
+            </DCPostIt>
+          </DCSection>
+
+        </DesignCanvas>
+      </div>
+    </>
+  );
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

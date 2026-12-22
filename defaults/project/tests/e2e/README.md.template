@@ -1,0 +1,20 @@
+# User-flow tests
+
+These tests exercise real application handlers against disposable local service twins and a fresh Postgres database. Assert outcomes a person would notice, rather than implementation details.
+
+## Setup
+
+1. Vendor Orbit's twins kit at `tools/twins-kit`.
+2. Add `"@orbit/twins-kit": "file:tools/twins-kit"` to `devDependencies` and update the lockfile through the project's normal dependency workflow.
+3. Add this script to `package.json`:
+
+   ```json
+   "test:e2e": "node --import @orbit/twins-kit/register.mjs --test --test-timeout=120000 tests/e2e/*.e2e.mjs"
+   ```
+
+4. Put the project's schema snapshot in `tests/e2e/schema/schema.sql` and keep project-owned fixtures and authentication helpers beside the flows.
+5. Run `npm run test:e2e` with `E2E_PG_URL` pointing to a disposable Postgres 16 database on loopback.
+
+The included GitHub Actions workflow uses `pgvector/pgvector:pg16`, so projects that do not need pgvector may switch it to `postgres:16`.
+
+Replace the skipped starter in `example.e2e.mjs` with a user-visible flow. See the vendored `tools/twins-kit/README.md` for harness options, service twins, schema refresh commands and network-isolation behavior.

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orbit Fastlane</title>
+<style>
+  :root { --bg:#0f1115; --card:#181b22; --line:#262b36; --fg:#e7ebf0; --mut:#9aa4b2; --acc:#5aa9ff; --ok:#3fbf7f; --warn:#e0a34a; }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.5 -apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
+  header { padding:20px 28px; border-bottom:1px solid var(--line); display:flex; align-items:baseline; gap:14px; }
+  h1 { font-size:18px; margin:0; }
+  .sub { color:var(--mut); font-size:13px; }
+  main { padding:24px 28px; max-width:920px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:12px; padding:18px 20px; margin-bottom:18px; }
+  .row { display:flex; gap:24px; flex-wrap:wrap; }
+  .kv { min-width:130px; }
+  .kv .k { color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  .kv .v { font-size:16px; font-weight:600; margin-top:2px; }
+  h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--mut); margin:0 0 12px; }
+  button { font:inherit; font-weight:600; color:#fff; background:var(--acc); border:0; border-radius:8px; padding:9px 16px; cursor:pointer; }
+  button.ghost { background:transparent; border:1px solid var(--line); color:var(--fg); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; }
+  table { width:100%; border-collapse:collapse; }
+  th, td { text-align:left; padding:8px 10px; border-bottom:1px solid var(--line); font-size:13px; }
+  th { color:var(--mut); font-weight:600; font-size:12px; text-transform:uppercase; }
+  .tag { display:inline-block; padding:1px 8px; border-radius:999px; font-size:12px; border:1px solid var(--line); color:var(--mut); }
+  .tag.win { color:var(--acc); border-color:#2b4763; }
+  .tag.mac { color:var(--warn); border-color:#4a3b23; }
+  pre { background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:12px; overflow:auto; font-size:12px; color:var(--mut); white-space:pre-wrap; max-height:280px; }
+  .muted { color:var(--mut); }
+  .empty { color:var(--mut); padding:14px 0; }
+  label.build-id { display:flex; flex-direction:column; gap:6px; margin:0 0 12px; color:var(--mut); font-size:12px; text-transform:uppercase; letter-spacing:.04em; }
+  label.build-id input { font:inherit; font-size:14px; text-transform:none; letter-spacing:0; color:var(--fg); background:#0b0d11; border:1px solid var(--line); border-radius:8px; padding:8px 10px; width:min(280px, 100%); }
+</style>
+</head>
+<body>
+<header>
+  <h1>🚀 Orbit Fastlane</h1>
+  <span class="sub">build · verify · publish</span>
+</header>
+<main>
+  <div class="card">
+    <div class="row">
+      <div class="kv"><div class="k">Project</div><div class="v" id="project">…</div></div>
+      <div class="kv"><div class="k">Version</div><div class="v" id="version">…</div></div>
+      <div class="kv"><div class="k">This machine</div><div class="v" id="platform">…</div></div>
+      <div class="kv"><div class="k">Releases repo</div><div class="v" id="repo" style="font-size:14px;">…</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>New build</h2>
+    <p class="muted" style="margin-top:0;">Opens the build console (version prompt → build → asar verify → tag → release notes). Quit the dev Orbit first to avoid a corrupt pack.</p>
+    <div class="actions">
+      <button id="btnBuild">Build installer for this machine</button>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Builds in dist/</h2>
+    <div id="builds"><div class="empty">Loading…</div></div>
+  </div>
+
+  <div class="card">
+    <h2>Publish exact Dispatch build → draft release</h2>
+    <p class="muted" style="margin-top:0;">Uploads <b>that build's</b> artifacts to a <b>draft</b> on the releases repo. A build id is required; Fastlane no longer infers the latest verified build. You publish the draft by hand on GitHub.</p>
+    <label class="build-id">Dispatch build id
+      <input id="buildId" inputmode="numeric" autocomplete="off" placeholder="e.g. 12345">
+    </label>
+    <div class="actions">
+      <button class="ghost" id="btnPreview">Preview (dry run)</button>
+      <button id="btnPublish">Publish draft</button>
+    </div>
+    <pre id="out" style="display:none;"></pre>
+  </div>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+async function refresh() {
+  const s = await (await fetch('/api/state')).json();
+  $('#project').textContent = s.project;
+  $('#version').textContent = s.version;
+  $('#platform').textContent = s.platform.toUpperCase();
+  $('#repo').textContent = s.releasesRepo;
+  const el = $('#builds');
+  if (!s.builds.length) { el.innerHTML = '<div class="empty">No installers in dist/ yet. Run a build.</div>'; return; }
+  const rows = s.builds.map(b => `<tr>
+    <td><b>${b.version}</b></td>
+    <td><span class="tag ${b.platform}">${b.platform}</span></td>
+    <td>${b.sizeMB} MB</td>
+    <td class="muted">${new Date(b.mtime).toLocaleString()}</td>
+    <td>${b.notes ? '📝 notes' : '<span class="muted">—</span>'}</td>
+    <td class="muted" style="font-size:12px;">${b.file}</td>
+  </tr>`).join('');
+  el.innerHTML = `<table><thead><tr><th>Version</th><th>Platform</th><th>Size</th><th>Built</th><th>Notes</th><th>File</th></tr></thead><tbody>${rows}</tbody></table>`;
+}
+function publishPath(dry) {
+  const buildId = String($('#buildId').value || '').trim();
+  const params = new URLSearchParams();
+  if (dry) params.set('dry', '1');
+  if (buildId) params.set('buildId', buildId);
+  return '/api/publish?' + params.toString();
+}
+async function post(path, btn, label) {
+  const out = $('#out'); out.style.display = 'block'; out.textContent = 'Working…';
+  const old = btn.textContent; btn.disabled = true; btn.textContent = label;
+  try {
+    const r = await (await fetch(path, { method: 'POST' })).json();
+    out.textContent = r.output || r.message || JSON.stringify(r, null, 2);
+  } catch (e) { out.textContent = String(e); }
+  btn.disabled = false; btn.textContent = old; refresh();
+}
+$('#btnBuild').onclick = () => post('/api/build', $('#btnBuild'), 'Launching…');
+$('#btnPreview').onclick = () => post(publishPath(true), $('#btnPreview'), 'Previewing…');
+$('#btnPublish').onclick = () => { if (confirm('Upload this exact Dispatch build to a DRAFT release?')) post(publishPath(false), $('#btnPublish'), 'Publishing…'); };
+refresh(); setInterval(refresh, 5000);
+</script>
+</body>
+</html>

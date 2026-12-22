@@ -1,0 +1,35 @@
+version = 1
+requires-python = ">=3.11"
+
+[[package]]
+name = "flask"
+version = "2.0.0"
+source = { registry = "https://pypi.org/simple" }
+
+[[package.dependencies]]
+name = "itsdangerous"
+
+[[package]]
+name = "requests"
+version = "2.32.4"
+source = { registry = "https://pypi.org/simple" }
+
+[[package]]
+name = "my-app"
+version = "0.1.0"
+source = { virtual = "." }
+
+[[package]]
+name = "local-tool"
+version = "0.2.0"
+source = { directory = "C:\\Users\\Test User\\My Projects\\local-tool" }
+
+[[package]]
+name = "vendor-sdk"
+version = "3.1.0"
+source = { git = "https://github.com/example/vendor-sdk.git?rev=main#abc123" }
+
+[[package]]
+name = "corp-utils"
+version = "1.0.0"
+source = { registry = "https://pypi.internal.example/simple" }

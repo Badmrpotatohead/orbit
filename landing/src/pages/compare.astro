@@ -1,0 +1,49 @@
+---
+import Base from '../layouts/Base.astro';
+import ComparisonTable from '../components/ComparisonTable.astro';
+import ComparisonFact from '../components/ComparisonFact.astro';
+import { products, competitors, question, answer, orbitDifference, CHECKED_ON } from '../lib/comparisons';
+import { faqPage, jsonLd } from '../lib/structured-data';
+import '../styles/comparisons.css';
+export const prerender = true;
+const faqs = [
+  { q: question, a: answer },
+  { q: 'Where are the other tools ahead?', a: competitors.map((product) => `${product.name}: ${product.ahead.text}`).join(' ') },
+  { q: 'Where does Orbit differ?', a: orbitDifference },
+];
+---
+<Base chrome="none"
+  band={{ image: '/images/stations/inspection.webp', eyebrow: '▎ compare', title: 'Find the right workplace for your agents.', lede: 'Orbit, T3 Code, AgentsRoom, Claude Squad, Conductor, Superset and Vibe Kanban. Compare published strengths and tradeoffs.' }}
+  title="Orbit vs Conductor, Claude Squad, Superset & more | Orbit"
+  description="An honest comparison of seven AI coding agent tools: platforms, agents, isolation, queues, review, remote access, pricing and licenses."
+  canonical="https://www.orbitdev.app/compare">
+  <script slot="head" type="application/ld+json" set:html={jsonLd(faqPage(faqs))} />
+  <div class="comparison-page">
+    <h2>{question}</h2>
+    <p>{answer}</p>
+    <p><a href="/blog/best-parallel-ai-coding-agent-tools-2026">Best tools to run AI coding agents in parallel (2026)</a> — a broader roundup including native agent features and manual worktrees.</p>
+    <div class="pick-grid">{products.map((product) => <article class="pick">
+      <h3>{product.name}</h3><p><ComparisonFact fact={product.pick} /></p>
+      {product.route && <a href={product.route}>Orbit vs {product.name} →</a>}
+    </article>)}</div>
+    <p class="checked">Every fact links to a first-party source checked on {CHECKED_ON}. “Not advertised” means the cited page is silent, not that the feature is absent. These are published claims, not hands-on benchmarks. <a href="mailto:support@sivants.com">Send a correction.</a></p>
+    <ComparisonTable products={products} />
+    <section aria-labelledby="ahead-title">
+      <h2 id="ahead-title">Where the other tools are ahead</h2>
+      <div class="pick-grid">{competitors.map((product) => <article class="pick ahead"><h3>{product.name}</h3><p><ComparisonFact fact={product.ahead} /></p></article>)}</div>
+    </section>
+    <section aria-labelledby="different-title"><h2 id="different-title">Where Orbit differs</h2>
+      <p>{orbitDifference}</p><p>Other tools also offer isolation and review. Decide whether Orbit's queue and completion record fit how you manage work.</p>
+      <p><a href="/faq">Orbit FAQ</a> · <a href="/llms.txt">Public product facts</a></p>
+      <a class="btn-primary" href="/#join">Get your invite →</a>
+    </section>
+    <section aria-labelledby="faq-title"><h2 id="faq-title">Comparison FAQ</h2>
+      {faqs.map((faq, index) => <details><summary>{faq.q}</summary>
+        {index === 1 ? competitors.map((product) => <p><strong>{product.name}: </strong><ComparisonFact fact={product.ahead} /></p>) : <p>{faq.a}</p>}
+      </details>)}
+    </section>
+    <section aria-labelledby="related-title"><h2 id="related-title">Compare two tools</h2><div class="related">
+      <a href="/vs/conductor">Orbit vs Conductor</a><a href="/vs/claude-squad">Orbit vs Claude Squad</a>
+    </div></section>
+  </div>
+</Base>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#FBF9F4"><title>Apollo Live — Orbit</title>
+<script>
+  // Resolve the theme before any stylesheet is requested so first paint is
+  // already correct. Missing, inaccessible, or invalid storage always means
+  // light; the operating-system preference is consulted only for "system".
+  (function () {
+    const storageKey = 'orbit-theme';
+    const validPreferences = new Set(['light', 'dark', 'system']);
+    const themeColor = { light: '#FBF9F4', dark: '#1B1C19' };
+    let systemMedia = null;
+    let systemListenerAttached = false;
+
+    function readPreference() {
+      try {
+        const stored = localStorage.getItem(storageKey);
+        return validPreferences.has(stored) ? stored : 'light';
+      } catch (error) {
+        return 'light';
+      }
+    }
+
+    function resolvedTheme(preference) {
+      if (preference === 'dark') return 'dark';
+      if (preference === 'system') {
+        if (!systemMedia && typeof matchMedia === 'function') systemMedia = matchMedia('(prefers-color-scheme: dark)');
+        if (systemMedia && systemMedia.matches) return 'dark';
+      }
+      return 'light';
+    }
+
+    function attachSystemListener() {
+      if (systemListenerAttached || !systemMedia) return;
+      const onSystemThemeChange = function () {
+        if (readPreference() === 'system') applyPreference('system');
+      };
+      if (typeof systemMedia.addEventListener === 'function') systemMedia.addEventListener('change', onSystemThemeChange);
+      else if (typeof systemMedia.addListener === 'function') systemMedia.addListener(onSystemThemeChange);
+      systemListenerAttached = true;
+    }
+
+    function applyPreference(preference) {
+      const safePreference = validPreferences.has(preference) ? preference : 'light';
+      const resolved = resolvedTheme(safePreference);
+      const root = document.documentElement;
+      root.classList.remove('light', 'dark');
+      root.classList.add(resolved);
+      root.dataset.themePreference = safePreference;
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', themeColor[resolved]);
+      return resolved;
+    }
+
+    function setPreference(preference) {
+      const safePreference = validPreferences.has(preference) ? preference : 'light';
+      try { localStorage.setItem(storageKey, safePreference); } catch (error) { /* apply for this session */ }
+      const resolved = applyPreference(safePreference);
+      try { if (themeChannel) themeChannel.postMessage(safePreference); } catch (e) { /* other windows fall back to next load */ }
+      if (safePreference === 'system') attachSystemListener();
+      return resolved;
+    }
+
+    window.orbitThemeColor = function orbitThemeColor(token) {
+      if (!token) return '';
+      // Return the live reference, never a resolved literal. Resolving here froze
+      // whatever theme was active when a panel rendered, so toggling the theme left
+      // JS-painted surfaces (pipeline cards, chips, toggle pills) on the old palette
+      // until they happened to re-render. `var()` re-resolves on every repaint.
+      return `var(${token})`;
+    };
+    window.__orbitTheme = { readPreference, applyPreference, setPreference, resolvedTheme };
+    // Orbit renders in several BrowserWindows (main, Apollo, boards) that share
+    // one origin and one localStorage. The theme was applied only at load, so a
+    // window opened before the switch kept its palette forever while its siblings
+    // changed. Apollo was the visible case: it read 'dark' from storage but still
+    // carried the shipped 'light' root class. The storage event fires in every
+    // OTHER document of the origin — exactly the windows that need to catch up,
+    // since the one that made the change already applied it. No IPC needed.
+    var themeChannel = null;
+    try { themeChannel = new BroadcastChannel('orbit-theme'); } catch (e) { themeChannel = null; }
+    if (themeChannel) themeChannel.onmessage = function () { applyPreference(readPreference()); };
+
+    window.addEventListener('storage', function (event) {
+      if (event.key !== storageKey) return;
+      applyPreference(readPreference());
+    });
+
+    // Neither the storage event nor BroadcastChannel could be confirmed to cross
+    // Electron BrowserWindows here, so this poll is the guarantee rather than the
+    // optimisation. It reads one localStorage key and compares a string, and only
+    // touches the DOM when the value actually changed.
+    var lastSeenPreference = null;
+    setInterval(function () {
+      var current = readPreference();
+      if (current === lastSeenPreference) return;
+      lastSeenPreference = current;
+      applyPreference(current);
+    }, 2000);
+
+    const initialPreference = readPreference();
+    applyPreference(initialPreference);
+    lastSeenPreference = initialPreference;
+    if (initialPreference === 'system') attachSystemListener();
+  })();
+</script>
+<link rel="stylesheet" href="/vendor/fonts/fonts.css"><link rel="stylesheet" href="/theme-tokens.css"><link rel="stylesheet" href="/modules/apollo-live-mode.css"><link rel="stylesheet" href="/modules/apollo-live-window.css">
+</head><body><main class="apollo-live-window" id="apollo-live-window">
+<header class="al-window-titlebar" id="apollo-live-titlebar"><div class="al-window-wordmark">Apollo <span>Live</span></div><div class="al-window-controls"><button type="button" id="apollo-live-minimize" aria-label="Minimize Apollo Live" title="Minimize">−</button><button type="button" id="apollo-live-close" aria-label="Close Apollo Live" title="Close window; Apollo remains in the meeting">×</button></div></header>
+<section id="apollo-live-placeholder" hidden></section></main><script src="/plugins/orbit-apollo-live/allowance-ui.js"></script><script src="/modules/apollo-live-mode.js"></script><script src="/modules/apollo-live-window.js"></script></body></html>

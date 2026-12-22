@@ -1,0 +1,55 @@
+{
+  "_provenance": {
+    "retrieved": "2026-11-23",
+    "documentation": "The 'documentation' examples are copied verbatim from the 200 examples on developers.cloudflare.com (billing/history list, billable-usage info v1, billable-usage v1). They are documentation examples, not recorded customer responses. Placeholder values such as status \"status\" and ChargeClass \"ChargeClass\" are kept as published.",
+    "synthetic": "Everything under 'synthetic' is constructed offline for tests. Account ids, amounts, type/action/status values and the 'contract' are invented; every invented status is prefixed 'synthetic_'. None of it is Cloudflare vocabulary, and none of it proves a real account reconciliation.",
+    "recorded": "No sanitized recorded Cloudflare billing-history response is available. The shipped DOCUMENTED_CONTRACT therefore recognizes no history event as an expense."
+  },
+  "documentation": {
+    "history": {"errors":[{"code":1000,"message":"message","documentation_url":"documentation_url","source":{"pointer":"pointer"}}],"messages":[{"code":1000,"message":"message","documentation_url":"documentation_url","source":{"pointer":"pointer"}}],"result":[{"id":"b69a9f3492637782896352daae219e7d","action":"subscription","amount":20.99,"amount_to_pay":0,"currency":"USD","description":"The billing item description","external_invoice_id":"external_invoice_id","hosted_invoice_url":"hosted_invoice_url","invoice_id":"invoice_id","occurred_at":"2014-03-01T12:21:59.3456Z","receipt_id":"receipt_id","source":"source","source_invoice_id":"source_invoice_id","status":"status","type":"charge"}],"success":true,"result_info":{"count":1,"page":1,"per_page":20,"total_count":2000}},
+    "info": {"errors":[{"message":"message","code":0}],"messages":[{"message":"message","code":0}],"result":{"covered":true,"subscriptions":[{"id":"3F3CD4CQ6N7FXO7IK6NVFJBOYA","billing_cycle_anchor_timestamp":"2023-01-01T00:00:00Z","start_timestamp":"2023-01-01T00:00:00Z","end_timestamp":"2023-12-31T23:59:59Z"}]},"success":true},
+    "usage": {"errors":[{"message":"message","code":0}],"messages":[{"message":"message","code":0}],"result":[{"BilledCost":0.75,"BillingAccountId":"023e105f4ecef8ad9ca31a8372d0c353","BillingAccountName":"Example Account","BillingCurrency":"USD","BillingPeriodStart":"2025-02-01T00:00:00Z","ChargeCategory":"Usage","ChargeClass":"ChargeClass","ChargeDescription":"Workers Standard usage measured in Count","ChargePeriodEnd":"2025-02-02T00:00:00Z","ChargePeriodStart":"2025-02-01T00:00:00Z","ConsumedQuantity":150000,"ConsumedUnit":"GB-months","ContractedCost":0.75,"CumulatedContractedCost":2.25,"CumulatedPricingQuantity":4500000,"EffectiveCost":0.75,"HostProviderName":"Cloudflare, Inc.","InvoiceIssuerName":"Cloudflare, Inc.","ListCost":0.75,"PricingQuantity":150000,"PricingUnit":"Count","ServiceName":"Workers Standard","ServiceProviderName":"Cloudflare, Inc.","ServiceFamilyName":"Workers","SubscriptionId":"3F3CD4CQ6N7FXO7IK6NVFJBOYA","ZoneId":"023e105f4ecef8ad9ca31a8372d0c353","ZoneName":"example.com"}],"success":true}
+  },
+  "synthetic": {
+    "account": "0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f",
+    "otherAccount": "1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e1e",
+    "zones": [
+      {"id":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","name":"alpha.example","account":{"id":"0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"}},
+      {"id":"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb","name":"beta.example","account":{"id":"0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f"}}
+    ],
+    "contract": {
+      "version": "synthetic-test-contract-v1",
+      "evidence": "synthetic-test-only",
+      "rules": [
+        {"type":"invoice","action":"subscription","status":"synthetic_issued","treatment":"invoice","sign":"positive","finality":"final","evidence":"synthetic-test-only"},
+        {"type":"invoice","action":"usage","status":"synthetic_issued","treatment":"invoice","sign":"positive","finality":"final","evidence":"synthetic-test-only"},
+        {"type":"charge","action":"usage","status":"synthetic_succeeded","treatment":"provider_charge","sign":"positive","evidence":"synthetic-test-only"},
+        {"type":"payment","action":"subscription","status":"synthetic_succeeded","treatment":"settlement","sign":"positive","evidence":"synthetic-test-only"},
+        {"type":"receipt","action":"subscription","status":"synthetic_succeeded","treatment":"settlement","sign":"positive","evidence":"synthetic-test-only"},
+        {"type":"refund","action":"subscription","status":"synthetic_succeeded","treatment":"refund","sign":"negative","evidence":"synthetic-test-only"},
+        {"type":"credit","action":"subscription","status":"synthetic_applied","treatment":"credit","sign":"negative","evidence":"synthetic-test-only"},
+        {"type":"invoice","action":"subscription","status":"synthetic_draft","treatment":"excluded","sign":"positive","evidence":"synthetic-test-only"},
+        {"type":"invoice","action":"subscription","status":"synthetic_void","treatment":"excluded","sign":"positive","evidence":"synthetic-test-only"},
+        {"type":"payment","action":"subscription","status":"synthetic_failed","treatment":"excluded","sign":"positive","evidence":"synthetic-test-only"}
+      ]
+    },
+    "history": [
+      {"id":"h-inv-sub","type":"invoice","action":"subscription","status":"synthetic_issued","amount":20.99,"amount_to_pay":0,"currency":"USD","invoice_id":"inv-1","occurred_at":"2026-03-03T10:00:00Z"},
+      {"id":"h-pay-sub","type":"payment","action":"subscription","status":"synthetic_succeeded","amount":20.99,"currency":"USD","invoice_id":"inv-1","occurred_at":"2026-03-03T10:05:00Z"},
+      {"id":"h-rcpt-sub","type":"receipt","action":"subscription","status":"synthetic_succeeded","amount":20.99,"currency":"USD","invoice_id":"inv-1","receipt_id":"rcpt-1","occurred_at":"2026-03-03T10:06:00Z"},
+      {"id":"h-inv-usage","type":"invoice","action":"usage","status":"synthetic_issued","amount":12.5,"amount_to_pay":12.5,"currency":"USD","invoice_id":"inv-2","occurred_at":"2026-03-15T00:00:00Z"},
+      {"id":"h-refund","type":"refund","action":"subscription","status":"synthetic_succeeded","amount":-5,"currency":"USD","invoice_id":"inv-1","occurred_at":"2026-03-20T00:00:00Z"},
+      {"id":"h-draft","type":"invoice","action":"subscription","status":"synthetic_draft","amount":99,"currency":"USD","invoice_id":"inv-draft","occurred_at":"2026-03-21T00:00:00Z"},
+      {"id":"h-void","type":"invoice","action":"subscription","status":"synthetic_void","amount":45,"currency":"USD","invoice_id":"inv-void","occurred_at":"2026-03-22T00:00:00Z"},
+      {"id":"h-failed","type":"payment","action":"subscription","status":"synthetic_failed","amount":20.99,"currency":"USD","invoice_id":"inv-1","occurred_at":"2026-03-23T00:00:00Z"},
+      {"id":"h-unknown","type":"charge","action":"subscription","status":"synthetic_mystery","amount":77,"currency":"USD","occurred_at":"2026-03-24T00:00:00Z"},
+      {"id":"h-eur","type":"charge","action":"usage","status":"synthetic_succeeded","amount":3.1,"currency":"EUR","occurred_at":"2026-03-25T00:00:00Z"},
+      {"id":"h-prior","type":"invoice","action":"subscription","status":"synthetic_issued","amount":20.99,"amount_to_pay":0,"currency":"USD","invoice_id":"inv-0","occurred_at":"2026-02-03T10:00:00Z"}
+    ],
+    "info": {"covered":true,"subscriptions":[
+      {"id":"SYNTHETICSUBSCRIPTIONA","billing_cycle_anchor_timestamp":"2025-07-17T00:00:00Z","start_timestamp":"2025-07-17T00:00:00Z"},
+      {"id":"SYNTHETICSUBSCRIPTIONB","billing_cycle_anchor_timestamp":"2026-01-31T00:00:00Z","start_timestamp":"2026-01-31T00:00:00Z"}
+    ]},
+    "usageRecord": {"BilledCost":1.25,"BillingAccountId":"0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f","BillingAccountName":"Synthetic","BillingCurrency":"USD","BillingPeriodStart":"2026-02-17T00:00:00Z","ChargeCategory":"Usage","ChargeClass":null,"ChargeDescription":"Workers Standard requests","ChargePeriodEnd":"2026-03-05T00:00:00Z","ChargePeriodStart":"2026-03-04T00:00:00Z","ConsumedQuantity":250000,"ConsumedUnit":"Requests","ContractedCost":1.25,"CumulatedContractedCost":9.5,"CumulatedPricingQuantity":1900000,"EffectiveCost":1.25,"HostProviderName":"Cloudflare, Inc.","InvoiceIssuerName":"Cloudflare, Inc.","ListCost":1.25,"PricingQuantity":250000,"PricingUnit":"Count","ServiceName":"Workers Standard","ServiceProviderName":"Cloudflare, Inc.","ServiceFamilyName":"Workers","SubscriptionId":"SYNTHETICSUBSCRIPTIONA","ZoneId":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","ZoneName":"alpha.example"}
+  }
+}

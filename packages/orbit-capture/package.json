@@ -1,0 +1,70 @@
+{
+  "name": "@sivants/orbit-capture",
+  "version": "1.0.0",
+  "description": "Capacitor plugin for automated photo capture and upload to Orbit — monitors device photo library and syncs to your Orbit server with an offline-first queue.",
+  "main": "dist/plugin.cjs.js",
+  "module": "dist/esm/index.js",
+  "types": "dist/esm/index.d.ts",
+  "unpkg": "dist/plugin.js",
+  "files": [
+    "android/src/main/",
+    "android/build.gradle",
+    "dist/",
+    "ios/Plugin/",
+    "OrbitCapture.podspec"
+  ],
+  "author": "Sivants LLC",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/sivants/orbit-capture.git"
+  },
+  "bugs": {
+    "url": "https://github.com/sivants/orbit-capture/issues"
+  },
+  "keywords": [
+    "capacitor",
+    "plugin",
+    "orbit",
+    "capture",
+    "photo",
+    "upload",
+    "ios",
+    "android"
+  ],
+  "scripts": {
+    "build": "npm run clean && tsc && rollup -c rollup.config.mjs",
+    "clean": "rimraf dist",
+    "watch": "rollup -c rollup.config.mjs --watch",
+    "lint": "eslint . --ext .ts",
+    "fmt": "prettier --write .",
+    "docgen": "docgen --api OrbitCapturePlugin --output-readme README.md --output-json dist/docs.json",
+    "verify:ios": "cd ios && pod install && xcodebuild -workspace Plugin.xcworkspace -scheme Plugin -destination generic/platform=iOS && cd ..",
+    "verify:android": "cd android && ./gradlew build && cd .."
+  },
+  "devDependencies": {
+    "@capacitor/android": "^6.0.0",
+    "@capacitor/core": "^6.0.0",
+    "@capacitor/docgen": "^0.2.2",
+    "@capacitor/ios": "^6.0.0",
+    "@rollup/plugin-node-resolve": "^15.0.0",
+    "@typescript-eslint/eslint-plugin": "^6.0.0",
+    "@typescript-eslint/parser": "^6.0.0",
+    "eslint": "^8.0.0",
+    "prettier": "^3.0.0",
+    "rimraf": "^5.0.0",
+    "rollup": "^4.0.0",
+    "typescript": "^5.0.0"
+  },
+  "peerDependencies": {
+    "@capacitor/core": "^6.0.0"
+  },
+  "capacitor": {
+    "ios": {
+      "src": "ios"
+    },
+    "android": {
+      "src": "android"
+    }
+  }
+}

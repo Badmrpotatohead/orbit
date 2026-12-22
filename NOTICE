@@ -1,0 +1,16 @@
+Orbit
+Copyright (c) 2026 SIVANTS LLC
+
+Licensed under the GNU Affero General Public License v3.0 (AGPL-3.0).
+See LICENSE for the full license text.
+
+Contributors retain copyright on their contributions per the terms of CLA.md.
+
+Third-party notices
+--------------------
+destructive_command_guard (dcg) — Copyright (c) Dicklesworthstone contributors
+https://github.com/Dicklesworthstone/destructive_command_guard
+Licensed under the MIT License. Orbit invokes its pinned Windows installer during
+optional onboarding; dcg is not bundled with the Orbit application. The pinned
+version is declared as DCG_ONBOARDING_VERSION in electron/main.js and should be
+bumped only after validating the new installer and supported hook formats.

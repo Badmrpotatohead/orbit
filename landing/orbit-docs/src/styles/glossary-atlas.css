@@ -1,0 +1,636 @@
+/* Orbit public Glossary + Learning Atlas — website-native styling.
+   Uses only Starlight theme tokens so both themes and the warm Sivants palette
+   defined in orbit.css carry through. No dashboard or Electron CSS. */
+
+/* Several blocks below set an explicit `display`, which would otherwise beat the
+   user-agent `[hidden]` rule and leave filtered-out rows on screen. The filter
+   toggles `hidden`, so it has to win here. */
+.ga-item[hidden],
+.ga-list[hidden],
+.ga-cards[hidden],
+.ga-card[hidden],
+.ga-group[hidden],
+.ga-empty[hidden],
+.ga-held[hidden] {
+  display: none !important;
+}
+
+/* Screen-reader-only text. Declared here rather than relied on from the theme so
+   the step numbering stays announced whatever Starlight ships. */
+.ga-steps .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.ga-lede {
+  color: var(--sl-color-gray-2);
+  font-size: var(--sl-text-lg);
+  line-height: 1.6;
+  margin-block: 0 1.25rem;
+  max-width: 62ch;
+}
+
+.ga-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+  margin-block-end: 1.5rem;
+}
+
+.ga-stats strong {
+  color: var(--sl-color-white);
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Controls ---------- */
+
+.ga-controls {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-block-end: 1.5rem;
+}
+
+.ga-search {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.ga-search label {
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+}
+
+.ga-search input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 0.65rem 0.85rem;
+  font: inherit;
+  font-size: var(--sl-text-base);
+  color: var(--sl-color-white);
+  background: var(--sl-color-bg-nav);
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+}
+
+.ga-search input:focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+
+/* The fieldset itself stays in normal flow — a flex fieldset moves the legend
+   out of place in several browsers. The chips get their own flex row. */
+.ga-filters {
+  padding: 0;
+  margin: 0;
+  border: 0;
+  min-inline-size: 0;
+}
+
+.ga-filters legend {
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  color: var(--sl-color-gray-2);
+  padding: 0;
+  margin-block-end: 0.4rem;
+}
+
+.ga-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ga-chip {
+  font: inherit;
+  font-size: var(--sl-text-xs);
+  line-height: 1.2;
+  padding: 0.4rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--sl-color-hairline-shade);
+  background: var(--sl-color-bg-nav);
+  color: var(--sl-color-gray-2);
+  cursor: pointer;
+}
+
+.ga-chip:hover {
+  border-color: var(--sl-color-text-accent);
+  color: var(--sl-color-white);
+}
+
+.ga-chip:focus-visible {
+  outline: 2px solid var(--sl-color-text-accent);
+  outline-offset: 2px;
+}
+
+.ga-chip[aria-pressed='true'] {
+  background: var(--sl-color-accent-low);
+  border-color: var(--sl-color-accent);
+  color: var(--sl-color-white);
+  font-weight: 600;
+}
+
+/* ---------- A–Z rail ---------- */
+
+.ga-alpha {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.2rem;
+  margin-block-end: 1.25rem;
+  padding-block: 0.5rem;
+  border-block: 1px solid var(--sl-color-hairline-shade);
+}
+
+.ga-alpha a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 2rem;
+  min-height: 2rem;
+  border-radius: 8px;
+  font-size: var(--sl-text-sm);
+  font-weight: 600;
+  text-decoration: none;
+  color: var(--sl-color-text-accent);
+}
+
+.ga-alpha a:hover {
+  background: var(--sl-color-accent-low);
+}
+
+.ga-alpha a[aria-disabled='true'] {
+  color: var(--sl-color-gray-4);
+  pointer-events: none;
+}
+
+/* ---------- Result list ---------- */
+
+.ga-count {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-3);
+  margin-block-end: 0.75rem;
+}
+
+.ga-group {
+  margin-block-end: 2rem;
+  scroll-margin-top: 6rem;
+}
+
+.ga-group > h2 {
+  font-size: var(--sl-text-xl);
+  margin-block: 0 0.75rem;
+  padding-block-end: 0.3rem;
+  border-block-end: 1px solid var(--sl-color-hairline-shade);
+}
+
+.ga-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.ga-item {
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+  padding: 0.85rem 1rem;
+  background: var(--sl-color-bg-nav);
+}
+
+.ga-item-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem;
+}
+
+.ga-item-head a {
+  font-weight: 700;
+  font-size: var(--sl-text-base);
+  text-decoration: none;
+}
+
+.ga-item-head a:hover {
+  text-decoration: underline;
+}
+
+.ga-tag {
+  font-size: var(--sl-text-xs);
+  color: var(--sl-color-gray-3);
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: 999px;
+  padding: 0.1rem 0.55rem;
+  white-space: nowrap;
+}
+
+.ga-item p {
+  margin: 0.4rem 0 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  line-height: 1.55;
+}
+
+.ga-empty {
+  border: 1px dashed var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--sl-color-gray-2);
+}
+
+.ga-empty p {
+  margin: 0 0 0.75rem;
+}
+
+/* ---------- Held-back / unavailable content ---------- */
+
+.ga-held {
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-left: 3px solid var(--sl-color-accent);
+  border-radius: var(--orbit-radius, 14px);
+  padding: 1rem 1.15rem;
+  margin-block: 2rem 0;
+  background: var(--sl-color-bg-nav);
+}
+
+.ga-held h2 {
+  font-size: var(--sl-text-base);
+  margin: 0 0 0.5rem;
+}
+
+.ga-held p,
+.ga-held li {
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  line-height: 1.55;
+}
+
+.ga-held ul {
+  margin: 0.5rem 0 0;
+  padding-inline-start: 1.1rem;
+}
+
+/* ---------- Term page ---------- */
+
+.ga-term-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  align-items: center;
+  margin-block-end: 1rem;
+}
+
+.ga-term-lead {
+  font-size: var(--sl-text-lg);
+  line-height: 1.6;
+  color: var(--sl-color-white);
+}
+
+.ga-section {
+  margin-block-start: 1.75rem;
+}
+
+.ga-section > h2 {
+  font-size: var(--sl-text-lg);
+  margin-block: 0 0.5rem;
+}
+
+.ga-orbit-cta {
+  margin-block-start: 2.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--sl-color-gray-5);
+  border-radius: 0.6rem;
+  background: var(--sl-color-gray-6);
+}
+
+.ga-orbit-cta p {
+  margin: 0 0 0.6rem;
+  font-size: var(--sl-text-sm);
+  line-height: 1.6;
+}
+
+.ga-orbit-cta a {
+  font-weight: 600;
+  color: var(--sl-color-accent);
+}
+
+.ga-related {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.ga-related li a,
+.ga-related li span {
+  display: inline-block;
+  font-size: var(--sl-text-sm);
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  border: 1px solid var(--sl-color-hairline-shade);
+  text-decoration: none;
+}
+
+.ga-related li span {
+  color: var(--sl-color-gray-3);
+  border-style: dashed;
+}
+
+/* ---------- Atlas ---------- */
+
+.ga-cards {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.85rem;
+  grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+}
+
+.ga-card {
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+  padding: 1rem 1.1rem;
+  background: var(--sl-color-bg-nav);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.ga-card h2 {
+  font-size: var(--sl-text-base);
+  margin: 0;
+}
+
+.ga-card h2 a {
+  text-decoration: none;
+}
+
+.ga-card h2 a:hover {
+  text-decoration: underline;
+}
+
+.ga-card p {
+  margin: 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  line-height: 1.5;
+}
+
+.ga-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: auto;
+}
+
+.ga-steps {
+  list-style: none;
+  counter-reset: ga-step;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.ga-step {
+  display: grid;
+  grid-template-columns: 2rem 1fr;
+  gap: 0.75rem;
+  align-items: start;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+  padding: 0.85rem 1rem;
+  background: var(--sl-color-bg-nav);
+  border-inline-start: 3px solid color-mix(in srgb, var(--ga-path-color) 70%, var(--sl-color-hairline-shade));
+}
+
+.ga-step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: var(--sl-color-accent-low);
+  color: var(--sl-color-white);
+  font-weight: 700;
+  font-size: var(--sl-text-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.ga-step h2 {
+  font-size: var(--sl-text-base);
+  margin: 0 0 0.3rem;
+}
+
+.ga-step .ga-step-why-label {
+  margin: 0.65rem 0 0.16rem;
+  color: var(--sl-color-gray-2);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ga-step .ga-step-why {
+  margin: 0;
+  font-size: var(--sl-text-sm);
+  color: var(--sl-color-gray-2);
+  line-height: 1.55;
+}
+
+.ga-step .ga-step-next {
+  margin: 0.7rem 0 0;
+  font-size: var(--sl-text-xs);
+  line-height: 1.4;
+}
+
+.ga-step-next a {
+  color: var(--sl-color-text-accent);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ga-step-next a:hover {
+  text-decoration: underline;
+}
+
+.ga-step-copy {
+  min-width: 0;
+}
+
+.ga-pager {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: space-between;
+  margin-block-start: 2.5rem;
+  padding-block-start: 1.25rem;
+  border-block-start: 1px solid var(--sl-color-hairline-shade);
+}
+
+.ga-pager a {
+  flex: 1 1 12rem;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+  padding: 0.75rem 1rem;
+  text-decoration: none;
+  font-size: var(--sl-text-sm);
+}
+
+.ga-pager a:hover {
+  border-color: var(--sl-color-text-accent);
+}
+
+.ga-pager .ga-pager-next {
+  text-align: right;
+}
+
+.ga-pager span {
+  display: block;
+  color: var(--sl-color-gray-3);
+  font-size: var(--sl-text-xs);
+  margin-block-end: 0.15rem;
+}
+
+.ga-breadcrumb {
+  font-size: var(--sl-text-sm);
+  margin-block-end: 1rem;
+}
+
+.ga-breadcrumb a {
+  text-decoration: none;
+}
+
+.ga-breadcrumb a:hover {
+  text-decoration: underline;
+}
+
+.ga-atlas-video:empty {
+  display: none;
+}
+
+.ga-atlas-video:not(:empty) {
+  max-width: 56rem;
+  margin: 0 0 1.5rem;
+}
+
+.ga-atlas-video__embed {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--sl-color-hairline-shade);
+  border-radius: var(--orbit-radius, 14px);
+  background: var(--sl-color-bg-nav);
+}
+
+.ga-atlas-video__embed > img,
+.ga-atlas-video__embed > video,
+.ga-atlas-video__embed > iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.ga-atlas-video__play {
+  position: absolute;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  padding: 0.75rem 1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--sl-color-text-accent);
+  color: var(--sl-color-white);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.ga-atlas-video__play:focus-visible {
+  outline: 3px solid var(--sl-color-accent-high);
+  outline-offset: 4px;
+  box-shadow: 0 0 0 6px var(--sl-color-bg);
+}
+
+.ga-atlas-video__fallback {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0.45rem;
+  color: var(--sl-color-white);
+  background: color-mix(in srgb, var(--sl-color-black, #000) 72%, transparent);
+  font-size: var(--sl-text-sm);
+  text-align: center;
+}
+
+/* ---------- Phones ---------- */
+
+@media (max-width: 45rem) {
+  .ga-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .ga-step {
+    grid-template-columns: 1.75rem 1fr;
+    gap: 0.6rem;
+  }
+
+  .ga-alpha a {
+    min-width: 2.25rem;
+    min-height: 2.25rem;
+  }
+
+  .ga-pager a {
+    flex-basis: 100%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ga-chip,
+  .ga-item,
+  .ga-card {
+    transition: none;
+  }
+}
+
+/* ---------- Term FAQ, Atlas step summary and video transcript ---------- */
+
+.ga-faq > h3 {
+  font-size: var(--sl-text-base);
+  margin-block: 1rem 0.25rem;
+}
+
+.ga-step-more {
+  font-size: var(--sl-text-sm);
+}
+
+.ga-atlas-transcript {
+  max-width: 56rem;
+  margin-block: 0.75rem 1.5rem;
+}
+
+.ga-atlas-transcript summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.ga-atlas-transcript p {
+  margin-block: 0.5rem;
+}

@@ -1,0 +1,11 @@
+# Paths Memtrace should not index. They stay in git; they are just not code
+# an agent needs in the code graph. Syntax matches .gitignore.
+
+# Audits, specs, design references, QA notes and screenshots (~2,600 files)
+context/
+
+# Fake projects and recorded data used by tests (the tests themselves stay indexed)
+tests/fixtures/
+
+# Docs site pages
+landing/orbit-docs/

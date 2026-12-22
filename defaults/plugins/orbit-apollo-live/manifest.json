@@ -1,0 +1,26 @@
+{
+  "id": "orbit-apollo-live",
+  "name": "Apollo Live",
+  "version": "0.21.0",
+  "description": "Persistent private Apollo meeting assistance with scoped project research, permitted connector reads, source references and reviewed work proposals. Public actions require measured acceptance and operator approval.",
+  "author": "sivants",
+  "entry": "index.js",
+  "permissions": ["connected-tools", "meeting-assistant"],
+  "approvalOperations": ["apollo_live_action"],
+  "contextFiles": ["apollo-live.md", "project.md", "decisions.md"],
+  "webhooks": ["recall"],
+  "media": true,
+  "mcp": {"tools": []},
+  "panelTools": ["apollo_live_start_new", "apollo_live_history", "apollo_live_set_spend", "apollo_live_status", "apollo_live_configure", "apollo_live_join", "apollo_live_assistant_prepare_action", "apollo_live_assistant_select", "apollo_live_assistant_check", "apollo_live_codex_chat_probe", "apollo_live_codex_chat_control", "apollo_live_assistant_message", "apollo_live_assistant_suggestions", "apollo_live_assistant_goal", "apollo_live_leave", "apollo_live_confirm_removed", "apollo_live_delete", "apollo_live_export", "apollo_live_replay", "apollo_live_edit_draft", "apollo_live_review_draft", "apollo_live_recap", "apollo_live_execute_draft", "apollo_live_prepare_reply", "apollo_live_bind_host", "apollo_live_acceptance_import", "apollo_live_calendar_import", "apollo_live_calendar_approve", "apollo_live_calendar_cancel", "apollo_live_delete_provider_data", "apollo_live_connected_tools", "apollo_live_semantic_recap", "apollo_live_compare"],
+  "panel": {"page":"panel.html","icon":"mic","tooltip":"Apollo Live meetings","position":"bottom"},
+  "config": [
+    {"key":"ASSISTANT_AGENT","label":"Private meeting agent: choose an installed supported adapter in the Apollo Live panel","type":"string"},
+    {"key":"BASE_URL","label":"Private Vexa gateway URL","type":"string"},
+    {"key":"API_KEY","label":"Vexa API key","type":"secret"},
+    {"key":"OPENAI_API_KEY","label":"OpenAI API key (optional AI processing)","type":"secret"},
+    {"key":"CLAUDE_API_KEY","label":"Your Claude Console API key (private meeting agent; billed to key owner)","type":"secret"},
+    {"key":"RECALL_API_KEY","label":"Recall API key (optional provider)","type":"secret"},
+    {"key":"RECALL_WEBHOOK_SECRET","label":"Recall webhook signing secret","type":"secret"},
+    {"key":"JEV_API_KEY","label":"Jev API key (optional decision engine)","type":"secret"}
+  ]
+}

@@ -1,0 +1,627 @@
+{
+  "orbit-docs/src/content/docs/concepts/apollo.md": {
+    "published": "2026-06-11",
+    "sha256": "96d81359697e9fd0df33a9f404d5c75535166e35ea26cb84e6eb694d67f1e6e6",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/approval-review.md": {
+    "published": "2026-06-11",
+    "sha256": "5f006b17a478d543344a3b54229b9a15a57a24173c8f2adf9462574511b8887c",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/architecture.md": {
+    "published": "2026-06-11",
+    "sha256": "d0265d629ad31b57940c9de3670acc8765bdee6d8885436230cb4ed94e4f09f2",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/benchmark-mode.md": {
+    "published": "2026-07-06",
+    "sha256": "0712d3a6da3e4d136969b7a216144584e28f11462847bb27d54dca1dd2f5ebc6",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/concepts/complexity-tiers.md": {
+    "published": "2026-06-11",
+    "sha256": "54fc07a7d4279db87920fd5e82ef89d13fbfa4cea196a2bd0f0189e160eb4648",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/concepts/connections-mcp.md": {
+    "published": "2026-06-11",
+    "sha256": "01aa7cf3c811dc6681211d20f974bf16a335eed6114d0d76bdc00ef474021005",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/concepts/context-handoffs.md": {
+    "published": "2026-06-11",
+    "sha256": "3a4e1e56a3479f1e80ba1b44bf218fd90a0bc0a856eceb9af2d6c5a33322eeb8",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/concepts/convergence-gate.md": {
+    "published": "2026-07-06",
+    "sha256": "2159adcb09b819ed0c6ad32d662b415c1d2ec3ae587b580cde23bb106c07f131",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/coordinator.md": {
+    "published": "2026-06-11",
+    "sha256": "b6d873b2d70e208309aad384facf8e68741e2903ca011de93adb596555611c69",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/concepts/credits.md": {
+    "published": "2026-06-11",
+    "sha256": "f42af28c8940051bfc2ff81a363f7df315cdee1416b5e3ac3f2e4162273674e0",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/concepts/intelligence-toggles.md": {
+    "published": "2026-07-06",
+    "sha256": "591efe89c3df5a34b4aebc15f5224f1dda4db0a4aa702e23467fff716bfc6268",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/concepts/linux-projects.md": {
+    "published": "2026-07-29",
+    "sha256": "f10ba88a5643362f940ca341aa03a9b19a68eca341f7724b303da34c64c6bb05",
+    "updated": "2026-07-29"
+  },
+  "orbit-docs/src/content/docs/concepts/memtrace.md": {
+    "published": "2026-06-11",
+    "sha256": "fb426b89711a861352935233a75d19fba3b43d1a434f9d018462a0a87d111b5b",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/multi-node.md": {
+    "published": "2026-06-11",
+    "sha256": "e9169fb32e96ba951f42153b75456aae10e918e684f1b28138ba5c3a9215e7d7",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/concepts/orbit-chat.md": {
+    "published": "2026-06-11",
+    "sha256": "2a4c10cea9977a5cb5d6cdd21cd5a482d615bbe1674391c65db896f05a689da2",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/concepts/prompt-queue.md": {
+    "published": "2026-06-11",
+    "sha256": "8f059db55ed93ac9dccdcfd33e880226a49fdb71fa69818e2bfe9ce835ff181e",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/sandbox.md": {
+    "published": "2026-06-11",
+    "sha256": "d92b77e5fc27f7c0a72d5a8157e849a12461e8139a083e6e90b6955d945cb263",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/security.md": {
+    "published": "2026-09-14",
+    "sha256": "730f061c10df35a71a4516acc9f85653e03d0d9b0b7b6d407204ddc52ed59e14",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/concepts/spend-gate.md": {
+    "published": "2026-07-06",
+    "sha256": "60ff2423641ecd2fa0f8a2b4062ccfb8df9ccfe1a1215acf5c0d55b4a4f6df76",
+    "updated": "2026-07-06"
+  },
+  "orbit-docs/src/content/docs/concepts/tripwire-alert.md": {
+    "published": "2026-07-06",
+    "sha256": "973ee1e676adfedfb640640bfb53ded8b2840b7d82233a71c9b093447f6642d8",
+    "updated": "2026-07-06"
+  },
+  "orbit-docs/src/content/docs/concepts/vault.md": {
+    "published": "2026-06-11",
+    "sha256": "40df259c5037c3a692c7434ac98123f34bd27dd2b0a37349c1512113ed77dc20",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/how-to/apollo-actions.md": {
+    "published": "2026-06-11",
+    "sha256": "0e848343bd4836133c178d95e644223e9dec6fa9d1568a350ae9b156829b08b5",
+    "updated": "2026-06-28"
+  },
+  "orbit-docs/src/content/docs/how-to/benchmark-mode-run.md": {
+    "published": "2026-07-06",
+    "sha256": "1b5366b97c93879f2431375d07c1697ffe13d1c9d392fd6289603c0a1b9a54f3",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/how-to/connect-mcp.md": {
+    "published": "2026-06-11",
+    "sha256": "e33dab648bbf141b2be662c048df9c51eba4aa0bcf0e0307f39f772757a92591",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/how-to/convergence-gate-usage.md": {
+    "published": "2026-07-06",
+    "sha256": "da67e6a1332535a8c4775a7dcb90f19feda770ad9dc7f1ce0796a825f6e364a1",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/how-to/coordinator-build.md": {
+    "published": "2026-06-11",
+    "sha256": "286caad894f6fbf81c58a4a03a58859aa0d71d0c4bda488e9db77688a56aeecb",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/deploy-health.md": {
+    "published": "2026-06-11",
+    "sha256": "b0cdc6ca3e5a271fac23dd62e137d98630b4bd43600b5de8321955404dcd5cd3",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/dev-servers.md": {
+    "published": "2026-06-11",
+    "sha256": "02f1be0a8b481a88670099f9949d55a687ad0c82c1989553ff3b95323e2e68d7",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/discord-plugin.md": {
+    "published": "2026-06-11",
+    "sha256": "beee2aea3e9286170937038e301a2df76797e2e5d8030a77903664cda6693b5a",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/effort-tuning.md": {
+    "published": "2026-07-06",
+    "sha256": "bd1af98f0ebe2e44228e4b9b3f3ec16b4ebe19ba7a8436216cbe51785c3df90a",
+    "updated": "2026-07-06"
+  },
+  "orbit-docs/src/content/docs/how-to/file-locks.md": {
+    "published": "2026-06-11",
+    "sha256": "662b56290aae52b944bae965720de2662954f9adcaeb2d65a9f3b5671c048e9f",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/image-studio.md": {
+    "published": "2026-06-11",
+    "sha256": "56e7496471526b808c5971dd40d3d79160c12373a05ad82087b16df991168941",
+    "updated": "2026-10-06"
+  },
+  "orbit-docs/src/content/docs/how-to/linux-project-setup.md": {
+    "published": "2026-07-29",
+    "sha256": "687bae349526d9c321b531c13f12a2fe168831ccb1a695b8c15b1e855bbc4296",
+    "updated": "2026-07-29"
+  },
+  "orbit-docs/src/content/docs/how-to/multi-node-setup.md": {
+    "published": "2026-06-11",
+    "sha256": "ae2e4143f95277c2feae76c07985839a1954b1ee87a5f10fa18aef1899103659",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/how-to/qa-scripts.md": {
+    "published": "2026-06-11",
+    "sha256": "3849419429ac2b2ae9c353a09b73621cb9029b34c69255b87ef0bfddee973a1e",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/queue-approve.md": {
+    "published": "2026-06-11",
+    "sha256": "8d66b8e28bef762c8c89c4a36281593d91e382c2cf73f936aace6708e8d992ba",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/quota-monitoring.md": {
+    "published": "2026-06-11",
+    "sha256": "6936fd246eaf2c008a307002229526aab7c76abd13dfd74a3ea463137df88956",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/sandbox-run.md": {
+    "published": "2026-06-11",
+    "sha256": "ff2848b5168f5ad903dad88152a8dc19a90f2b3e94aecf50c53a1ede967dc431",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/how-to/security-audit.md": {
+    "published": "2026-09-14",
+    "sha256": "229582026f6f0704c451fdab4209fb936bbcb1c6496df3a877f57aa1a6dcf821",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/how-to/spend-tripwire-controls.md": {
+    "published": "2026-07-06",
+    "sha256": "4440abf24396f89a85decf7837cb445fc742515bb147c2b465ec09b44f53e1e3",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/how-to/vault-secrets.md": {
+    "published": "2026-06-11",
+    "sha256": "8f9035e5f751804516277dd0c267d9c3858e15b134c1e460ef161f1080794e89",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/index.mdx": {
+    "published": "2026-06-11",
+    "sha256": "4fcbf8659d7dbd7281bc7f58ffa8d88ef7dfe5e4ab4a0d69f4658d72a616d6a3",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/reference/agent-sessions.md": {
+    "published": "2026-09-05",
+    "sha256": "979a7ea495b7ba084305ab1723f37baf1e8d527192d35e1c3cd64020e7102064",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/reference/apollo.md": {
+    "published": "2026-06-11",
+    "sha256": "a35a198ed8c38bb001d69552e56a668be6e378995ea2daf7d5ed25b26d4236b9",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/reference/audit-center.md": {
+    "published": "2026-07-06",
+    "sha256": "dfc23a7aa4631a81d584898c7381f77416f89fe5edcd86ac1c150a063f87d4f6",
+    "updated": "2026-07-06"
+  },
+  "orbit-docs/src/content/docs/reference/boards.md": {
+    "published": "2026-09-05",
+    "sha256": "31fbd20731efb94526d0f030eabfb1c414be7a2a235475a8e584fa0afa915755",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/reference/captures.md": {
+    "published": "2026-07-06",
+    "sha256": "1d1701f0851b9b997192139f8b73e3c5b2414751974e420d0a6af393380f6a44",
+    "updated": "2026-10-23"
+  },
+  "orbit-docs/src/content/docs/reference/connections.md": {
+    "published": "2026-06-11",
+    "sha256": "f151c60aef11a39cfbc364b6a9160dd1114cafddffa4d0be50e3b84236e70e67",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/coordinator.md": {
+    "published": "2026-06-11",
+    "sha256": "c0059a18d73ceaaca6e216dd23a71c78e650a84549a18436231723a17a056332",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/file-layout.md": {
+    "published": "2026-06-11",
+    "sha256": "19ee42e74270807e594e5ce50e0b46f6f3030a6fa704ad79e298e147dab1ad62",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/reference/git-tab.md": {
+    "published": "2026-09-05",
+    "sha256": "0d7fceb167a6b2db0e1bb622fcbba0bc50bdeeeaacb4dc49833386031bc9c7da",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/reference/global-browser.md": {
+    "published": "2026-07-06",
+    "sha256": "86a8f2f3c557df18728cfdc6c607da63d6b5d4d1b2e93c3c7f40e48c924daaa7",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/glossary-learning.md": {
+    "published": "2026-06-11",
+    "sha256": "c4a71073ac0da9798534d5fbc9d7ea6b5d768826e5075effbfe237eb28865a56",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/reference/guide-window.md": {
+    "published": "2026-09-05",
+    "sha256": "65258cb1f6015f681c80640d919069a99873f8106a4c5f750ae0480fe65261a4",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/reference/image-studio.md": {
+    "published": "2026-06-11",
+    "sha256": "ed378d0a7b2458cc37d72c016c552173b0d26260cb8f85aa2c17b2b893009447",
+    "updated": "2026-10-06"
+  },
+  "orbit-docs/src/content/docs/reference/landing.md": {
+    "published": "2026-06-11",
+    "sha256": "4264422ce2286a5a41055b1113e46b759016a0d815b4c88dee065e6f91151fd4",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/reference/linux-projects.md": {
+    "published": "2026-07-29",
+    "sha256": "521d04d0a194a19642828dbaf1a3c7747580a67c73b9a6be6cda6b8012feddc9",
+    "updated": "2026-07-29"
+  },
+  "orbit-docs/src/content/docs/reference/mcp-tools.md": {
+    "published": "2026-06-11",
+    "sha256": "13932183f9e65d50d55e93738a8af459158c7aa036a26ba8b29c9caedfe3ce87",
+    "updated": "2026-10-06"
+  },
+  "orbit-docs/src/content/docs/reference/memtrace.md": {
+    "published": "2026-06-11",
+    "sha256": "f2c38cd54770479f4cc4437421893d5ad417a31b24467e636956c61effbf40bb",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/reference/mobile-pwa.md": {
+    "published": "2026-06-11",
+    "sha256": "fdc6f83aaa83bcd178069273e7c444f3301e2d6e5e758e2bd9425c0d9240d530",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/reference/multi-node.md": {
+    "published": "2026-06-11",
+    "sha256": "c59221ee2462bded462bbafabe9f04f4c1852298bc5f4fe71392f2870a65c4d1",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/onboarding.md": {
+    "published": "2026-06-11",
+    "sha256": "44b386b127b48524b6ae24d28d03e5cac31fedcd020e8c6cb2828b1ba983a653",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/orbit-chat.md": {
+    "published": "2026-06-11",
+    "sha256": "233dd8c9c19b898792e1fc9599e292245b625de30ccd6978135df266c10fbefe",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/reference/pipeline-history.md": {
+    "published": "2026-06-11",
+    "sha256": "15ec42da95b7bd4189eb56bb2995c33591494bbf2fba577b7c3b598c4c1cf189",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/plugins.md": {
+    "published": "2026-06-11",
+    "sha256": "1a82eee015b8e84853aaedae3f20c727e88d7648da44f836f3d36c53f4c45bbc",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/reference/project-window.md": {
+    "published": "2026-06-11",
+    "sha256": "be90943ab50043b1ec55c9c6080d74dced7b59771624872a03d89dec456d9543",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/reference/qa.md": {
+    "published": "2026-06-11",
+    "sha256": "a53f4b6fc643804c74db11109abbcc2cda8240818f6ef0852c8e3aed247f376a",
+    "updated": "2026-08-07"
+  },
+  "orbit-docs/src/content/docs/reference/queue-approval.md": {
+    "published": "2026-06-11",
+    "sha256": "872b798c2ce09568fc0e7be6f8ace18e9a011a1c5d8f6fe4edc9225097518a12",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/reference/quota-cost.md": {
+    "published": "2026-06-11",
+    "sha256": "22b9c3878ec78c99c5b1c8eceaba5ba0518bb4376ac8f8ff802779f5299409c6",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/sandbox.md": {
+    "published": "2026-06-11",
+    "sha256": "adf0ed667bf3f41dc3af99d3da4bee06e65611aa0bbda191bb85acfe2980a78b",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/reference/security.md": {
+    "published": "2026-09-14",
+    "sha256": "a12325bcdc00879b0598e80e816152d565f4ab68e96f7e4c70d2902296a93c61",
+    "updated": "2026-10-11"
+  },
+  "orbit-docs/src/content/docs/reference/settings.md": {
+    "published": "2026-06-11",
+    "sha256": "1333107b4eea0d949b9d3181b7bfd7ecf811a7864aaddb078c6395faf7da1744",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/reference/shortcuts.md": {
+    "published": "2026-06-11",
+    "sha256": "455476556ba1bb6fa77f880ebe6e4bb4251547f490c9b1cbc7648b0450d634dd",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/reference/sweep.md": {
+    "published": "2026-09-05",
+    "sha256": "0c48628da019f1c2476dbbc81dd297040463170d25c7e61a51dcbbd74d388ef7",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/reference/vault-secrets.md": {
+    "published": "2026-06-11",
+    "sha256": "1286408c6615ca41488400960180580246840d72be1b78fc6e7389f043604664",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/resources/architecture-facts.md": {
+    "published": "2026-06-11",
+    "sha256": "ac0db54f4e6a0255152d6f962811b36dc6312d328ace64c07d3eaf85e9691718",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/resources/glossary.md": {
+    "published": "2026-06-11",
+    "sha256": "18378bd6a387159ac891c998341dc7062e5e90b44cb338c1299637ac850185db",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/resources/releases.md": {
+    "published": "2026-06-11",
+    "sha256": "d67b44ffd7f56380be01372508eca2d3fb76eb348b933047e7b00926f125783f",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/start/connect-agent.md": {
+    "published": "2026-06-11",
+    "sha256": "8c29dde5ac6ca3b9c20288a140b1b82188fbe82e3eb6ec5a293771716bb4de79",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/start/first-prompt.md": {
+    "published": "2026-06-11",
+    "sha256": "3bdd66623b88bd15133b4530f943c1abfd239795d394e3b7aab00f610060c56f",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/start/first-run.md": {
+    "published": "2026-06-11",
+    "sha256": "c97ee5e240cb4a41a5a5bcaf6c02c5754ebf62fcfec2e57221dab9b1f4da75da",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/start/install.md": {
+    "published": "2026-06-11",
+    "sha256": "64f141b33e46bcd1eac7c2fc8504a21f5ee385254d9522c99af2f0daae98b38b",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/start/mobile.md": {
+    "published": "2026-06-11",
+    "sha256": "094d65dae19b99a8f7a2f1873ce3e41d1fe7285efb2109bd93881369492d0497",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/start/plans.md": {
+    "published": "2026-06-11",
+    "sha256": "bf71e797491d9f98de808d36e22e9746c61e06a1475b434eea8c8c24b78d90b4",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/content/docs/start/what-is-orbit.md": {
+    "published": "2026-06-11",
+    "sha256": "169888c90c814c5037fee82d4a334a28e52bdcfdb2e498a8ad1378590794f4f9",
+    "updated": "2026-10-23"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/benchmark-mode-issues.md": {
+    "published": "2026-07-06",
+    "sha256": "87236e4bbf921bfbef18e84553db1f80420c4d99f12a88244724f5037973380b",
+    "updated": "2026-07-06"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/convergence-gate-issues.md": {
+    "published": "2026-07-06",
+    "sha256": "d8007853e26a91becbc1e6b2a3ca63d7b1a4b6acc66cbb77ca65f4d11339bd19",
+    "updated": "2026-09-14"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/database-provider-failures.md": {
+    "published": "2026-07-06",
+    "sha256": "565c926a89a065f3ea77caa2a2af6acff647ddfc694f2811da2d856bc9b4c184",
+    "updated": "2026-07-06"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/faq.md": {
+    "published": "2026-06-11",
+    "sha256": "7f7646328ffbf2feb39da8a03eb8ec7e56576991b350f7a4ef0ba2b24bcab5d2",
+    "updated": "2026-10-23"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/ghost-ships.md": {
+    "published": "2026-06-11",
+    "sha256": "f4ff2846fbdd564fc03add28370c8f9b2b72694e4c3093991e72e784d7c28c38",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/permissions.md": {
+    "published": "2026-06-11",
+    "sha256": "c30b76ec2f86faf2f8e269325a66aec979766645a0b7c8ff5d34f2921826c9b0",
+    "updated": "2026-09-05"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/sandbox-issues.md": {
+    "published": "2026-06-11",
+    "sha256": "3c63ceeae214f8c4fb0af5a5b4d3cb2a1b72bb9bed03dfbc7dabbd3708c5e22d",
+    "updated": "2026-06-11"
+  },
+  "orbit-docs/src/content/docs/troubleshooting/spend-tripwire-intelligence.md": {
+    "published": "2026-07-06",
+    "sha256": "6ea41e7807f67a00dc81b4697766baca7c419a9cf92a9c87e6beb3c2741c8c46",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/data/public-atlas-paths.json": {
+    "published": "2026-06-28",
+    "sha256": "f678911d6fbda7ba9b2aac3449559fdb3b59b93d7239476cfa3e528d8d9333bc",
+    "updated": "2026-10-16"
+  },
+  "orbit-docs/src/data/public-glossary.json": {
+    "published": "2026-06-28",
+    "sha256": "bfe344b189f733fb9b1941b727811689fe67c3e9ead8c889dcd0e32d86dbd8be",
+    "updated": "2026-10-23"
+  },
+  "orbit-docs/src/pages/atlas/[slug].astro": {
+    "published": "2026-09-05",
+    "sha256": "23c084e142a01a17f077375804d257ec6dc2a4039bef7daf5ea73bc6fb68edbb",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/pages/atlas/index.astro": {
+    "published": "2026-09-05",
+    "sha256": "2f26425cfa05330f9ef7a6ac7bfee25fa36474deca66abe079678e6f33d2c585",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/pages/glossary/[slug].astro": {
+    "published": "2026-09-05",
+    "sha256": "b595e56ce32c9c6486369eb8d8fb50ce868e11318a4ca242c613165887b6c8c7",
+    "updated": "2026-10-15"
+  },
+  "orbit-docs/src/pages/glossary/index.astro": {
+    "published": "2026-09-05",
+    "sha256": "9d700a11f45cdaf5c8d46bc4a3d19afdc56622d6786cac53fdaa3c1e3ae058ad",
+    "updated": "2026-10-15"
+  },
+  "src/components/ComparisonFact.astro": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "519ed360e505cc090383368b6c67e3aaced23c3f41bd4fa9820ac1e8531d26e4"
+  },
+  "src/components/ComparisonPage.astro": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "5e9bd9b9051685c65b4cfdf41610423348b476bf22ea06df3a5e6f0c3c07265a"
+  },
+  "src/components/ComparisonTable.astro": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "62b5b33e83062d1d370a02d8cdd70416ee6575163045f589d5d93d00fb6dc154"
+  },
+  "src/content/site.json": {
+    "published": "2026-08-29",
+    "sha256": "4f28142a1cef57f968228df0b1029f3920931473813af81df3753008fe7e1e05",
+    "updated": "2026-10-23"
+  },
+  "src/lib/comparisons.ts": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "15ec81781ea4d4530ac4c2bfae34e806e5c27005e784a58dfb48b598e3295d1a"
+  },
+  "src/pages/blog/index.astro": {
+    "published": "2026-05-25",
+    "sha256": "94bf2bf150bbb73e76bfa7c1071d89da7ec37f8064f12d251a9650673c0cac16",
+    "updated": "2026-10-16"
+  },
+  "src/pages/changelog.astro": {
+    "published": "2026-05-25",
+    "sha256": "668d8c569e6098639853ad9cca554ba00dc22ef8e5be649e0a5848cdbdd04a79",
+    "updated": "2026-10-14"
+  },
+  "src/pages/compare.astro": {
+    "published": "2026-09-23",
+    "updated": "2026-10-23",
+    "sha256": "5509bc974acb2be9c7fccb32ce3baaeb9b54d7bf5e0eeb6a98892b40af0cc33d"
+  },
+  "src/pages/demo.astro": {
+    "published": "2026-09-30",
+    "sha256": "0c18955cf82340af2f998d47c7105456d17ad32a83c32c5e460897b6e21ba558",
+    "updated": "2026-10-11"
+  },
+  "src/pages/demo/full.astro": {
+    "published": "2026-10-11",
+    "sha256": "224ef7829d275ecfb013789bff9e0a0d56d5942f950cd78f2fb6e4538d917a3d",
+    "updated": "2026-10-11"
+  },
+  "src/pages/faq.astro": {
+    "published": "2026-09-08",
+    "sha256": "15770e81b14a56be54a517318df5b0d5d1ebe86cefdf9674ad27c9063296cafe",
+    "updated": "2026-10-23"
+  },
+  "src/pages/features.astro": {
+    "published": "2026-05-25",
+    "updated": "2026-10-23",
+    "sha256": "bed32fed6cb9622b1b4c6c77f4493b3ad84e51db719f65b39d775c2cf6bd6976"
+  },
+  "src/pages/index.astro": {
+    "published": "2026-05-25",
+    "sha256": "6debc96026d950249a95fa85d6381bb000d5f230ca98444192a3cc1ea7f09252",
+    "updated": "2026-10-22"
+  },
+  "src/pages/install.astro": {
+    "published": "2026-07-20",
+    "sha256": "a0a799eb54fc2c5ba160a66a7a375fff1c3d5f57ee340ae8c85e702dc3870fc3",
+    "updated": "2026-10-15"
+  },
+  "src/pages/license.astro": {
+    "published": "2026-06-19",
+    "sha256": "08dd02984639b0527763349e33ae1ff354915c45bac186b16b8321d460cd862f",
+    "updated": "2026-10-23"
+  },
+  "src/pages/pricing.astro": {
+    "published": "2026-05-25",
+    "sha256": "11caee7e8bcfd99cae8e454fbd48dbc2db2301d3cb70b7abcc663591cbbc7450",
+    "updated": "2026-10-19"
+  },
+  "src/pages/privacy.astro": {
+    "published": "2026-06-06",
+    "sha256": "c629db3371661b33da99c3fa50b04a6e3cbe92de2bcb6cebbecf6814f5cd496a",
+    "updated": "2026-09-23"
+  },
+  "src/pages/terms.astro": {
+    "published": "2026-06-06",
+    "sha256": "19a8c1686f5c47d119f998c3d184686ccdfae2192c04b9af77889d51eea6dc3b",
+    "updated": "2026-09-23"
+  },
+  "src/pages/vs/claude-squad.astro": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "f8fc76f4e92919d293b0d0bd6f1d93145cce2bcb07d833e260dae3585afa56a2"
+  },
+  "src/pages/vs/conductor.astro": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "5376cce3a71b57a1f67f3e8af4d44b05e98eb8c0f3f788617e10ddce1a12f2e7"
+  },
+  "src/styles/comparisons.css": {
+    "published": "2026-10-23",
+    "updated": "2026-10-23",
+    "sha256": "2c94bc560e3e60af0b76ba7e2780caa0cd7e88354aececbac56bec154175ec50"
+  },
+  "src/pages/windows.astro": {
+    "published": "2026-10-23",
+    "sha256": "070d7a366d0d4eca2f1c7be882bda1e3bc3ad185d50225bbeecd2b1b0b9905e2",
+    "updated": "2026-10-23"
+  },
+  "src/pages/mac.astro": {
+    "published": "2026-10-23",
+    "sha256": "87c67ef04c2c1fb01259247d87a633095b95cab7359024002030df40c0b4f89e",
+    "updated": "2026-10-23"
+  },
+  "src/pages/linux.astro": {
+    "published": "2026-10-23",
+    "sha256": "84c5cba2ca0025ff19a620dbcc279200d8d04df9ff18e26b334aba9f117a7578",
+    "updated": "2026-10-23"
+  },
+  "src/lib/platforms.ts": {
+    "published": "2026-10-23",
+    "sha256": "6007218b80caf58caf5f2462adc92f1cf4132da65a3c47a2ebb6718ff5c0c59e",
+    "updated": "2026-10-23"
+  },
+  "src/components/PlatformPage.astro": {
+    "published": "2026-10-23",
+    "sha256": "325732f3f540e46008a0e6ffe1fbcb8708a00d01bf340730f46b9c0bf8d9902e",
+    "updated": "2026-10-23"
+  }
+}

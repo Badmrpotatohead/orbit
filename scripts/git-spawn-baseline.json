@@ -1,0 +1,127 @@
+{
+  "_readme": "Known-debt counts for direct git spawns still awaiting migration to src/git-executor.js. Counts only, keyed by file and mechanism, because line numbers rot on every edit above a call site. The gate fails when a count RISES or a new file appears; it never fails on a count that falls. Regenerate with `npm run lint:no-direct-git-spawn -- --write` only when the number is deliberately moving DOWN.",
+  "counts": {
+    "src/antigravity-isolation.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-agentic-executor.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-apply-project.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-apply-project.test.js": {
+      "spawnSync": 2
+    },
+    "src/benchmark-apply.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-executor.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-memtrace.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-review.js": {
+      "spawnSync": 1
+    },
+    "src/benchmark-static.js": {
+      "spawnSync": 1
+    },
+    "src/clean-worktree-execution-gate.js": {
+      "execFileSync": 1
+    },
+    "src/commit-attribution-reverification.js": {
+      "spawnSync": 1
+    },
+    "src/commit-held-retry.js": {
+      "spawnSync": 1
+    },
+    "src/commit-quarantine-recovery.js": {
+      "spawnSync": 1
+    },
+    "src/completion-classifier.js": {
+      "spawnSync": 1
+    },
+    "src/completion-projection-delta-worker.js": {
+      "execFile": 2
+    },
+    "src/git-publish-state.js": {
+      "spawnSync": 1
+    },
+    "src/git-push-backlog-worker-child.js": {
+      "spawnSync": 1
+    },
+    "src/local-commit-verdict.js": {
+      "spawnSync": 1
+    },
+    "src/memtrace-freshness.js": {
+      "execFile": 1
+    },
+    "src/modules/native-dependency-bootstrap.js": {
+      "execFileSync": 2
+    },
+    "src/modules/release-self-build.js": {
+      "execFileSync": 6
+    },
+    "src/needs-you-remote-inspection.js": {
+      "spawnSync": 1
+    },
+    "src/prompt-number-repo-floor.js": {
+      "spawnSync": 2
+    },
+    "src/protected-run.js": {
+      "execFileSync": 1
+    },
+    "src/queue-conflict-state-worker.js": {
+      "spawn": 1
+    },
+    "src/queue-db-maintenance.js": {
+      "spawnSync": 1
+    },
+    "src/queue-finalization.js": {
+      "execFileSync": 2
+    },
+    "src/queue.js": {
+      "spawnSync": 25
+    },
+    "src/recovery-ref.js": {
+      "execFileSync": 1
+    },
+    "src/retry-identity.js": {
+      "spawn": 1
+    },
+    "src/retry-recovery.js": {
+      "spawnSync": 1
+    },
+    "src/run-branch-reconciler.js": {
+      "execFileSync": 1,
+      "spawnSync": 1
+    },
+    "src/runner-commit.js": {
+      "execFileSync": 1
+    },
+    "src/sandbox-lifecycle.js": {
+      "spawnSync": 17
+    },
+    "src/sandbox-runner.js": {
+      "spawnSync": 1
+    },
+    "src/tools.js": {
+      "spawnSync": 1
+    },
+    "src/tools/stash-resolver.test.js": {
+      "spawnSync": 1
+    },
+    "src/verdict-heal.js": {
+      "spawnSync": 1
+    },
+    "src/worktree-removal-authority.js": {
+      "spawnSync": 1
+    },
+    "src/worktree-run-isolation.js": {
+      "spawnSync": 1
+    }
+  },
+  "total": 92
+}

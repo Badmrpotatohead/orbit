@@ -1,0 +1,77 @@
+---
+// Pricing page (#8593). Every claim is backed by src/ai-access-gate.js (own key
+// first, then the account's aiAccess plan) and the billing rows in
+// src/dashboard.html (free tier = 1 node; Pro = unlimited nodes, relay, tunnel).
+import Base from '../layouts/Base.astro';
+import { jsonLd, softwareApplication } from '../lib/structured-data';
+export const prerender = true;
+const pricingDescription = "Orbit is free while it's in alpha. After alpha, the core stays free; Pro is $9.99/month with a 14-day free trial, 2,000 Studio credits every month (unused credits reset; credits you buy never expire). Trials include 500.";
+---
+<Base
+  chrome="none"
+  band={{ image: '/images/stations/gate.webp', eyebrow: '▎ pricing', title: 'Free, with a Pro plan.', lede: 'Orbit is <strong>free while it\'s in alpha</strong>. After that, the core stays free and Pro adds AI checks on Sivants’s account, unlimited machines, the relay and the tunnel. <a href="/#join">Get started →</a>' }}
+  title="Pricing | Orbit"
+  description={pricingDescription}
+>
+
+  <script slot="head" type="application/ld+json" set:html={jsonLd(softwareApplication(pricingDescription))} />
+  <div class="page wide">
+    <div class="plans">
+      <section class="plan">
+        <h2>Free</h2>
+        <p class="price">$0</p>
+        <ul>
+          <li>The queue, approvals, git-checked verdicts, completion log, vault, Boards, Ledger, Security, Benchmark and the MCP tools any agent can call.</li>
+          <li>One machine (one node).</li>
+          <li>Independent AI checks (prompt review, presence check, semantic diff, security scan, benchmark review) run free on <strong>your own provider key</strong>. Add a key in Settings and they run on your account, never Sivants's.</li>
+          <li>Without a key and without Pro, those checks are skipped. Work still queues, runs and completes.</li>
+        </ul>
+      </section>
+      <section class="plan pro">
+        <h2>Pro</h2>
+        <p class="price">$9.99/month</p>
+        <ul>
+          <li>The same AI checks run on Sivants's account, no key needed.</li>
+          <li>Unlimited machines, the Sivants relay (queue from your phone, run on your PC or Mac) and your own tunnel.</li>
+          <li>2,000 Studio credits every month (unused credits reset; credits you buy never expire).</li>
+          <li>Trials include 500.</li>
+          <li>14 days free for new accounts. Cancel anytime.</li>
+        </ul>
+      </section>
+    </div>
+
+    <ul class="notes">
+      <li>Your coding-agent subscriptions and API usage stay with the providers you choose.</li>
+      <li>Orbit never runs your work on its own model.</li>
+      <li>During alpha everything is free, and every alpha account gets a fresh 14-day trial on the day alpha ends.</li>
+    </ul>
+  </div>
+
+  <style>
+    .page {
+      max-width: 620px; margin: 0 auto;
+      padding: 96px 32px 100px;
+      font-family: var(--font-sans); color: var(--text-hi);
+    }
+    .page.wide { max-width: 920px; }
+    .plans { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .plan {
+      border: 1px solid var(--border); border-radius: 12px;
+      padding: 28px 26px;
+    }
+    .plan.pro { border-color: var(--amber); }
+    .plan h2 { margin: 0; font-size: 22px; font-weight: var(--fw-bold); color: var(--text-hi); }
+    .plan .price { margin: 6px 0 18px; font-family: var(--font-mono); color: var(--amber); font-size: 14px; }
+    .plan ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--text); }
+    .plan li + li { margin-top: 10px; }
+    .plan strong { color: var(--text-hi); font-weight: var(--fw-semibold); }
+    .notes { margin: 32px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; color: var(--text); }
+    .notes li + li { margin-top: 10px; }
+
+    @media (max-width: 640px) {
+      .page { padding: 64px 20px 80px; }
+      .plans { grid-template-columns: 1fr; }
+      .plan { padding: 22px 18px; }
+    }
+  </style>
+</Base>

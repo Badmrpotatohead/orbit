@@ -1,0 +1,147 @@
+---
+import Base from './Base.astro';
+import { canonicalUrl as toCanonical } from '../lib/canonical';
+
+export interface Props {
+  title: string;
+  description: string;
+  publishedAt: Date;
+  author: string;
+  ogImage?: string;
+  youtubeId?: string;
+  youtubeUploadDate?: Date;
+  canonical?: string;
+}
+
+const { title, description, publishedAt, author, ogImage, youtubeId, youtubeUploadDate, canonical } = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.orbitdev.app';
+const canonicalUrl = toCanonical(canonical ?? Astro.url.pathname, Astro.site);
+const publishedIso = publishedAt.toISOString();
+
+const formattedDate = publishedAt.toLocaleDateString('en-US', {
+  year: 'numeric',
+  month: 'long',
+  day: 'numeric',
+});
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  datePublished: publishedIso,
+  dateModified: publishedIso,
+  author: { '@type': 'Person', name: author },
+  publisher: {
+    '@type': 'Organization',
+    name: 'Orbit',
+    logo: { '@type': 'ImageObject', url: 'https://www.orbitdev.app/logo.png' },
+  },
+  image: ogImage ? (ogImage.startsWith('http') ? ogImage : `${site}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`) : 'https://www.orbitdev.app/og-default.png',
+  mainEntityOfPage: canonicalUrl,
+  ...(youtubeId && {
+    video: {
+      '@type': 'VideoObject',
+      name: title,
+      description,
+      thumbnailUrl: `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,
+      uploadDate: (youtubeUploadDate ?? publishedAt).toISOString(),
+      embedUrl: `https://www.youtube-nocookie.com/embed/${youtubeId}`,
+      contentUrl: `https://www.youtube.com/watch?v=${youtubeId}`,
+    },
+  }),
+};
+---
+<Base
+  chrome="none"
+  title={`${title} | Orbit`}
+  description={description}
+  canonical={canonicalUrl}
+  ogImage={ogImage}
+  ogType="article"
+>
+  <script
+    slot="head"
+    type="application/ld+json"
+    set:html={JSON.stringify(jsonLd)}
+  />
+
+  <article style="max-width: 720px; margin: 0 auto; padding: 0 20px; line-height: 1.75; word-break: break-word;">
+    <header>
+      <h1>{title}</h1>
+      <p><time datetime={publishedIso}>{formattedDate}</time></p>
+      <p>{author}</p>
+    </header>
+    {youtubeId && (
+      <iframe
+        class="post-video"
+        src={`https://www.youtube-nocookie.com/embed/${youtubeId}`}
+        title={`${title} — video`}
+        loading="lazy"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      />
+    )}
+    <slot />
+    <footer style="margin-top: 3rem;">
+      <a href="/#join">Try Orbit →</a>
+    </footer>
+  </article>
+</Base>
+
+<style>
+  .post-video {
+    display: block;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border: 0;
+    margin: 1.5rem 0;
+  }
+  article :global(img) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+  article :global(pre) {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  article a {
+    word-break: break-word;
+  }
+  article :global(.roundup-table) {
+    max-width: 100%;
+    overflow-x: auto;
+    margin: 1.5rem 0;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+  }
+  article :global(.roundup-table:focus-visible) {
+    outline: 2px solid var(--amber);
+    outline-offset: 4px;
+  }
+  article :global(.roundup-table table) {
+    border-collapse: collapse;
+    min-width: 1100px;
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  article :global(.roundup-table th),
+  article :global(.roundup-table td) {
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid var(--border);
+  }
+  article :global(.roundup-table th) {
+    background: var(--surface);
+    color: var(--text-hi);
+  }
+  @media (min-width: 768px) {
+    article {
+      padding-left: 0;
+      padding-right: 0;
+    }
+  }
+</style>

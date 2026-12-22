@@ -1,0 +1,436 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.0",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 152490,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 33790,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 128280,
+      "normalized": false,
+      "byteOffset": 304980,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 32964,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 33790,
+      "max": [
+        12097,
+        32767,
+        12061
+      ],
+      "min": [
+        -12097,
+        -32767,
+        -12061
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 33790,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 4
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 32964,
+      "max": [
+        25555,
+        32767,
+        27563
+      ],
+      "min": [
+        -25555,
+        -32767,
+        -27563
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 5
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 32964,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 6
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 561540,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 105418,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 280770
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 561540,
+      "byteLength": 135160,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 105420,
+          "byteLength": 69397,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 33790
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 696700,
+      "byteLength": 131856,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 174820,
+          "byteLength": 62147,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 32964
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 828556,
+      "byteLength": 270320,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 236968,
+          "byteLength": 146930,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 33790
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1098876,
+      "byteLength": 135160,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 383900,
+          "byteLength": 102603,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 33790
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1234036,
+      "byteLength": 263712,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 486504,
+          "byteLength": 146461,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 32964
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 1497748,
+      "byteLength": 131856,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 632968,
+          "byteLength": 114684,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 32964
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 4
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 3
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 5
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "potted_plant_01_pot_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/potted_plant_01_pot_nor_gl_1k.webp"
+    },
+    {
+      "name": "potted_plant_01_pot_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/potted_plant_01_pot_diff_1k.webp"
+    },
+    {
+      "name": "potted_plant_01_pot_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/potted_plant_01_pot_rough_1k.webp"
+    },
+    {
+      "name": "potted_plant_01_leaves_nor_gl.png",
+      "mimeType": "image/webp",
+      "uri": "textures/potted_plant_01_leaves_nor_gl_1k.webp"
+    },
+    {
+      "name": "potted_plant_01_leaves_diff.png",
+      "mimeType": "image/webp",
+      "uri": "textures/potted_plant_01_leaves_diff_1k.webp"
+    },
+    {
+      "name": "potted_plant_01_leaves_rough.png",
+      "mimeType": "image/webp",
+      "uri": "textures/potted_plant_01_leaves_rough_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "potted_plant_01.bin",
+      "byteLength": 747652
+    },
+    {
+      "byteLength": 1629604,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "potted_plant_01_pot",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    },
+    {
+      "name": "potted_plant_01_leaves",
+      "alphaMode": "MASK",
+      "alphaCutoff": 0.5,
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 3
+        },
+        "metallicRoughnessTexture": {
+          "index": 5
+        }
+      },
+      "normalTexture": {
+        "index": 4
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "potted_plant_01_base_low",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 4,
+            "TEXCOORD_0": 5
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    },
+    {
+      "name": "Plane.070",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 3,
+            "POSITION": 6,
+            "TEXCOORD_0": 7
+          },
+          "mode": 4,
+          "material": 1,
+          "indices": 2
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "potted_plant_01_stem",
+      "translation": [
+        -0.0007129907608032227,
+        0.6334377773746382,
+        -2.2351741790771484e-8
+      ],
+      "scale": [
+        0.6332946769252885,
+        0.6332946769252885,
+        0.6332946769252885
+      ],
+      "mesh": 0
+    },
+    {
+      "name": "potted_plant_01_leaves",
+      "translation": [
+        -0.04467437416315079,
+        0.9598705172538757,
+        -0.04689638316631317
+      ],
+      "scale": [
+        0.3765868544578552,
+        0.3765868544578552,
+        0.3765868544578552
+      ],
+      "mesh": 1
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0,
+        1
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

@@ -1,0 +1,449 @@
+rules:
+  - id: orbit.security.eval
+    languages: [javascript, typescript]
+    message: Avoid evaluating code assembled from runtime input.
+    severity: WARNING
+    pattern: eval(...)
+  - id: orbit.security.innerhtml
+    languages: [javascript, typescript]
+    message: Review HTML inserted without an explicit sanitizer.
+    severity: WARNING
+    pattern-either:
+      - patterns:
+          - pattern: $X.innerHTML = $Y
+          # Literal markup is reviewable at the call site and cannot carry
+          # runtime input. Keep this rule focused on values that can contain data.
+          - pattern-not: $X.innerHTML = "..."
+          - pattern-not: $X.innerHTML = '...'
+          - pattern-not: $X.innerHTML = `...`
+      # A template interpolation carries runtime data even though Semgrep also
+      # classifies the enclosing template as a literal for pattern-not.
+      - pattern: $X.innerHTML = `...${$Y}...`
+  - id: orbit.security.dangerously-set-html
+    languages: [javascript, typescript]
+    message: Review JSX HTML insertion with an explicit sanitizer.
+    severity: WARNING
+    pattern: <$COMPONENT dangerouslySetInnerHTML={...} />
+  - id: orbit.security.dynamic-function
+    languages: [javascript, typescript]
+    message: Avoid constructing executable code from a runtime string.
+    severity: ERROR
+    pattern: new Function(...)
+  - id: orbit.security.child-process-exec
+    languages: [javascript, typescript]
+    message: Review command execution so runtime input cannot reach a shell.
+    severity: ERROR
+    patterns:
+      - pattern-either:
+          - pattern: exec($COMMAND, ...)
+          - pattern: execSync($COMMAND, ...)
+          - pattern: require("child_process").exec($COMMAND, ...)
+          - pattern: require("child_process").execSync($COMMAND, ...)
+          - pattern: require("node:child_process").exec($COMMAND, ...)
+          - pattern: require("node:child_process").execSync($COMMAND, ...)
+  - id: orbit.security.python-shell
+    languages: [python]
+    message: Avoid shell execution for runtime input; use an argument array.
+    severity: ERROR
+    pattern: subprocess.$METHOD(..., shell=True, ...)
+  - id: orbit.security.python-unsafe-yaml
+    languages: [python]
+    message: Parse YAML with a safe loader for untrusted input.
+    severity: WARNING
+    pattern: yaml.load($DATA, ...)
+  - id: orbit.security.python-pickle
+    languages: [python]
+    message: Do not deserialize untrusted data with pickle.
+    severity: ERROR
+    pattern-either:
+      - pattern: pickle.loads($DATA)
+      - pattern: pickle.load($FILE)
+  - id: orbit.security.javascript-weak-hash
+    languages: [javascript, typescript]
+    message: Do not use MD5 or SHA-1 for security-sensitive hashing.
+    severity: WARNING
+    pattern-either:
+      - pattern: crypto.createHash("md5")
+      - pattern: crypto.createHash("sha1")
+      - pattern: crypto.createHash('md5')
+      - pattern: crypto.createHash('sha1')
+  - id: orbit.security.python-weak-hash
+    languages: [python]
+    message: Do not use MD5 or SHA-1 for security-sensitive hashing.
+    severity: WARNING
+    pattern-either:
+      - pattern: hashlib.md5(...)
+      - pattern: hashlib.sha1(...)
+  - id: orbit.security.cors-wildcard
+    languages: [javascript, typescript]
+    message: Avoid allowing every origin to access a response unless this is an intentional public endpoint.
+    severity: WARNING
+    pattern-either:
+      - pattern: $RES.setHeader("Access-Control-Allow-Origin", "*")
+      - pattern: $RES.setHeader('Access-Control-Allow-Origin', '*')
+  - id: orbit.security.sensitive-console
+    languages: [javascript, typescript]
+    message: Do not write credential-like values to console logs.
+    severity: WARNING
+    patterns:
+      - pattern-either:
+          - pattern: console.log($SECRET);
+          - pattern: console.debug($SECRET);
+      - metavariable-regex:
+          metavariable: $SECRET
+          regex: (?i)^(?:password|passwd|token|apiKey|api_key|secret|credential|accessToken|refreshToken)$
+
+  # Conservative vibe-coder rules. Prefer missing a pattern over flagging
+  # safe look-alikes. These checks do not find every instance of a class.
+  - id: orbit.security.supabase-service-role-client
+    languages: [javascript, typescript]
+    message: A service-role Supabase client in a client component can expose that key to the browser.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              "use client"
+              ...
+          - pattern-inside: |
+              'use client'
+              ...
+      - pattern-either:
+          - pattern: createClient($URL, $KEY, ...)
+          - pattern: "createClient($URL, { ..., serviceRole: $KEY, ... }, ...)"
+          - pattern: "createClient($URL, { ..., service_role: $KEY, ... }, ...)"
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(SERVICE_ROLE|serviceRole|service_role).*
+  - id: orbit.security.supabase-service-role-likely-browser
+    languages: [javascript, typescript]
+    message: A service-role Supabase client is likely exposed to the browser.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    paths:
+      include:
+        - "*.client.js"
+        - "*.client.jsx"
+        - "*.client.ts"
+        - "*.client.tsx"
+        - "**/*.client.js"
+        - "**/*.client.jsx"
+        - "**/*.client.ts"
+        - "**/*.client.tsx"
+    patterns:
+      - pattern-either:
+          - pattern: createClient($URL, $KEY, ...)
+          - pattern: "createClient($URL, { ..., serviceRole: $KEY, ... }, ...)"
+          - pattern: "createClient($URL, { ..., service_role: $KEY, ... }, ...)"
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i).*(SERVICE_ROLE|serviceRole|service_role).*
+  - id: orbit.security.public-env-secret
+    languages: [javascript, typescript]
+    message: A public env var name includes a secret-like suffix; public prefixes are shipped to the client.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    patterns:
+      - pattern-either:
+          - pattern: process.env.$VAR
+          - pattern: import.meta.env.$VAR
+      - metavariable-regex:
+          metavariable: $VAR
+          regex: ^(?:NEXT_PUBLIC_|VITE_|EXPO_PUBLIC_)(?!.*(?:PUBLISHABLE|ANON))(?:[A-Z0-9]+_)*(?:KEY|SECRET|TOKEN|PASSWORD|SERVICE_ROLE)(?:_[A-Z0-9]+)*$
+  - id: orbit.security.ai-sdk-browser-flag
+    languages: [javascript, typescript]
+    message: This AI SDK client allows browser use, which can expose the API key.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    pattern-either:
+      - pattern: "new OpenAI({ ..., dangerouslyAllowBrowser: true, ... })"
+      - pattern: "new Anthropic({ ..., dangerouslyAllowBrowser: true, ... })"
+      - pattern: "new GoogleGenerativeAI({ ..., dangerouslyAllowBrowser: true, ... })"
+      - pattern: "OpenAI({ ..., dangerouslyAllowBrowser: true, ... })"
+      - pattern: "Anthropic({ ..., dangerouslyAllowBrowser: true, ... })"
+  - id: orbit.security.ai-sdk-client-component
+    languages: [javascript, typescript]
+    message: This AI SDK client is created in a client component and is likely exposed to the browser.
+    severity: WARNING
+    metadata:
+      orbit_severity: important
+    patterns:
+      - pattern-either:
+          - pattern-inside: |
+              "use client"
+              ...
+          - pattern-inside: |
+              'use client'
+              ...
+      - pattern-either:
+          - pattern: new OpenAI(...)
+          - pattern: new Anthropic(...)
+          - pattern: new GoogleGenerativeAI(...)
+  - id: orbit.security.jwt-none-algorithm
+    languages: [javascript, typescript]
+    message: jwt.verify allows the 'none' algorithm, so a token may be accepted without a signature.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    pattern-either:
+      - pattern: "jwt.verify($TOKEN, $SECRET, { ..., algorithms: [..., \"none\", ...], ... }, ...)"
+      - pattern: "jwt.verify($TOKEN, $SECRET, { ..., algorithms: [..., 'none', ...], ... }, ...)"
+      - pattern: "$JWT.verify($TOKEN, $SECRET, { ..., algorithms: [..., \"none\", ...], ... }, ...)"
+      - pattern: "$JWT.verify($TOKEN, $SECRET, { ..., algorithms: [..., 'none', ...], ... }, ...)"
+  - id: orbit.security.web-storage-token
+    languages: [javascript, typescript]
+    message: A token-like value is stored in web storage, which scripts on this origin can read.
+    severity: INFO
+    metadata:
+      orbit_severity: smaller
+    patterns:
+      - pattern-either:
+          - pattern: localStorage.setItem($KEY, $VALUE)
+          - pattern: sessionStorage.setItem($KEY, $VALUE)
+          - pattern: window.localStorage.setItem($KEY, $VALUE)
+          - pattern: window.sessionStorage.setItem($KEY, $VALUE)
+      - metavariable-regex:
+          metavariable: $KEY
+          regex: (?i)^(['"])(?:(?:access|id|refresh|auth|jwt)[-_]?token|token|jwt|session)\1$
+  - id: orbit.security.js-sql-injection
+    mode: taint
+    languages: [javascript, typescript]
+    message: Request data is concatenated into a SQL string.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    pattern-sources:
+      - pattern: req.body
+      - pattern: req.query
+      - pattern: req.params
+      - pattern: request.body
+      - pattern: request.query
+      - pattern: request.params
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $DB.query($QUERY, ...)
+              - pattern: $DB.execute($QUERY, ...)
+              - pattern: $DB.exec($QUERY, ...)
+              - pattern: $DB.raw($QUERY, ...)
+              - pattern: $DB.$queryRawUnsafe($QUERY, ...)
+              - pattern: $DB.$executeRawUnsafe($QUERY, ...)
+          - focus-metavariable: $QUERY
+    pattern-sanitizers:
+      - pattern: "sql`...`"
+      - pattern: "$DB.$queryRaw`...`"
+      - pattern: $DB.query($QUERY, $PARAMS, ...)
+      - pattern: $DB.execute($QUERY, $PARAMS, ...)
+  - id: orbit.security.py-sql-injection
+    mode: taint
+    languages: [python]
+    message: Request data is concatenated into a SQL string.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    pattern-sources:
+      - pattern: request.args
+      - pattern: request.form
+      - pattern: request.values
+      - pattern: request.json
+      - pattern: request.get_json(...)
+      - pattern: request.GET
+      - pattern: request.POST
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $CURSOR.execute($QUERY, ...)
+              - pattern: $CONN.execute($QUERY, ...)
+              - pattern: $ENGINE.execute($QUERY, ...)
+          - focus-metavariable: $QUERY
+    pattern-sanitizers:
+      - pattern: $CURSOR.execute($QUERY, $PARAMS, ...)
+      - pattern: $CONN.execute($QUERY, $PARAMS, ...)
+  - id: orbit.security.js-ssrf
+    mode: taint
+    languages: [javascript, typescript]
+    message: Request data is used as a server-side request URL.
+    severity: WARNING
+    metadata:
+      orbit_severity: important
+    pattern-sources:
+      - pattern: req.body
+      - pattern: req.query
+      - pattern: req.params
+      - pattern: request.body
+      - pattern: request.query
+      - pattern: request.params
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: fetch($URL, ...)
+              - pattern: axios($URL, ...)
+              - pattern: axios.get($URL, ...)
+              - pattern: axios.post($URL, ...)
+              - pattern: $HTTP.get($URL, ...)
+              - pattern: $HTTP.request($URL, ...)
+          - focus-metavariable: $URL
+    pattern-sanitizers:
+      - pattern: $ALLOWED[$KEY]
+      - pattern: $ALLOWED.get($KEY)
+      - pattern: isSafeUrl($X)
+      - pattern: isAllowedUrl($X)
+      - pattern: validateUrl($X)
+      - pattern: new URL($PATH, "...")
+      - pattern: new URL($PATH, '...')
+      - pattern: '"https://$HOST" + $PATH'
+      - pattern: '''https://$HOST'' + $PATH'
+  - id: orbit.security.py-ssrf
+    mode: taint
+    languages: [python]
+    message: Request data is used as a server-side request URL.
+    severity: WARNING
+    metadata:
+      orbit_severity: important
+    pattern-sources:
+      - pattern: request.args
+      - pattern: request.form
+      - pattern: request.values
+      - pattern: request.json
+      - pattern: request.get_json(...)
+      - pattern: request.GET
+      - pattern: request.POST
+      - pattern: request.args[$KEY]
+      - pattern: request.form[$KEY]
+      - pattern: request.GET[$KEY]
+      - pattern: request.POST[$KEY]
+      - pattern: request.args.get($KEY)
+      - pattern: request.GET.get($KEY)
+      - pattern: request.args["..."]
+      - pattern: request.args['...']
+    pattern-sinks:
+      - patterns:
+          - pattern: requests.get($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: requests.post($URL, ...)
+          - focus-metavariable: $URL
+      - patterns:
+          - pattern: httpx.get($URL, ...)
+          - focus-metavariable: $URL
+    pattern-sanitizers:
+      - pattern: ALLOWED[$KEY]
+      - pattern: ALLOWED.get($KEY)
+      - pattern: ALLOWED_HOSTS[$KEY]
+      - pattern: ALLOWED_URLS[$KEY]
+      - pattern: is_safe_url($X)
+      - pattern: is_allowed_url($X)
+      - pattern: validate_url($X)
+  - id: orbit.security.js-open-redirect
+    mode: taint
+    languages: [javascript, typescript]
+    message: Request data is used as a redirect target.
+    severity: WARNING
+    metadata:
+      orbit_severity: important
+    pattern-sources:
+      - pattern: req.body
+      - pattern: req.query
+      - pattern: req.params
+      - pattern: request.body
+      - pattern: request.query
+      - pattern: request.params
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: $RES.redirect($URL, ...)
+              - pattern: redirect($URL, ...)
+              - pattern: Response.redirect($URL, ...)
+              - pattern: NextResponse.redirect($URL, ...)
+          - focus-metavariable: $URL
+    pattern-sanitizers:
+      - pattern: $ALLOWED[$KEY]
+      - pattern: $ALLOWED.get($KEY)
+      - pattern: isRelativePath($X)
+      - pattern: isSafeUrl($X)
+      - pattern: validateUrl($X)
+  - id: orbit.security.py-open-redirect
+    mode: taint
+    languages: [python]
+    message: Request data is used as a redirect target.
+    severity: WARNING
+    metadata:
+      orbit_severity: important
+    pattern-sources:
+      - pattern: request.args
+      - pattern: request.form
+      - pattern: request.values
+      - pattern: request.json
+      - pattern: request.GET
+      - pattern: request.POST
+      - pattern: request.args[$KEY]
+      - pattern: request.form[$KEY]
+      - pattern: request.GET[$KEY]
+      - pattern: request.POST[$KEY]
+      - pattern: request.args.get($KEY)
+      - pattern: request.GET.get($KEY)
+      - pattern: request.args["..."]
+      - pattern: request.args['...']
+    pattern-sinks:
+      - patterns:
+          - pattern-either:
+              - pattern: redirect($URL, ...)
+              - pattern: flask.redirect($URL, ...)
+              - pattern: HttpResponseRedirect($URL, ...)
+          - focus-metavariable: $URL
+    pattern-sanitizers:
+      - pattern: ALLOWED[$KEY]
+      - pattern: ALLOWED.get($KEY)
+      - pattern: ALLOWED_PATHS[$KEY]
+      - pattern: is_relative_path($X)
+      - pattern: is_safe_url($X)
+      - pattern: validate_url($X)
+  - id: orbit.security.js-jwt-decode-auth
+    mode: taint
+    languages: [javascript, typescript]
+    message: A jwt.decode result is used for authorization without jwt.verify on this path.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    pattern-sources:
+      - pattern: jwt.decode(...)
+      - pattern: $JWT.decode(...)
+    pattern-sinks:
+      - pattern: "if ($DECODED.role == $ROLE) { ... }"
+      - pattern: "if ($DECODED.role === $ROLE) { ... }"
+      - pattern: "if ($DECODED.admin) { ... }"
+      - pattern: $REQ.user = $DECODED
+      - pattern: authorize($DECODED, ...)
+      - pattern: setUser($DECODED, ...)
+    pattern-sanitizers:
+      - pattern: jwt.verify(...)
+      - pattern: $JWT.verify(...)
+  - id: orbit.security.py-jwt-decode-auth
+    mode: taint
+    languages: [python]
+    message: A jwt.decode result is used for authorization without signature verification on this path.
+    severity: ERROR
+    metadata:
+      orbit_severity: urgent
+    pattern-sources:
+      - pattern: jwt.decode($TOKEN, verify=False, ...)
+      - pattern: "jwt.decode($TOKEN, options={\"verify_signature\": False}, ...)"
+    pattern-sinks:
+      - pattern: |
+          if $PAYLOAD["role"] == $ROLE:
+              ...
+      - pattern: |
+          if $PAYLOAD.get("role") == $ROLE:
+              ...
+      - pattern: |
+          if $PAYLOAD["admin"]:
+              ...
+      - pattern: $REQ.user = $PAYLOAD
+      - pattern: login_user($PAYLOAD, ...)
+    pattern-sanitizers:
+      - pattern: jwt.decode($TOKEN, $KEY, ...)
+      - pattern: "jwt.decode($TOKEN, key=$KEY, ...)"

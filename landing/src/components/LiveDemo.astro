@@ -1,0 +1,144 @@
+---
+import { PHONE_QUERY } from '../lib/demo-embed';
+export interface Props { full?: boolean; }
+const { full = false } = Astro.props;
+const raw = String(import.meta.env.PUBLIC_DEMO_URL ?? '').trim();
+const base = /^https?:\/\//i.test(raw) ? raw.replace(/[?#].*$/, '').replace(/\/?$/, '/') : '';
+---
+<section class:list={['live-demo', { 'is-full': full }]} data-live-demo data-base={base} data-mode="desktop" aria-label="Orbit live demo">
+  <script is:inline define:vars={{ q: PHONE_QUERY }}>
+    (() => {
+      const root = document.currentScript.closest('[data-live-demo]');
+      const view = new URLSearchParams(location.search).get('view');
+      root.dataset.mode = view === 'mobile' ? 'phone' : view === 'desktop' ? 'desktop' : matchMedia(q).matches ? 'phone' : 'desktop';
+    })();
+  </script>
+  <div class="demo-bar">
+    {full ? <a href="/">← Back to the Orbit site</a> : <h1>Try Orbit in your browser.</h1>}
+    <span class="note">Simulated data</span>
+    <div class="links">
+      {full && <a href="/demo">Exit full screen</a>}
+      {!full && <a data-full href="/demo/full">Open full screen ↗</a>}
+      <a data-switch href="?view=mobile">Switch to phone view</a>
+    </div>
+  </div>
+  <div class="device">
+    <div class="stage" data-stage>
+      <div class="cover" data-cover role="status" aria-live="polite">
+        <img src="/favicon.svg" width="56" height="56" alt="" />
+        <p>{base ? 'Loading the dashboard' : 'The live demo is not switched on for this build yet.'}</p>
+        {base && <progress data-progress max="1" value="0" aria-label="Dashboard resources loaded"></progress>}
+      </div>
+      {base && <iframe data-frame title="Orbit live demo (simulated data)" referrerpolicy="no-referrer" allow="fullscreen; clipboard-read; clipboard-write"></iframe>}
+    </div>
+  </div>
+</section>
+<script>
+  import { PHONE_QUERY, detectMode, frameSrc, frameSize, postVisibility, demoNavigation, TOUR_EVENTS } from '../lib/demo-embed';
+  document.querySelectorAll<HTMLElement>('[data-live-demo]').forEach((root) => {
+    const base = root.dataset.base;
+    const frame = root.querySelector<HTMLIFrameElement>('[data-frame]');
+    const stage = root.querySelector<HTMLElement>('[data-stage]')!;
+    if (!base || !frame) return;
+    const origin = new URL(base).origin;
+    const view = new URLSearchParams(location.search).get('view');
+    const clean = new URLSearchParams(location.search).get('clean') === '1';
+    const mode = () => root.dataset.mode === 'phone' ? 'phone' : 'desktop';
+    const resume = Number(new URLSearchParams(location.hash?.slice(1)).get('tour-stop'));
+    let tourStop = Number.isInteger(resume) && resume >= 1 && resume <= 6 ? resume : 1;
+    const full = root.querySelector<HTMLAnchorElement>('[data-full]');
+    const updateFullLink = () => { if (full) full.href = `/demo/full?view=${mode() === 'phone' ? 'mobile' : 'desktop'}#tour-stop=${tourStop}`; };
+    let visible = false, loaded = false;
+    const post = () => { if (loaded) postVisibility(frame, origin, visible && !document.hidden); };
+    const fit = () => {
+      const size = frameSize(stage.clientWidth, stage.clientHeight, mode());
+      frame.style.width = `${size.width}px`;
+      frame.style.height = `${size.height}px`;
+      frame.style.transform = `scale(${size.scale})`;
+    };
+    const mount = () => {
+      loaded = false;
+      root.classList.remove('is-live');
+      const progress = root.querySelector<HTMLProgressElement>('[data-progress]');
+      if (progress) { progress.max = 1; progress.value = 0; }
+      updateFullLink();
+      const sw = root.querySelector<HTMLAnchorElement>('[data-switch]')!;
+      const target = mode() === 'phone' ? 'desktop' : 'mobile';
+      sw.href = `?view=${target}`;
+      sw.textContent = root.classList.contains('is-full') ? `${target === 'mobile' ? 'Phone' : 'Desktop'} view` : `Switch to ${target === 'mobile' ? 'phone' : 'desktop'} view`;
+      sw.setAttribute('aria-label', `Switch to ${target === 'mobile' ? 'phone' : 'desktop'} view`);
+      fit();
+      frame.src = frameSrc(base, mode(), clean, tourStop);
+    };
+    new ResizeObserver(fit).observe(stage);
+    new IntersectionObserver((entries) => { visible = entries[entries.length - 1].isIntersecting; post(); }).observe(stage);
+    document.addEventListener('visibilitychange', post);
+    frame.addEventListener('load', () => { loaded = true; post(); });
+    addEventListener('message', (event) => {
+      if (event.origin !== origin || event.source !== frame.contentWindow) return;
+      const data = event.data;
+      if (data?.type === 'orbit-demo:progress') {
+        if (!Number.isInteger(data.loaded) || !Number.isInteger(data.total) || data.total < 1 || data.loaded < 0 || data.loaded > data.total) return;
+        const progress = root.querySelector<HTMLProgressElement>('[data-progress]');
+        if (progress) { progress.max = data.total; progress.value = Math.max(progress.value, data.loaded); }
+      } else if (data?.type === 'orbit-demo:ready') {
+        const progress = root.querySelector<HTMLProgressElement>('[data-progress]');
+        if (progress) progress.value = progress.max;
+        root.classList.add('is-live');
+        post();
+      } else if (data?.type === 'orbit-demo:navigate') {
+        const path = demoNavigation(data.href, location.origin);
+        if (path) location.assign(path);
+      } else if (TOUR_EVENTS.includes(data?.type)) {
+        if (data.type === 'demo_tour_step') {
+          if (!Number.isInteger(data.n) || data.n < 1 || data.n > 5) return;
+          tourStop = data.n;
+          updateFullLink();
+          window.posthog?.capture(data.type, { n: data.n });
+        } else {
+          if (data.type === 'demo_tour_finished') { tourStop = 6; updateFullLink(); }
+          window.posthog?.capture(data.type);
+        }
+      }
+    });
+    matchMedia(PHONE_QUERY).addEventListener('change', () => {
+      const next = detectMode(view);
+      if (next === mode()) return;
+      root.dataset.mode = next;
+      mount();
+    });
+    mount();
+  });
+</script>
+<style>
+  .live-demo { color: var(--text-hi); font-family: var(--font-sans); }
+  .demo-bar { height: 48px; display: flex; align-items: center; gap: 24px; white-space: nowrap; }
+  h1 { margin: 0; font-size: 18px; letter-spacing: -0.4px; }
+  .note { color: var(--muted); font-family: var(--font-mono); font-size: 11px; }
+  .links { margin-left: auto; display: flex; align-items: center; gap: 20px; }
+  a { color: var(--amber); font-size: 13px; font-weight: var(--fw-semibold); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  .stage { position: relative; height: max(720px, calc(100dvh - 124px)); overflow: hidden; background: var(--bg-deep); }
+  iframe { position: absolute; top: 0; left: 0; border: 0; transform-origin: 0 0; opacity: 0; transition: opacity 250ms ease; }
+  .cover { position: absolute; inset: 0; z-index: 1; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; background: #16110E; color: #F5F0E8; font-size: 14px; transition: opacity 250ms ease, visibility 0s 250ms; }
+  .cover p { margin: 0; }
+  progress { width: 220px; height: 5px; border: 0; border-radius: 8px; overflow: hidden; accent-color: #F2B26B; background: #332A24; }
+  progress::-webkit-progress-bar { background: #332A24; }
+  progress::-webkit-progress-value { background: #F2B26B; transition: width 120ms ease; }
+  progress::-moz-progress-bar { background: #F2B26B; }
+  .is-live iframe { opacity: 1; }
+  .is-live .cover { opacity: 0; visibility: hidden; pointer-events: none; }
+  @media (prefers-reduced-motion: reduce) { iframe, .cover { transition: none; } }
+  [data-mode="phone"] .device { width: min(390px, 100%); margin: 0 auto; border: 8px solid #2A2420; border-radius: 30px; overflow: hidden; }
+  [data-mode="phone"] .stage { height: auto; min-height: 0; aspect-ratio: 390 / 844; }
+  .is-full { width: 100vw; }
+  .is-full .demo-bar { height: 36px; padding: 0 12px; gap: 16px; background: #16110E; color: #F5F0E8; }
+  .is-full .demo-bar a { color: #F2B26B; }
+  .is-full .stage { height: calc(100dvh - 36px); min-height: 0; }
+  .is-full[data-mode="phone"] .device { height: calc(100dvh - 36px); border: 0; border-radius: 0; }
+  .is-full[data-mode="phone"] .stage { height: 100%; aspect-ratio: auto; }
+  @media (max-width: 899px) { h1 { font-size: 14px; } .demo-bar { gap: 12px; } .links { gap: 12px; } .note { display: none; } }
+  .is-full .note { display: inline; font-size: 10px; }
+  @media (max-width: 599px) { h1 { display: none; } a { font-size: 11px; } .is-full .demo-bar { gap: 8px; padding: 0 8px; } }
+</style>

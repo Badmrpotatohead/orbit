@@ -1,0 +1,9 @@
+{
+  "queueRowId": 12345,
+  "exitCode": 1,
+  "signal": null,
+  "commits": [],
+  "expectsCommit": true,
+  "agentSummary": "Implemented the evidence-first failure card and preserved the unfinished work.",
+  "completionReport": "<completion_report>\nSTATUS: Partial\nSUMMARY: Implemented the evidence-first failure card and preserved the unfinished work.\nFILES: src/example.js\nCOMMIT: none\nNOTES: The protected commit guard rejected the commit; the edits remain safe in the worktree.\nTOKENS: unknown\n</completion_report>"
+}

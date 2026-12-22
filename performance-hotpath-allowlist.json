@@ -1,0 +1,652 @@
+{
+  "schemaVersion": 1,
+  "entries": [
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/worktree-run-integration.js|cleanupIntegratedRunBranch",
+      "reason": "Startup recovery removes only integration worktrees already proven terminal; the work is lifecycle cleanup, not an every-poll scan.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/audit-auto-queue.js|backfillAudits",
+      "reason": "The audit backfill is startup migration work over the bounded audit directory and records completion state.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/run-commit-record.js|getRecordedRunCommits",
+      "reason": "Legacy terminal reconciliation reads only the small recorded-commit manifest for each row it is already repairing.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/server.js|_stalledRowInteractiveNote",
+      "reason": "Startup orphan recovery reads a transcript only for a row already classified as stalled, not for every configured project.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/server.js|runZombieSweep",
+      "reason": "Zombie cleanup is a governed lifecycle sweep over the bounded active-process registry.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/git-truth-reconciler.js|loadCompletionRows",
+      "reason": "The scheduled git-truth pass reads the compact completion ledgers once per governed reconciliation run.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/plugins/discord-api.js|<callback:9c38d364>",
+      "reason": "Discord channel configuration is a deliberately complete, operator-owned low-cardinality table.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/plugins/discord-api.js|<callback:ab2f6c96>",
+      "reason": "Discord rules are a deliberately complete, operator-owned low-cardinality table.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/routes/mcp-connections.js|<callback:9f82e21b>",
+      "reason": "The MCP connection inventory is configuration-sized and the endpoint intentionally returns the complete set.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/routes/mcp-connections.js|<callback:b15af1a2>",
+      "reason": "MCP development preferences are configuration-sized and intentionally returned as a complete set.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "subprocess-in-proportional-loop|request|src/recovery-ref.js|git",
+      "reason": "The recovery endpoint is an explicit operator inspection of one queue row and its bounded recovery refs.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/modules/artifact-retention.js|pruneArtifacts",
+      "reason": "Artifact deletion is the purpose of the age/keep-count retention cadence and is bounded by retention policy.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|poll|src/modules/artifact-retention.js|backfillArtifactManifests",
+      "reason": "Artifact manifest backfill is idempotent retention maintenance and only fills missing legacy manifests.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/modules/artifact-retention.js|backfillArtifactManifests",
+      "reason": "The reclaimable-artifacts view intentionally completes the idempotent legacy manifest backfill before calculating retention.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|request|src/routes/run-diary.js|listRunDiaries",
+      "reason": "Diary search is an explicit per-project file-query operation and is not a dashboard poll endpoint.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/model-profile-utils.js|_modelProfileRows",
+      "reason": "Model profiles are a configuration-sized table intentionally returned in full.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "subprocess-in-proportional-loop|request|src/routes/settings.js|readProjectGitOrigin",
+      "reason": "GitHub connection inspection explicitly resolves configured project origins and is manually requested settings work.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/run-commit-record.js|getRecordedRunCommits",
+      "reason": "Terminal recovery reads only the small recorded-commit manifest for a row it is already settling.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "subprocess-in-proportional-loop|request|src/run-branch-reconciler.js|git",
+      "reason": "Full branch reconciliation is reserved for explicit operator diagnostics; the polling Needs-You projection uses the cached salvage-only path.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/queue.js|getAllIntegrityOverrides",
+      "reason": "Integrity overrides are an operator-created low-cardinality policy table intentionally returned in full.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|request|src/parser.js|parseCompletionEntries",
+      "reason": "Handoff generation is an explicit document-generation request that reads the selected project's ledgers.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "write-on-read-path|request|src/server.js|<callback:b6b05cfb>",
+      "reason": "Sandbox preview status persists the observed terminal preview state as part of the status contract.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "write-on-read-path|request|src/server.js|_loadNormalizedApolloGuidedState",
+      "reason": "Guided-state loading persists only normalization repairs for legacy state.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "write-on-read-path|request|src/journey.js|getOrCreateSessionId",
+      "reason": "Journey telemetry intentionally creates its stable session identifier on first observation.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "write-on-read-path|request|src/server.js|getAvailableApolloModels",
+      "reason": "Model discovery persists its refreshed cache as part of an explicit refresh operation.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|request|src/server.js|<callback:a073cbad>",
+      "reason": "Apollo folders are a configuration-sized collection intentionally returned in full.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/server.js|sweepStalledRunningRows",
+      "reason": "The stalled-row sweep reads transcripts only for bounded active rows after stall thresholds fire.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/server.js|_queueParallelConflictDecision",
+      "reason": "Parallel dispatch conflict checks read only prompt-declared candidate paths for the bounded eligible set.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/worktree-run-integration.js|cleanupIntegratedRunBranch",
+      "reason": "Settlement removes only worktrees already proven integrated and terminal.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/server.js|_stalledRowInteractiveNote",
+      "reason": "Transcript reads occur only for rows already classified as stalled, not across all historical rows.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/stash-restore-engine.js|restoreStashTransactionally",
+      "reason": "Transactional stash restoration writes only exact conflict-recovery files after a terminal handoff.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/server.js|runZombieSweep",
+      "reason": "Zombie cleanup is cadence-governed and bounded by the active process registry.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "subprocess-in-proportional-loop|poll|src/external-sync.js|runGit",
+      "reason": "The runGit wrapper delegates to runGitInWorker, so no native subprocess blocks the event loop; external completion discovery is also cadence-governed and bounded by both a fleet-wide git budget and per-project add cap.",
+      "reviewedBy": "Prompt #6171 review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "unbounded-query|poll|src/queue.js|<callback:925439d4>",
+      "reason": "Prompt archive maintenance is a separately cadenced retention pass whose purpose requires scanning eligible legacy rows.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "subprocess-in-proportional-loop|poll|src/git-executor.js|<callback:0724d71a>",
+      "reason": "Worker-backed git calls keep native subprocess work off the event loop and are reached only from separately governed reconciliation operations.",
+      "reviewedBy": "Prompt #6126 current-tree review",
+      "kind": "approved_permanent_exception"
+    },
+    {
+      "fingerprint": "direct-git|request|electron/apollo-approval-registry.js|captureGitStashFingerprint",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/antigravity-isolation.js|runGit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/antigravity-isolation.js|runGit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/antigravity-isolation.js|runGit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/benchmark-executor.js|getWorktreeDiff",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/benchmark-static.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "completion-log-read|request|src/completion-projection-cache.js|completionLogContentKey",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P3"
+    },
+    {
+      "fingerprint": "completion-log-read|startup|src/completion-projection-cache.js|completionLogContentKey",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P3"
+    },
+    {
+      "fingerprint": "direct-git|request|src/completion-registration.js|runGit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/git-publish-state.js|defaultPublishRunGit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/integration-rewrite-reconciler.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/integration-rewrite-reconciler.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/modules/release-self-build.js|resolvePinnedCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/modules/release-self-build.js|createReleaseWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "completion-log-read|request|src/parser.js|parseCompletionLogAsync",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P3"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/queue.js|_legacyImportCanonicalRef",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|cleanupBenchmarkWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|_resolveCoordinatorBaseCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|_resolveCoordinatorBaseCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/queue.js|_resolveCoordinatorBaseCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|_branchExists",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|_branchExists",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/queue.js|_branchExists",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|createCoordinatorWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|createCoordinatorWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/queue.js|createCoordinatorWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|cleanupCoordinatorWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|cleanupCoordinatorWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/queue.js|cleanupCoordinatorWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|_mergeSubtaskBranchIntoIntegration",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|_mergeSubtaskBranchIntoIntegration",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|_mergeBranchIntoWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|_mergeBranchIntoWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|<callback:d9327f18>",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|<callback:d9327f18>",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|finalizeCoordinatorSubtaskWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|finalizeCoordinatorSubtaskWorktree",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|cleanupCoordinatorWorktrees",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|cleanupCoordinatorWorktrees",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/queue.js|getSubtaskBranchCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/queue.js|getSubtaskBranchCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/queue.js|getSubtaskBranchCommit",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/recovery-ref.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/run-branch-reconciler.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/run-branch-reconciler.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|startup|src/run-branch-reconciler.js|git",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_sandboxDetectDefaultBranch",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_sandboxEnumerateSessionWorktrees",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_sandboxBranchExists",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_sandboxRevParse",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_sandboxIsAncestor",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_sandboxListBranches",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_buildSandboxConflictResolveContent",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|discardSandboxSession",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/sandbox-lifecycle.js|_gitArgs",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|request|src/worktree-run-isolation.js|<callback:5de55967>",
+      "reason": "Inventory-derived pre-existing truth-surface debt scheduled for migration.",
+      "reviewedBy": "Prompt #6229 inventory seed",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|request|src/vault-cipher.js|deriveKey",
+      "reason": "Relay bearer auth (getSivantsNodeId) can reach deriveKey on a cold vault cache; the salt-keyed derived-key memo bounds this to ONE ~100ms derivation per process per salt, after which every read is memo-served. The request-path token flows (/deploy/health, /credits) were converted to deriveKeyAsync in Prompt #6673; converting the sync auth middleware chain is tracked follow-up work, not an every-request cost.",
+      "reviewedBy": "Prompt #6673 vault derivation review",
+      "kind": "migration_temporary",
+      "owner": "perf-recovery",
+      "expires": "#6680"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|poll|src/vault-cipher.js|deriveKey",
+      "reason": "Relay bearer auth (getSivantsNodeId) can reach deriveKey on a cold vault cache; the salt-keyed derived-key memo bounds this to ONE ~100ms derivation per process per salt, after which every read is memo-served. The request-path token flows (/deploy/health, /credits) were converted to deriveKeyAsync in Prompt #6673; converting the sync auth middleware chain is tracked follow-up work, not an every-request cost.",
+      "reviewedBy": "Prompt #6673 vault derivation review",
+      "kind": "migration_temporary",
+      "owner": "perf-recovery",
+      "expires": "#6680"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|startup|src/vault-cipher.js|deriveKey",
+      "reason": "Relay bearer auth (getSivantsNodeId) can reach deriveKey on a cold vault cache; the salt-keyed derived-key memo bounds this to ONE ~100ms derivation per process per salt, after which every read is memo-served. The request-path token flows (/deploy/health, /credits) were converted to deriveKeyAsync in Prompt #6673; converting the sync auth middleware chain is tracked follow-up work, not an every-request cost.",
+      "reviewedBy": "Prompt #6673 vault derivation review",
+      "kind": "migration_temporary",
+      "owner": "perf-recovery",
+      "expires": "#6680"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/sandbox-runner.js|_git",
+      "reason": "Pre-existing synchronous git in process-exit postprocessing (sandbox accumulation merge; run-commit branch lookup). #7240 deleted the deferred publication drain, which was the async hop that kept these statically unreachable from the poll root; the calls themselves are unchanged. Scheduled for migration to the git executor as its own prompt.",
+      "reviewedBy": "Prompt #7240 (operator session 2026-09-06)",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "direct-git|poll|src/run-commit-record.js|runGit",
+      "reason": "Pre-existing synchronous git in process-exit postprocessing (sandbox accumulation merge; run-commit branch lookup). #7240 deleted the deferred publication drain, which was the async hop that kept these statically unreachable from the poll root; the calls themselves are unchanged. Scheduled for migration to the git executor as its own prompt.",
+      "reviewedBy": "Prompt #7240 (operator session 2026-09-06)",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    },
+    {
+      "fingerprint": "sync-work-proportional-to-count|request|src/run-commit-record.js|getRecordedRunCommits",
+      "reason": "#7240 deleted the per-row exit-settlement worker job; the bounded follow-up recheck now reaches applyCanonicalVerdict -> _postPublishAssertionInput directly, which reads one run-commit record file per row. Bounded per row, not per request. Migrate _postPublishAssertionInput to the git-observation cache in a follow-up. Reclassified from migration_temporary (expired 2026-09-20) to pre_existing at Prompt #7687: the gate's own baseline comparison reports this finding PRE-EXISTING (new_findings=0), and the follow-up migration is not yet scheduled, so the ISO deadline was blocking every src/server.js commit without scheduling the migration.",
+      "reviewedBy": "Prompt #7240 (operator session 2026-09-06); expiry reclassified at Prompt #7687",
+      "kind": "pre_existing",
+      "removalPhase": "P1"
+    }
+  ]
+}

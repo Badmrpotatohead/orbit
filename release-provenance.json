@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "versions": {
+    "2.163.20": {
+      "status": "unpublishable",
+      "sourceCommit": null,
+      "versionCommit": null,
+      "artifact": "Orbit-by-Sivants-2.163.20-arm64.dmg",
+      "decision": "The artifact cannot be tied to an exact source commit and complete build inputs.",
+      "operatorMessage": "Version 2.163.20 was built, but its exact source and build inputs could not be identified. The artifact is unpublishable."
+    },
+    "2.163.21": {
+      "status": "unpublishable",
+      "sourceCommit": null,
+      "versionCommit": null,
+      "artifact": "Orbit-by-Sivants-2.163.21-arm64.dmg",
+      "decision": "The artifact cannot be tied to an exact source commit and complete build inputs.",
+      "operatorMessage": "Version 2.163.21 was built, but its exact source and build inputs could not be identified. The artifact is unpublishable."
+    }
+  }
+}

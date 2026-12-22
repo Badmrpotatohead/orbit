@@ -1,0 +1,8 @@
+---
+import Base from '../../layouts/Base.astro';
+import LiveDemo from '../../components/LiveDemo.astro';
+export const prerender = true;
+---
+<Base chrome="none" siteNavigation={false} title="Full screen live demo | Orbit" description="Explore the real Orbit dashboard with simulated data.">
+  <LiveDemo full />
+</Base>

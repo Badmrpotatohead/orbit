@@ -1,0 +1,7 @@
+---
+import Default from '@astrojs/starlight/components/PageTitle.astro';
+import ContentDates from '../../../src/components/ContentDates.astro';
+import { docsDateSource } from '../../../src/lib/content-dates.mjs';
+---
+<Default><slot /></Default>
+<ContentDates source={docsDateSource(Astro.locals.starlightRoute.entry.filePath, Astro.url.pathname)} />

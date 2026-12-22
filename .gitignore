@@ -1,0 +1,128 @@
+.env
+node_modules
+.orbit/
+.mcp.json
+ORCHESTRATOR.md
+dist/
+!orbit-mobile/dist/
+orbit-debug.log
+*.log
+resources/image-studio/
+resources/image-studio-pack/
+resources/perfwidget-sampler-pack/
+# Baked shared Memtrace OEM license key — generated at build time by
+# scripts/bake-memtrace-license.mjs. NEVER commit the key literal.
+resources/memtrace/
+# Baked Sentry DSN — generated at build time by scripts/bake-sentry-dsn.mjs.
+# NEVER commit the DSN literal.
+electron/sentry-dsn.generated.cjs
+*.tsbuildinfo
+.memdb/
+.memdb.quarantine-*/
+.codewhale/
+.memtrace/
+.codex/
+.worktrees/
+src/.dash_check_tmp*
+src/dashboard.generated.css
+keystores/
+.orbit-sandbox/
+
+scaffold_log.json
+
+# Completion logs are tracked completion evidence. Isolated-run projection owns
+# their only canonical write path and commits that path in the same operation.
+
+# Sweep visual-lane references — regenerate with scripts/freeze-benchmark-references.mjs (16-24MB each, fonts inlined)
+# (`/*` rather than `/` so git still descends and the negation below can apply —
+#  git never looks inside a directory it has already excluded.)
+context/reference-screens/*
+# EXCEPT the Agent Sessions design references (#7054). The rule above exists because
+# the benchmark references are 16-24MB each with their fonts inlined; these are ~54KB
+# each, 536KB for all ten, because they keep the design's own font <link> rather than
+# embedding the faces. They are tracked because a reference that is not in the repo is
+# a reference the visual lane does not have on a fresh checkout — which is precisely
+# the state that let `needs-references` stand for months. Regenerate with
+# `node scripts/export-design-references.mjs`.
+!context/reference-screens/agent-sessions/
+!context/reference-screens/ledger/
+resources/sweep/
+.tmp/
+
+# Per-prompt projection/sandbox scratch dirs (e.g. .prompt-5164-projection-XXXX/) — never work product
+.prompt-*/
+artifacts/
+
+# Agent scratch/debug working files — never work product
+scratch/
+
+# Git-executor test fixtures (tests/git-executor-isolation-5176.test.mjs). These
+# contain NESTED .git repos; when a run leaves them behind they trip the
+# clean-worktree check and can fail an otherwise-good run (q9747/#5559).
+.tmp-git-executor-*/
+.orbit-tmp-*.patch
+
+# Qubic theme-eval output (generated, not source)
+qubic-eval-out/
+
+# macOS Finder metadata
+.DS_Store
+
+# Orbit run scratch: temp worktrees, salvage patches and one-off scripts left by
+# prompt runs. Two of these (.tmp-prompt-*-worktree) are REGISTERED git worktrees
+# holding uncommitted work - ignore them, never recursive-delete them (their
+# node_modules is a junction to the main repo's).
+.tmp-*
+orbit-prompt-*.patch
+# `.tmp-*` does not match `.orbit-tmp`. Orbit adds `.orbit-tmp/` to
+# .git/info/exclude when it creates a spill dir (ensureGitExcludeEntry,
+# src/server.js), but the wt-iso-* dirs come from other paths, so a checkout
+# that never spilled has no exclude entry and shows thousands of untracked
+# files. info/exclude is per-clone and untracked; ignoring it here covers
+# every checkout instead of one.
+.orbit-tmp/
+
+# Root probe scripts are always-generated diagnostics, never source.
+/read-*.cjs
+# Root probe modules are always-generated diagnostics, never source.
+/read-*.mjs
+# Root scratch scripts are always-generated diagnostics, never source.
+/scratch_*.js
+/tmp-*.cjs
+/fix.js
+/fix-queue.mjs
+/peek-queue.mjs
+/verify-*.mjs
+# Root scratch text files and cleanup backups are never source.
+/*.txt
+/*.cleanup-backup
+# Root Memtrace Cortex dumps are always-generated diagnostics, never source.
+/memtrace-cortex-debug-*.json
+# Orbit runtime credentials and artifacts — never commit
+/.mcp.json
+/.codex/config.toml
+/.orbit/artifacts
+/.orbit-artifacts
+
+# Auto-regenerated audit snapshot. Tracking it kept the canonical tree
+# perpetually dirty, which flips startup sync from rebase to reset.
+context/audits/verdict-integrity-latest.md
+
+# Runtime verification telemetry. Historical snapshots remain in Git history;
+# the live logger writes ~/.orbit/audit-input-trim.md instead of the checkout.
+context/audits/audit-input-trim.md
+
+# Per-run sandbox ownership marker written by isolated runs (never repo content)
+.orbit-run-owner.json
+
+# Local deterministic .NET broker build outputs; only audited source is committed.
+/tools/windows-publication-broker/bin/
+/tools/windows-publication-broker/obj/
+.vercel
+
+# Session handoff notes are working documents, not source. Untracked ones made the
+# checkout read as dirty and were parked by canonical sync. Already-tracked files stay tracked.
+context/handoffs/
+
+# Orbit demo mode: static bundle built by scripts/build-demo.mjs
+/dist-demo/

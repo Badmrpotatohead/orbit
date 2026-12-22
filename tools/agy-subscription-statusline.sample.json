@@ -1,0 +1,31 @@
+{
+  "cwd": "X:\\Profiles\\example\\.gemini\\config",
+  "session_id": "session-2026-06-30T14-21-00Z",
+  "conversation_id": "conv_01JZAGYSTATUSLINE",
+  "transcript_path": "X:\\Profiles\\example\\.gemini\\config\\transcripts\\conv_01JZAGYSTATUSLINE.jsonl",
+  "model": {
+    "id": "gemini-3.5-flash",
+    "display_name": "Gemini 3.5 Flash"
+  },
+  "context_window": {
+    "total_input_tokens": 147,
+    "total_output_tokens": 89,
+    "context_window_size": 1048576,
+    "used_percentage": 0.014
+  },
+  "quota": {
+    "gemini-5h": {
+      "remaining_fraction": 0.966442,
+      "reset_time": "2026-06-30T19:21:00.000Z",
+      "reset_in_seconds": 18000
+    },
+    "gemini-weekly": {
+      "remaining_fraction": 0.357872,
+      "reset_time": "2026-07-07T14:21:00.000Z",
+      "reset_in_seconds": 604800
+    }
+  },
+  "plan_tier": "Google AI Pro",
+  "product": "antigravity",
+  "agent_state": "Low"
+}

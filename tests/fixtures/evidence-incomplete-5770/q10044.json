@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "queueRowId": 10044,
+  "promptNumber": "5762",
+  "project": "orbit",
+  "commits": [],
+  "agentSummary": "No git commit belonging to this prompt was detected; completion rejected.",
+  "completionReport": "<completion_report>\nSTATUS: Partial\nSUMMARY: Implemented bounded verification retries, but the commit guard blocked the original run.\nFILES: src/server.js, src/queue.js, tests/completion-verdict-reconcile-5509.test.mjs\nCOMMIT: none\nNOTES: The work was salvaged into a later prompt-tagged commit.\nTOKENS: unknown\n</completion_report>"
+}

@@ -1,0 +1,84 @@
+{
+  "fixtureVersion": 1,
+  "provenance": {
+    "queueRow": "read-only SELECT * FROM canonical queue.db WHERE id=9596",
+    "runResult": "C:\\Sivants Projects\\Orbit\\.orbit\\runs\\9596.result.json",
+    "timeline": "canonical orbit.log lines for q9596",
+    "agentReport": "agent-authored PROMPT #5450 entry in durable COMPLETION_LOG.archive.md"
+  },
+  "liveRow": {
+    "id": 9596,
+    "project": "orbit",
+    "prompt_number": "5450",
+    "authoritative_prompt_number": "5450",
+    "status": "completed",
+    "verdict": "shipped",
+    "verdict_source": "manual",
+    "report_status": "Shipped",
+    "reported_commit_hash": null,
+    "commit_verified_hash": null,
+    "error": null,
+    "stderr": null,
+    "started_at": "2026-07-18 14:33:21",
+    "completed_at": "2026-07-18 14:53:05",
+    "initial_head": "4a91a8c0179117edb43b72fe04e020b389b51cba",
+    "log_path": "X:\\Profiles\\tester\\.orbit\\logs\\prompts\\prompts\\5450-orbit--q9596.log"
+  },
+  "runResult": {
+    "schemaVersion": 1,
+    "queueRowId": 9596,
+    "promptNumber": "5450",
+    "exitCode": 0,
+    "signal": null,
+    "headBefore": "4a91a8c0",
+    "headAfter": "4c8f8527",
+    "commits": [
+      {
+        "hash": "41cd1fab9f0e6bf8a38652d9816581b2ff0b42b2",
+        "message": "[Orbit] Prompt #5450 — refresh terminal projections and prompt card caches",
+        "committedAt": "2026-07-18T10:49:59-04:00"
+      },
+      {
+        "hash": "4c8f8527bd571af3ac729f8c7bd9e51c1632dcd2",
+        "message": "chore: completion log for prompt #projection-reconcile [orbit-auto]",
+        "committedAt": "2026-07-18T10:51:22-04:00"
+      }
+    ],
+    "expectsCommit": true,
+    "needsInput": { "pending": false, "question": null },
+    "agentSummary": null,
+    "completionReport": null,
+    "spawnMode": "pty",
+    "ptyFallbackReason": null
+  },
+  "timeline": [
+    "[agent-pty] orbit: q9596 completion signal seen but agent command still alive (parked) — row stays running (verifying); two-signal gate=missing-report",
+    "[agent-pty] codex PTY shell exited code=1 signal=none queueRow=9596",
+    "[agent-pty] orbit: PTY shell exited after terminal completion_report (raw code=1 signal=none); treating as clean completion",
+    "[codex-report] orbit: clean channel unavailable for session=orbit--q9596 queueRow=9596 (anchored session jsonl has no complete final message); falling back to PTY scrollback",
+    "[run-result] orbit: wrote C:\\Sivants Projects\\Orbit\\.orbit\\runs\\9596.result.json (exit=0 commits=2 expectsCommit=true needsInput=false)",
+    "[git-finalize] orbit: latest commit 4c8f8527 did not match current prompt #5450 — not counting it as this run's commit",
+    "[completion-log] orbit: prompt #5450 exited code=0 with no signal but made no new commit — writing Partial",
+    "[manual-resolution] orbit #5450 q9596 marked shipped by dashboard-operator"
+  ],
+  "agentReport": {
+    "rawDurableEntry": "## PROMPT #5450 — Refresh terminal projections and prompt card caches\n**Status:** ✅ Shipped\n**Commit:** 41cd1fab\n**Files changed:** src/completion-summary-resolver.js, src/dashboard.html, src/modules/pipeline.js, src/routes/queue.js, src/server.js, test/queue-notes-resolution.test.mjs, tests/pipeline-patch.test.js, tests/pipeline-projection-status.test.js\n**Queue Row ID:** q9596\n**Runner:** codex\n**Model:** gpt-5\n**Tokens:** unknown\n**Notes:** Canonical manual terminal headlines now override stale projection failure narratives, operator resolutions trigger projection refresh and git-warning rechecks, and queue:changed evicts the affected full-prompt cache. Focused syntax/regression checks passed; the broader pipeline test file retains two unrelated pre-existing assertion failures.",
+    "parsed": {
+      "status": "Shipped",
+      "commit": "41cd1fab",
+      "summary": "Canonical manual terminal headlines now override stale projection failure narratives, operator resolutions trigger projection refresh and git-warning rechecks, and queue:changed evicts the affected full-prompt cache. Focused syntax/regression checks passed; the broader pipeline test file retains two unrelated pre-existing assertion failures.",
+      "files": [
+        "src/completion-summary-resolver.js",
+        "src/dashboard.html",
+        "src/modules/pipeline.js",
+        "src/routes/queue.js",
+        "src/server.js",
+        "test/queue-notes-resolution.test.mjs",
+        "tests/pipeline-patch.test.js",
+        "tests/pipeline-projection-status.test.js"
+      ],
+      "notes": "Canonical manual terminal headlines now override stale projection failure narratives, operator resolutions trigger projection refresh and git-warning rechecks, and queue:changed evicts the affected full-prompt cache. Focused syntax/regression checks passed; the broader pipeline test file retains two unrelated pre-existing assertion failures.",
+      "tokens": "unknown"
+    }
+  }
+}

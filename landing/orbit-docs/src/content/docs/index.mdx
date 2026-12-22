@@ -1,0 +1,70 @@
+---
+title: Orbit by Sivants
+description: The office your coding agents go to work at. Claude Code, Codex and Gemini share one queue, an approval gate, and a git-verified record of what shipped.
+template: splash
+hero:
+  tagline: The office your coding agents go to work at. Claude Code, Codex and Gemini share one queue, an approval gate, and a permanent record of what shipped — verified against git, not taken on the agent's word. Runs on Windows, macOS and Ubuntu (Linux).
+  image:
+    file: ../../assets/orbit-wordmark.svg
+  actions:
+    - text: What is Orbit
+      link: /docs/start/what-is-orbit/
+      icon: right-arrow
+      variant: primary
+    - text: Install Orbit
+      link: /docs/start/install/
+      icon: download
+      variant: secondary
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+
+{/* GitHub action returns when the public repo lands. */}
+
+## Start here
+
+<CardGrid stagger>
+  <Card title="What is Orbit" icon="rocket">
+    A desktop command center that bridges Apollo, your queue, and your coding agent. [Read the overview](/docs/start/what-is-orbit/).
+  </Card>
+  <Card title="Install Orbit" icon="download">
+    Get the desktop app running and watch your first project. [Install guide](/docs/start/install/).
+  </Card>
+  <Card title="Your First Prompt" icon="pencil">
+    Queue a prompt, approve it, and watch your agent ship it. [Walkthrough](/docs/start/first-prompt/).
+  </Card>
+  <Card title="Orbit on Your Phone" icon="laptop">
+    Find a bug on the couch, ship the fix before you stand up. [Mobile PWA](/docs/start/mobile/).
+  </Card>
+</CardGrid>
+
+## Built around a few ideas
+
+<CardGrid>
+  <Card title="The Queue" icon="list-format">
+    Every change is a numbered prompt that waits for your approval before it runs. [Prompt Queue](/docs/concepts/prompt-queue/).
+  </Card>
+  <Card title="Apollo" icon="comment">
+    The unified chat, planning, and co-pilot surface that knows your projects live and can run real Orbit operations. [Meet Apollo](/docs/concepts/apollo/).
+  </Card>
+  <Card title="Sandbox" icon="approve-check">
+    Run risky prompts in an isolated worktree, then promote or discard the result. [Sandbox](/docs/concepts/sandbox/).
+  </Card>
+  <Card title="Any agent, any model" icon="setting">
+    Claude Code, Codex, Gemini CLI, local models — Orbit routes to whatever you configure. [Tiers & routing](/docs/concepts/complexity-tiers/).
+  </Card>
+  <Card title="Security" icon="approve-check">
+    A dedicated workspace that audits your registered projects, triages findings, and tracks fixes against an OWASP ASVS checklist. [Security](/docs/reference/security/).
+  </Card>
+</CardGrid>
+
+## Learn the vocabulary
+
+<CardGrid>
+  <Card title="Glossary" icon="open-book">
+    Plain-language definitions for every term Orbit uses, searchable and filterable by category. [Browse the glossary](/docs/glossary/).
+  </Card>
+  <Card title="Learning Atlas" icon="list-format">
+    Guided reading orders through the glossary, each step explaining why it comes next. [Open the Atlas](/docs/atlas/).
+  </Card>
+</CardGrid>

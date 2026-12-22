@@ -1,0 +1,30 @@
+{
+  "fixtureVersion": 1,
+  "capturedAt": "2026-07-13T05:12:00.000Z",
+  "captureSource": "Orbit localhost queue/completions API immutable snapshot",
+  "historicalShape": "git-shipped/db-failed",
+  "queueRow": {
+    "id": 8993,
+    "project": "orbit",
+    "prompt_number": "5094",
+    "authoritative_prompt_number": "5094",
+    "status": "failed",
+    "completed_at": "2026-07-13 05:01:21",
+    "verdict_source": null,
+    "terminal_reason": {
+      "state": "completed",
+      "source": "completion-report-log",
+      "status": "Shipped",
+      "promptNumber": "5094"
+    }
+  },
+  "completionEntries": [
+    {
+      "entryId": "captured:archive:5094",
+      "number": "5094",
+      "queueRowId": 8993,
+      "status": "✅ Shipped",
+      "commit": "7cb03cf"
+    }
+  ]
+}

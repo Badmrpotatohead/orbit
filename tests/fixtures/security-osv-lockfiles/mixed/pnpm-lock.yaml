@@ -1,0 +1,26 @@
+lockfileVersion: '9.0'
+
+importers:
+
+  .:
+    dependencies:
+      app-shared:
+        specifier: workspace:*
+        version: link:../packages/app shared
+
+packages:
+
+  lodash@4.17.20:
+    resolution: {integrity: sha512-vulnerablefixture}
+
+  '@scope/util@1.2.3':
+    resolution: {integrity: sha512-cleanscopedfixture}
+
+  local-tool@file:C:\Users\Test User\My Projects\local-tool:
+    resolution: {directory: C:\Users\Test User\My Projects\local-tool, type: directory}
+
+  vendor-sdk@git+https://github.com/example/vendor-sdk.git#abc123:
+    resolution: {commit: abc123, repo: https://github.com/example/vendor-sdk.git, type: git}
+
+  corp-utils@https://npm.internal.example/corp-utils/-/corp-utils-1.0.0.tgz:
+    resolution: {tarball: https://npm.internal.example/corp-utils/-/corp-utils-1.0.0.tgz}

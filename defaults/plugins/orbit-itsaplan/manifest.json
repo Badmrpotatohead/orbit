@@ -1,0 +1,16 @@
+{
+  "id": "orbit-itsaplan",
+  "name": "itsaplan",
+  "version": "1.0.1",
+  "description": "Bring itsaplan cards into Orbit for your approval and post Orbit progress back to each card.",
+  "author": "sivants",
+  "entry": "index.js",
+  "secretScope": "private",
+  "permissions": ["toasts:write"],
+  "mcp": { "tools": ["orbit_itsaplan_status"] },
+  "panelTools": ["itsaplan_pair", "itsaplan_unpair", "itsaplan_status", "itsaplan_sync_now", "itsaplan_refresh", "itsaplan_set_mapping"],
+  "panel": { "page": "panel.html", "icon": "view_kanban", "tooltip": "itsaplan", "position": "bottom" },
+  "config": [
+    { "key": "BASE_URL", "label": "itsaplan address", "type": "string", "default": "http://localhost:3000" }
+  ]
+}

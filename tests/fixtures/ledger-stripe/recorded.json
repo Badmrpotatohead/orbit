@@ -1,0 +1,481 @@
+{
+  "provenance": {
+    "source": "https://raw.githubusercontent.com/stripe/openapi/master/openapi/fixtures3.json",
+    "sha256": "e6822f7ee6fd71bdde6228537368aafcfb7191109340fe119d9aca27c6e9396d",
+    "description": "Recorded public Stripe API fixture responses, trimmed to polled fields with ids scrubbed. Accounting scenarios are explicit replay mutations of these response shapes, not a private/live-account capture."
+  },
+  "originals": {
+    "balance_transaction": {
+      "amount": 100,
+      "available_on": 1234567890,
+      "created": 1234567890,
+      "currency": "usd",
+      "fee": 0,
+      "net": 100,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_recorded",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_recorded"
+    },
+    "charge": {
+      "object": "charge",
+      "amount": 100,
+      "currency": "usd",
+      "livemode": false,
+      "payment_intent": null,
+      "id": "ch_recorded"
+    }
+  },
+  "accounts": [
+    "acct_alpha",
+    "acct_beta"
+  ],
+  "products": [
+    {
+      "id": "prod_alpha",
+      "object": "product",
+      "name": "alpha",
+      "livemode": false,
+      "metadata": {}
+    },
+    {
+      "id": "prod_beta",
+      "object": "product",
+      "name": "beta",
+      "livemode": false,
+      "metadata": {}
+    },
+    {
+      "id": "prod_unmapped",
+      "object": "product",
+      "name": "unmapped",
+      "livemode": false,
+      "metadata": {}
+    },
+    {
+      "id": "prod_metadata",
+      "object": "product",
+      "name": "metadata",
+      "livemode": false,
+      "metadata": {
+        "orbit_project": "alpha"
+      }
+    },
+    {
+      "id": "prod_invalid",
+      "object": "product",
+      "name": "invalid",
+      "livemode": false,
+      "metadata": {
+        "orbit_project": "not-registered"
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "amount": 10000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 330,
+      "net": 9670,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_multi",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_multi",
+      "description": null
+    },
+    {
+      "amount": -2500,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 0,
+      "net": -2500,
+      "object": "balance_transaction",
+      "reporting_category": "refund",
+      "source": "re_partial",
+      "status": "available",
+      "type": "refund",
+      "id": "txn_partial",
+      "description": null
+    },
+    {
+      "amount": -5000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 1500,
+      "net": -6500,
+      "object": "balance_transaction",
+      "reporting_category": "dispute",
+      "source": null,
+      "status": "available",
+      "type": "adjustment",
+      "id": "txn_dispute",
+      "description": null
+    },
+    {
+      "amount": 5000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": -1500,
+      "net": 6500,
+      "object": "balance_transaction",
+      "reporting_category": "dispute_reversal",
+      "source": null,
+      "status": "available",
+      "type": "adjustment",
+      "id": "txn_reversal",
+      "description": null
+    },
+    {
+      "amount": -400,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 0,
+      "net": -400,
+      "object": "balance_transaction",
+      "reporting_category": "transfer",
+      "source": null,
+      "status": "available",
+      "type": "transfer",
+      "id": "txn_transfer",
+      "description": null
+    },
+    {
+      "amount": -6000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 0,
+      "net": -6000,
+      "object": "balance_transaction",
+      "reporting_category": "payout",
+      "source": null,
+      "status": "available",
+      "type": "payout",
+      "id": "txn_payout",
+      "description": null
+    },
+    {
+      "amount": 75,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 0,
+      "net": 75,
+      "object": "balance_transaction",
+      "reporting_category": "adjustment",
+      "source": null,
+      "status": "available",
+      "type": "adjustment",
+      "id": "txn_adjustment",
+      "description": null
+    },
+    {
+      "amount": 2000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 90,
+      "net": 1910,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_unmapped",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_unmapped",
+      "description": null
+    },
+    {
+      "amount": 1000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "eur",
+      "fee": 60,
+      "net": 940,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_eur",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_eur",
+      "description": null
+    },
+    {
+      "amount": 10000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 330,
+      "net": 9670,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_checkout",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_checkout",
+      "description": null
+    },
+    {
+      "amount": 10000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 330,
+      "net": 9670,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_metadata",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_metadata",
+      "description": null
+    },
+    {
+      "amount": 10000,
+      "available_on": 1768003200,
+      "created": 1768003200,
+      "currency": "usd",
+      "fee": 330,
+      "net": 9670,
+      "object": "balance_transaction",
+      "reporting_category": "charge",
+      "source": "ch_invalid",
+      "status": "available",
+      "type": "charge",
+      "id": "txn_invalid",
+      "description": null
+    }
+  ],
+  "objects": {
+    "ch_multi": {
+      "id": "ch_multi",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "usd",
+      "livemode": false,
+      "invoice": "in_multi",
+      "payment_intent": null
+    },
+    "ch_single": {
+      "id": "ch_single",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "usd",
+      "livemode": false,
+      "invoice": "in_single",
+      "payment_intent": null
+    },
+    "re_partial": {
+      "id": "re_partial",
+      "object": "refund",
+      "charge": "ch_single",
+      "livemode": false
+    },
+    "ch_unmapped": {
+      "id": "ch_unmapped",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "usd",
+      "livemode": false,
+      "invoice": "in_unmapped",
+      "payment_intent": null
+    },
+    "ch_eur": {
+      "id": "ch_eur",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "eur",
+      "livemode": false,
+      "invoice": "in_eur",
+      "payment_intent": null
+    },
+    "ch_checkout": {
+      "id": "ch_checkout",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "usd",
+      "livemode": false,
+      "invoice": null,
+      "payment_intent": "pi_checkout"
+    },
+    "ch_metadata": {
+      "id": "ch_metadata",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "usd",
+      "livemode": false,
+      "invoice": "in_metadata",
+      "payment_intent": null
+    },
+    "ch_invalid": {
+      "id": "ch_invalid",
+      "object": "charge",
+      "amount": 10000,
+      "currency": "usd",
+      "livemode": false,
+      "invoice": "in_invalid",
+      "payment_intent": null
+    }
+  },
+  "invoiceLines": {
+    "in_multi": [
+      {
+        "id": "il_alpha",
+        "object": "line_item",
+        "amount": 6000,
+        "currency": "usd",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_alpha",
+            "product": "prod_alpha"
+          }
+        }
+      },
+      {
+        "id": "il_beta",
+        "object": "line_item",
+        "amount": 4000,
+        "currency": "usd",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_beta",
+            "product": "prod_beta"
+          }
+        }
+      }
+    ],
+    "in_single": [
+      {
+        "id": "il_single",
+        "object": "line_item",
+        "amount": 10000,
+        "currency": "usd",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_alpha",
+            "product": "prod_alpha"
+          }
+        }
+      }
+    ],
+    "in_unmapped": [
+      {
+        "id": "il_unmapped",
+        "object": "line_item",
+        "amount": 2000,
+        "currency": "usd",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_unmapped",
+            "product": "prod_unmapped"
+          }
+        }
+      }
+    ],
+    "in_eur": [
+      {
+        "id": "il_eur",
+        "object": "line_item",
+        "amount": 1000,
+        "currency": "eur",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_alpha",
+            "product": "prod_alpha"
+          }
+        }
+      }
+    ],
+    "in_metadata": [
+      {
+        "id": "il_metadata",
+        "object": "line_item",
+        "amount": 10000,
+        "currency": "usd",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_metadata",
+            "product": "prod_metadata"
+          }
+        }
+      }
+    ],
+    "in_invalid": [
+      {
+        "id": "il_invalid",
+        "object": "line_item",
+        "amount": 10000,
+        "currency": "usd",
+        "livemode": false,
+        "pricing": {
+          "type": "price_details",
+          "price_details": {
+            "price": "price_invalid",
+            "product": "prod_invalid"
+          }
+        }
+      }
+    ]
+  },
+  "checkoutLines": [
+    {
+      "id": "il_checkout_a",
+      "object": "item",
+      "amount": 6000,
+      "currency": "usd",
+      "livemode": false,
+      "pricing": {
+        "type": "price_details",
+        "price_details": {
+          "price": "price_alpha",
+          "product": "prod_alpha"
+        }
+      },
+      "amount_total": 6000,
+      "price": {
+        "id": "price_alpha",
+        "product": "prod_alpha"
+      }
+    },
+    {
+      "id": "il_checkout_b",
+      "object": "item",
+      "amount": 4000,
+      "currency": "usd",
+      "livemode": false,
+      "pricing": {
+        "type": "price_details",
+        "price_details": {
+          "price": "price_beta",
+          "product": "prod_beta"
+        }
+      },
+      "amount_total": 4000,
+      "price": {
+        "id": "price_beta",
+        "product": "prod_beta"
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+.apollo-live-body,.al-tabs{--ap-surface:var(--theme-color-surface-container);--ap-surface-hi:var(--theme-color-surface-container-high);--ap-surface-highest:var(--semantic-ap-surface-highest);--ap-on-surface:var(--theme-color-on-background);--ap-on-surface-muted:var(--semantic-ap-on-surface-muted);--ap-outline-faint:var(--semantic-ap-outline-faint)}
+.apollo-live-body{display:flex;flex:1;min-height:0;position:relative;flex-direction:column;background:var(--ap-surface);color:var(--ap-on-surface);font:inherit}
+.apollo-live-body[hidden],.al-drawer[hidden],.al-button[hidden]{display:none!important}
+.apollo-app>.apollo-body[hidden]{display:none!important}
+.al-scrim{position:absolute;inset:0;z-index:3;border:0;background:var(--parchment-text-muted-a25);font-size:0}.al-scrim[hidden]{display:none!important}
+.al-tabs{display:flex;gap:4px;align-items:center;-webkit-app-region:no-drag;margin-left:auto;padding:0 8px}
+.al-tabs [aria-selected=true]{background:var(--ap-surface-highest);color:var(--ap-on-surface)}
+.al-button{font:inherit;font-size:11px;border:1px solid var(--ap-outline-faint);border-radius:20px;padding:6px 10px;background:var(--ap-surface-hi);color:var(--ap-on-surface);cursor:pointer}
+.al-button:disabled{opacity:.55;cursor:default}.al-button:focus-visible,.al-input:focus-visible,.al-goal:focus-visible{outline:2px solid var(--theme-color-primary);outline-offset:2px}
+.al-header{padding:12px 16px;border-bottom:1px solid var(--ap-outline-faint)}.al-meeting{font-weight:600}.al-state{font-size:11px;color:var(--ap-on-surface-muted)}.al-controls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:8px}.al-private{font-size:11px;margin-right:auto}
+.al-banner{padding:8px 16px;font-size:11px;color:var(--ap-on-surface-muted);display:flex;gap:6px;flex-wrap:wrap}.al-lane{flex:1;min-height:0;overflow:auto;padding:12px 18px;overscroll-behavior:contain}.al-lane .apollo-msg-wrap{margin:0 0 14px}.al-lane .apollo-msg{max-width:100%;white-space:normal}.al-text,.al-evidence div{white-space:pre-wrap;overflow-wrap:anywhere}.al-kind{text-transform:uppercase;letter-spacing:.08em;font-size:10px;color:var(--ap-on-surface-muted);margin-bottom:5px}.al-evidence{margin-top:8px;font-size:12px}.al-evidence summary{cursor:pointer}.al-evidence div{padding-top:8px}.al-withdrawn{border:1px dashed var(--ap-outline-faint);background:transparent!important}.al-proposal{border:1px dashed var(--ap-outline-faint);border-radius:12px;padding:12px;margin-top:10px;display:grid;gap:8px}.al-proposal small{color:var(--ap-on-surface-muted)}.al-empty{color:var(--ap-on-surface-muted);font-size:13px;line-height:1.6}.al-composer{display:flex;gap:8px;align-items:center;margin:10px 16px 16px;padding:8px 10px;border:1px solid var(--ap-outline-faint);border-radius:24px;background:var(--ap-surface-hi)}.al-input{flex:1;min-width:0;max-height:140px;resize:vertical;background:transparent;border:0;color:inherit;font:inherit;font-size:13px;padding:4px 6px}.al-drawer{position:absolute;inset:0 0 0 auto;width:min(320px,100%);z-index:4;background:var(--ap-surface);border-left:1px solid var(--ap-outline-faint);padding:12px;overflow:auto;box-shadow:var(--semantic-au-card-shadow)}.al-drawer>.al-button{margin:3px}.al-drawer-content{font-size:12px;line-height:1.6;padding:8px}.al-goal{width:100%;min-height:100px;color:inherit;background:var(--ap-surface-hi);border:1px solid var(--ap-outline-faint);border-radius:12px;padding:8px;font:inherit}.al-correction{border-left:2px solid var(--theme-color-primary);padding-left:8px}
+@media(min-width:720px){.apollo-live-body:has(.al-drawer:not([hidden])){padding-right:320px}.al-drawer{box-shadow:none}}
+@media(max-width:430px){.al-header{padding:10px}.al-lane{padding:10px}.al-tabs{gap:2px}.al-tabs .al-button{padding:4px 7px}.al-composer{margin:8px}}
+.al-services{margin:0 16px;padding:8px 0;font-size:11px;color:var(--ap-on-surface-muted);max-height:40vh;overflow:auto;flex-shrink:0}
+.al-services summary{cursor:pointer}
+.al-services .live-service-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding-top:8px;min-width:0}
+.al-services .live-service-choice{border:1px solid var(--ap-outline-faint);border-radius:12px;padding:10px;min-width:0;color:var(--ap-on-surface);background:var(--ap-surface-hi)}
+.al-services label{display:grid;gap:6px;font-weight:600}
+.al-services select,.al-services input,.al-services button{min-width:0;max-width:100%;width:100%;font:inherit;border:1px solid var(--ap-outline-faint);border-radius:8px;padding:6px;color:var(--ap-on-surface);background:var(--ap-surface)}
+.al-services p{font-weight:400;line-height:1.5;overflow-wrap:anywhere;margin:6px 0}
+.al-services :disabled{opacity:.55}
+.al-services :focus-visible{outline:2px solid var(--theme-color-primary);outline-offset:2px}
+@media(max-width:650px){.al-services .live-service-choices{grid-template-columns:minmax(0,1fr)}.al-services{margin:0 10px}}
+
+.al-services [hidden]{display:none!important}
+/* Chat and notes share the same meeting, but independent reading surfaces. */
+.apollo-live-body .al-view-tabs{display:flex;gap:20px;flex-shrink:0;padding:0 20px;border-bottom:1px solid var(--semantic-ap-outline-faint)}
+.apollo-live-body .al-view-tabs .al-button{border:0;border-radius:0;padding:10px 0;background:transparent;color:var(--semantic-ap-on-surface-muted);border-bottom:2px solid transparent}
+.apollo-live-body .al-view-tabs .al-button[aria-selected=true]{color:var(--theme-color-on-background);border-bottom-color:var(--theme-color-primary);font-weight:650}
+.apollo-live-body .al-notes-panel{flex:1;min-height:0;overflow:auto;padding:22px 20px;scrollbar-width:thin}
+.al-notes-panel h2{font-size:18px;margin:0 0 6px;letter-spacing:-.3px}
+.al-notes-intro,.al-empty-notes{font-size:12px;line-height:1.6;color:var(--semantic-ap-on-surface-muted);margin:0 0 22px}
+.al-note{padding:16px 0;border-top:1px solid var(--semantic-ap-outline-faint)}
+.al-note h3{font-size:13px;line-height:1.5;margin:5px 0 7px}
+.al-note p,.al-note .al-text{font-size:13px;line-height:1.65;margin:0}
+.al-note-status{font-size:10px;text-transform:capitalize;color:var(--semantic-ap-on-surface-muted)}
+.apollo-live-body .al-lane[hidden],.apollo-live-body .al-notes-panel[hidden],.apollo-live-body .al-composer[hidden],.apollo-live-body .al-composer-hint[hidden]{display:none}

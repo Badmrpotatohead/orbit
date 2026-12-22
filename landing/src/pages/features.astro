@@ -1,0 +1,154 @@
+---
+// Features page — list lifted from
+// design_handoff_orbit_website/README.md (§Features sections),
+// kept in sync with context/core/orbit-reference-v5.md.
+import Base from '../layouts/Base.astro';
+export const prerender = true;
+
+const features = [
+  { num: '01', title: 'Multi-project prompt queue', desc: 'Stack work across every project. Run sequentially or in parallel. Walk away. Come back to merged PRs, not a stuck terminal.' },
+  { num: '02', title: 'Any agent at any desk',        desc: 'Claude Code, Codex, Gemini, Grok, DeepSeek, Kimi, GLM, Llama, and anything else OpenCode can run, on the harness you choose. Same queue, same context, same vault. Route each job to whichever model is best for it.' },
+  { num: '03', title: 'Apollo · embedded chat',      desc: 'A built-in AI chat with full Orbit tool access and MCP. Ask it to ship — it has the queue, the vault, the pipeline, the codebase.' },
+  { num: '04', title: 'Pipeline · unified feed',     desc: 'Every project\'s work in one live feed — approval gates, QA badges, dependency chaining. Deploy on green. Replay on red.' },
+  { num: '05', title: 'Encrypted vault',             desc: 'Project keys, rotation policy, deploy tokens — encrypted at rest, surfaced when needed.' },
+  { num: '06', title: 'Completion log',              desc: 'Full audit trail of every shipped prompt — inputs, outputs, diffs, tokens, model. Replayable.' },
+  { num: '07', title: 'Memtrace',                    desc: 'A live graph of your code — symbols, call sites, dependencies, history — handed to every agent so it stops re-reading the codebase. The efficiency screen shows what that saves: context, tokens, hours.' },
+  { num: '08', title: 'Mobile orchestration',        desc: 'Queue prompts, approve sessions, monitor the pipeline, and dispatch builds to iOS, Android, Windows, and Mac. All from your phone.' },
+  { num: '09', title: 'Image Studio',                desc: 'AI image, video, and icon generation built in. For when the next thing is an Open Graph card, not a commit.' },
+  { num: '10', title: 'Sandbox mode',                desc: 'Isolated branch testing — run risky changes in a clean copy, then promote or discard with one click.' },
+  { num: '11', title: 'Daily summary',               desc: 'AI narrative of what shipped, timeline view, pattern detection across projects.' },
+  { num: '12', title: 'Boards',                      desc: 'Agents write real documents, not chat: plans, status pages, decision records, per project or across all of them. You read them in the sidebar. The next agent reads them back.' },
+  { num: '13', title: 'QA system',                   desc: 'Automatic post-completion quality checks — types, tests, lints, screenshots.' },
+  { num: '14', title: 'Coordinator mode',            desc: 'For builds too big for one prompt. Each subtask gets its own git worktree and its own branch off a shared base commit, and the results land on an integration branch — your main is never touched until you say so. You approve the plan and its projected cost before anything runs. At the merge, every claim a subtask made is checked against the actual diff, and each divergence surfaces on its own with investigate, accept, or send-back.' },
+  { num: '15', title: 'Dev servers, deploys, Dispatch', desc: 'Start and stop local servers from the queue. Dispatch a build to iOS, Android, Windows, Mac, or the web: TestFlight, Play Store, Vercel, Railway, with reviewed release notes. From the desktop or your phone.' },
+  { num: '16', title: 'Glossary + Learning Atlas',   desc: '300+ terms of the modern AI dev landscape, each on its own page, and a Learning Atlas that puts them in reading order. Public, on the docs site.', href: '/docs/glossary/', linkLabel: 'Open the glossary' },
+  { num: '17', title: 'Bridge',                      desc: 'A private channel where your Claude and their GPT can share project context directly. No copy-pasting. No switching tabs.' },
+  { num: '18', title: 'Agent wiki',                  desc: 'Every project gets a wiki its agents write for each other. A finding made on one run, with evidence, reaches the next run in its briefing, so the same guard, the same flaky test and the same dead end are learned once. In alpha now.' },
+  { num: '19', title: 'Linux projects',              desc: 'Run Ubuntu-native projects through Orbit while the dashboard stays on Windows — files, commands, agents, servers and builds all route into Linux. Guided setup checks WSL2, the helper, and your Linux agents before anything runs.' },
+  { num: '20', title: 'Usage meters, every provider', desc: 'Claude, Fable, Codex, Grok, AGY: session and weekly quotas with resets, in one panel. Alerts name the provider and the window that tripped, not just a percentage.' },
+  { num: '21', title: 'Benchmark mode',              desc: 'Run the same prompt across models on your own project and compare what each one shipped, what it cost, and whether QA passed. Find out which model is best at any task in your workflow.' },
+];
+const panels = [
+  { key: 'apollo',         icon: 'rocket_launch',                label: 'Apollo',         title: 'Apollo · Orbit',               size: 'apollo',  sub: 'Ask it to ship. It has the queue, the vault, the pipeline.' },
+  { key: 'project-window', icon: 'desktop_windows',              label: 'Project window', title: 'Orbit · Project Window',       size: 'full',    sub: 'Git, deploys, servers, preview, mobile builds. One tab.' },
+  { key: 'memtrace',       icon: 'network_intelligence_history', label: 'Memtrace',       title: 'Memtrace · Code Intelligence', size: 'compact', sub: 'The code graph every agent gets handed.' },
+  { key: 'vault',          icon: 'vpn_key',                      label: 'Vault',          title: 'Vault',                        size: 'medium',  sub: 'Secrets once, scoped per run.' },
+  { key: 'image-studio',   icon: 'image',                        label: 'Image Studio',   title: 'Image Studio',                 size: 'wide',    sub: 'Images, video, icons, in the same office.' },
+  { key: 'sandbox',        icon: 'science',                      label: 'Sandbox',        title: 'Sandbox Sessions',             size: 'medium',  sub: 'Risky changes in a clean copy. Promote or discard.' },
+  { key: 'mobile',         icon: 'smartphone',                   label: 'Mobile Setup',   title: 'Mobile Setup',                 size: 'compact', sub: 'Run the office from your phone.' },
+];
+---
+<Base
+  chrome="none"
+  band={{ image: '/images/stations/board.webp', eyebrow: '▎ what it does · 20+ features in alpha', title: 'Everything the office runs on.', lede: 'Desks, job board, gates, ledger. Every feature shipping in the Orbit alpha, and the panels you can open right here.' }}
+  title="Features | Orbit"
+  description="Twenty features in the Orbit alpha — everything the office runs on, from the job board to the completion ledger."
+>
+
+  <div class="page">
+    <p>Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only).</p>
+    <p><a href="/compare">Compare seven agent tools</a>, or read <a href="/vs/conductor">Orbit vs Conductor</a> and <a href="/vs/claude-squad">Orbit vs Claude Squad</a>.</p>
+    <p>Practical guides: <a href="/blog/verify-ai-agent-finished">check whether your AI agent actually finished</a> and <a href="/blog/approval-before-ai-agent-merge">add approval before an agent merges code</a>.</p>
+    <p>Operating guides: <a href="/blog/run-ai-coding-agents-multiple-computers">run agents across multiple computers</a>, <a href="/blog/run-coding-agents-overnight">run coding agents overnight safely</a>, <a href="/blog/control-coding-agents-from-phone">control Claude Code and Codex from your phone</a>, and <a href="/blog/kanban-board-ai-coding-agents">use Boards for a kanban workflow</a>.</p>
+    <section class="panel-row" aria-labelledby="panels-title">
+      <div class="panel-row-head">
+        <div class="eyebrow">▎ try the panels</div>
+        <h2 id="panels-title">Open the real surfaces.</h2>
+        <p>These are the app's own panels, not mockups. Apollo is the receptionist you talk to; the rest are the rooms it can walk into. Want the whole dashboard? <a class="demo-link" href="/demo">Try the live demo →</a></p>
+      </div>
+      <div class="panel-grid">
+        {panels.map((p) => (
+          <button class="panel-btn" type="button" data-sheet={p.key} data-sheet-title={p.title} data-sheet-icon={p.icon} data-sheet-size={p.size} aria-haspopup="dialog">
+            <span class="material-symbols-rounded" aria-hidden="true">{p.icon}</span>
+            <span class="panel-btn-label">{p.label}</span>
+            <span class="panel-btn-sub">{p.sub}</span>
+          </button>
+        ))}
+      </div>
+    </section>
+
+    <ol class="feature-list">
+      {features.map((f) => (
+        <li class="feature-item">
+          <span class="num">{f.num}</span>
+          <div class="body">
+            <h2>{f.title}</h2>
+            <p>{f.desc}</p>
+            {f.href && <a class="feature-link" href={f.href}>{f.linkLabel ?? 'Open'} →</a>}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </div>
+
+  <style>
+    .panel-row { margin: 0 0 56px; }
+    .panel-row-head .eyebrow { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: var(--amber); font-weight: var(--fw-semibold); }
+    .panel-row-head h2 { margin: 8px 0 8px; font-size: 26px; letter-spacing: -0.4px; color: var(--text-hi); }
+    .panel-row-head p { margin: 0 0 18px; color: var(--text); font-size: 15px; line-height: 1.55; }
+    .panel-row-head .demo-link { color: var(--amber); font-weight: var(--fw-semibold); text-decoration: none; white-space: nowrap; }
+    .panel-row-head .demo-link:hover { text-decoration: underline; }
+    .panel-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 10px; }
+    .panel-btn { all: unset; cursor: pointer; display: flex; flex-direction: column; gap: 6px; padding: 14px 16px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); transition: transform var(--dur-quick) var(--ease-snap), border-color var(--dur-quick) var(--ease-snap); }
+    .panel-btn:hover { transform: translateY(-1px); border-color: var(--amber-line); }
+    .panel-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+    .panel-btn .material-symbols-rounded { color: var(--amber); font-size: 22px; }
+    .panel-btn-label { font-size: 14px; font-weight: var(--fw-semibold); color: var(--text-hi); }
+    .panel-btn-sub { font-size: 12px; color: var(--muted); line-height: 1.45; }
+    .page {
+      max-width: 760px; margin: 0 auto;
+      padding: 80px 32px 100px;
+      font-family: var(--font-sans); color: var(--text-hi);
+    }
+    .page-head { margin-bottom: 48px; }
+    .page-head .eyebrow {
+      color: var(--amber);
+      font-family: var(--font-mono); font-size: var(--fs-eyebrow); font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .page-head h1 {
+      margin: 0;
+      font-size: 48px; font-weight: var(--fw-bold); letter-spacing: -1.2px; line-height: 1.05;
+      color: var(--text-hi);
+    }
+    .page-head p {
+      margin: 14px 0 0; font-size: 15px; color: var(--text);
+    }
+    .page-head a { color: var(--amber); text-decoration: none; }
+    .page-head a:hover { text-decoration: underline; }
+
+    .feature-list {
+      list-style: none; margin: 0; padding: 0;
+      display: flex; flex-direction: column;
+      border-top: 1px solid var(--border);
+    }
+    .feature-item {
+      display: grid; grid-template-columns: 56px 1fr;
+      gap: 24px; align-items: baseline;
+      padding: 22px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .feature-item .num {
+      font-family: var(--font-mono); font-size: 14px; font-weight: var(--fw-bold);
+      color: var(--amber); letter-spacing: 0.5px;
+    }
+    .feature-item h2 {
+      margin: 0;
+      font-size: 17px; font-weight: var(--fw-semibold);
+      color: var(--text-hi); letter-spacing: -0.2px;
+    }
+    .feature-item p {
+      margin: 6px 0 0;
+      font-size: 14px; line-height: 1.6; color: var(--text);
+    }
+
+    @media (max-width: 640px) {
+      .page { padding: 56px 20px 80px; }
+      .page-head h1 { font-size: 36px; letter-spacing: -0.8px; }
+      .feature-item { grid-template-columns: 40px 1fr; gap: 14px; }
+    }
+    .feature-link { display: inline-block; margin-top: 10px; color: var(--amber); font-weight: var(--fw-semibold); text-decoration: none; }
+  .feature-link:hover { text-decoration: underline; }
+</style>
+</Base>

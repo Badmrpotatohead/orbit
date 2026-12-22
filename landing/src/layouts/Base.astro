@@ -1,0 +1,265 @@
+---
+import '../styles/tokens.css';
+import PhaseTracker from '../components/PhaseTracker.astro';
+import WindowChrome from '../components/WindowChrome.astro';
+import Sidebar      from '../components/Sidebar.astro';
+import Breadcrumb   from '../components/Breadcrumb.astro';
+import RightRail    from '../components/RightRail.astro';
+import PanelSheet   from '../components/PanelSheet.astro';
+import Footer       from '../components/Footer.astro';
+import PostHog       from '../components/posthog.astro';
+import DemoCache from '../components/DemoCache.astro';
+import { canonicalUrl as toCanonical } from '../lib/canonical';
+import ContentDates from '../components/ContentDates.astro';
+import { contentDates } from '../lib/content-dates.mjs';
+import { jsonLd, webPage } from '../lib/structured-data';
+
+export interface Props {
+  title?: string;
+  description?: string;
+  canonical?: string;
+  ogImage?: string;
+  ogType?: string;
+  chrome?: 'window' | 'none';
+  siteNavigation?: boolean;
+  band?: { image: string; eyebrow: string; title: string; lede?: string };
+}
+
+const {
+  title = 'Orbit',
+  description = 'Orbit — the office your agents go to work at. Claude Code, Codex, and Gemini clock in; git-derived verdicts and a permanent completion ledger keep the record.',
+  canonical,
+  ogImage = '/og-default.png',
+  ogType = 'website',
+  chrome = 'window',
+  siteNavigation = true,
+  band,
+} = Astro.props;
+
+const site = Astro.site?.toString().replace(/\/$/, '') ?? 'https://www.orbitdev.app';
+const canonicalUrl = toCanonical(canonical ?? Astro.url.pathname, Astro.site);
+const datedPage = ['pricing', 'compare', 'faq', 'features', 'vs/conductor', 'vs/claude-squad'].find((page) => Astro.url.pathname.replace(/\/$/, '') === `/${page}`);
+const dateSource = datedPage ? `src/pages/${datedPage}.astro` : undefined;
+const dates = dateSource ? contentDates(dateSource) : {};
+const ogImageUrl = ogImage.startsWith('http')
+  ? ogImage
+  : `${site}${ogImage.startsWith('/') ? '' : '/'}${ogImage}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <link rel="icon" type="image/x-icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200&icon_names=add,apps,arrow_back,arrow_downward,arrow_forward,auto_awesome,bolt,check,check_circle,cleaning_services,close,code,commit,content_copy,conversion_path,delete,delete_sweep,description,desktop_windows,dns,download,edit,expand_less,expand_more,folder,forum,graph_3,history,image,info,laptop_mac,menu,menu_book,mic,monitor_heart,more_horiz,network_intelligence_history,north,open_in_new,pause,payments,person_add,phone_iphone,play_arrow,play_circle,preview,progress_activity,receipt_long,refresh,restart_alt,rocket_launch,school,science,search,smartphone,stack,star,stop,terminal,timeline,visibility,vpn_key,warning&display=block"
+    />
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <slot name="head" />
+    {dateSource && <script type="application/ld+json" set:html={jsonLd(webPage(title, canonicalUrl, dates))} />}
+    <PostHog />
+  </head>
+  <body class:list={[{ 'no-chrome': chrome === 'none' }]}>
+    <DemoCache />
+    {chrome === 'none' ? (
+      <>
+        {siteNavigation && <>
+        <header class="stage-nav">
+          <a class="stage-brand" href="/"><img src="/assets/orbit-icon-512.png" alt="" width="28" height="28" /><span>Orbit</span></a>
+          <nav class="stage-links">
+            <a href="/features">Features</a>
+            <a href="/demo">Live demo</a>
+            <a href="/pricing">Pricing</a>
+            <a href="/compare">Compare</a>
+            <a href="/docs/start/what-is-orbit/">Docs</a>
+            <a href="/docs/glossary/">Glossary</a>
+            <a href="/faq">FAQ</a>
+            <a href="/blog">Blog</a>
+            <a class="stage-cta" href="/#join">Get your invite</a>
+          </nav>
+        </header>
+        <script is:inline>
+          (() => {
+            const nav = document.querySelector('.stage-nav'); if (!nav) return;
+            const sync = () => nav.classList.toggle('is-scrolled', window.scrollY > 72);
+            sync(); addEventListener('scroll', sync, { passive: true });
+          })();
+        </script>
+        {band ? (
+          <section class="page-band" style={`--band-image: url('${band.image}')`}>
+            <div class="page-band-inner">
+              <div class="page-band-eyebrow">{band.eyebrow}</div>
+              <h1 class="page-band-title">{band.title}</h1>
+              {band.lede && <p class="page-band-lede" set:html={band.lede}></p>}
+            </div>
+          </section>
+        ) : (
+          <div class="page-strip" aria-hidden="true"></div>
+        )}
+        </>}
+        <main class="stage-main">
+          {dateSource && <ContentDates source={dateSource} />}
+          <slot />
+        </main>
+        {siteNavigation && <PanelSheet />}
+      </>
+    ) : (
+    <PhaseTracker />
+    )}
+
+    {chrome === 'window' && (
+    <div class="desk">
+      <div class="window app-window-container">
+        <WindowChrome />
+        <div class="window-body">
+          <Sidebar
+            appIcon="/assets/orbit-icon-512.png"
+            appName="Orbit"
+            appSubtitle="Mission Control"
+          />
+          <main class="content">
+            <Breadcrumb />
+            <slot />
+          </main>
+          <RightRail />
+        </div>
+        <PanelSheet />
+      </div>
+    </div>
+    )}
+
+    {siteNavigation && <Footer />}
+
+    <style is:global>
+      body.no-chrome .sheet-overlay { --tb-h: 0px; --sheet-anchor-left: 0px; position: fixed; inset: 0; z-index: 110; }
+      body.no-chrome .sheet { --tb-h: 0px; --sheet-anchor-left: 0px; position: fixed; top: 0; bottom: 0; left: 0; height: 100dvh; width: min(var(--sheet-width, 460px), 92vw); z-index: 115; }
+    </style>
+    <style>
+      body {
+        padding-top: calc(var(--pt-h) + 4px);
+      }
+      body.no-chrome { padding-top: 0; }
+      .stage-nav {
+        position: fixed; top: 0; left: 0; right: 0; z-index: 50;
+        display: flex; align-items: center; justify-content: space-between;
+        padding: 18px 28px;
+        color: #F5F0E8;
+        transition: background-color 240ms ease, padding 240ms ease, box-shadow 240ms ease;
+      }
+      /* past the stage, the bar gets a floor so the links stay readable on the cream page */
+      .stage-nav.is-scrolled { background: rgba(22, 17, 14, 0.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: 12px 28px; box-shadow: 0 1px 0 rgba(245,240,232,0.08); }
+      .stage-nav.is-scrolled .stage-links a:not(.stage-cta) { color: rgba(245, 240, 232, 0.86); }
+      .stage-brand { display: inline-flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; font-weight: var(--fw-semibold); font-size: 15px; letter-spacing: -0.2px; }
+      .stage-brand img { border-radius: 8px; }
+      .stage-links { display: flex; align-items: center; gap: 22px; font-size: 13.5px; }
+      .stage-links a { color: rgba(245, 240, 232, 0.78); text-decoration: none; }
+      .stage-links a:hover { color: #F5F0E8; }
+      .stage-links .stage-cta { color: #2A2117; background: #F5F0E8; padding: 8px 14px; border-radius: var(--radius-pill); font-weight: var(--fw-semibold); }
+      .stage-main { display: block; background: var(--bg); }
+      .page-strip { height: 76px; background: #16110E; }
+      .page-band {
+        position: relative; overflow: hidden; background: #16110E;
+        min-height: clamp(300px, 38vh, 420px);
+        display: flex; align-items: flex-end;
+        color: #F5F0E8;
+      }
+      .page-band::before {
+        content: ''; position: absolute; inset: 0;
+        background: var(--band-image) center 45% / cover no-repeat;
+        opacity: 0.9;
+      }
+      .page-band::after {
+        content: ''; position: absolute; inset: 0;
+        background: linear-gradient(100deg, rgba(22,17,14,0.88) 0%, rgba(22,17,14,0.55) 45%, rgba(22,17,14,0.15) 100%), linear-gradient(0deg, rgba(22,17,14,0.75) 0%, rgba(22,17,14,0) 55%);
+      }
+      .page-band-inner { position: relative; z-index: 1; width: 100%; max-width: 1120px; margin: 0 auto; padding: 120px 32px 44px; }
+      .page-band-eyebrow { font-family: var(--font-mono); font-size: var(--fs-eyebrow); letter-spacing: var(--ls-eyebrow); text-transform: uppercase; color: #F2B26B; font-weight: var(--fw-semibold); margin-bottom: 12px; }
+      .page-band-title { margin: 0; font-size: clamp(36px, 5vw, 56px); line-height: 1.02; letter-spacing: -1.2px; font-weight: var(--fw-bold); color: #FBF6EA; text-wrap: balance; }
+      .page-band-lede { margin: 14px 0 0; max-width: 62ch; font-size: 16.5px; line-height: 1.55; color: rgba(245,240,232,0.82); text-wrap: pretty; }
+      .page-band-lede :global(a) { color: #F2B26B; }
+      @media (max-width: 640px) { .page-band { min-height: 240px; } .page-band-inner { padding: 88px 20px 28px; } }
+      /* the bar always sits on the dark strip or band, so it keeps its light text on phones too */
+      @media (max-width: 768px) { .stage-links .stage-cta { background: var(--amber); color: #fff; } }
+      @media (max-width: 640px) { .stage-links a:not(.stage-cta) { display: none; } .stage-nav { padding: 14px 16px; } .stage-nav.is-scrolled { padding: 10px 16px; } }
+
+      .desk {
+        padding: 28px 32px 40px;
+        display: flex; flex-direction: column; gap: 18px;
+      }
+      .window {
+        background: var(--bg);
+        border-radius: var(--radius-modal);
+        box-shadow: var(--shadow-window);
+        overflow: clip;
+        display: flex; flex-direction: column;
+        max-width: 1280px;
+        width: 100%;
+        height: calc(100dvh - var(--pt-h) - 4px);
+        margin: 0 auto;
+        position: relative;
+        isolation: isolate;
+      }
+      .window-body {
+        display: flex;
+        flex: 1;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .content {
+        flex: 1; min-width: 0;
+        min-height: 0;
+        background: var(--bg);
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        scroll-padding-top: calc(var(--pt-h) + 4px);
+      }
+
+      @media (min-width: 1025px) {
+        :global(.window-body > .sidebar),
+        :global(.window-body > .rail) {
+          height: 100% !important;
+          max-height: none !important;
+          position: static !important;
+          top: auto !important;
+          align-self: stretch !important;
+        }
+      }
+
+      @media (max-width: 1024px) {
+        .desk { padding: 20px 16px 32px; }
+      }
+      @media (max-width: 640px) {
+        body { padding-top: 0; }
+        .desk { padding: 0 0 24px; }
+        .window { border-radius: 0; }
+        .window {
+          height: 100dvh;
+        }
+      }
+    </style>
+  </body>
+</html>

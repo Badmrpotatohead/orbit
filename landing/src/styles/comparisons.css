@@ -1,0 +1,17 @@
+.comparison-page { max-width: 1080px; margin: 0 auto; padding: 64px 32px 100px; font-family: var(--font-sans); color: var(--text-hi); }
+.comparison-page h2 { font-size: 26px; letter-spacing: -0.4px; line-height: 1.25; margin: 0 0 16px; }
+.comparison-page h3 { font-size: 17px; margin: 0 0 10px; }
+.comparison-page p { color: var(--text); font-size: 15px; line-height: 1.7; max-width: 78ch; }
+.comparison-page a { color: var(--amber); }
+.comparison-page .checked { color: var(--muted); font-size: 13px; }
+.comparison-page section { margin-top: 48px; }
+.comparison-page .pick-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+.comparison-page .pick { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-card); padding: 20px; }
+.comparison-page .pick p { margin: 0 0 14px; font-size: 14px; }
+.comparison-page .ahead { border-left: 3px solid var(--green); padding-left: 14px; }
+.comparison-page details { border-bottom: 1px solid var(--border); padding: 18px 0; }
+.comparison-page summary { cursor: pointer; font-weight: var(--fw-semibold); line-height: 1.5; }
+.comparison-page summary:focus-visible { outline: 2px solid var(--amber); outline-offset: 4px; }
+.comparison-page .related { display: flex; flex-wrap: wrap; gap: 12px 24px; }
+.comparison-page .btn-primary { display: inline-block; padding: 11px 20px; border-radius: 9px; background: var(--amber); color: var(--on-amber); font-weight: var(--fw-semibold); text-decoration: none; }
+@media (max-width: 640px) { .comparison-page { padding: 40px 16px 72px; } }

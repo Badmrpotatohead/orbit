@@ -1,0 +1,169 @@
+---
+import Base from '../../layouts/Base.astro';
+
+export const prerender = false;
+
+const apiBaseUrl = 'https://api.sivants.com';
+const token = Astro.params.token ?? '';
+---
+<Base
+  chrome="none"
+  title="Get your Orbit invite"
+  description="Confirm your email and your Orbit invite code is sent right away."
+  canonical={`/confirm/${token}`}
+>
+  <section class="waitlist-page">
+    <div class="waitlist-card">
+      <p class="eyebrow">Orbit alpha</p>
+
+      <div id="state-confirm">
+        <h1>There's no line any more.</h1>
+        <p class="confirm-sub">Confirm your email and your invite code is sent straight to your inbox.</p>
+        <button type="button" id="confirm-btn" class="btn-confirm">
+          Send my invite →
+        </button>
+        <p id="confirm-error" class="confirm-error" hidden></p>
+      </div>
+
+      <div id="state-success" hidden>
+        <h1>Check your inbox.</h1>
+        <p class="confirm-sub">Your invite code is on its way. Download Orbit, sign in with GitHub or Google, and paste the code when asked.</p>
+        <a href="/install" class="btn-confirm">Download Orbit →</a>
+      </div>
+
+      <div id="state-already" hidden>
+        <h1>You're already in.</h1>
+        <p class="confirm-sub">This email already has an Orbit account. Download Orbit and sign in with it.</p>
+        <a href="/install" class="btn-confirm">Download Orbit →</a>
+      </div>
+
+      <div id="state-invalid" hidden>
+        <h1>Link not found.</h1>
+        <p class="confirm-sub">This link is invalid or has expired. Enter your email on the homepage and your code is sent right away.</p>
+        <a href="/#join" class="btn-confirm">Get your invite →</a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .waitlist-page {
+    min-height: 68vh;
+    display: grid;
+    place-items: center;
+    padding: 48px 20px;
+    background: #1A1206;
+  }
+  .waitlist-card {
+    width: min(100%, 620px);
+    padding: 28px;
+    border: 1px solid rgba(255, 248, 232, 0.14);
+    border-radius: 14px;
+    background: #2A1F0F;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.18);
+  }
+  .eyebrow {
+    margin: 0 0 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: var(--fw-bold);
+    color: #D89548;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    color: var(--on-amber);
+    font-size: 38px;
+    line-height: 1.05;
+  }
+  p {
+    color: rgba(255, 248, 232, 0.72);
+  }
+  .confirm-sub {
+    font-size: 15px;
+    line-height: 1.6;
+    margin: 0 0 28px;
+  }
+  .btn-confirm {
+    display: inline-block;
+    background: #7B4F1E;
+    color: #FFF8E8;
+    border: none;
+    border-radius: 8px;
+    padding: 13px 28px;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .btn-confirm:hover { background: #96622a; }
+  .btn-confirm:disabled { opacity: 0.6; cursor: not-allowed; }
+  .confirm-error {
+    margin-top: 16px;
+    font-size: 13px;
+    color: #ff9f8a;
+  }
+  @media (max-width: 640px) {
+    h1 { font-size: 30px; }
+  }
+</style>
+
+<script define:vars={{ token, apiBaseUrl }}>
+  function showState(id) {
+    ['state-confirm','state-success','state-already','state-invalid'].forEach(s => {
+      const el = document.getElementById(s);
+      if (el) el.hidden = (s !== id);
+    });
+  }
+
+  const btn = document.getElementById('confirm-btn');
+  const errEl = document.getElementById('confirm-error');
+
+  btn?.addEventListener('click', async () => {
+    btn.disabled = true;
+    btn.textContent = 'Sending…';
+    if (errEl) errEl.hidden = true;
+
+    try {
+      const res = await fetch(`${apiBaseUrl}/api/orbit/waitlist/confirm`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json().catch(() => ({}));
+
+      if (data.invited) {
+        window.posthog?.capture('invite_requested', {
+          outcome: data.resent ? 'resent' : 'sent',
+          source: 'confirmation_page',
+        });
+        showState('state-success');
+        return;
+      }
+      if (data.alreadyActive) {
+        showState('state-already');
+        return;
+      }
+      if (data.error === 'invalid_token' || res.status === 404) {
+        showState('state-invalid');
+        return;
+      }
+      if (errEl) {
+        errEl.textContent = data.message || 'Something went wrong. Try again.';
+        errEl.hidden = false;
+      }
+      btn.disabled = false;
+      btn.textContent = 'Send my invite →';
+    } catch (error) {
+      window.posthog?.captureException(error, { source: 'confirmation_page' });
+      if (errEl) {
+        errEl.textContent = 'Could not reach the server. Check your connection and try again.';
+        errEl.hidden = false;
+      }
+      btn.disabled = false;
+      btn.textContent = 'Send my invite →';
+    }
+  });
+</script>

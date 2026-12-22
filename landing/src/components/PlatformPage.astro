@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { platforms } from '../lib/platforms';
+import { faqPage, jsonLd } from '../lib/structured-data';
+import '../styles/comparisons.css';
+interface Props { platform: keyof typeof platforms }
+const { platform } = Astro.props;
+const page = platforms[platform];
+---
+<Base chrome="none" title={`${page.title} | Orbit`} description={page.answer} canonical={`/${platform}`}>
+  <script slot="head" type="application/ld+json" set:html={jsonLd(faqPage(page.faqs))} />
+  <article class="comparison-page platform-page">
+    <p class="eyebrow">Orbit for {page.name}</p>
+    <h1>{page.title}</h1>
+    <p class="answer">{page.answer}</p>
+    <p><a class="btn-primary" href="/install">Install Orbit →</a></p>
+    <section aria-labelledby="works-title">
+      <h2 id="works-title">What works on {page.name}</h2>
+      <p>{page.works}</p>
+      <p>Orbit is free during alpha. The invite code is emailed right away when you sign up. Your coding agent access and usage costs are separate.</p>
+      <p>Platform requirements: Windows 10 or later; Apple Silicon Macs (M1 or later); Ubuntu 22.04 and 24.04 projects through the Orbit Linux helper, with the Orbit window on Windows.</p>
+    </section>
+    <figure>
+      <img src="/images/screens/daily.webp" width="1216" height="760" loading="lazy" alt="Orbit Daily Summary showing shipped prompts, agent usage and project activity" />
+      <figcaption>Orbit's Daily Summary brings shipped work and agent usage into one view. Existing product screenshot; the figures shown are illustrative.</figcaption>
+    </figure>
+    <section aria-labelledby="install-title">
+      <h2 id="install-title">Get started on {page.name}</h2>
+      <ol>{page.steps.map((step) => <li>{step}</li>)}</ol>
+      <p>Start at <a href="/install">the download page</a>, then follow the <a href="/docs/start/install/">full installation guide</a>.</p>
+      <ul>{page.docs.map((doc) => <li><a href={doc.href}>{doc.label}</a></li>)}</ul>
+    </section>
+    <section aria-labelledby="faq-title">
+      <h2 id="faq-title">Frequently asked questions</h2>
+      {page.faqs.map((faq) => <details><summary>{faq.q}</summary><p>{faq.a}</p></details>)}
+    </section>
+    <section aria-labelledby="platform-title">
+      <h2 id="platform-title">Choose your platform</h2>
+      <nav class="related" aria-label="Orbit platforms">
+        <a href="/windows">Windows</a><a href="/mac">Apple Silicon Mac</a><a href="/linux">Ubuntu projects from Windows</a>
+      </nav>
+      <p><a href="/features">Explore Orbit's features</a> · <a href="/blog/best-parallel-ai-coding-agent-tools-2026">Compare parallel coding agent tools</a></p>
+    </section>
+  </article>
+</Base>
+<style>
+  h1 { max-width: 22ch; font-size: clamp(32px, 5vw, 56px); line-height: 1.1; margin: 12px 0 24px; }
+  .eyebrow { font-family: var(--font-mono); color: var(--amber); }
+  .platform-page .answer { font-size: 18px; }
+  li { color: var(--text); line-height: 1.7; margin-bottom: 12px; }
+  figure { margin: 48px 0; max-width: 800px; }
+  figure img { display: block; width: 100%; height: auto; border: 1px solid var(--border); border-radius: var(--radius-card); }
+  figcaption { color: var(--muted); font-size: 13px; line-height: 1.6; margin-top: 12px; }
+</style>

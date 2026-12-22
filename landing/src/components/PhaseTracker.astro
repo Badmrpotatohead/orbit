@@ -1,0 +1,110 @@
+---
+// Phase tracker strip — fixed to top of viewport, above the window chrome.
+// Active phase is hardcoded to Alpha per README §Phase tracker / Page structure.
+const phases = [
+  { id: 'alpha',  glyph: 'α', label: 'ALPHA',  meta: 'OPEN',   state: 'active' },
+  { id: 'beta',   glyph: 'β', label: 'BETA',   meta: 'NEXT',     state: 'beta' },
+  { id: 'launch', glyph: 'Ω', label: 'LAUNCH', meta: 'GA',       state: 'launch' },
+];
+---
+<header class="phase-tracker" aria-label="Product phase">
+  <div class="pt-inner">
+    {phases.map((p, i) => (
+      <>
+        <span class={`pt-station ${p.state}`} data-phase={p.id}>
+          <span class="glyph">{p.glyph}</span>
+          <span class="lab">{p.label}</span>
+          <span class="meta">{p.meta}</span>
+        </span>
+        {i < phases.length - 1 && <span class="pt-line" aria-hidden="true"></span>}
+      </>
+    ))}
+    <span class="pt-spacer"></span>
+    <span class="pt-build">
+      <span class="live">SYSTEMS NOMINAL</span>
+    </span>
+  </div>
+</header>
+
+<style>
+  .phase-tracker {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: var(--z-phase);
+    background: rgba(245, 240, 232, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 32px;
+  }
+  .pt-inner {
+    display: flex; align-items: center; gap: 0;
+    max-width: 1280px; width: 100%; margin: 0 auto;
+  }
+  .pt-station {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-caption);
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+    letter-spacing: var(--ls-mono-hi);
+  }
+  .pt-station .glyph { font-weight: var(--fw-bold); font-size: 13px; }
+  .pt-station .meta  { color: var(--dim); font-weight: var(--fw-medium); }
+
+  .pt-station.active {
+    background: var(--amber);
+    color: var(--on-amber);
+    border-color: var(--amber);
+    box-shadow: 0 6px 16px rgba(123, 79, 30, 0.22);
+  }
+  .pt-station.active .glyph { color: var(--on-amber); }
+  .pt-station.active .meta  { color: rgba(255, 248, 232, 0.78); }
+
+  .pt-station.beta {
+    background: var(--blue-dim);
+    border-color: var(--blue-line);
+    color: var(--blue);
+  }
+  .pt-station.beta .glyph { color: var(--blue); }
+  .pt-station.beta .meta  { color: var(--blue); opacity: 0.7; }
+
+  .pt-station.launch {
+    background: var(--purple-dim);
+    border-color: var(--purple-line);
+    color: var(--purple);
+  }
+  .pt-station.launch .glyph { color: var(--purple); }
+  .pt-station.launch .meta  { color: var(--purple); opacity: 0.7; }
+
+  .pt-line {
+    flex: 1; height: 1px; min-width: 24px;
+    background: repeating-linear-gradient(90deg, var(--border-hi) 0 4px, transparent 4px 8px);
+    margin: 0 6px;
+  }
+  .pt-spacer { flex: 1; }
+
+  .pt-build {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono);
+    font-size: var(--fs-mono-cap-sm);
+    color: var(--muted);
+    letter-spacing: var(--ls-mono);
+  }
+  .pt-build .live { color: var(--green); font-weight: var(--fw-semibold); display: inline-flex; align-items: center; gap: 6px; }
+  .pt-build .live::before {
+    content: ""; width: 6px; height: 6px; border-radius: var(--radius-pill);
+    background: var(--green);
+    box-shadow: 0 0 6px var(--green);
+    animation: pulse var(--dur-pulse) ease-in-out infinite;
+  }
+  .pt-build .sep { color: var(--dim); }
+
+  @media (max-width: 640px) {
+    .phase-tracker { display: none; }
+  }
+</style>

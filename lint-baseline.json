@@ -1,0 +1,16 @@
+{
+    "_readme": "Baseline violation counts for the scope rules in eslint.config.mjs. Counts only — the point is the delta, not the listing. Regenerate with `npm run lint -- --write` only when the baseline is deliberately being moved.",
+    "targets": [
+        "src",
+        "electron"
+    ],
+    "filesLinted": 864,
+    "counts": {
+        "no-shadow": 364,
+        "no-use-before-define": 364,
+        "no-undef": 47,
+        "no-redeclare": 2,
+        "block-scoped-var": 43
+    },
+    "total": 820
+}

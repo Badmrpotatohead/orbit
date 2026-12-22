@@ -1,0 +1,218 @@
+---
+// macOS-style titlebar with traffic lights, project tabs, and a search affordance.
+// Per README §Window chrome - fixed below phase tracker, content scrolls beneath.
+---
+<div class="titlebar" role="banner" aria-label="Window titlebar">
+  <span class="traffic" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </span>
+
+  <div class="proj-tabs" role="tablist">
+    <span class="proj-tab active" role="tab" aria-selected="true">
+      <span class="proj-dot orbit" aria-hidden="true"></span>
+      <span class="proj-label">orbit.app</span>
+    </span>
+    <span class="proj-tab" role="tab" aria-selected="false">
+      <span class="proj-dot blc" aria-hidden="true"></span>
+      <span class="proj-label">BLC</span>
+    </span>
+    <span class="proj-tab" role="tab" aria-selected="false">
+      <span class="proj-dot tellsafe" aria-hidden="true"></span>
+      <span class="proj-label">Tellsafe</span>
+    </span>
+  </div>
+
+  <span class="titlebar-spacer"></span>
+
+  <span class="titlebar-kbd" aria-hidden="true">
+    Search or jump to...
+    <span class="kbd-keys">
+      <span class="kbd">⌘</span><span class="kbd">K</span>
+    </span>
+  </span>
+
+  <div class="titlebar-actions" aria-hidden="true">
+    <button type="button" tabindex="-1">
+      <span class="material-symbols-rounded">expand_less</span>
+    </button>
+    <button type="button" tabindex="-1">
+      <span class="material-symbols-rounded">expand_more</span>
+    </button>
+  </div>
+</div>
+
+<style>
+  .titlebar {
+    --sidebar-width: var(--sb-w, 190px);
+    height: var(--tb-h);
+    background: linear-gradient(180deg, var(--bg-raised), var(--bg));
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 12px;
+    position: relative;
+    flex-shrink: 0;
+    overflow: hidden;
+  }
+  .titlebar::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 3px;
+    background: var(--amber);
+  }
+  .traffic {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 0 auto;
+  }
+  .traffic span {
+    width: 11px;
+    height: 11px;
+    border-radius: var(--radius-pill);
+    box-shadow: inset 0 0 0 0.5px rgba(0, 0, 0, 0.15);
+  }
+  .traffic span:nth-child(1) { background: var(--tl-red); }
+  .traffic span:nth-child(2) { background: var(--tl-amber); }
+  .traffic span:nth-child(3) { background: var(--tl-green); }
+
+  .proj-tabs {
+    display: flex;
+    align-items: flex-end;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: min(560px, 100%);
+    margin-left: var(--sidebar-width);
+  }
+  .proj-tab {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 0 14px 0 12px;
+    height: 30px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: var(--fw-medium);
+    line-height: 1;
+    border-radius: 11px 11px 0 0;
+    border: 1px solid var(--border);
+    border-bottom-color: transparent;
+    background: var(--surface-lo);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.45),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.03);
+    cursor: default;
+    position: relative;
+    z-index: 0;
+    white-space: nowrap;
+  }
+  .proj-tab + .proj-tab {
+    margin-left: -1px;
+  }
+  .proj-tab.active {
+    background: var(--surface);
+    color: var(--text-hi);
+    font-weight: var(--fw-semibold);
+    border-color: var(--border);
+    border-bottom-color: var(--surface);
+    z-index: 2;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.7),
+      0 -1px 0 rgba(255, 255, 255, 0.55);
+  }
+  .proj-tab .proj-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: var(--radius-pill);
+    flex: 0 0 auto;
+    box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12);
+  }
+  .proj-tab .proj-dot.orbit { background: var(--amber); }
+  .proj-tab .proj-dot.blc { background: var(--orange); }
+  .proj-tab .proj-dot.tellsafe { background: var(--green); }
+
+  .titlebar-spacer { flex: 1; }
+
+  .titlebar-kbd {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 10px 0 0;
+    height: 26px;
+    padding: 0 10px 0 8px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    color: var(--muted);
+    font-size: 11.5px;
+    cursor: default;
+  }
+  .kbd-keys {
+    display: inline-flex;
+    gap: 3px;
+    margin-left: 8px;
+  }
+  .kbd {
+    display: inline-grid;
+    place-items: center;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+
+  .titlebar-actions {
+    display: flex;
+    align-items: center;
+  }
+  .titlebar-actions button {
+    width: 42px;
+    height: 42px;
+    background: transparent;
+    border: none;
+    color: var(--muted);
+    cursor: default;
+    display: grid;
+    place-items: center;
+  }
+  .titlebar-actions button .material-symbols-rounded { font-size: 14px; }
+
+  @media (max-width: 640px) {
+    .titlebar-kbd, .titlebar-actions { display: none; }
+    .proj-tabs .proj-tab:not(.active) { display: none; }
+  }
+
+  @media (max-width: 1024px) {
+    .titlebar {
+      --sidebar-width: 0px;
+      padding-right: calc(12px + 44px + env(safe-area-inset-right));
+    }
+
+    .proj-tabs {
+      max-width: min(560px, calc(100% - 74px));
+    }
+  }
+
+  @media (max-width: 380px) {
+    .titlebar {
+      gap: 8px;
+      padding-left: 10px;
+      padding-right: calc(10px + 42px + env(safe-area-inset-right));
+    }
+
+    .proj-tab {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+  }
+</style>

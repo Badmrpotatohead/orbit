@@ -1,0 +1,10 @@
+# Orbit per-project QA suppressions (#3949).
+# Format: <check-name>:<glob-or-id>  — lines starting with # are comments.
+#
+# test/fixtures/malicious-secret.js intentionally contains an AIza-shaped key
+# with no Firebase markers. It exists to prove qa-secrets-scan still flags
+# non-Firebase plaintext secrets. Suppress it here so Orbit's own integration QA
+# does not treat the fixture as a real leak. This is the only secrets-scan
+# suppression and it is path-scoped to the single fixture — no real shipped
+# secret can be silenced by it.
+secrets-scan:test/fixtures/malicious-secret.js

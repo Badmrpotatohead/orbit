@@ -1,0 +1,14 @@
+---
+// Return page after the billing portal (#8604). Wording matches the app: it re-reads the plan
+// each time Settings → Account opens (30-second cache) and at startup.
+import BillingReturn from '../../components/BillingReturn.astro';
+export const prerender = true;
+---
+<BillingReturn
+  title="Back from billing"
+  heading="Back from billing settings."
+  lines={[
+    "Go back to Orbit. Any change you made is saved with Stripe.",
+    "Orbit re-checks your plan each time the Account section in Settings opens, so reopen it to see the latest.",
+  ]}
+/>

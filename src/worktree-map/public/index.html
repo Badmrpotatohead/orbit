@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#182624" />
+    <title>Worktree Map</title>
+    <link rel="icon" href="./favicon.svg" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <header class="mast">
+      <div class="mastinner">
+        <div class="brand">
+          <img src="./favicon.svg" alt="" /><span>Worktree Map</span>
+        </div>
+        <span class="project">
+          <i data-icon="repo"></i
+          ><span id="projectName">Open project</span></span
+        >
+        <nav aria-label="Workspace views">
+          <button data-view="map" class="active">
+            <i data-icon="branch"></i>Branch map</button
+          ><button data-view="history">
+            <i data-icon="history"></i>History</button
+          ><button data-view="stashes">
+            <i data-icon="stack"></i>Stashes<span id="stashCount"></span>
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="content">
+      <div id="notice" role="status" hidden></div>
+      <div class="heading">
+        <div>
+          <div class="eyebrow" id="sectionTitle"></div>
+          <h1 id="heading">Branch map</h1>
+        </div>
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            id="search"
+            type="search"
+            placeholder="Find a branch or task…"
+            aria-label="Find a branch or task"
+          /><kbd>/</kbd></label
+        >
+      </div>
+      <div class="basebar">
+        <button data-action="settings" id="baseButton" class="baseref">
+          Comparison branch</button
+        ><span id="summary"></span>
+        <div class="bartools">
+          <button
+            data-action="review"
+            class="button primary"
+            id="prepareReview"
+            hidden
+          >
+            Prepare review
+          </button>
+          <span class="live" id="live">Connecting</span>
+        </div>
+      </div>
+      <div id="sharedReview"></div>
+      <div id="surface"></div>
+      <div id="footnote" class="footnote"></div>
+    </main>
+    <dialog id="drawer" aria-labelledby="drawerType">
+      <div class="drawerhead">
+        <span class="eyebrow" id="drawerType">BRANCH DETAILS</span
+        ><button
+          class="iconbutton"
+          data-action="close"
+          aria-label="Close details"
+        >
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="drawerBody"></div>
+    </dialog>
+    <dialog id="modal" aria-labelledby="modalTitle">
+      <div class="drawerhead">
+        <strong id="modalTitle"></strong
+        ><button
+          data-action="closeModal"
+          class="iconbutton"
+          aria-label="Close dialog"
+        >
+          <i data-icon="x"></i>
+        </button>
+      </div>
+      <div id="modalBody"></div>
+    </dialog>
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>

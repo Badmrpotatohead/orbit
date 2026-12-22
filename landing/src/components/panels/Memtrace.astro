@@ -1,0 +1,242 @@
+---
+// Memtrace · Code Intelligence panel (compact).
+// 5 cards: status, controls, quick actions, diagnostics, daemon output.
+---
+<span class="sheet-placeholder">
+  <span class="material-symbols-rounded" aria-hidden="true">image</span>
+  Mocked — real screenshots coming
+</span>
+
+<div class="p-card">
+  <div class="p-title">
+    <span class="dot green" aria-hidden="true"></span>
+    Memtrace · Online
+    <span class="pill">tellsafe · master</span>
+  </div>
+  <div class="p-stat-grid">
+    <div class="p-stat"><div class="v">1,044</div><div class="k">nodes</div></div>
+    <div class="p-stat"><div class="v">2,858</div><div class="k">edges</div></div>
+    <div class="p-stat"><div class="v">—</div><div class="k">last indexed</div></div>
+    <div class="p-stat"><div class="v">—</div><div class="k">memory</div></div>
+  </div>
+  <div class="p-savings">
+    Saved this session <span class="v">$110.04</span> · 1,613 queries
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-title">Controls</div>
+  <div class="p-meta">Daemon and code intelligence controls.</div>
+  <div class="p-btn-row">
+    <button class="p-btn solid wide" type="button">
+      <span class="material-symbols-rounded">play_arrow</span>Start
+    </button>
+  </div>
+  <label class="p-checkbox checked">
+    <span class="box" aria-hidden="true">
+      <span class="material-symbols-rounded">check</span>
+    </span>
+    <div>
+      <div>Enable Memtrace</div>
+      <div class="hint">Synced with the controls above.</div>
+    </div>
+  </label>
+  <div class="p-h">Workspace</div>
+  <div class="p-select">
+    Single repo (current project)
+    <span class="chev">▾</span>
+  </div>
+</div>
+
+<div class="p-card">
+  <div class="p-title">Quick actions</div>
+  <div class="p-btn-row">
+    <button class="p-btn" type="button"><span class="material-symbols-rounded">refresh</span>Reindex</button>
+    <button class="p-btn" type="button"><span class="material-symbols-rounded">delete_sweep</span>Clean episodes</button>
+  </div>
+  <div class="p-btn-row">
+    <button class="p-btn" type="button"><span class="material-symbols-rounded">cleaning_services</span>Clean stale</button>
+  </div>
+  <button class="p-btn solid wide" type="button">
+    <span class="material-symbols-rounded">restart_alt</span>Restart daemon
+  </button>
+</div>
+
+<div class="p-card">
+  <div class="p-title">Diagnostics</div>
+  <div class="p-row"><span class="k">PID</span><span class="v">—</span></div>
+  <div class="p-row"><span class="k">Version</span><span class="v">v0.4.61</span></div>
+  <div class="p-row"><span class="k">Endpoint</span><span class="v link">127.0.0.1:3030</span></div>
+  <div class="p-row"><span class="k">Index size</span><span class="v">23,248.1 MB</span></div>
+  <div class="p-row"><span class="k">Last poll</span><span class="v red">just now</span></div>
+  <div class="p-row"><span class="k">Last result</span><span class="v red">error: timeout</span></div>
+</div>
+
+<div class="p-card">
+  <div class="p-title">Daemon output</div>
+  <pre class="p-term"><span class="ts">[03:53:25.131]</span> <span class="ok">✓ ONNX Runtime: ready</span>
+<span class="ts">[03:53:25.134]</span> <span class="info">◆ MemDB embedded — in-process</span>
+<span class="ts">[03:56:24.132]</span> <span class="info">◆ Connecting … Memtrace start</span>
+<span class="err">timed out after 3 minutes.</span>
+<span class="ts">[12:13:27.555]</span> <span class="err">Port conflict: 127.0.0.1:3030 already used by PID 30596.</span></pre>
+</div>
+
+<style is:global>
+  /* Shared panel building blocks — used by Memtrace, Vault, ImageStudio, Sandbox, Mobile. */
+  .sheet-placeholder {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 5px 9px;
+    background: var(--yellow-dim);
+    border: 1px dashed rgba(181, 138, 46, 0.35);
+    border-radius: 5px;
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: var(--fw-semibold);
+    color: var(--yellow);
+    letter-spacing: 0.4px; text-transform: uppercase;
+    align-self: flex-start;
+  }
+  .sheet-placeholder .material-symbols-rounded { font-size: 12px; }
+
+  .p-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .p-title {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 13.5px; font-weight: var(--fw-semibold);
+    color: var(--text-hi);
+  }
+  .p-title .dot {
+    width: 8px; height: 8px; border-radius: var(--radius-pill);
+  }
+  .p-title .dot.red   { background: var(--red); }
+  .p-title .dot.green { background: var(--green); }
+  .p-title .pill {
+    margin-left: auto;
+    background: var(--bg-raised);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    padding: 2px 7px; border-radius: var(--radius-pill);
+    letter-spacing: 0.4px;
+  }
+  .p-meta { font-family: var(--font-mono); font-size: 10.5px; color: var(--muted); }
+  .p-meta a { color: var(--amber-hi); text-decoration: none; }
+
+  .p-stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px 18px; }
+  .p-stat .v {
+    font-family: var(--font-mono); font-size: 18px; font-weight: var(--fw-bold);
+    color: var(--text-hi); letter-spacing: -0.5px;
+  }
+  .p-stat .k { font-size: 11px; color: var(--muted); }
+
+  .p-savings {
+    margin-top: 4px; padding-top: 10px;
+    border-top: 1px solid var(--border);
+    font-size: 11.5px; color: var(--muted);
+  }
+  .p-savings .v {
+    color: var(--green); font-weight: var(--fw-bold);
+    font-family: var(--font-mono); font-size: 13px;
+  }
+
+  .p-row {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 0;
+    font-size: 11.5px; color: var(--text);
+    border-bottom: 1px dotted var(--border);
+  }
+  .p-row:last-child { border-bottom: none; }
+  .p-row .k { color: var(--muted); }
+  .p-row .v {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--text-hi);
+    font-weight: var(--fw-semibold);
+  }
+  .p-row .v.red   { color: var(--red); }
+  .p-row .v.amber { color: var(--amber); }
+  .p-row .v.link  { color: var(--amber-hi); }
+
+  .p-h {
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    letter-spacing: 1.1px; text-transform: uppercase;
+  }
+
+  .p-btn-row { display: flex; gap: 6px; flex-wrap: wrap; }
+  .p-btn {
+    height: 30px; padding: 0 12px;
+    background: var(--amber-dim);
+    color: var(--amber);
+    border: 1px solid var(--amber-line);
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 12px; font-weight: var(--fw-semibold);
+    cursor: pointer;
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .p-btn:hover { background: var(--amber); color: var(--on-amber); }
+  .p-btn .material-symbols-rounded { font-size: 13px; }
+  .p-btn.solid { background: var(--amber); color: var(--on-amber); }
+  .p-btn.red   { background: var(--red-dim); color: var(--red); border-color: var(--red-line); }
+  .p-btn.blue  { background: var(--blue-dim); color: var(--blue); border-color: var(--blue-line); }
+  .p-btn.green { background: var(--green-dim); color: var(--green); border-color: var(--green-line); }
+  .p-btn.wide  { flex: 1; justify-content: center; }
+
+  .p-checkbox {
+    display: flex; align-items: flex-start; gap: 8px;
+    font-size: 12px; color: var(--text-hi);
+    cursor: pointer;
+  }
+  .p-checkbox .box {
+    width: 16px; height: 16px;
+    border-radius: var(--radius-chip);
+    border: 1.5px solid var(--border-hi);
+    background: var(--surface);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .p-checkbox.checked .box {
+    background: var(--amber);
+    border-color: var(--amber);
+  }
+  .p-checkbox.checked .box .material-symbols-rounded {
+    font-size: 11px;
+    color: var(--on-amber);
+  }
+  .p-checkbox .hint { color: var(--muted); font-size: 11px; }
+
+  .p-select {
+    width: 100%; padding: 9px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-family: var(--font-sans);
+    font-size: 12.5px; color: var(--text-hi);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .p-select .chev { color: var(--muted); font-size: 10px; }
+
+  .p-term {
+    margin: 0;
+    background: var(--ink);
+    color: var(--term-text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input-lg);
+    padding: 10px 12px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; line-height: 1.5;
+    max-height: 140px;
+    overflow-y: auto;
+    white-space: pre-wrap;
+  }
+  .p-term .err  { color: var(--term-err); }
+  .p-term .ok   { color: var(--term-ok); }
+  .p-term .info { color: var(--term-info); }
+  .p-term .ts   { color: var(--muted); }
+</style>

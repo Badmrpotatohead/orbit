@@ -1,0 +1,35 @@
+PATH
+  remote: C:/Users/Test User/My Projects/internal-gem
+  specs:
+    internal-gem (0.1.0)
+
+GIT
+  remote: https://github.com/example/vendor-sdk.git
+  revision: abc123
+  specs:
+    vendor-sdk (3.1.0)
+
+GEM
+  remote: https://gems.internal.example/
+  specs:
+    corp-utils (1.0.0)
+
+GEM
+  remote: https://rubygems.org/
+  specs:
+    rack (2.2.3)
+    nokogiri (1.16.5-x86_64-linux)
+      racc (~> 1.4)
+
+PLATFORMS
+  ruby
+
+DEPENDENCIES
+  corp-utils
+  internal-gem!
+  nokogiri
+  rack
+  vendor-sdk!
+
+BUNDLED WITH
+   2.4.10

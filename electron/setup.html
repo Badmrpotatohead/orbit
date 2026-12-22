@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit — Sign In</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body {
+      width: 100%; height: 100%;
+      background: #fbf9f4;
+      display: flex; align-items: center; justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      -webkit-app-region: drag;
+      user-select: none;
+    }
+    .container { text-align: center; max-width: 340px; }
+    .logo {
+      width: 80px; height: 80px;
+      border-radius: 50%;
+      overflow: hidden;
+      margin: 0 auto 24px;
+      box-shadow: 0 8px 24px -8px rgba(27,28,26,0.12);
+      border: 1px solid rgba(218,193,184,0.2);
+    }
+    .logo img { width: 100%; height: 100%; object-fit: cover; }
+    h1 {
+      font-size: 22px; font-weight: 800;
+      color: #1b1c1a; letter-spacing: -0.02em;
+      margin-bottom: 8px;
+    }
+    h1 em { font-style: italic; color: #803d0a; }
+    .tagline {
+      font-size: 13px; color: #54433c; margin-bottom: 32px;
+      line-height: 1.5; opacity: 0.7;
+    }
+    .signin-email {
+      margin-top: -18px;
+      margin-bottom: 28px;
+      font-size: 11px;
+      line-height: 1.4;
+      color: rgba(84,67,60,0.72);
+    }
+    .google-btn {
+      -webkit-app-region: no-drag;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 12px 24px;
+      background: #fff;
+      border: 1px solid rgba(0,0,0,0.15);
+      border-radius: 9999px;
+      font-size: 14px; font-weight: 600;
+      color: #3d2500;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s;
+    }
+    .google-btn:hover { border-color: rgba(0,0,0,0.25); box-shadow: 0 2px 8px rgba(0,0,0,0.08); }
+    .google-btn:disabled { opacity: 0.5; cursor: default; }
+    .github-btn {
+      -webkit-app-region: no-drag;
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      width: 100%;
+      padding: 12px 24px;
+      background: #24292f;
+      border: 1px solid #24292f;
+      border-radius: 9999px;
+      font-size: 14px; font-weight: 600;
+      color: #fff;
+      cursor: pointer;
+      transition: box-shadow 0.15s, border-color 0.15s, background 0.15s;
+      margin-bottom: 10px;
+    }
+    .github-btn:hover { background: #1f2429; border-color: #1f2429; box-shadow: 0 2px 8px rgba(0,0,0,0.12); }
+    .github-btn:disabled { opacity: 0.5; cursor: default; }
+    .github-subtext {
+      font-size: 11px;
+      color: #7a6258;
+      margin-bottom: 16px;
+      margin-top: -6px;
+      opacity: 0.8;
+    }
+    .status {
+      margin-top: 14px;
+      font-size: 12px; color: #b08060;
+      line-height: 1.4;
+      min-height: 18px;
+    }
+    .cancel-link {
+      -webkit-app-region: no-drag;
+      display: none;
+      margin-top: 8px;
+      font-size: 11px; color: #b08060;
+      text-decoration: underline;
+      cursor: pointer;
+      background: none; border: none;
+    }
+    .cancel-link:hover { color: #8d4b00; }
+    .token-section {
+      -webkit-app-region: no-drag;
+      margin-top: 20px;
+      border-top: 1px solid rgba(0,0,0,0.06);
+      padding-top: 16px;
+    }
+    .token-toggle {
+      font-size: 11px; color: rgba(84,67,60,0.5);
+      text-decoration: underline; cursor: pointer;
+      background: none; border: none;
+    }
+    .token-toggle:hover { color: #8d4b00; }
+    .token-row {
+      display: none; gap: 8px; margin-top: 10px; align-items: center;
+    }
+    .token-input {
+      flex: 1; padding: 8px 12px;
+      font-size: 12px;
+      border: 1px solid rgba(0,0,0,0.12);
+      border-radius: 8px;
+      background: #fff;
+      outline: none;
+    }
+    .token-input:focus { border-color: #8d4b00; }
+    .token-submit {
+      padding: 8px 16px;
+      font-size: 12px; font-weight: 600;
+      background: #8d4b00; color: #fff;
+      border: none; border-radius: 8px;
+      cursor: pointer; white-space: nowrap;
+    }
+    .token-submit:hover { opacity: 0.85; }
+    .token-submit:disabled { opacity: 0.5; cursor: default; }
+    .error {
+      margin-top: 10px;
+      font-size: 11px; color: #c0392b;
+      line-height: 1.4;
+    }
+    .dot {
+      width: 10px; height: 10px;
+      background: #8d4b00; border-radius: 50%;
+      margin: 0 auto 18px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50%       { opacity: 0.35; transform: scale(0.75); }
+    }
+    .hidden { display: none; }
+  </style>
+</head>
+<body>
+  <!-- Sign-in screen -->
+  <div class="container" id="signin-screen">
+    <div class="logo"><img src="../src/assets/orbit-icon.png" alt="Orbit"></div>
+    <h1 id="signin-title">Welcome to <em>Orbit</em></h1>
+    <p class="tagline" id="signin-subtitle">Sign in with Google to get started. Orbit is free while it’s in alpha.</p>
+    <p class="signin-email hidden" id="signin-email"></p>
+
+    <div class="hidden" id="github-signin-option">
+      <button class="github-btn" id="github-btn" onclick="signInWithGitHub()" disabled>
+        <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 018 3.86c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0016 8c0-4.42-3.58-8-8-8z"/>
+        </svg>
+        Sign in with GitHub
+      </button>
+      <p class="github-subtext" id="github-subtext"></p>
+    </div>
+
+    <button class="google-btn" id="google-btn" onclick="signInWithGoogle()">
+      <svg width="18" height="18" viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg">
+        <path d="M17.64 9.2c0-.637-.057-1.251-.164-1.84H9v3.481h4.844c-.209 1.125-.843 2.078-1.796 2.717v2.258h2.908c1.702-1.567 2.684-3.874 2.684-6.615z" fill="#4285F4"/>
+        <path d="M9 18c2.43 0 4.467-.806 5.956-2.184l-2.908-2.258c-.806.54-1.837.86-3.048.86-2.344 0-4.328-1.584-5.036-3.711H.957v2.332A8.997 8.997 0 009 18z" fill="#34A853"/>
+        <path d="M3.964 10.707A5.41 5.41 0 013.682 9c0-.593.102-1.17.282-1.707V4.961H.957A8.996 8.996 0 000 9c0 1.452.348 2.827.957 4.039l3.007-2.332z" fill="#FBBC05"/>
+        <path d="M9 3.58c1.321 0 2.508.454 3.44 1.345l2.582-2.58C13.463.891 11.426 0 9 0A8.997 8.997 0 00.957 4.961L3.964 7.293C4.672 5.163 6.656 3.58 9 3.58z" fill="#EA4335"/>
+      </svg>
+      Sign in with Google
+    </button>
+
+    <p class="status" id="status"></p>
+    <button class="cancel-link" id="cancel-btn" onclick="cancelSignIn()">Cancel</button>
+
+    <div class="token-section">
+      <button class="token-toggle" onclick="toggleTokenPaste()">Got a token from the browser? Paste it here</button>
+      <div class="token-row" id="token-row">
+        <input class="token-input" id="token-input" type="password" placeholder="Paste token…"
+          onkeydown="if(event.key==='Enter')submitToken()">
+        <button class="token-submit" id="token-submit" onclick="submitToken()">Sign In</button>
+      </div>
+      <p class="error hidden" id="token-error"></p>
+    </div>
+    <p class="error hidden" id="error"></p>
+  </div>
+
+  <!-- Starting screen (shown after sign-in) -->
+  <div class="container hidden" id="starting-screen">
+    <div class="dot"></div>
+    <h1>Orbit</h1>
+    <p class="tagline">Loading Orbit…</p>
+  </div>
+
+  <script>
+    // This screen is for returning users with expired or missing JWTs only.
+    // Fresh installs bypass this screen entirely — the dashboard first-launch overlay owns OAuth for new users.
+    const LAST_EMAIL_KEY = 'orbit-sivants-last-email';
+    let _configReady = false;
+    let _githubSignInAvailable = false;
+
+    // Silently initialize config + vault on page load
+    (async function initConfig() {
+      try {
+        const result = await window.orbit.setupInitConfig();
+        if (result && result.ok) {
+          _configReady = true;
+        } else {
+          showError('Setup failed: ' + (result?.error || 'Unknown error'));
+        }
+      } catch (e) {
+        showError('Setup failed: ' + e.message);
+      }
+    })();
+
+    (async function initSignInCapabilities() {
+      const option = document.getElementById('github-signin-option');
+      const button = document.getElementById('github-btn');
+      const subtext = document.getElementById('github-subtext');
+      try {
+        const capabilities = await window.orbit.sivants.getSignInCapabilities();
+        _githubSignInAvailable = capabilities?.github?.available === true;
+        button.disabled = !_githubSignInAvailable;
+        subtext.textContent = _githubSignInAvailable
+          ? 'Recommended — connects your repos automatically'
+          : `${capabilities?.github?.reason || 'GitHub sign-in is currently unavailable'} — use Google instead`;
+      } catch {
+        _githubSignInAvailable = false;
+        button.disabled = true;
+        subtext.textContent = 'GitHub sign-in availability could not be verified — use Google instead';
+      }
+      option.classList.remove('hidden');
+    })();
+
+    (async function initSignInState() {
+      try {
+        const localEmail = (localStorage.getItem(LAST_EMAIL_KEY) || '').trim();
+        const state = window.orbit?.sivants?.getLaunchSignInState
+          ? await window.orbit.sivants.getLaunchSignInState()
+          : { hasPriorAuth: false, email: null };
+        const mainEmail = (state?.email || '').trim();
+        const email = localEmail || mainEmail || null;
+        if (email) localStorage.setItem(LAST_EMAIL_KEY, email);
+        renderSignInState({
+          hasPriorAuth: !!state?.hasPriorAuth || !!localEmail,
+          email,
+          sessionMessage: state?.sessionMessage,
+        });
+      } catch {
+        const localEmail = (localStorage.getItem(LAST_EMAIL_KEY) || '').trim();
+        renderSignInState({
+          hasPriorAuth: !!localEmail,
+          email: localEmail || null,
+        });
+      }
+    })();
+
+    let _signInSuccessStarted = false;
+
+    // Listen for auth-complete from main process
+    window.orbit.sivants.onAuthComplete(async (data) => {
+      if (data?.success) {
+        await cacheLastEmail();
+        onSignInSuccess();
+      } else if (data && data.success === false) {
+        localStorage.removeItem(LAST_EMAIL_KEY);
+      }
+    });
+
+    async function cacheLastEmail() {
+      let email = '';
+      try {
+        const account = await window.orbit.sivants.getAccount();
+        email = String(account?.email || '').trim();
+      } catch {}
+      if (!email) return;
+      localStorage.setItem(LAST_EMAIL_KEY, email);
+      renderSignInState({ hasPriorAuth: true, email });
+    }
+
+    function renderSignInState({ hasPriorAuth, email, sessionMessage }) {
+      const title = document.getElementById('signin-title');
+      const subtitle = document.getElementById('signin-subtitle');
+      const emailEl = document.getElementById('signin-email');
+      if (!title || !subtitle || !emailEl) return;
+
+      if (hasPriorAuth) {
+        title.innerHTML = 'Welcome back';
+        subtitle.textContent = sessionMessage || 'Sign in to continue';
+        if (email) {
+          emailEl.textContent = `Signing in as ${email}`;
+          emailEl.classList.remove('hidden');
+        } else {
+          emailEl.textContent = '';
+          emailEl.classList.add('hidden');
+        }
+      } else {
+        title.innerHTML = 'Welcome to <em>Orbit</em>';
+        subtitle.textContent = 'Sign in with Google to get started. Orbit is free while it’s in alpha.';
+        emailEl.textContent = '';
+        emailEl.classList.add('hidden');
+      }
+    }
+
+    function setSignInButtonsDisabled(disabled) {
+      const googleBtn = document.getElementById('google-btn');
+      const githubBtn = document.getElementById('github-btn');
+      if (googleBtn) googleBtn.disabled = disabled;
+      if (githubBtn) githubBtn.disabled = disabled || !_githubSignInAvailable;
+    }
+
+    async function signInWithGitHub() {
+      if (!_githubSignInAvailable) {
+        showError('GitHub sign-in is currently unavailable — use Google, or try GitHub again.');
+        return;
+      }
+      if (!_configReady) {
+        showError('Still initializing — please wait a moment and try again.');
+        return;
+      }
+      await signInWithProvider('github');
+    }
+
+    async function signInWithGoogle() {
+      if (!_configReady) {
+        showError('Still initializing — please wait a moment and try again.');
+        return;
+      }
+      await signInWithProvider('google');
+    }
+
+    async function signInWithProvider(provider) {
+      const status = document.getElementById('status');
+      const cancelBtn = document.getElementById('cancel-btn');
+      const providerName = provider === 'github' ? 'GitHub' : 'Google';
+
+      setSignInButtonsDisabled(true);
+      status.textContent = `Waiting for ${providerName} sign-in…`;
+      cancelBtn.style.display = 'inline';
+      hideError();
+
+      try {
+        const start = provider === 'github'
+          ? window.orbit.sivants.startGithubSignIn
+          : window.orbit.sivants.startGoogleSignIn;
+        const result = await start();
+        if (result?.ok) {
+          // Auth-complete event will fire → onSignInSuccess
+        } else if (result?.cancelled) {
+          resetSignIn();
+        } else if (result?.error) {
+          status.textContent = result.error;
+          setSignInButtonsDisabled(false);
+          cancelBtn.style.display = 'none';
+        }
+      } catch (err) {
+        if (provider === 'github') {
+          const incidentId = `github-signin-renderer-${globalThis.crypto?.randomUUID?.() || Date.now()}`;
+          console.error(`[Orbit] GitHub sign-in renderer failure (${incidentId})`);
+          status.textContent = `GitHub sign-in could not reach Orbit's sign-in service — use Google, or restart Orbit and try again. Reference ID: ${incidentId}.`;
+        } else {
+          status.textContent = 'Sign-in failed. Please try again.';
+        }
+        setSignInButtonsDisabled(false);
+        cancelBtn.style.display = 'none';
+      }
+    }
+
+    function cancelSignIn() {
+      window.orbit.sivants.cancelGoogleSignIn();
+      if (window.orbit.sivants.cancelGithubSignIn) window.orbit.sivants.cancelGithubSignIn();
+      resetSignIn();
+    }
+
+    function resetSignIn() {
+      const status = document.getElementById('status');
+      const cancelBtn = document.getElementById('cancel-btn');
+      setSignInButtonsDisabled(false);
+      if (status) status.textContent = '';
+      if (cancelBtn) cancelBtn.style.display = 'none';
+    }
+
+    function toggleTokenPaste() {
+      const row = document.getElementById('token-row');
+      row.style.display = row.style.display === 'flex' ? 'none' : 'flex';
+    }
+
+    async function submitToken() {
+      const input = document.getElementById('token-input');
+      const errEl = document.getElementById('token-error');
+      const btn = document.getElementById('token-submit');
+      const token = (input?.value || '').trim();
+      if (!token) {
+        errEl.textContent = 'Please paste a token first.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      errEl.classList.add('hidden');
+      if (btn) btn.disabled = true;
+      try {
+        const result = await window.orbit.sivants.loginWithToken(token);
+        if (result?.ok) {
+          // onAuthComplete will fire
+        } else {
+          errEl.textContent = result?.error || 'Invalid token. Please try again.';
+          errEl.classList.remove('hidden');
+          if (btn) btn.disabled = false;
+        }
+      } catch (err) {
+        errEl.textContent = 'Sign-in failed. Please try again.';
+        errEl.classList.remove('hidden');
+        if (btn) btn.disabled = false;
+      }
+    }
+
+    async function onSignInSuccess() {
+      if (_signInSuccessStarted) return;
+      _signInSuccessStarted = true;
+
+      // Switch to starting screen
+      document.getElementById('signin-screen').classList.add('hidden');
+      document.getElementById('starting-screen').classList.remove('hidden');
+
+      // Start the server — dashboard will load automatically once online
+      try {
+        await window.orbit.setupStartServer();
+      } catch (e) {
+        document.getElementById('starting-screen').innerHTML =
+          '<h1 style="font-size:15px;font-weight:700;color:#3d2500">Server Error</h1>' +
+          '<p style="font-size:12px;color:#c0392b;margin-top:7px">' + e.message + '</p>';
+      }
+    }
+
+    function showError(msg) {
+      const el = document.getElementById('error');
+      el.textContent = msg;
+      el.classList.remove('hidden');
+    }
+    function hideError() {
+      document.getElementById('error').classList.add('hidden');
+    }
+  </script>
+</body>
+</html>

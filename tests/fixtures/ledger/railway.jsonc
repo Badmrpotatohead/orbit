@@ -1,0 +1,292 @@
+// shape verified against Railway's published query, not a recorded response
+{
+  "provenance": "shape verified against Railway's published query, not a recorded response",
+  "source": "https://github.com/railwayapp/cli/blob/master/src/commands/usage.rs",
+  "note": "Synthetic CLI list/project shapes. estimatedDollars and its bounded query arguments are hypothetical schema variations, not evidenced in the published query; only live introspection can select them.",
+  "meteredSchema": {
+    "__schema": {
+      "queryType": {
+        "name": "Query"
+      },
+      "types": [
+        {
+          "name": "Query",
+          "fields": [
+            {
+              "name": "usage",
+              "description": null,
+              "args": [
+                {
+                  "name": "workspaceId"
+                },
+                {
+                  "name": "measurements"
+                },
+                {
+                  "name": "startDate"
+                },
+                {
+                  "name": "endDate"
+                },
+                {
+                  "name": "groupBy"
+                },
+                {
+                  "name": "includeDeleted"
+                }
+              ],
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "Usage"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Usage",
+          "fields": [
+            {
+              "name": "measurement",
+              "description": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "MetricMeasurement"
+              },
+              "args": []
+            },
+            {
+              "name": "tags",
+              "description": null,
+              "type": {
+                "kind": "OBJECT",
+                "name": "UsageTags"
+              },
+              "args": []
+            },
+            {
+              "name": "value",
+              "description": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float"
+              },
+              "args": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "estimatedSchema": {
+    "__schema": {
+      "queryType": {
+        "name": "Query"
+      },
+      "types": [
+        {
+          "name": "Query",
+          "fields": [
+            {
+              "name": "usage",
+              "description": null,
+              "args": [
+                {
+                  "name": "workspaceId"
+                },
+                {
+                  "name": "measurements"
+                },
+                {
+                  "name": "startDate"
+                },
+                {
+                  "name": "endDate"
+                },
+                {
+                  "name": "groupBy"
+                },
+                {
+                  "name": "includeDeleted"
+                }
+              ],
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "Usage"
+                }
+              }
+            },
+            {
+              "name": "estimatedUsage",
+              "description": null,
+              "args": [
+                {
+                  "name": "workspaceId"
+                },
+                {
+                  "name": "measurements"
+                },
+                {
+                  "name": "startDate"
+                },
+                {
+                  "name": "endDate"
+                },
+                {
+                  "name": "groupBy"
+                },
+                {
+                  "name": "includeDeleted"
+                }
+              ],
+              "type": {
+                "kind": "LIST",
+                "name": null,
+                "ofType": {
+                  "kind": "OBJECT",
+                  "name": "EstimatedUsage"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Usage",
+          "fields": [
+            {
+              "name": "measurement",
+              "description": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "MetricMeasurement"
+              },
+              "args": []
+            },
+            {
+              "name": "tags",
+              "description": null,
+              "type": {
+                "kind": "OBJECT",
+                "name": "UsageTags"
+              },
+              "args": []
+            },
+            {
+              "name": "value",
+              "description": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float"
+              },
+              "args": []
+            }
+          ]
+        },
+        {
+          "name": "EstimatedUsage",
+          "fields": [
+            {
+              "name": "measurement",
+              "description": null,
+              "type": {
+                "kind": "SCALAR",
+                "name": "MetricMeasurement"
+              },
+              "args": []
+            },
+            {
+              "name": "tags",
+              "description": null,
+              "type": {
+                "kind": "OBJECT",
+                "name": "UsageTags"
+              },
+              "args": []
+            },
+            {
+              "name": "estimatedDollars",
+              "description": "Estimated usage cost in USD.",
+              "type": {
+                "kind": "SCALAR",
+                "name": "Float"
+              },
+              "args": []
+            }
+          ]
+        }
+      ]
+    }
+  },
+  "projects": [
+    {
+      "projects": {
+        "edges": [
+          {
+            "node": {
+              "id": "project-a",
+              "name": "alpha"
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": true,
+          "endCursor": "next"
+        }
+      }
+    },
+    {
+      "projects": {
+        "edges": [
+          {
+            "node": {
+              "id": "project-b",
+              "name": "beta"
+            }
+          }
+        ],
+        "pageInfo": {
+          "hasNextPage": false,
+          "endCursor": null
+        }
+      }
+    }
+  ],
+  "metered": {
+    "usage": [
+      {
+        "measurement": "CPU_USAGE",
+        "value": 43200,
+        "tags": {
+          "projectId": "project-a",
+          "serviceId": null
+        }
+      },
+      {
+        "measurement": "NETWORK_TX_GB",
+        "value": "2.5",
+        "tags": {
+          "projectId": null,
+          "serviceId": null
+        }
+      }
+    ]
+  },
+  "estimated": {
+    "estimatedUsage": [
+      {
+        "measurement": "CPU_USAGE",
+        "estimatedDollars": "12.345",
+        "tags": {
+          "projectId": "project-a",
+          "serviceId": null
+        }
+      }
+    ]
+  }
+}

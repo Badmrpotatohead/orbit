@@ -1,0 +1,10 @@
+<svg width="132" height="28" viewBox="0 0 132 28" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Orbit">
+  <g>
+    <circle cx="14" cy="14" r="9" stroke="#8d4b00" stroke-width="2.2" fill="none"/>
+    <ellipse cx="14" cy="14" rx="13" ry="5.4" transform="rotate(-28 14 14)" stroke="#c98a2e" stroke-width="1.6" fill="none" opacity="0.85"/>
+    <circle cx="14" cy="14" r="2.6" fill="#8d4b00"/>
+    <circle cx="25.3" cy="8.4" r="1.7" fill="#c98a2e"/>
+  </g>
+  <text x="36" y="19.5" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="18" font-weight="800" letter-spacing="-0.02em" fill="currentColor">Orbit</text>
+  <text x="88" y="19.5" font-family="Plus Jakarta Sans, system-ui, sans-serif" font-size="13" font-weight="500" letter-spacing="0.01em" fill="#9a8b78">Docs</text>
+</svg>

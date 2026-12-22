@@ -1,0 +1,33 @@
+---
+// Breadcrumb — sticky to top of the content column.
+// Location only. The alpha/version/invite-only status lives in the phase
+// tracker strip directly above and in the hero eyebrow directly below;
+// repeating it here stacked the same fact three deep in ~100px.
+---
+<div class="breadcrumb" role="navigation" aria-label="Breadcrumb">
+  <span class="crumb-proj">About</span>
+  <span class="crumb-spacer"></span>
+</div>
+
+<style>
+  .breadcrumb {
+    position: sticky; top: 0;
+    z-index: var(--z-breadcrumb);
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 28px;
+    height: 34px;
+    background: rgba(242, 236, 223, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+    font-size: 12px;
+  }
+  .crumb-proj { color: var(--muted); font-weight: var(--fw-medium); }
+  .crumb-sep  { color: var(--dim); font-size: 11px; }
+  .crumb-page { color: var(--text-hi); font-weight: var(--fw-semibold); }
+  .crumb-spacer { flex: 1; }
+
+  @media (max-width: 640px) {
+    .breadcrumb { padding: 0 16px; gap: 6px; }
+  }
+</style>

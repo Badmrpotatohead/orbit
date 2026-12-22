@@ -1,0 +1,76 @@
+---
+// Changelog: the newest Orbit releases, read from GitHub Releases in the browser
+// (see src/lib/releases.ts for why the browser, and why only versions, dates,
+// change counts and areas are shown). The full notes live on GitHub.
+import Base from '../layouts/Base.astro';
+import { RELEASES_PAGE } from '../lib/releases';
+---
+<Base
+  chrome="none"
+  band={{ image: '/images/stations/ledger.webp', eyebrow: '▎ changelog', title: 'What shipped.', lede: 'Every Orbit release, newest first. The full notes for each one live on GitHub.' }}
+  title="Changelog | Orbit"
+  description="The latest Orbit releases: version, date, how much changed, and where."
+>
+  <main class="page">
+    <ol class="releases" aria-live="polite" data-state="loading">
+      <li class="release is-placeholder" aria-hidden="true"><span></span><span></span></li>
+      <li class="release is-placeholder" aria-hidden="true"><span></span><span></span></li>
+      <li class="release is-placeholder" aria-hidden="true"><span></span><span></span></li>
+    </ol>
+    <p class="all-link"><a href={RELEASES_PAGE} target="_blank" rel="noopener">All releases and full notes on GitHub →</a></p>
+  </main>
+
+  <script>
+    import { loadReleases, formatDate, RELEASES_PAGE } from '../lib/releases';
+    const list = document.querySelector<HTMLOListElement>('.releases');
+    const el = (tag: string, cls?: string, text?: string) => { const n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; };
+    if (list) {
+      loadReleases(5).then((releases) => {
+        list.replaceChildren();
+        if (!releases.length) throw new Error('no releases');
+        releases.forEach((r, i) => {
+          const li = el('li', 'release' + (i === 0 ? ' is-latest' : ''));
+          const head = el('div', 'release-head');
+          const link = el('a', 'release-version', `v${r.version}`) as HTMLAnchorElement;
+          link.href = r.url; link.target = '_blank'; link.rel = 'noopener';
+          head.append(link);
+          if (i === 0) head.append(el('span', 'release-badge', 'Latest'));
+          const time = el('time', 'release-date', formatDate(r.date)); time.setAttribute('datetime', r.date);
+          head.append(time);
+          li.append(head);
+          li.append(el('p', 'release-summary', r.changes ? `${r.changes} changes` : (r.maintenance ? 'Maintenance build' : 'Release notes on GitHub')));
+          if (r.areas.length) { const areas = el('ul', 'release-areas'); r.areas.forEach((a) => areas.append(el('li', undefined, a))); li.append(areas); }
+          list.append(li);
+        });
+        list.dataset.state = 'ready';
+      }).catch(() => {
+        list.replaceChildren();
+        const li = el('li', 'release is-error');
+        li.append(el('p', 'release-summary', 'The release list could not be loaded right now.'));
+        const a = el('a', undefined, 'See every release on GitHub →') as HTMLAnchorElement; a.href = RELEASES_PAGE; a.target = '_blank'; a.rel = 'noopener';
+        li.append(a); list.append(li); list.dataset.state = 'error';
+      });
+    }
+  </script>
+
+  <style>
+    .page { max-width: 680px; margin: 0 auto; padding: 72px 32px 100px; font-family: var(--font-sans); color: var(--text-hi); }
+    .releases { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--border); }
+    .release { padding: 22px 2px; border-bottom: 1px solid var(--border); }
+    .release-head { display: flex; align-items: baseline; flex-wrap: wrap; gap: 10px; }
+    .release-version { font-family: var(--font-mono); font-size: 17px; font-weight: var(--fw-bold); color: var(--text-hi); text-decoration: none; }
+    .release-version:hover { color: var(--amber); }
+    .release-badge { padding: 2px 8px; border-radius: var(--radius-pill); font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--amber); border: 1px solid var(--amber-line); background: var(--amber-soft); }
+    .release-date { margin-left: auto; font-size: 13px; color: var(--muted); }
+    .release-summary { margin: 6px 0 0; font-size: 14.5px; color: var(--text); }
+    .release-areas { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; }
+    .release-areas li { padding: 3px 9px; border-radius: var(--radius-pill); border: 1px solid var(--border); font-size: 12px; color: var(--muted); }
+    .release.is-error a, .all-link a { color: var(--amber); font-weight: var(--fw-semibold); text-decoration: none; }
+    .release.is-error a:hover, .all-link a:hover { text-decoration: underline; }
+    .all-link { margin: 28px 0 0; font-size: 14.5px; }
+    .release.is-placeholder span { display: block; height: 14px; border-radius: 4px; background: var(--border); }
+    .release.is-placeholder span + span { width: 45%; margin-top: 10px; }
+    .release.is-placeholder span:first-child { width: 30%; }
+    @media (max-width: 640px) { .page { padding: 48px 20px 80px; } .release-date { margin-left: 0; width: 100%; } }
+  </style>
+</Base>

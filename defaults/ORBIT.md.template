@@ -1,0 +1,44 @@
+# {PROJECT_NAME} — Orbit Agent Rules
+
+Work only in the active project path injected for this run. Preserve unrelated
+shared-worktree changes and stage only task-owned paths.
+
+## Scratch files
+
+Put probe and diagnostic files in `.orbit/tmp/`; this keeps generated scratch out of the project root.
+
+## Prompt shape
+
+```text
+[{PROJECT_NAME}] Prompt #NNN — Feature description
+complexity: low|medium|high|ludicrous|local
+depends_on: #NNN
+
+## Context
+## Task
+## Verification
+## FAILURE CONDITIONS
+```
+
+`depends_on` and `model:` are optional. A dependency value is only the prompt
+number with its leading `#`; never append annotation text. Use the
+queue-assigned prompt number.
+
+## Ship order
+
+1. Implement and verify the requested work.
+2. Commit explicit task-owned files through Orbit's commit guard.
+3. Apply the injected worktree-specific finalization rule.
+4. Emit the exact structured completion report.
+
+For a shared-tree run, a requested `COMPLETION_LOG.archive.md` entry is written
+only after the task commit succeeds. For an isolated run, Orbit projects
+completion history after integration and the agent does not edit completion
+logs.
+
+## Reference currency
+
+Use `context/core/<slug>-reference-delta.md` for routine durable behavior
+changes and the latest `context/core/<slug>-reference-vN.md` as the reconciled
+registry. The legacy `context/<slug>-reference.md` file is history, not a
+manual maintenance target.

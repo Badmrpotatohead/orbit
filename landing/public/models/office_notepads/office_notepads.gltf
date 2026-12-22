@@ -1,0 +1,255 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.0",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 1998,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 497,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 497,
+      "max": [
+        32767,
+        652,
+        19606
+      ],
+      "min": [
+        -32767,
+        -652,
+        -19606
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 497,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 3996,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 734,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 1998
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 3996,
+      "byteLength": 1988,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 736,
+          "byteLength": 147,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 497
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 5984,
+      "byteLength": 3976,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 884,
+          "byteLength": 1787,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 497
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 9960,
+      "byteLength": 1988,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 2672,
+          "byteLength": 1716,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 497
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "office_notepads_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/office_notepads_nor_gl_1k.webp"
+    },
+    {
+      "name": "office_notepads_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/office_notepads_diff_1k.webp"
+    },
+    {
+      "name": "office_notepads_rough",
+      "mimeType": "image/webp",
+      "uri": "textures/office_notepads_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "office_notepads.bin",
+      "byteLength": 4388
+    },
+    {
+      "byteLength": 11948,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "office_notepads",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "metallicFactor": 0,
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Plane",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "office_notepads_yellow_sheet",
+      "translation": [
+        -0.0036050230264663696,
+        0.010999999940395355,
+        -0.0012487396597862244
+      ],
+      "scale": [
+        0.5513950139284134,
+        0.5513950139284134,
+        0.5513950139284134
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

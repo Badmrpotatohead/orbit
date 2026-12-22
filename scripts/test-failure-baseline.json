@@ -1,0 +1,192 @@
+{
+  "_readme": "Known-failing tests, recorded so the full suite can gate every push while these are worked off. A run passes only when every failure it observes is listed here; anything new fails the job, and so does any wedged or crashed batch. Regenerate with `npm run test:default -- --write-baseline` only when the list is moving DOWN.",
+  "failures": {
+    "test/verdict-choke-point.test.js": [
+      "PTY report signal rejects a 5KB scan blob and stores only normalized terminal vocabulary",
+      "canonical verdict migration is additive, row-preserving, and idempotent on a queue.db copy",
+      "legacy verdict normalization covers the audit vocabulary exactly",
+      "lower-precedence stall verdict is logged and cannot overwrite git evidence",
+      "no prompts terminal-status or report-status SQL writer survives outside queue.js",
+      "setVerdict writes the canonical and legacy fields atomically and rejects invalid values without writing"
+    ],
+    "test/verdict-heal.test.js": [
+      "verdict split heal covers every legacy class, quarantines blobs, and is idempotent"
+    ],
+    "test/verdict-invariant.test.js": [
+      "git-evidenced shipped survives a stall-sweep failed write in row, resolver, and failed filter",
+      "hostile terminal transition orderings preserve one canonical verdict vocabulary",
+      "no direct terminal SQL writer exists outside src/queue.js (#5314 audit exceptions are explicit)"
+    ],
+    "test/verdict-resolver.test.js": [
+      "named server and desktop readers do not reimplement terminal precedence"
+    ],
+    "tests/apollo-guided-answer-input.test.js": [
+      "Q2 answer advances to build preparation and cannot become scoring"
+    ],
+    "tests/apollo-onboarding-build-prompt.test.js": [
+      "build prompt uses stored answers and registered project path without asking for a directory"
+    ],
+    "tests/audit-fix-status.test.js": [
+      "diagnosis audits expose the source fix state through the shared outcome resolver"
+    ],
+    "tests/codex-stream-regression.test.js": [
+      "diagnostic card counts do not fan out for one failure mode",
+      "oversize Codex fragments truncate in a warning path without UTF-8 corruption"
+    ],
+    "tests/completion-projection-cache-shared-resolve.test.js": [
+      "a null shared context (git unavailable) skips the backfill pass instead of resolving per-entry"
+    ],
+    "tests/completion-projection-cache-skip-resolved.test.js": [
+      "#3424 heal preserved — a NEW attributed commit re-resolves and can flip to SHIPPED",
+      "null-partial entries still resolve every build (no marker gating)",
+      "stale-negative with unchanged commit is re-resolved once then skipped",
+      "warm rebuild with N pre-resolved stale-negatives calls the resolver 0 times for them"
+    ],
+    "tests/completion-projection-cache-state.test.js": [
+      "same-head delta survives a numberless row (does not disable signatures for the whole project)",
+      "updateProjectionCacheIncremental patches only impacted prompt numbers for new commits",
+      "updateProjectionCacheIncremental patches only the changed row on same HEAD (db change, no new commit)",
+      "updateProjectionCacheIncremental reuses unchanged state and suppresses repeated duplicate-tag work"
+    ],
+    "tests/completion-projection-singleton-worker.test.js": [
+      "worker projection prefers report_summary and preserves subject fallback for blank summaries"
+    ],
+    "tests/coordinator-approval-freeze.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/coordinator-approval-freeze.test.js"
+    ],
+    "tests/deep-review-complexity-gate.test.js": [
+      "Deep Review block (button + disclosure) is gated to high/ludicrous complexity",
+      "Deep Review block and DeepSeek disclosure render exactly once",
+      "isHighComplexity / isLudicrousComplexity predicates are defined from item.complexity"
+    ],
+    "tests/finalization-honesty-policy.test.js": [
+      "server serializes result-file recovery and re-checks DB state inside the transaction"
+    ],
+    "tests/floating-window-accent.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/floating-window-accent.test.js"
+    ],
+    "tests/ghost-ship-terminal-truth.test.js": [
+      "TRACE: a fallback-shipped #N renders \"Shipped via fallback\""
+    ],
+    "tests/how-orbit-works-modal.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/how-orbit-works-modal.test.js"
+    ],
+    "tests/interactive-context-sanitizer.test.js": [
+      "sanitizeInteractiveChatContext removes CLAUDE.md bootstrap rules and keeps general rules"
+    ],
+    "tests/io-governor.test.js": [
+      "#6222 reserved verification lane runs beside default work and remains concurrency one",
+      "abortable watchdog aborts on timeout",
+      "coalesces by coalesceKey without dropping unrelated rows under the same label",
+      "coalesces duplicate queued labels",
+      "defers while degraded and resumes when health is ok",
+      "non-abortable watchdog logs timeout but keeps lane occupied until settle",
+      "queued diagnostics include project-specific coalesce keys when present",
+      "queued jobs can fail closed before a stuck lane strands their caller",
+      "recent events and lastError are bounded",
+      "serializes concurrent jobs with concurrency 1"
+    ],
+    "tests/needs-input-notification.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/needs-input-notification.test.js"
+    ],
+    "tests/notifications.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/notifications.test.js"
+    ],
+    "tests/partial-retry.test.js": [
+      "project queue cards expose Retry for failed, launch-failed, and partial rows, not completed rows",
+      "retry and requeue have distinct server-enforced identity contracts"
+    ],
+    "tests/pipeline-card-state-paint-6130.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/pipeline-card-state-paint-6130.test.js"
+    ],
+    "tests/pipeline-lane-visibility-6149.test.js": [
+      "#6149 terminal lane movement stays rendered-lane reachable and ends in exactly one lane"
+    ],
+    "tests/pipeline-patch.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/pipeline-patch.test.js"
+    ],
+    "tests/pipeline-project-click.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/pipeline-project-click.test.js"
+    ],
+    "tests/pipeline-viewport-audit-5502.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/pipeline-viewport-audit-5502.test.js"
+    ],
+    "tests/pipeline-viewport-geometry-5516.test.js": [
+      "project label is the explicit ellipsis sink and volatile header slots are bounded"
+    ],
+    "tests/pipeline-viewport-invariant-5496.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/pipeline-viewport-invariant-5496.test.js"
+    ],
+    "tests/pipeline-viewport-stability-5511.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/pipeline-viewport-stability-5511.test.js"
+    ],
+    "tests/prompt-toast-reconciliation.test.js": [
+      "/home/runner/work/code-orbit/code-orbit/tests/prompt-toast-reconciliation.test.js"
+    ],
+    "tests/publication-authority-census-6597.test.js": [
+      "repository census is green and deterministic across unchanged runs"
+    ],
+    "tests/queue-all-completion-overlay.test.js": [
+      "CompletionOverlayCache parses, serves cache hit, and invalidates on a new node log"
+    ],
+    "tests/queue-commit-ownership-4987.test.js": [
+      "direct observed task commit is owned once; second row receives conflict",
+      "exact concurrent fallback sequence rejects three differently tagged commits and stays unshipped",
+      "fallback preserves canonical root identity, head, snapshot, and increments attempt"
+    ],
+    "tests/queue-finalization-resolver.test.js": [
+      "deterministic onboarding build is commitless while embed rows stay file_write",
+      "onboarding file_write build row completes without commit and projects as success",
+      "terminal report after stale NEEDS_INPUT resolves as completed artifact",
+      "terminal-state readers are wired to the shared resolver"
+    ],
+    "tests/queue-finalization.test.js": [
+      "finalizeRun writes a clean result through the injected completion writer"
+    ],
+    "tests/queue.test.js": [
+      "#5227-shaped prompt keeps its body declaration through no-commit finalization",
+      "#6263 suffix collision preserves the primary-issued base and queue/log identity",
+      "#6263 uses the next supplied suffix and leaves a free base unchanged",
+      "a lone active floor row and a far-outlier row cannot make allocation throw a unique constraint",
+      "assignAndEnqueue atomically bumps an active number collision and advances the stored counter",
+      "assignAndEnqueue default rewrites title to assigned prompt_number",
+      "assignAndEnqueue exhaustion persists a failed numberless row with intact content",
+      "assignAndEnqueue never reuses history held by a cancelled row",
+      "assignAndEnqueue persists expected outcome source metadata",
+      "assignAndEnqueue preserves body-only prompt number mentions when inserting title number",
+      "cancelCoordinatorCascade retires pending child rows as canceled-by-parent",
+      "clearAllFailed archives coordinator-linked failed/orphaned/detachment rows without FK errors",
+      "clearAllFailed removes error and stuck rows",
+      "collision allocation advances through suppressed ranges and renumber-map keys",
+      "launch lease expiry increments failure count and stops at cap",
+      "orphaned retrying launch lease is re-queued, but live and committed leases are not re-run",
+      "q7706 coordinator parent claim uses shared prompt claim once",
+      "repeated dead same-pid launch leases still stop at the failure cap",
+      "shared runner claim only transitions explicit claimable statuses",
+      "stored nextPromptNumber advances sequential enqueues and never regresses",
+      "updateContent preserves numberless rows and rewrites numbered row titles"
+    ],
+    "tests/sivants-dispatcher.test.js": [
+      "callSivants flag OFF forces flash proxy model and forwards plain Gemini body verbatim",
+      "sanitizeSivantsModels allows null and auto values to use dispatch tier map"
+    ],
+    "tests/stash-resolver-apollo.test.js": [
+      "/api/apollo/tool-call orbit_stash_resolve drop waits for approval and does not execute immediately",
+      "/api/apollo/tool-call orbit_stash_resolve pop waits for approval and does not execute immediately",
+      "/api/apollo/tool-call orbit_stash_resolve show returns stash content"
+    ],
+    "tests/stuck-session-alert-policy.test.js": [
+      "Phase 2 has no termination path while Phase 1.7 retains monitor termination authority"
+    ],
+    "tests/verified-shipped-display-outcome.test.js": [
+      "#437 shape resolves to SHIPPED and retains FAILED as session diagnostics",
+      "#5217 legacy shipped fallback resolves shipped without fabricating ownership",
+      "#5217 primary card resolves a verified-owned shipped fallback from the same root lineage",
+      "/recheck-shaped finalization supersedes stale failure idempotently",
+      "genuine failure without a verified owned task commit stays failed",
+      "legacy shipped report resolves shipped while ownership only controls commit attribution",
+      "projection includes a verified-owned shipped row even when git slice omits its commit"
+    ]
+  },
+  "total": 102
+}

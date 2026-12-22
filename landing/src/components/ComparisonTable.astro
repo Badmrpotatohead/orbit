@@ -1,0 +1,28 @@
+---
+import { dimensions, type Product } from '../lib/comparisons';
+import ComparisonFact from './ComparisonFact.astro';
+interface Props { products: Product[] }
+const { products } = Astro.props;
+---
+<div class="table-wrap" role="region" aria-label="Comparison table" tabindex="0">
+  <table style={`--columns: ${products.length}`}>
+    <caption>Published features, prices and licenses. Scroll horizontally to compare every product.</caption>
+    <thead><tr><th scope="col">Feature</th>{products.map((product) => <th scope="col" class:list={[{ 'is-orbit': product.key === 'orbit' }]}><a href={product.site}>{product.name}</a></th>)}</tr></thead>
+    <tbody>{dimensions.map(([key, label]) => <tr>
+      <th scope="row">{label}</th>
+      {products.map((product) => <td class:list={[{ 'is-orbit': product.key === 'orbit' }]}><ComparisonFact fact={product.facts[key]} /></td>)}
+    </tr>)}</tbody>
+  </table>
+</div>
+<style>
+  .table-wrap { overflow-x: auto; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--surface); }
+  .table-wrap:focus-visible { outline: 2px solid var(--amber); outline-offset: 3px; }
+  table { width: 100%; min-width: calc(160px + var(--columns) * 240px); border-collapse: collapse; font-size: 14px; line-height: 1.55; }
+  caption { text-align: left; padding: 14px 16px; color: var(--muted); font-size: 12px; }
+  th, td { padding: 14px 16px; text-align: left; vertical-align: top; border-top: 1px solid var(--border); }
+  thead th { font-size: 15px; color: var(--text-hi); }
+  tbody th { min-width: 150px; color: var(--muted); font: var(--fw-semibold) 12px var(--font-mono); }
+  td { min-width: 240px; color: var(--text); }
+  .is-orbit { background: var(--amber-soft); }
+  a { color: var(--amber); }
+</style>

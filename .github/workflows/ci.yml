@@ -1,0 +1,392 @@
+name: CI
+
+on:
+  # MANUAL ONLY (operator decision 2026-09-13). Automatic push, pull_request and
+  # schedule runs were billing ~$3/day once the account's 2,000 free monthly Actions
+  # minutes ran out, for checks that already run locally before every push.
+  # Run this from the Actions tab (Run workflow) when you want it.
+  workflow_dispatch:
+    inputs:
+      full_suite_ref:
+        description: 'Exact commit SHA to test (used by Release; leave blank for the dispatched ref)'
+        required: false
+        type: string
+      run_weekly_supplement:
+        description: 'Also run the 120-minute weekly Electron-ABI suite (expensive; leave off)'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: read
+
+jobs:
+  changes:
+    name: Classify push and full-suite eligibility
+    runs-on: ubuntu-latest
+    outputs:
+      skip_push: ${{ steps.classify.outputs.skip_push }}
+      run_full_suite: ${{ steps.classify.outputs.run_full_suite }}
+      test_ref: ${{ steps.classify.outputs.test_ref }}
+      record_tested_ref: ${{ steps.classify.outputs.record_tested_ref }}
+    steps:
+      - name: Checkout classification history
+        uses: actions/checkout@v4
+        with:
+          # Two commits are enough for the pure-merge check. The exact
+          # coalescing count comes from GitHub's compare API, not clone depth.
+          fetch-depth: 2
+          fetch-tags: true
+          persist-credentials: false
+
+      - name: Classify Orbit bookkeeping pushes and coalesced suite
+        id: classify
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          HEAD_SHA: ${{ github.sha }}
+          PR_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          REQUESTED_FULL_SUITE_REF: ${{ inputs.full_suite_ref }}
+          COALESCE_COMMITS: ${{ vars.CI_FULL_SUITE_COALESCE_COMMITS }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+
+          threshold="${COALESCE_COMMITS:-10}"
+          if ! [[ "$threshold" =~ ^[1-9][0-9]*$ ]]; then
+            echo "Invalid CI_FULL_SUITE_COALESCE_COMMITS=$threshold; using 10."
+            threshold=10
+          fi
+
+          test_ref="$HEAD_SHA"
+          if [ "$EVENT_NAME" = "pull_request" ]; then
+            test_ref="$PR_HEAD_SHA"
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ] && [ -n "$REQUESTED_FULL_SUITE_REF" ]; then
+            if ! [[ "$REQUESTED_FULL_SUITE_REF" =~ ^[0-9a-fA-F]{40}$ ]]; then
+              echo "full_suite_ref must be a 40-character commit SHA." >&2
+              exit 1
+            fi
+            release_tag="$(git tag --points-at "$REQUESTED_FULL_SUITE_REF" 'v[0-9]*' | awk 'NR == 1 { print $1 }')"
+            if ! [[ "$release_tag" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]]; then
+              echo "full_suite_ref must be the exact commit of a version tag." >&2
+              exit 1
+            fi
+            package_version="$(git show "$REQUESTED_FULL_SUITE_REF:package.json" | jq -r '.version // empty')"
+            if [ "$release_tag" != "v$package_version" ]; then
+              echo "Version tag $release_tag does not match package.json version $package_version at full_suite_ref." >&2
+              exit 1
+            fi
+            test_ref="$REQUESTED_FULL_SUITE_REF"
+          fi
+
+          skip_push=false
+          if [ "$EVENT_NAME" = "push" ]; then
+            parent_count=$(git rev-list --parents -n 1 HEAD | awk '{ print NF - 1 }')
+            if [ "$parent_count" -gt 1 ] && git diff --quiet HEAD^1 HEAD; then
+              echo "Skipping pure Orbit merge: its tree matches its first parent."
+              skip_push=true
+            else
+              subject=$(git log -1 --format=%s HEAD)
+              if [[ "$subject" == "[Orbit auto-push] integrate origin/master"* ]]; then
+                git fetch --quiet --tags origin
+                head_tree=$(git rev-parse HEAD^{tree})
+                while IFS= read -r tested_ref; do
+                  [ -z "$tested_ref" ] && continue
+                  if [ "$head_tree" = "$(git rev-parse "$tested_ref^{tree}")" ]; then
+                    echo "Skipping Orbit auto-push: tree already passed the full suite at $tested_ref."
+                    skip_push=true
+                    break
+                  fi
+                done < <(git for-each-ref --format='%(refname)' 'refs/tags/ci-full-suite/*')
+              fi
+            fi
+          fi
+
+          run_full_suite=false
+          record_tested_ref=false
+          case "$EVENT_NAME" in
+            pull_request)
+              run_full_suite=true
+              ;;
+            schedule)
+              run_full_suite=true
+              record_tested_ref=true
+              ;;
+            workflow_dispatch)
+              run_full_suite=true
+              record_tested_ref=true
+              ;;
+            push)
+              if [ "$skip_push" = false ]; then
+                latest_tested=$(git ls-remote --refs origin refs/tags/ci-full-suite/latest | awk 'NR == 1 { print $1 }')
+                if [ -z "$latest_tested" ]; then
+                  echo "No recorded full-suite commit; scheduling the first suite."
+                  run_full_suite=true
+                else
+                  commits_since=$(gh api "repos/$GITHUB_REPOSITORY/compare/$latest_tested...$HEAD_SHA" --jq '.ahead_by')
+                  echo "Commits since full suite: $commits_since (threshold: $threshold)."
+                  if [ "$commits_since" -ge "$threshold" ]; then
+                    run_full_suite=true
+                  fi
+                fi
+                record_tested_ref=true
+              fi
+              ;;
+          esac
+
+          echo "skip_push=$skip_push" >> "$GITHUB_OUTPUT"
+          echo "run_full_suite=$run_full_suite" >> "$GITHUB_OUTPUT"
+          echo "test_ref=$test_ref" >> "$GITHUB_OUTPUT"
+          echo "record_tested_ref=$record_tested_ref" >> "$GITHUB_OUTPUT"
+
+  safety-gates:
+    name: Fast required checks
+    needs: changes
+    # Was `github.event_name != 'schedule'`, from when schedule meant the weekly
+    # supplement only. The twice-daily sweep is now the ONLY routine run, so these
+    # gates must fire on it or nothing checks them in CI at all.
+    if: needs.changes.outputs.skip_push != 'true'
+    # Preserve cancellation for superseded cheap checks without allowing a
+    # later push to cancel an already-due full-suite job.
+    concurrency:
+      group: ci-fast-${{ github.workflow }}-${{ github.ref }}
+      cancel-in-progress: true
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: ${{ github.event_name == 'pull_request' && '0' || '1' }}
+          persist-credentials: false
+
+      - name: Fetch performance-gate baseline commit
+        if: github.event_name == 'push'
+        shell: bash
+        env:
+          BEFORE: ${{ github.event.before }}
+        run: |
+          if [ -n "$BEFORE" ] && [[ ! "$BEFORE" =~ ^0+$ ]]; then
+            git fetch --no-tags --depth=1 origin "$BEFORE" \
+              || echo "baseline $BEFORE unavailable; findings will be reported conservatively"
+          fi
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes libsecret-1-dev
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Codex hooks-review PTY contract
+        run: node --test tests/codex-hooks-review-pty.test.mjs
+
+      - name: Linked Git probe runtime
+        if: success() || failure()
+        run: node scripts/git-probe-runtime-gate.mjs
+
+      - name: Scope guard (repo-wide, baseline-aware)
+        shell: bash
+        run: |
+          mapfile -t files < <(git ls-files 'src/**/*.js' 'electron/**/*.js' 'src/*.js' 'electron/*.js' | sort -u)
+          node scripts/precommit-scope-guard.mjs "${files[@]}"
+
+      - name: Performance hot-path gate
+        if: success() || failure()
+        env:
+          ORBIT_PERFORMANCE_BASELINE: ${{ github.event.before }}
+        run: node scripts/performance-hotpath-gate.mjs --all --explain
+
+      - name: Performance qualification contracts
+        if: success() || failure()
+        run: npm run test:performance-qualification
+
+      - name: Duplicate top-level functions
+        if: success() || failure()
+        run: npm run lint:dup-functions
+
+      - name: IPC channel parity
+        if: success() || failure()
+        run: node --test tests/ipc-channel-parity-6064.test.mjs
+
+      - name: Route-auth inventory snapshot
+        if: success() || failure()
+        run: node --test tests/route-auth-inventory-6065.test.mjs
+
+      - name: Declared-vocabulary coverage
+        if: success() || failure()
+        run: node --test tests/declared-vocabulary-writers-6063.test.mjs
+
+      - name: MCP write acting-node coverage
+        if: success() || failure()
+        run: node --test tests/mcp-write-acting-node-6408.test.mjs
+
+      - name: Portable test roots
+        if: success() || failure()
+        run: npm run lint:test-portable-roots
+
+      - name: Apollo tool contract and schema drift
+        if: success() || failure()
+        run: node --test tests/apollo-tool-contract.test.js tests/apollo-tools-smoke.test.js tests/apollo-safeguards.test.js
+
+  full-suite:
+    name: Full test suite (coalesced)
+    needs: changes
+    if: needs.changes.outputs.run_full_suite == 'true'
+    # A fresh fast-check run must not cancel an already-due suite. Releases use
+    # an exact SHA here, making their authority run independently waitable.
+    concurrency:
+      group: ci-full-suite-${{ needs.changes.outputs.test_ref }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout current eligible head
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.changes.outputs.test_ref }}
+          persist-credentials: false
+
+      - name: Bind checkout to requested commit
+        shell: bash
+        env:
+          TESTED_SHA: ${{ needs.changes.outputs.test_ref }}
+        run: |
+          set -euo pipefail
+          actual_sha="$(git rev-parse HEAD)"
+          [ "$actual_sha" = "$TESTED_SHA" ] || {
+            echo "Checkout resolved to $actual_sha instead of $TESTED_SHA." >&2
+            exit 1
+          }
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes libsecret-1-dev
+
+      - name: Install dependencies
+        run: npm ci
+
+      # Keep Security evidence visible even when the legacy broad comparator
+      # fails. Both suites remain required before recording a tested commit.
+      - name: Run Security Mode test suite
+        run: npm run test:security
+
+      - name: Linked Git probe runtime (required for exact-head release authority)
+        if: success() || failure()
+        run: node scripts/git-probe-runtime-gate.mjs
+
+      - name: Run full test suite (new failures only)
+        run: npm run test:default
+
+
+  record-tested-commit:
+    name: Record exact tested commit
+    needs: [changes, full-suite]
+    if: >-
+      needs.full-suite.result == 'success' &&
+      needs.changes.outputs.record_tested_ref == 'true' &&
+      github.ref == 'refs/heads/master'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      # Candidate files and dependencies never enter this authority job. Its
+      # token can only create/update the two CI evidence refs below.
+      - name: Record exact tested commit
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TESTED_SHA: ${{ needs.changes.outputs.test_ref }}
+        run: |
+          set -euo pipefail
+          [[ "$TESTED_SHA" =~ ^[0-9a-f]{40}$ ]] || {
+            echo "Refusing malformed tested SHA: $TESTED_SHA" >&2
+            exit 1
+          }
+          gh api "repos/$GITHUB_REPOSITORY/git/commits/$TESTED_SHA" >/dev/null
+          immutable="tags/ci-full-suite/$TESTED_SHA"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/$immutable" --jq .object.sha 2>/dev/null || true)"
+          if [ -n "$current" ] && [ "$current" != "$TESTED_SHA" ]; then
+            echo "Existing tested-commit tag points somewhere unexpected: $current" >&2
+            exit 1
+          fi
+          if [ -z "$current" ]; then
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/$immutable" -f "sha=$TESTED_SHA" >/dev/null
+          fi
+          if gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/ci-full-suite/latest" >/dev/null 2>&1; then
+            gh api --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/tags/ci-full-suite/latest" \
+              -f "sha=$TESTED_SHA" -F force=true >/dev/null
+          else
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/tags/ci-full-suite/latest" -f "sha=$TESTED_SHA" >/dev/null
+          fi
+
+  weekly-electron-abi-suite:
+    # Retain the weekly coverage that historically ran through `npm test`
+    # (including pipeline conformance) while the coalesced suite controls the
+    # high-frequency npm run test:default cost.
+    name: Weekly Electron-ABI coverage supplement
+    # Sunday cron ONLY. Without the schedule discriminator this 120-minute job would
+    # now run twice a day and cost more than everything this change saves.
+    # Sunday cron, or an explicit opt-in. NOT every workflow_dispatch: release.yml
+    # dispatches ci.yml to get full-suite authority for a release commit, so this
+    # 120-minute job was silently starting on every release, and on any manual run
+    # used to check the workflow still fires. Measured 2026-09-04, the day the
+    # account hit 100% of its 2,000 monthly minutes.
+    if: (github.event_name == 'schedule' && github.event.schedule == '17 6 * * 0') || inputs.run_weekly_supplement == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install native build dependencies
+        run: sudo apt-get update && sudo apt-get install --yes libsecret-1-dev
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Provide Electron launcher expected by cross-platform tests
+        run: ln -s electron node_modules/electron/dist/electron.exe
+
+      - name: Run weekly full Electron-ABI suite
+        id: full_coverage
+        continue-on-error: true
+        run: npm run test:full -- --measurement-out=.orbit/full-coverage-measurement.json
+
+      - name: Run pipeline conformance
+        id: pipeline_conformance
+        if: always()
+        continue-on-error: true
+        run: npm run test:pipeline-conformance
+
+      - name: Publish full-coverage measurement
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: full-coverage-measurement
+          path: .orbit/full-coverage-measurement.json
+          if-no-files-found: error
+
+      - name: Preserve weekly suite verdict
+        if: always() && (steps.full_coverage.outcome == 'failure' || steps.pipeline_conformance.outcome == 'failure')
+        run: exit 1

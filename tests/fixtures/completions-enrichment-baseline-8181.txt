@@ -1,0 +1,428 @@
+// Original enrichment algorithms at 8544121a0; parity oracle for #8181.
+  function _machineStatusFromDisplay(statusText) {
+    const s = String(statusText || '');
+    if (/❌|failed/i.test(s)) return 'failed';
+    if (/🚫|cancelled/i.test(s)) return 'cancelled';
+    if (/⚠️|partial|needs.?input/i.test(s)) return 'partial';
+    if (/✅|shipped/i.test(s)) return 'completed';
+    return 'completed';
+  }
+  function _isProvisionalWorkNotCommittedReason(reason) {
+    return !!reason && reason.provisional === true && reason.state === TERMINAL_STATES.WORK_NOT_COMMITTED;
+  }
+  function _provisionalInProgressReason(reason = null) {
+    return {
+      state: 'FINALIZING',
+      headline: reason?.headline || 'Finalizing — checking for a late commit',
+      evidence: reason?.evidence || {},
+      provisional: true,
+      inProgress: true,
+    };
+  }
+  async function _attachTerminalReasons(slug, entries) {
+    // #4573 — resolve reachability ONCE for the whole render, not once per entry.
+    const _reachProjectRoot = config.projects?.[slug]?.path || null;
+    const _reachSet = await _reachableFromHeadSet(_reachProjectRoot);
+    const _reachable = (hash) => {
+      const inSet = _commitInReachableSet(_reachSet, hash);
+      return inSet == null ? _commitReachableFromHead(_reachProjectRoot, hash) : inSet;
+    };
+    for (const entry of entries) {
+      if (!entry || entry.number == null) continue;
+      let reason = null;
+      let row = null;
+      const remoteLogOnly = entry.source === 'completion-log' && entry.ranOnAnotherNode === true;
+      if (!remoteLogOnly) {
+        try {
+          row = queueGetRowByProjectNumber(slug, entry.number);
+          if (row?.id != null) reason = queueGetTerminalReason(row.id);
+        } catch { reason = null; }
+      }
+      entry.reportIntegrity = completionReportIntegrity({
+        ...(row || {}),
+        terminalReason: reason || row?.terminalReason || row?.terminal_reason || null,
+      });
+      if (entry.reportIntegrity.templateResidue) {
+        entry.notes = null;
+        entry.reportSummary = null;
+        entry.displaySummary = null;
+      }
+      const noChangeDisplay = resolveDisplayedOutcome({ row, terminalReason: reason });
+      if (noChangeDisplay.authoritativeNoChange === true) {
+        entry.status = '✔️ Already done — no change';
+        entry.resolvedVerdict = 'shipped';
+        entry.finalState = TERMINAL_STATES.ALREADY_DONE;
+        entry.terminalReason = noChangeDisplay.terminalReason;
+        entry.commit = null;
+        entry.commitVerifiedHash = null;
+        entry.retryable = false;
+        continue;
+      }
+      const isManualShippedRow = String(row?.status || '').toLowerCase() === 'completed'
+        && String(row?.verdict_source ?? row?.verdictSource ?? '').toLowerCase() === 'manual';
+      const canonicalManualHeadline = isManualShippedRow ? canonicalManualTerminalHeadline(row) : null;
+      if (canonicalManualHeadline) {
+        entry.status = '✅ Shipped';
+        entry.finalState = 'SHIPPED';
+        entry.verdictSource = COMPLETION_VERDICT_SOURCES.MANUAL;
+        entry.terminalReason = { ...(reason || {}), state: 'SHIPPED', headline: canonicalManualHeadline };
+        continue;
+      }
+      // #5340 — expose the canonical queue verdict and the two pieces of
+      // evidence needed by the desktop History note gate. The old session note
+      // is historical/provisional; it must not override a shipped verdict or a
+      // verified commit, and it is only useful when no terminal report exists.
+      entry.resolvedVerdict = resolveVerdict(row) || resolveVerdict({ report_status: entry.status });
+      entry.hasTerminalReport = !!row?.report_seen_at;
+      entry.hasVerifiedCommit = !!(
+        row?.commit_verified_hash
+        || row?.has_verified_owned_task_commit === true
+        || Number(row?.has_verified_owned_task_commit) === 1
+      );
+      if (row?.status === PTY_PROVISIONAL_STATUS && _isProvisionalWorkNotCommittedReason(reason)) {
+        entry.status = PTY_PROVISIONAL_STATUS;
+        entry.terminalReason = _provisionalInProgressReason(reason);
+        continue;
+      }
+      // #3424 git-over-scrape: a persisted FAILED / WORK_NOT_COMMITTED reason is a
+      // verdict frozen at finalize time (~16s after the completion signal), before
+      // the agent's commit landed minutes later. If the projection now attributes a
+      // real commit to this prompt, the commit is the authoritative ship signal:
+      // serve a SHIPPED reason built from it and persist (last-write-wins) so the
+      // pill, the DB, and a later /recheck all agree.
+      {
+        const _gitCommitShort = entry.commit && /^[0-9a-f]{7,40}$/i.test(String(entry.commit).trim())
+          ? String(entry.commit).trim().slice(0, 7) : null;
+        if (_gitCommitShort && _reachable(entry.commit) && reason &&
+            (reason.state === TERMINAL_STATES.FAILED || reason.state === TERMINAL_STATES.WORK_NOT_COMMITTED)) {
+          const _shipped = {
+            state: TERMINAL_STATES.SHIPPED,
+            headline: `Shipped · ${_gitCommitShort}`,
+            evidence: { commit: String(entry.commit).trim() },
+          };
+          entry.terminalReason = applyClaimIntegrity(_shipped, { claimCheck: reason?.claimCheck || null });
+          if (entry.terminalReason?.claimIntegrity) entry.claimIntegrity = entry.terminalReason.claimIntegrity;
+          // Projection may display current Git truth, but it cannot repair the
+          // canonical queue row. The bounded Git reconciler owns promotion.
+          continue;
+        }
+      }
+      // #3505 — a deterministically-classified not-shipped row gets a distinct,
+      // self-explaining reason so the board never shows one ambiguous "Partial".
+      // This OVERRIDES a persisted bare FAILED/WORK_NOT_COMMITTED reason (those
+      // froze before the row was classified), but ONLY when no real commit was
+      // attributed above (a commit always wins — handled by the SHIPPED block).
+      if (entry.notShippedKind) {
+        let classified = null;
+        switch (entry.notShippedKind) {
+          case 'audit':        classified = auditNoCommitReason(); break;
+          case 'auth-fail':    classified = authFailedReason({ detail: reason?.evidence?.logTail || row?.error || '' }); break;
+          case 'never-ran':    classified = neverRanReason(); break;
+          case 'already-done': classified = alreadyDoneReason({ detail: entry.notes || reason?.headline || '' }); break;
+          default:             classified = null;
+        }
+        if (classified) {
+          entry.terminalReason = classified;
+          continue;
+        }
+      }
+      if (reason && reason.state) {
+        entry.terminalReason = applyClaimIntegrity(reason, { claimCheck: reason?.claimCheck || null });
+        if (entry.terminalReason?.claimIntegrity) entry.claimIntegrity = entry.terminalReason.claimIntegrity;
+        continue;
+      }
+      // No persisted reason → derive a provisional, non-blank reason from data
+      // already in hand (no git/log I/O). Resolves definitively on click.
+      const machine = _machineStatusFromDisplay(entry.status);
+      if (machine === 'completed') {
+        // Shipped rows already self-explain via their commit; only attach if a
+        // commit hash is present so the pill can name it.
+        const short = entry.commit && /^[0-9a-f]{7,40}$/i.test(String(entry.commit).trim())
+          ? String(entry.commit).trim().slice(0, 7) : null;
+        const reachable = short ? _reachable(entry.commit) : false;
+        if (short && !reachable) {
+          entry.terminalReason = { state: TERMINAL_STATES.WORK_NOT_COMMITTED, headline: 'Unresolved — click to re-check', evidence: {}, provisional: true };
+        } else {
+          entry.terminalReason = applyClaimIntegrity({
+            state: TERMINAL_STATES.SHIPPED,
+            headline: short ? `Shipped · ${short}` : 'Shipped',
+            evidence: { commit: entry.commit || null },
+            provisional: !short,
+          }, { claimCheck: reason?.claimCheck || null });
+        }
+        if (entry.terminalReason?.claimIntegrity) entry.claimIntegrity = entry.terminalReason.claimIntegrity;
+      } else if (machine === 'cancelled') {
+        entry.terminalReason = null; // cancelled keeps its own badge
+      } else {
+        const q = row?.needs_input_question || null;
+        if (q) {
+          entry.terminalReason = {
+            state: TERMINAL_STATES.WAITING_ON_YOU,
+            headline: `Waiting on you: ${String(q).replace(/\s+/g, ' ').trim().slice(0, 79)}`,
+            evidence: { question: String(q).slice(0, 2048) },
+          };
+        } else if (machine === 'failed') {
+          entry.terminalReason = { state: TERMINAL_STATES.FAILED, headline: 'Failed — click to re-check', evidence: {}, provisional: true };
+        } else {
+          // partial with no resolved reason yet → never bare "Partial".
+          entry.terminalReason = { state: TERMINAL_STATES.WORK_NOT_COMMITTED, headline: 'Unresolved — click to re-check', evidence: {}, provisional: true };
+        }
+      }
+    }
+    return entries;
+  }
+  async function _attachTerminalCardEvidence(slug, entries) {
+    const projectRoot = config.projects?.[slug]?.path || null;
+    if (!projectRoot || !Array.isArray(entries)) return entries;
+    await Promise.all(entries.map(async (entry) => {
+      if (!entry || entry.number == null) return;
+      if (entry.source === 'completion-log' && entry.ranOnAnotherNode === true) {
+        entry.terminalReason = sanitizeTerminalReasonForCard(entry.terminalReason || null);
+        return;
+      }
+      const machine = _machineStatusFromDisplay(entry.status);
+      if (!['completed', 'failed', 'partial', 'evidence_incomplete', 'evidence_conflict', 'cancelled'].includes(machine)) {
+        entry.terminalReason = sanitizeTerminalReasonForCard(entry.terminalReason || null);
+        return;
+      }
+
+      let row = null;
+      try {
+        row = entry.queueRowId != null
+          ? queueGetById(entry.queueRowId)
+          : queueGetRowByProjectNumber(slug, entry.number);
+      } catch { row = null; }
+      const queueRowId = row?.id ?? entry.queueRowId ?? null;
+      if (row) {
+        entry.integrationContentState = row.integration_content_state || null;
+        entry.integrationContentCheckedAt = row.integration_content_checked_at || null;
+        entry.integrationContentTargetRef = row.integration_content_target_ref || null;
+        entry.integrationContentTargetHash = row.integration_content_target_hash || null;
+        try {
+          entry.integrationContentEvidence = row.integration_content_evidence
+            ? JSON.parse(row.integration_content_evidence)
+            : null;
+        } catch { entry.integrationContentEvidence = null; }
+      }
+      let resultFile = null;
+      if (queueRowId != null) {
+        try {
+          resultFile = JSON.parse(await fs.readFile(join(projectRoot, '.orbit', 'runs', `${queueRowId}.result.json`), 'utf8'));
+        } catch { resultFile = null; }
+      }
+
+      let terminalReason = attachResultProcessEvidence(entry.terminalReason || null, resultFile || {});
+      let cardEvidence = resolveTerminalCardEvidence({
+        resultFile,
+        reportStatus: row?.report_status ?? entry.reportStatus ?? null,
+        reportSummary: row?.report_summary ?? entry.reportSummary ?? null,
+        terminalReason,
+      });
+      if (cardEvidence.verdictEvidenceSource === 'clean-log-tail'
+          || cardEvidence.verdictEvidenceSource === 'none') {
+        const logRead = await readPromptLogByNumber(entry.number, {
+          projectSlug: slug,
+          maxBytes: 8 * 1024,
+        }).catch(() => null);
+        cardEvidence = resolveTerminalCardEvidence({
+          resultFile,
+          reportStatus: row?.report_status ?? entry.reportStatus ?? null,
+          reportSummary: row?.report_summary ?? entry.reportSummary ?? null,
+          terminalReason,
+          logText: logRead?.content || null,
+        });
+      }
+
+      terminalReason = sanitizeTerminalReasonForCard(
+        terminalReason,
+        cardEvidence.headline,
+        cardEvidence.logExcerpt,
+      );
+      entry.terminalReason = terminalReason;
+      entry.agentReport = cardEvidence.agentReport;
+      entry.summarySource = cardEvidence.summarySource;
+      entry.verdictEvidenceSource = cardEvidence.verdictEvidenceSource;
+      entry.verdictReason = cardEvidence.verdictReason;
+      entry.logExcerpt = cardEvidence.logExcerpt;
+      entry.treeDebt = resultFile?.treeDebt || null;
+      if (cardEvidence.agentReport?.summary) entry.reportSummary = cardEvidence.agentReport.summary;
+    }));
+    return entries;
+  }
+  function _completionCheckSeverity(severity) {
+    const s = String(severity || '').trim().toLowerCase();
+    return s === 'high' || s === 'medium' || s === 'low' ? s : null;
+  }
+  function _cleanCompletionCheck(source) {
+    return { source, status: 'clean', outcome: 'clean', findingCount: 0, severity: null, summary: '', createdAt: null };
+  }
+  function _completionCheckPromptKey(value) {
+    return String(value ?? '').replace(/^#/, '').trim().toLowerCase();
+  }
+  function _semanticDiffCheckFromRow(row) {
+    if (!row) return _cleanCompletionCheck('semantic_diff');
+    const findingCount = Math.max(0, Number(row.finding_count || 0));
+    const outcome = String(row.outcome || (findingCount > 0 ? 'flagged' : 'clean')).toLowerCase();
+    // #4083 â€" unreadable = binary/opaque diff, not a quality signal: neutral display, no severity
+    if (outcome === 'unreadable') {
+      return { source: 'semantic_diff', status: 'unreadable', outcome: 'unreadable', findingCount: 0, severity: null, summary: row.summary ? String(row.summary) : '', createdAt: row.created_at || null };
+    }
+    const severity = _completionCheckSeverity(row.severity) || (findingCount > 0 || outcome === 'flagged' ? 'medium' : null);
+    return {
+      source: 'semantic_diff',
+      status: findingCount > 0 || outcome === 'flagged' ? 'findings' : 'clean',
+      outcome,
+      findingCount,
+      severity: findingCount > 0 || outcome === 'flagged' ? severity : null,
+      summary: row.summary ? String(row.summary) : '',
+      createdAt: row.created_at || null,
+    };
+  }
+  function _presenceCheckSummary(missing, partial) {
+    const parts = [];
+    if (missing.length) parts.push(`Missing: ${missing.slice(0, 3).map(x => typeof x === 'string' ? x : JSON.stringify(x)).join('; ')}`);
+    if (partial.length) parts.push(`Partial: ${partial.slice(0, 3).map(x => typeof x === 'string' ? x : JSON.stringify(x)).join('; ')}`);
+    return parts.join(' ');
+  }
+  function _presenceCheckFromRecord(record) {
+    if (!record) return _cleanCompletionCheck('presence_check');
+    const missing = Array.isArray(record.missing) ? record.missing : [];
+    const partial = Array.isArray(record.partial) ? record.partial : [];
+    const findingCount = missing.length + partial.length;
+    const status = String(record.status || '').toLowerCase();
+    const severity = missing.length > 0 ? 'high' : (partial.length > 0 ? 'medium' : null);
+    return {
+      source: 'presence_check',
+      status: findingCount > 0 || status === 'failed' ? 'findings' : 'clean',
+      outcome: status === 'failed' || findingCount > 0 ? 'flagged' : 'clean',
+      findingCount,
+      severity: findingCount > 0 || status === 'failed' ? (severity || 'medium') : null,
+      summary: _presenceCheckSummary(missing, partial),
+      createdAt: record.timestamp || null,
+    };
+  }
+  function _combineCompletionChecks(semanticDiff, presenceCheck) {
+    const checks = [semanticDiff, presenceCheck];
+    const rank = { high: 3, medium: 2, low: 1 };
+    let worstSeverity = null;
+    let highFindings = 0;
+    let mediumFindings = 0;
+    let totalFindings = 0;
+    for (const check of checks) {
+      const count = Math.max(0, Number(check?.findingCount || 0));
+      totalFindings += count;
+      if (check?.severity === 'high') highFindings += count || 1;
+      if (check?.severity === 'medium') mediumFindings += count || 1;
+      if ((rank[check?.severity] || 0) > (rank[worstSeverity] || 0)) worstSeverity = check.severity;
+    }
+    return {
+      semantic_diff: semanticDiff,
+      presence_check: presenceCheck,
+      totalFindings,
+      highFindings,
+      mediumFindings,
+      worstSeverity,
+      clean: totalFindings === 0,
+    };
+  }
+  function _latestSemanticDiffChecks(entries) {
+    const out = { byRow: new Map(), byPrompt: new Map() };
+    try {
+      const rowIds = [...new Set(entries.map(e => Number(e.queueRowId)).filter(n => Number.isFinite(n) && n > 0))];
+      const promptNums = [...new Set(entries.map(e => _completionCheckPromptKey(e.number)).filter(Boolean))];
+      const clauses = [];
+      const params = [];
+      if (rowIds.length) {
+        clauses.push(`queue_row_id IN (${rowIds.map(() => '?').join(',')})`);
+        params.push(...rowIds);
+      }
+      if (promptNums.length) {
+        clauses.push(`LOWER(REPLACE(COALESCE(prompt_number, ''), '#', '')) IN (${promptNums.map(() => '?').join(',')})`);
+        params.push(...promptNums);
+      }
+      if (!clauses.length) return out;
+      const rows = getDb().prepare(`
+        SELECT id, prompt_number, queue_row_id, outcome, finding_count, severity, summary, created_at
+        FROM semantic_diff_results
+        WHERE ${clauses.join(' OR ')}
+        ORDER BY datetime(created_at) DESC, id DESC
+      `).all(...params);
+      for (const row of rows) {
+        if (row.queue_row_id != null && !out.byRow.has(Number(row.queue_row_id))) out.byRow.set(Number(row.queue_row_id), row);
+        const key = _completionCheckPromptKey(row.prompt_number);
+        if (key && !out.byPrompt.has(key)) out.byPrompt.set(key, row);
+      }
+    } catch { /* display-only; missing table/data should not break completions */ }
+    return out;
+  }
+  async function _latestPresenceChecks(slug, entries) {
+    const out = { byPrompt: new Map() };
+    try {
+      const wanted = new Set(entries.map(e => _completionCheckPromptKey(e.number)).filter(Boolean));
+      if (!wanted.size) return out;
+      const raw = await fsp.readFile(presenceChecksPath, 'utf8').catch(() => '');
+      if (!raw) return out;
+      const lines = raw.split(/\r?\n/).filter(Boolean).slice(-5000).reverse();
+      for (const line of lines) {
+        let record;
+        try { record = JSON.parse(line); } catch { continue; }
+        if (record?.project && String(record.project) !== String(slug)) continue;
+        const key = _completionCheckPromptKey(record?.promptNumber);
+        if (!key || !wanted.has(key) || out.byPrompt.has(key)) continue;
+        out.byPrompt.set(key, record);
+        if (out.byPrompt.size >= wanted.size) break;
+      }
+    } catch { /* display-only; absent/rotated log means clean presentation fallback */ }
+    return out;
+  }
+  async function _attachCompletionChecks(slug, entries) {
+    if (!Array.isArray(entries) || entries.length === 0) return;
+    const semantic = _latestSemanticDiffChecks(entries);
+    const presence = await _latestPresenceChecks(slug, entries);
+    for (const entry of entries) {
+      const rowId = Number(entry.queueRowId);
+      const promptKey = _completionCheckPromptKey(entry.number);
+      const semanticRow = Number.isFinite(rowId) && rowId > 0
+        ? (semantic.byRow.get(rowId) || semantic.byPrompt.get(promptKey))
+        : semantic.byPrompt.get(promptKey);
+      const presenceRecord = presence.byPrompt.get(promptKey);
+      entry.checks = _combineCompletionChecks(
+        _semanticDiffCheckFromRow(semanticRow),
+        _presenceCheckFromRecord(presenceRecord),
+      );
+    }
+  }
+  async function _attachCompletionAgentLogAvailability(slug, entries) {
+    const index = await buildPromptLogAvailabilityIndex();
+    const logsRoot = resolve(logsDir);
+    for (const entry of entries) {
+      entry.hasAgentLog = false;
+      entry.log_path = null;
+
+      if (entry?.queueRowId) {
+        try {
+          const row = queueGetById(Number(entry.queueRowId), { decorateDispatch: false });
+          const rawPath = row?.log_path ? String(row.log_path).trim() : '';
+          if (rawPath) {
+            const resolvedPath = resolve(logsRoot, rawPath);
+            const rel = relative(logsRoot, resolvedPath);
+            if (!rel.startsWith('..') && !isAbsolute(rel)) {
+              entry.log_path = rawPath;
+              if (index.absolutePaths.has(resolvedPath)) {
+                entry.hasAgentLog = true;
+              }
+            }
+          }
+        } catch {
+          entry.log_path = null;
+        }
+      }
+
+      if (!entry.hasAgentLog && !(entry.source === 'completion-log' && entry.ranOnAnotherNode === true)) {
+        const promptToken = String(entry?.number ?? '').trim();
+        if (promptToken && index.byPromptProject.has(`${promptToken}-${slug}`)) {
+          entry.hasAgentLog = true;
+        }
+      }
+    }
+  }

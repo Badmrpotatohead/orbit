@@ -1,0 +1,111 @@
+{
+  "mappingVersion": "2026-07-25",
+  "provider": "google",
+  "adapterAlias": "gemini",
+  "fixtures": [
+    {
+      "name": "streaming-text",
+      "endpoint": "/v1beta/models/gemini-3.6-flash:streamGenerateContent?alt=sse",
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Run the benchmark task."
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are a helpful assistant."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "streaming-image",
+      "endpoint": "/v1beta/models/gemini-3.6-flash:streamGenerateContent?alt=sse",
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Inspect the attached image."
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "aW1hZ2U="
+                }
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are a helpful assistant."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "non-streaming-text",
+      "endpoint": "/v1beta/models/gemini-3.6-flash:generateContent",
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Run the benchmark task."
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are a helpful assistant."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "non-streaming-image",
+      "endpoint": "/v1beta/models/gemini-3.6-flash:generateContent",
+      "body": {
+        "contents": [
+          {
+            "role": "user",
+            "parts": [
+              {
+                "text": "Inspect the attached image."
+              },
+              {
+                "inlineData": {
+                  "mimeType": "image/png",
+                  "data": "aW1hZ2U="
+                }
+              }
+            ]
+          }
+        ],
+        "systemInstruction": {
+          "parts": [
+            {
+              "text": "You are a helpful assistant."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+Update available: memtrace 1.2.21
+CPU 32 cores - 8 rayon threads
+{
+  "file": "C:\\Users\\example\\.memtrace\\settings.json",
+  "pendingRestart": ["MEMTRACE_MAX_THREADS"],
+  "settings": [
+    {
+      "key": "MEMTRACE_CPU_BUDGET_CORES",
+      "title": "Background CPU allowance",
+      "summary": "Background allowance.",
+      "value": 4,
+      "source": "settings",
+      "apply": "restart",
+      "environmentValue": null,
+      "overridden": true,
+      "requires": "MEMTRACE_CPU_GOVERNOR",
+      "control": { "type": "slider", "min": 0.5, "max": 32, "step": 0.5, "unit": "cores", "hasAuto": true, "autoLabel": "Half your fast cores" }
+    },
+    {
+      "key": "MEMTRACE_MAX_THREADS",
+      "title": "Thread limit",
+      "summary": "Thread allowance.",
+      "value": 8,
+      "source": "settings",
+      "apply": "restart",
+      "environmentValue": null,
+      "overridden": true,
+      "requires": null,
+      "control": { "type": "slider", "min": 1, "max": 64, "step": 1, "unit": "threads", "hasAuto": true, "autoLabel": "Chosen for your machine" }
+    },
+    {
+      "key": "MEMTRACE_SIDECAR_PRIORITY",
+      "title": "Run the database engine at low priority",
+      "summary": "Lower priority.",
+      "value": true,
+      "source": "settings",
+      "apply": "restart",
+      "environmentValue": null,
+      "overridden": true,
+      "requires": null,
+      "control": { "type": "toggle" }
+    },
+    {
+      "key": "MEMTRACE_CPU_IDLE_BOOST",
+      "title": "Speed up when you are away",
+      "summary": "Idle boost.",
+      "value": false,
+      "source": "settings",
+      "apply": "restart",
+      "environmentValue": null,
+      "overridden": true,
+      "requires": "MEMTRACE_CPU_GOVERNOR",
+      "control": { "type": "toggle" }
+    }
+  ]
+}

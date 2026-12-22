@@ -1,0 +1,86 @@
+{
+  "id": "orbit-reach",
+  "name": "Reach",
+  "version": "1.4.0",
+  "description": "Email sequences for the users of the apps you build: draft, wire up, approve, and measure Reach drip campaigns from Orbit",
+  "author": "sivants",
+  "entry": "index.js",
+  "permissions": [
+    "toasts:write"
+  ],
+  "approvalOperations": [
+    "reach_activate_sequence",
+    "reach_enroll_contact",
+    "reach_resume_sequence"
+  ],
+  "mcp": {
+    "tools": [
+      "reach_status",
+      "reach_list_sequences",
+      "reach_get_sequence",
+      "reach_sequence_stats",
+      "reach_signup_activity",
+      "reach_list_enrollments",
+      "reach_list_tags",
+      "reach_list_senders",
+      "reach_find_contacts",
+      "reach_draft_sequence",
+      "reach_update_draft_sequence",
+      "reach_activate_sequence",
+      "reach_enroll_contact",
+      "reach_pause_sequence",
+      "reach_resume_sequence",
+      "reach_preview_email",
+      "reach_wire_signup"
+    ]
+  },
+  "panelTools": [
+    "reach_panel_commit",
+    "reach_send_test",
+    "reach_list_members",
+    "reach_upload_image",
+    "reach_projects",
+    "reach_queue_agent_prompt",
+    "reach_queued_prompt_status",
+    "reach_read_brief",
+    "reach_save_brief",
+    "reach_check_key"
+  ],
+  "contextFiles": [
+    "reach.md"
+  ],
+  "panel": {
+    "page": "panel.html",
+    "icon": "send",
+    "iconImage": "reach-icon.png",
+    "tooltip": "Reach",
+    "position": "bottom"
+  },
+  "config": [
+    {
+      "key": "API_KEY",
+      "label": "Reach Orbit key",
+      "type": "secret"
+    },
+    {
+      "key": "WORKSPACE_ID",
+      "label": "Reach workspace ID (for signup wiring)",
+      "type": "string"
+    },
+    {
+      "key": "SIGNING_SECRET",
+      "label": "Signup signing secret (optional)",
+      "type": "secret"
+    },
+    {
+      "key": "SIGNUP_SOURCE",
+      "label": "Signup source label your app sends (optional)",
+      "type": "string"
+    },
+    {
+      "key": "BASE_URL",
+      "label": "Reach address (advanced)",
+      "type": "string"
+    }
+  ]
+}

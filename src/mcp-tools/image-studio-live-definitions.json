@@ -1,0 +1,2915 @@
+[
+  {
+    "name": "is_video_control",
+    "description": "Control the visible Video page through MCP. state returns revision; load reads an allowed absolute local image copy into an empty start/end slot. replace validates a new image before replacing that slot; clear removes only the selected slot. Both invalidate pending approval and preserve originals. configure selects registry modelId, operation and basic params. prepare shows the exact model/route/BYOK estimate without upload or spend; when bundled pricing is missing supply costEstimate with verified source. execute requires confirmationToken and confirmed:true ONLY after user approval of that proposal; returns a durable job immediately, no automatic retries. jobs/status recover outcomes after lost acknowledgement; resume only inspects the saved provider request and retrieves output, never submits generation. cancel cancels an unused proposal only. playback controls the completed result. import_video copies an MP4 from the managed video output folder into a saved local job without provider calls; open_job reopens it. Mutations import_video/load/replace/clear/configure/prepare require expectedRevision; execution rejects changed image/settings/billing/catalog/credentials. Limited to the documented live-video routes; discover first. Originals are never written. Use is_workflow_help for exact schemas/examples; is_workspace_open opens IS inside Orbit when no viewer is connected.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clientId",
+        "operation"
+      ],
+      "properties": {
+        "clientId": {
+          "type": "string"
+        },
+        "operation": {
+          "enum": [
+            "state",
+            "load",
+            "replace",
+            "clear",
+            "import_video",
+            "configure",
+            "prepare",
+            "execute",
+            "cancel",
+            "jobs",
+            "status",
+            "resume",
+            "playback",
+            "open_job",
+            "capture"
+          ]
+        },
+        "expectedRevision": {
+          "type": "integer"
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "promptingGuide": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "id",
+                "version"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "maxLength": 100
+                },
+                "version": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$"
+                }
+              }
+            },
+            "path": {
+              "type": "string"
+            },
+            "slot": {
+              "enum": [
+                "start",
+                "end"
+              ]
+            },
+            "modelId": {
+              "type": "string"
+            },
+            "operation": {
+              "enum": [
+                "text-to-video",
+                "image-to-video"
+              ]
+            },
+            "prompt": {
+              "type": "string"
+            },
+            "duration": {
+              "type": "number"
+            },
+            "resolution": {
+              "type": "string"
+            },
+            "aspect_ratio": {
+              "type": "string"
+            },
+            "generate_audio": {
+              "type": "boolean"
+            },
+            "seed": {
+              "type": "integer"
+            },
+            "costEstimate": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "amount",
+                "unit",
+                "basis"
+              ],
+              "properties": {
+                "amount": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "unit": {
+                  "const": "USD"
+                },
+                "basis": {
+                  "type": "string"
+                }
+              }
+            },
+            "confirmationToken": {
+              "type": "string"
+            },
+            "confirmed": {
+              "type": "boolean"
+            },
+            "jobId": {
+              "type": "string"
+            },
+            "playing": {
+              "type": "boolean"
+            },
+            "position": {
+              "type": "number"
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "is_model_prompt_guide",
+    "description": "Fetch bundled model prompting guidance, sources, limitations and exact version. No generation or external calls. Discover availability with is_models_list. Declare promptingGuide {id,version} in validation/video configure only when this guide was used.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "modelId"
+      ],
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "maxLength": 100
+        }
+      }
+    }
+  },
+  {
+    "name": "is_models_list",
+    "description": "Discover the running Image Studio registry. Models with promptingGuide advertise is_model_prompt_guide; fetch it before drafting. Filter by modelId for exact capabilities, routes, pricing provenance and supported validation schemas; optionally provider/surface. No provider requests or spending. Registered does not mean usable by the current account. Registry-only entries require further validation.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modelId": {
+          "type": "string"
+        },
+        "provider": {
+          "type": "string"
+        },
+        "surface": {
+          "type": "string"
+        }
+      }
+    }
+  },
+  {
+    "name": "is_model_validate",
+    "description": "Validate a proposed request without generation, uploads, quotes or spending. Use discovered exact modelId, surface, operation, params, billingMode and media context. Reports validationCoverage; incomplete is NOT valid. Editor contracts cover live AI tools. Video validation covers shared options, not advanced provider inputs or media contents. Does not grant spending approval. Use is_workflow_help for exact schemas/examples; is_workspace_open opens IS inside Orbit when no viewer is connected.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "modelId": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "surface": {
+          "enum": [
+            "image",
+            "icongen",
+            "video",
+            "world",
+            "editor",
+            "3d",
+            "skybox"
+          ]
+        },
+        "operation": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "billingMode": {
+          "enum": [
+            "byok",
+            "credits"
+          ]
+        },
+        "params": {
+          "type": "object"
+        },
+        "promptingGuide": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "id",
+            "version"
+          ],
+          "properties": {
+            "id": {
+              "type": "string",
+              "maxLength": 100
+            },
+            "version": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$"
+            }
+          }
+        },
+        "context": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "width": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 8192
+            },
+            "imageProvided": {
+              "type": "boolean"
+            },
+            "maskProvided": {
+              "type": "boolean"
+            }
+          },
+          "required": []
+        }
+      },
+      "required": [
+        "modelId",
+        "surface",
+        "operation",
+        "params"
+      ]
+    }
+  },
+  {
+    "name": "is_review_viewers",
+    "description": "List connected Image Studio windows for live visual review. Use the selected client ID explicitly; never broadcasts or opens a desktop app. Use is_workflow_help for exact schemas/examples; is_workspace_open opens IS inside Orbit when no viewer is connected.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {}
+    }
+  },
+  {
+    "name": "is_workspace_open",
+    "description": "Open the existing embedded Image Studio workspace in Orbit and wait for dashboard acknowledgement. No separate app, desktop automation, asset changes or spending. Returns connected viewers; select an explicit clientId and read state before editing. No viewer is selected automatically. If no viewer is ready, retry is_review_viewers, never generation.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "is_workflow_help",
+    "description": "Return exact live Image Studio MCP input schemas and ordered video workflow examples. Call this when schemas are missing from your client or parameter names are unclear; no local schema files needed. Read-only, offline and free.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "tool": {
+          "type": "string",
+          "enum": [
+            "is_video_control",
+            "is_model_prompt_guide",
+            "is_models_list",
+            "is_model_validate",
+            "is_review_viewers",
+            "is_workspace_open",
+            "is_workflow_help",
+            "is_sprite_session_import",
+            "is_sprite_control",
+            "is_scene_list",
+            "is_scene_create",
+            "is_scene_get",
+            "is_scene_import",
+            "is_scene_edit",
+            "is_scene_save",
+            "is_scene_control",
+            "is_title_layout_get",
+            "is_title_layout_edit",
+            "is_game_project_geometry_clip",
+            "is_game_project_geometry_edit",
+            "is_game_model_selection",
+            "is_title_layout_clip"
+          ]
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "is_sprite_session_import",
+    "description": "Import a local image, uniform sprite sheet or explicit video crop/time range into a NEW saved Image Studio sprite session. No provider calls or spending. Originals preserved. One action/direction per import. Video requires local FFmpeg and startSeconds/durationSeconds/fps; sheet requires cellWidth/cellHeight/frameCount. Rectangular frames are padded, not rescaled. Returns a session summary and reviewUrl. No background removal or loop repair.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "image",
+            "sheet",
+            "video"
+          ]
+        },
+        "path": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "projectId": {
+          "type": "string"
+        },
+        "action": {
+          "type": "string"
+        },
+        "direction": {
+          "type": "string",
+          "enum": [
+            "S",
+            "SE",
+            "E",
+            "NE",
+            "N",
+            "NW",
+            "W",
+            "SW"
+          ]
+        },
+        "fps": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 60
+        },
+        "crop": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "x": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "y": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "width": {
+              "type": "integer",
+              "minimum": 1
+            },
+            "height": {
+              "type": "integer",
+              "minimum": 1
+            }
+          },
+          "required": [
+            "x",
+            "y",
+            "width",
+            "height"
+          ]
+        },
+        "cellWidth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "cellHeight": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "startFrame": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "frameCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 128
+        },
+        "startSeconds": {
+          "type": "number",
+          "minimum": 0
+        },
+        "durationSeconds": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "kind",
+        "path",
+        "direction"
+      ]
+    }
+  },
+  {
+    "name": "is_sprite_control",
+    "description": "Control the existing Sprite Studio in one explicit connected viewer. Read state for revision, then open a saved session, select a direction or zero-based frame, play, pause, scrub by seconds, or capture. All operations except state require expectedRevision. Capture pauses playback and returns rendered preview plus the full source frame as MCP images. Opens preserve the current draft by saving first; unresolved work is refused. Local review only: no generation, repair, file export or spending.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clientId",
+        "operation"
+      ],
+      "properties": {
+        "clientId": {
+          "type": "string"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "operation": {
+          "type": "string",
+          "enum": [
+            "state",
+            "open",
+            "select_direction",
+            "select_frame",
+            "play",
+            "pause",
+            "scrub",
+            "capture"
+          ]
+        },
+        "settings": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "sessionId": {
+              "type": "string"
+            },
+            "direction": {
+              "type": "string",
+              "enum": [
+                "S",
+                "SE",
+                "E",
+                "NE",
+                "N",
+                "NW",
+                "W",
+                "SW"
+              ]
+            },
+            "frameIndex": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "positionSeconds": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    }
+  },
+  {
+    "name": "is_scene_list",
+    "description": "List saved Scene Builder documents. No viewer required.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "is_scene_create",
+    "description": "Create a saved local scene. Dimensions are 64â€“2048 pixels and at most 2,097,152 pixels total.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 2048
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 64,
+          "maximum": 2048
+        }
+      },
+      "required": [
+        "name",
+        "width",
+        "height"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "is_scene_get",
+    "description": "Read a saved scene, its revision, imported asset references and objects. No viewer required.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        }
+      },
+      "required": [
+        "sceneId"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "is_scene_import",
+    "description": "Copy a PNG, JPEG or WebP from an allowed Image Studio local directory. Use an absolute path and the current revision. No viewer required.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "sceneId",
+        "expectedRevision",
+        "path"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "is_scene_edit",
+    "description": "Persist one scene command without a viewer. Use the exact scene revision. Place and update accept animation columns, rows, optional frameCount, and optional fps (defaults to 8). The default layout is row-major and frameCount defaults to grid capacity. With directions:true, use 8 rows in N, NE, E, SE, S, SW, W, NW order and frameCount per direction (defaults to columns). Update with animation null to clear it. On uncertain results, inspect the scene before retrying.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "place"
+                },
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "transform": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -8192,
+                      "maximum": 8192
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -8192,
+                      "maximum": 8192
+                    },
+                    "scaleX": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 16
+                    },
+                    "scaleY": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 16
+                    },
+                    "rotation": {
+                      "type": "number",
+                      "minimum": -360,
+                      "maximum": 360
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                },
+                "anchor": {
+                  "type": "object",
+                  "properties": {
+                    "u": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "v": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                },
+                "tint": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "depth": {
+                  "enum": [
+                    "background",
+                    "ground",
+                    "foreground"
+                  ]
+                },
+                "animation": {
+                  "type": "object",
+                  "properties": {
+                    "columns": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 32
+                    },
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 32
+                    },
+                    "frameCount": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 256
+                    },
+                    "fps": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 60
+                    },
+                    "directions": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "assetId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "update"
+                },
+                "objectId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                },
+                "changes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "pattern": "\\S"
+                    },
+                    "transform": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": -8192,
+                          "maximum": 8192
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": -8192,
+                          "maximum": 8192
+                        },
+                        "scaleX": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "scaleY": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "rotation": {
+                          "type": "number",
+                          "minimum": -360,
+                          "maximum": 360
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "anchor": {
+                      "type": "object",
+                      "properties": {
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "tint": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "opacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "type": "boolean"
+                    },
+                    "depth": {
+                      "enum": [
+                        "background",
+                        "ground",
+                        "foreground"
+                      ]
+                    },
+                    "animation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "columns": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 32
+                            },
+                            "rows": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 32
+                            },
+                            "frameCount": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 256
+                            },
+                            "fps": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 60
+                            },
+                            "directions": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "columns",
+                            "rows"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              },
+              "required": [
+                "type",
+                "objectId",
+                "changes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "walkRoute"
+                },
+                "route": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "points": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 96,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 2048
+                              },
+                              "y": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 2048
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "width": {
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 512
+                        },
+                        "radius": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 128
+                        },
+                        "eventKey": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+                        }
+                      },
+                      "required": [
+                        "points",
+                        "width",
+                        "radius",
+                        "eventKey"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "route"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "perspective"
+                },
+                "perspective": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "nearY": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2048
+                        },
+                        "farY": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2048
+                        },
+                        "nearScale": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "farScale": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        }
+                      },
+                      "required": [
+                        "nearY",
+                        "farY",
+                        "nearScale",
+                        "farScale"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "perspective"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "remove"
+                },
+                "objectId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                }
+              },
+              "required": [
+                "type",
+                "objectId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "undo"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "redo"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "sceneId",
+        "expectedRevision",
+        "command"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "is_scene_save",
+    "description": "Confirm the exact scene revision is saved. Edits are written as they are accepted. No viewer required.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "sceneId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "sceneId",
+        "expectedRevision"
+      ],
+      "additionalProperties": false
+    }
+  },
+  {
+    "name": "is_scene_control",
+    "description": "Target a viewer from is_review_viewers. Open, inspect, select, edit, preview a sprite crossing, or capture the displayed scene as PNG. Use followRoute:true to start at the saved spawn and follow the walkable corridor to its door or an optional reachable endpoint. Playback returns the triggered event key. Free crossing uses a scene-space endpoint, durationMs and normalized progress. Play, pause, seek and reset are transient. Supply the displayed scene ID and revision. Human pause applies.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "operation": {
+          "enum": [
+            "state",
+            "open",
+            "select",
+            "edit",
+            "preview",
+            "capture"
+          ]
+        },
+        "sceneId": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "followRoute": {
+          "type": "boolean"
+        },
+        "objectId": {
+          "anyOf": [
+            {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "endpoint": {
+          "type": "object",
+          "properties": {
+            "x": {
+              "type": "number",
+              "minimum": -8192,
+              "maximum": 8192
+            },
+            "y": {
+              "type": "number",
+              "minimum": -8192,
+              "maximum": 8192
+            }
+          },
+          "required": [
+            "x",
+            "y"
+          ],
+          "additionalProperties": false
+        },
+        "progress": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000
+        },
+        "playback": {
+          "enum": [
+            "play",
+            "pause",
+            "seek",
+            "reset"
+          ]
+        },
+        "command": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "place"
+                },
+                "assetId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 120,
+                  "pattern": "\\S"
+                },
+                "transform": {
+                  "type": "object",
+                  "properties": {
+                    "x": {
+                      "type": "number",
+                      "minimum": -8192,
+                      "maximum": 8192
+                    },
+                    "y": {
+                      "type": "number",
+                      "minimum": -8192,
+                      "maximum": 8192
+                    },
+                    "scaleX": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 16
+                    },
+                    "scaleY": {
+                      "type": "number",
+                      "minimum": 0.01,
+                      "maximum": 16
+                    },
+                    "rotation": {
+                      "type": "number",
+                      "minimum": -360,
+                      "maximum": 360
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                },
+                "anchor": {
+                  "type": "object",
+                  "properties": {
+                    "u": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "v": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                },
+                "tint": {
+                  "type": "string",
+                  "pattern": "^#[0-9a-fA-F]{6}$"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "visible": {
+                  "type": "boolean"
+                },
+                "locked": {
+                  "type": "boolean"
+                },
+                "depth": {
+                  "enum": [
+                    "background",
+                    "ground",
+                    "foreground"
+                  ]
+                },
+                "animation": {
+                  "type": "object",
+                  "properties": {
+                    "columns": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 32
+                    },
+                    "rows": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 32
+                    },
+                    "frameCount": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 256
+                    },
+                    "fps": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 60
+                    },
+                    "directions": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "columns",
+                    "rows"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "type",
+                "assetId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "update"
+                },
+                "objectId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                },
+                "changes": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "pattern": "\\S"
+                    },
+                    "transform": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": -8192,
+                          "maximum": 8192
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": -8192,
+                          "maximum": 8192
+                        },
+                        "scaleX": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "scaleY": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "rotation": {
+                          "type": "number",
+                          "minimum": -360,
+                          "maximum": 360
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "anchor": {
+                      "type": "object",
+                      "properties": {
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "tint": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "opacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "type": "boolean"
+                    },
+                    "depth": {
+                      "enum": [
+                        "background",
+                        "ground",
+                        "foreground"
+                      ]
+                    },
+                    "animation": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "columns": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 32
+                            },
+                            "rows": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 32
+                            },
+                            "frameCount": {
+                              "type": "integer",
+                              "minimum": 1,
+                              "maximum": 256
+                            },
+                            "fps": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 60
+                            },
+                            "directions": {
+                              "type": "boolean"
+                            }
+                          },
+                          "required": [
+                            "columns",
+                            "rows"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "minProperties": 1
+                }
+              },
+              "required": [
+                "type",
+                "objectId",
+                "changes"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "walkRoute"
+                },
+                "route": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "points": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 96,
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "x": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 2048
+                              },
+                              "y": {
+                                "type": "number",
+                                "minimum": 0,
+                                "maximum": 2048
+                              }
+                            },
+                            "required": [
+                              "x",
+                              "y"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "width": {
+                          "type": "number",
+                          "minimum": 2,
+                          "maximum": 512
+                        },
+                        "radius": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 128
+                        },
+                        "eventKey": {
+                          "type": "string",
+                          "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+                        }
+                      },
+                      "required": [
+                        "points",
+                        "width",
+                        "radius",
+                        "eventKey"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "route"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "perspective"
+                },
+                "perspective": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "nearY": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2048
+                        },
+                        "farY": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 2048
+                        },
+                        "nearScale": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "farScale": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        }
+                      },
+                      "required": [
+                        "nearY",
+                        "farY",
+                        "nearScale",
+                        "farScale"
+                      ],
+                      "additionalProperties": false
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "type",
+                "perspective"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "remove"
+                },
+                "objectId": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                }
+              },
+              "required": [
+                "type",
+                "objectId"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "undo"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "type": {
+                  "const": "redo"
+                }
+              },
+              "required": [
+                "type"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "required": [
+        "clientId",
+        "operation"
+      ],
+      "additionalProperties": false,
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "state"
+            }
+          },
+          "required": [
+            "clientId",
+            "operation"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "open"
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "sceneId"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "select"
+            },
+            "objectId": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "objectId",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "edit"
+            },
+            "command": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "place"
+                    },
+                    "assetId": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 120,
+                      "pattern": "\\S"
+                    },
+                    "transform": {
+                      "type": "object",
+                      "properties": {
+                        "x": {
+                          "type": "number",
+                          "minimum": -8192,
+                          "maximum": 8192
+                        },
+                        "y": {
+                          "type": "number",
+                          "minimum": -8192,
+                          "maximum": 8192
+                        },
+                        "scaleX": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "scaleY": {
+                          "type": "number",
+                          "minimum": 0.01,
+                          "maximum": 16
+                        },
+                        "rotation": {
+                          "type": "number",
+                          "minimum": -360,
+                          "maximum": 360
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "anchor": {
+                      "type": "object",
+                      "properties": {
+                        "u": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "v": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    },
+                    "tint": {
+                      "type": "string",
+                      "pattern": "^#[0-9a-fA-F]{6}$"
+                    },
+                    "opacity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "visible": {
+                      "type": "boolean"
+                    },
+                    "locked": {
+                      "type": "boolean"
+                    },
+                    "depth": {
+                      "enum": [
+                        "background",
+                        "ground",
+                        "foreground"
+                      ]
+                    },
+                    "animation": {
+                      "type": "object",
+                      "properties": {
+                        "columns": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
+                        },
+                        "rows": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 32
+                        },
+                        "frameCount": {
+                          "type": "integer",
+                          "minimum": 1,
+                          "maximum": 256
+                        },
+                        "fps": {
+                          "type": "number",
+                          "minimum": 1,
+                          "maximum": 60
+                        },
+                        "directions": {
+                          "type": "boolean"
+                        }
+                      },
+                      "required": [
+                        "columns",
+                        "rows"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "assetId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "update"
+                    },
+                    "objectId": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    },
+                    "changes": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 120,
+                          "pattern": "\\S"
+                        },
+                        "transform": {
+                          "type": "object",
+                          "properties": {
+                            "x": {
+                              "type": "number",
+                              "minimum": -8192,
+                              "maximum": 8192
+                            },
+                            "y": {
+                              "type": "number",
+                              "minimum": -8192,
+                              "maximum": 8192
+                            },
+                            "scaleX": {
+                              "type": "number",
+                              "minimum": 0.01,
+                              "maximum": 16
+                            },
+                            "scaleY": {
+                              "type": "number",
+                              "minimum": 0.01,
+                              "maximum": 16
+                            },
+                            "rotation": {
+                              "type": "number",
+                              "minimum": -360,
+                              "maximum": 360
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false,
+                          "minProperties": 1
+                        },
+                        "anchor": {
+                          "type": "object",
+                          "properties": {
+                            "u": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            },
+                            "v": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 1
+                            }
+                          },
+                          "required": [],
+                          "additionalProperties": false,
+                          "minProperties": 1
+                        },
+                        "tint": {
+                          "type": "string",
+                          "pattern": "^#[0-9a-fA-F]{6}$"
+                        },
+                        "opacity": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        },
+                        "visible": {
+                          "type": "boolean"
+                        },
+                        "locked": {
+                          "type": "boolean"
+                        },
+                        "depth": {
+                          "enum": [
+                            "background",
+                            "ground",
+                            "foreground"
+                          ]
+                        },
+                        "animation": {
+                          "anyOf": [
+                            {
+                              "type": "object",
+                              "properties": {
+                                "columns": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 32
+                                },
+                                "rows": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 32
+                                },
+                                "frameCount": {
+                                  "type": "integer",
+                                  "minimum": 1,
+                                  "maximum": 256
+                                },
+                                "fps": {
+                                  "type": "number",
+                                  "minimum": 1,
+                                  "maximum": 60
+                                },
+                                "directions": {
+                                  "type": "boolean"
+                                }
+                              },
+                              "required": [
+                                "columns",
+                                "rows"
+                              ],
+                              "additionalProperties": false
+                            },
+                            {
+                              "type": "null"
+                            }
+                          ]
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false,
+                      "minProperties": 1
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "objectId",
+                    "changes"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "walkRoute"
+                    },
+                    "route": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "points": {
+                              "type": "array",
+                              "minItems": 2,
+                              "maxItems": 96,
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "x": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 2048
+                                  },
+                                  "y": {
+                                    "type": "number",
+                                    "minimum": 0,
+                                    "maximum": 2048
+                                  }
+                                },
+                                "required": [
+                                  "x",
+                                  "y"
+                                ],
+                                "additionalProperties": false
+                              }
+                            },
+                            "width": {
+                              "type": "number",
+                              "minimum": 2,
+                              "maximum": 512
+                            },
+                            "radius": {
+                              "type": "number",
+                              "minimum": 1,
+                              "maximum": 128
+                            },
+                            "eventKey": {
+                              "type": "string",
+                              "pattern": "^[a-zA-Z][a-zA-Z0-9_.-]{0,79}$"
+                            }
+                          },
+                          "required": [
+                            "points",
+                            "width",
+                            "radius",
+                            "eventKey"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "route"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "perspective"
+                    },
+                    "perspective": {
+                      "anyOf": [
+                        {
+                          "type": "object",
+                          "properties": {
+                            "nearY": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 2048
+                            },
+                            "farY": {
+                              "type": "number",
+                              "minimum": 0,
+                              "maximum": 2048
+                            },
+                            "nearScale": {
+                              "type": "number",
+                              "minimum": 0.01,
+                              "maximum": 16
+                            },
+                            "farScale": {
+                              "type": "number",
+                              "minimum": 0.01,
+                              "maximum": 16
+                            }
+                          },
+                          "required": [
+                            "nearY",
+                            "farY",
+                            "nearScale",
+                            "farScale"
+                          ],
+                          "additionalProperties": false
+                        },
+                        {
+                          "type": "null"
+                        }
+                      ]
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "perspective"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "remove"
+                    },
+                    "objectId": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+                    }
+                  },
+                  "required": [
+                    "type",
+                    "objectId"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "undo"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "type": {
+                      "const": "redo"
+                    }
+                  },
+                  "required": [
+                    "type"
+                  ],
+                  "additionalProperties": false
+                }
+              ]
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "command",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "preview"
+            },
+            "followRoute": {
+              "type": "boolean"
+            },
+            "objectId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "endpoint": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "progress": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000
+            },
+            "playback": {
+              "const": "play"
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "objectId",
+            "playback",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "preview"
+            },
+            "followRoute": {
+              "type": "boolean"
+            },
+            "objectId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "endpoint": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "progress": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000
+            },
+            "playback": {
+              "const": "pause"
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "objectId",
+            "playback",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "preview"
+            },
+            "followRoute": {
+              "type": "boolean"
+            },
+            "objectId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "endpoint": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "progress": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000
+            },
+            "playback": {
+              "const": "seek"
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "objectId",
+            "playback",
+            "progress",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "preview"
+            },
+            "followRoute": {
+              "type": "boolean"
+            },
+            "objectId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "endpoint": {
+              "type": "object",
+              "properties": {
+                "x": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": -8192,
+                  "maximum": 8192
+                }
+              },
+              "required": [
+                "x",
+                "y"
+              ],
+              "additionalProperties": false
+            },
+            "progress": {
+              "type": "number",
+              "minimum": 0,
+              "maximum": 1
+            },
+            "durationMs": {
+              "type": "integer",
+              "minimum": 100,
+              "maximum": 60000
+            },
+            "playback": {
+              "const": "reset"
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "objectId",
+            "playback",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "clientId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "operation": {
+              "const": "capture"
+            },
+            "sceneId": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$"
+            },
+            "expectedRevision": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "clientId",
+            "operation",
+            "sceneId",
+            "expectedRevision"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_list",
+    "description": "List saved Image Studio game projects and their current revisions.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {},
+      "required": []
+    }
+  },
+  {
+    "name": "is_game_project_get",
+    "description": "Read the editable game project document. Use its revision for mutations. Set manifest to read the hydrated playable document with its saved scene snapshots.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "manifest": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "projectId"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_create",
+    "description": "Create a game project linked to saved scenes. Provide at least one room with sceneId, playerObjectId, spawns, and portals. The project player asset ID must be shared by the selected player objects.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "startSceneId": {
+          "type": "string"
+        },
+        "startSpawnId": {
+          "type": "string"
+        },
+        "playerAssetId": {
+          "type": "string"
+        },
+        "playerAppearance": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "menu": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "scenes": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        }
+      },
+      "required": [
+        "projectId",
+        "name",
+        "startSceneId",
+        "startSpawnId",
+        "playerAssetId",
+        "scenes"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_edit",
+    "description": "Update a saved game project with a revision check and one undo step. Without roomId, patch name, startSceneId, startSpawnId, playerAssetId, playerAppearance, menu, or scenes. With roomId (saved scene ID), patch the room playerObjectId, spawns, portals, walkableRegions, obstacleFootprints, or modelProps. Supplied arrays replace the corresponding array. Preserve IDs for existing walkable regions, spawns, portals, and props.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "patch": {
+          "type": "object",
+          "minProperties": 1
+        }
+      },
+      "required": [
+        "projectId",
+        "expectedRevision",
+        "patch"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_export",
+    "description": "Build a locally playable ZIP and return its export receipt including the manifest revision and managed artifact paths.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "projectId"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_undo",
+    "description": "Undo the last saved game-project edit using its current revision.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "projectId",
+        "expectedRevision"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_redo",
+    "description": "Redo the last undone game-project edit using its current revision.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        }
+      },
+      "required": [
+        "projectId",
+        "expectedRevision"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_link_scene_asset",
+    "description": "Link an existing managed asset into another saved Scene Builder scene. Supply the target scene revision. The source asset ID is preserved so a game project can use one player atlas in multiple rooms.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "sceneId": {
+          "type": "string"
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "sourceSceneId": {
+          "type": "string"
+        },
+        "assetId": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "sceneId",
+        "expectedRevision",
+        "sourceSceneId",
+        "assetId"
+      ]
+    }
+  },
+  {
+    "name": "is_game_play_control",
+    "description": "Inspect, steer or capture a running game playtest. List viewers and select its gameProject id. Move uses the same collision and portal controller as keyboard input and requires a direction and durationMs. Returns the actual final room, player position and rendered PNG for capture. Respects Pause agent.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clientId",
+        "projectId",
+        "operation"
+      ],
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "operation": {
+          "enum": [
+            "state",
+            "move",
+            "capture"
+          ]
+        },
+        "direction": {
+          "enum": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW"
+          ]
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 30,
+          "maximum": 3000
+        }
+      }
+    }
+  },
+  {
+    "name": "is_game_model_import",
+    "description": "Import a local self-contained GLB from an Image Studio asset location, up to 32 MiB. Returns the reusable managed assetId and URL for a game project model prop.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "path": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": [
+        "path"
+      ]
+    }
+  },
+  {
+    "name": "is_title_layout_get",
+    "description": "Read the live Kaplow title layout including shared project/screen/viewport/button selection, rendered visibleButtons and revision.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "screen": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "is_title_layout_edit",
+    "description": "Edit the shared Kaplow title layout draft. align moves targets to the rendered left edge of id (or the selected button) and optionally stacks them with spacing pixels between each in the selected viewport as one undo step. move uses CSS pixel offsets from the natural game layout. save writes the draft to the game project.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "screen": {
+          "type": "string"
+        },
+        "spacing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 512
+        },
+        "expectedRevision": {
+          "type": "string"
+        },
+        "style": {
+          "type": "object",
+          "description": "Patch fill/ink hex colors, font (sans/display/serif/mono), size (8-72 px), radius (0-100 px); null restores a property."
+        },
+        "operation": {
+          "enum": [
+            "move",
+            "style",
+            "select",
+            "align",
+            "undo",
+            "redo",
+            "save"
+          ]
+        },
+        "targets": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "device": {
+          "enum": [
+            "desktop",
+            "phone"
+          ]
+        },
+        "id": {
+          "type": "string"
+        },
+        "x": {
+          "type": "integer"
+        },
+        "y": {
+          "type": "integer"
+        }
+      },
+      "required": [
+        "expectedRevision",
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "is_game_project_geometry_clip",
+    "description": "Read the latest box drawn in Game Editor, including its projectId, revision, roomId, clipId and candidate handles. Pass projectId to read the latest box for that project.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        }
+      },
+      "required": []
+    }
+  },
+  {
+    "name": "is_game_project_geometry_edit",
+    "description": "Edit the single matching handle in a current Game Editor box. Pass its projectId, roomId, revision as expectedRevision and clipId from geometry_clip. Widen moves a walkable edge outward by amount scene units. Resize sets a door trigger to radius scene units. Each edit uses the shared project undo history.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "projectId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "expectedRevision": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "roomId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clipId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "operation": {
+          "enum": [
+            "widen",
+            "resize"
+          ]
+        },
+        "amount": {
+          "type": "number",
+          "exclusiveMinimum": 0
+        },
+        "radius": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 512
+        }
+      },
+      "required": [
+        "projectId",
+        "roomId",
+        "expectedRevision",
+        "clipId",
+        "operation"
+      ]
+    }
+  },
+  {
+    "name": "is_game_model_selection",
+    "description": "Read the last box selection in a connected Blender-lite viewport. Select its modelProject viewer and provide the currently loaded model ID. Returns the model-relative mesh IDs and names selected by the drag. Respects Pause agent.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "clientId",
+        "projectId",
+        "modelId"
+      ],
+      "properties": {
+        "clientId": {
+          "type": "string",
+          "minLength": 1
+        },
+        "projectId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "modelId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        },
+        "roomId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+        }
+      }
+    }
+  },
+  {
+    "name": "is_title_layout_clip",
+    "description": "Read the latest area the user boxed in Kaplow UI Designer. Returns its image, viewport, intersecting editable button IDs and whether the revision is current.",
+    "inputSchema": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "screen": {
+          "type": "string"
+        }
+      },
+      "required": []
+    }
+  }
+]

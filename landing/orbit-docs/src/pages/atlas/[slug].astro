@@ -1,0 +1,227 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import InteractiveAtlas from '../../components/InteractiveAtlas.astro';
+import '../../styles/glossary-atlas.css';
+import '../../styles/atlas-interactive.css';
+import { atlasHref, docsHref, entries, glossaryHref, pathBlurb, paths } from '../../lib/public-content.js';
+import { ATLAS_ICON_FONT } from '../../lib/atlas-head.js';
+import { atlasVideoHtml, getAtlasVideo } from '../../lib/atlas-videos.js';
+import { escapeHtml } from '../../../../../src/utils/html.js';
+import {
+  absoluteUrl,
+  breadcrumbList,
+  clampDescription,
+  jsonLdHead,
+  ogImageHead,
+  shortTitleHead,
+} from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  return paths.map((path, index) => ({
+    params: { slug: path.slug },
+    props: {
+      path,
+      previous: index > 0 ? paths[index - 1] : null,
+      next: index < paths.length - 1 ? paths[index + 1] : null,
+      position: index + 1,
+      total: paths.length,
+    },
+  }));
+}
+
+// Optional plain-text transcripts, one per path: src/data/atlas-transcripts/<slug>.txt
+const transcripts = import.meta.glob('../../data/atlas-transcripts/*.txt', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+
+const { path, previous, next, position, total } = Astro.props;
+const omittedSteps = path.publicSafety?.omittedStepCount || 0;
+const entriesBySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+const description = clampDescription(pathBlurb(path));
+const atlasVideo = getAtlasVideo(path.slug, { title: path.title });
+const transcript = atlasVideo
+  ? String(transcripts[`../../data/atlas-transcripts/${path.slug}.txt`] || '').trim()
+  : '';
+const transcriptHtml = transcript
+  ? `<details class="ga-atlas-transcript"><summary>Video transcript</summary>${transcript
+      .split(/\n\s*\n/)
+      .map((part) => part.trim())
+      .filter(Boolean)
+      .map((part) => `<p>${escapeHtml(part)}</p>`)
+      .join('')}</details>`
+  : '';
+// The region stays in the page (empty when there is no video) so in-page Atlas
+// navigation can swap a video in or out.
+const atlasVideoSlot = atlasVideo
+  ? atlasVideoHtml(path.slug, atlasVideo, { description, transcript }) + transcriptHtml
+  : '';
+
+// A short summary of each term; the full definition stays on the term's own
+// page so a path page is not a copy of the glossary.
+function stepSummary(step) {
+  const entry = entriesBySlug.get(step.resolvedGlossarySlug);
+  return entry ? clampDescription(entry.shortDef, 220) : '';
+}
+
+const pageUrl = absoluteUrl(atlasHref(path.slug));
+const learningResource = {
+  '@type': 'LearningResource',
+  '@id': `${pageUrl}#path`,
+  name: path.title,
+  description,
+  url: pageUrl,
+  inLanguage: 'en',
+  learningResourceType: 'Learning path',
+  ...(path.tags.length > 0 && { keywords: path.tags.join(', ') }),
+  teaches: path.steps.map((step) => step.term),
+  isPartOf: { '@type': 'CollectionPage', name: 'Learning Atlas', url: absoluteUrl(atlasHref()) },
+};
+const stepList = {
+  '@type': 'ItemList',
+  '@id': `${pageUrl}#steps`,
+  name: `${path.title}: steps`,
+  numberOfItems: path.steps.length,
+  itemListOrder: 'https://schema.org/ItemListOrderAscending',
+  itemListElement: path.steps.map((step, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: step.term,
+    url: step.resolvedGlossarySlug ? absoluteUrl(glossaryHref(step.resolvedGlossarySlug)) : `${pageUrl}#step-${index + 1}`,
+  })),
+};
+const breadcrumbs = breadcrumbList([
+  { name: 'Docs', href: docsHref('') },
+  { name: 'Learning Atlas', href: atlasHref() },
+  { name: path.title, href: atlasHref(path.slug) },
+]);
+
+const head = [
+  ATLAS_ICON_FONT,
+  jsonLdHead(learningResource, stepList, breadcrumbs),
+  ...ogImageHead(`/docs/og/atlas/${path.slug}.png`, `${path.title} — Orbit Learning Atlas`),
+  ...shortTitleHead(path.title, path.title.replace(/^The right way to write a prompt:/, 'Writing prompts:')),
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: path.title,
+    description,
+    tableOfContents: false,
+    head,
+  }}
+>
+  <div class="ga-atlas-text ga-atlas-head" data-atlas-swap="head">
+    <p class="ga-breadcrumb">
+      <a href={atlasHref()}>← Learning Atlas</a> · Path {position} of {total} · {description}
+    </p>
+  </div>
+
+  <div class="ga-atlas-video" data-atlas-swap="video" set:html={atlasVideoSlot}></div>
+  <InteractiveAtlas pathSlug={path.slug} />
+  <p class="ga-atlas-invite">This is the Learning Atlas from Orbit. <a href="/#join">Get your invite</a></p>
+
+  <div class="ga-atlas-text" id="atlas-text" data-atlas-swap="text">
+  <p class="ga-stats">
+    {path.tags.map((tag) => <span class="ga-tag">{tag}</span>)}
+  </p>
+
+  {
+    path.steps.length === 0 ? (
+      <div class="ga-empty">
+        <p>Every step in this path is still under editorial review, so there is nothing to show yet.</p>
+        <p>
+          Browse the <a href={atlasHref()}>other learning paths</a> or search the{' '}
+          <a href={glossaryHref()}>Glossary</a>.
+        </p>
+      </div>
+    ) : (
+      <ol class="ga-steps" id="path-steps" style={`--ga-path-color: ${path.color}`}>
+        {path.steps.map((step, index) => (
+          <li class="ga-step" id={`step-${index + 1}`}>
+            <span class="ga-step-number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div class="ga-step-copy">
+              <h2>
+                <span class="sr-only">Step {index + 1}: </span>
+                {step.resolvedGlossarySlug ? (
+                  <a href={glossaryHref(step.resolvedGlossarySlug)}>{step.term}</a>
+                ) : (
+                  step.term
+                )}
+              </h2>
+              <p class="ga-step-why-label">Why this matters here</p>
+              <p class="ga-step-why">{step.why}</p>
+              {stepSummary(step) && (
+                <>
+                  <p class="ga-step-why-label">In short</p>
+                  <p>{stepSummary(step)}</p>
+                  <p class="ga-step-more">
+                    <a href={glossaryHref(step.resolvedGlossarySlug)}>Full definition of {step.term} →</a>
+                  </p>
+                </>
+              )}
+              <p class="ga-step-next">
+                {index < path.steps.length - 1 ? (
+                  <a href={`#step-${index + 2}`}>Next: {path.steps[index + 1].term} ↓</a>
+                ) : next ? (
+                  <a href={atlasHref(next.slug)}>Continue with {next.title} →</a>
+                ) : (
+                  <a href={glossaryHref()}>Browse the full glossary →</a>
+                )}
+              </p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    )
+  }
+
+  {
+    omittedSteps > 0 && (
+      <aside class="ga-held">
+        <p>
+          {omittedSteps} further step{omittedSteps === 1 ? '' : 's'} in this path {omittedSteps === 1 ? 'is' : 'are'}{' '}
+          not published yet: {omittedSteps === 1 ? 'it names a term' : 'they name terms'} still held for editorial
+          review. The order above is otherwise complete.
+        </p>
+      </aside>
+    )
+  }
+
+  <nav class="ga-pager" aria-label="Learning path navigation">
+    {
+      previous ? (
+        <a href={atlasHref(previous.slug)} rel="prev">
+          <span>Previous path</span>
+          {previous.title}
+        </a>
+      ) : (
+        <a href={atlasHref()} rel="prev">
+          <span>Back to</span>
+          All learning paths
+        </a>
+      )
+    }
+    {
+      next ? (
+        <a class="ga-pager-next" href={atlasHref(next.slug)} rel="next">
+          <span>Next path</span>
+          {next.title}
+        </a>
+      ) : (
+        <a class="ga-pager-next" href={glossaryHref()} rel="next">
+          <span>End of the Atlas</span>
+          Browse the Glossary
+        </a>
+      )
+    }
+  </nav>
+  </div>
+  <script>
+    import '../../scripts/atlas-videos.js';
+  </script>
+</StarlightPage>

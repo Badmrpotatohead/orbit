@@ -1,0 +1,42 @@
+{
+  "version": "railway-cli-2026-10-18-v1",
+  "source": "https://github.com/railwayapp/cli/blob/master/src/commands/usage.rs",
+  "note": "CLI list-rate model, 43200 minutes per month. Coverage begins on the verification date, not a claimed historical price change. Excludes subscription fees, credits, discounts and VM-specific rates; not invoice evidence.",
+  "rates": {
+    "MEMORY_USAGE_GB": {
+      "unit": "GB-minute",
+      "minor_numerator": "1000",
+      "denominator": "43200",
+      "effective_date": "2026-10-18",
+      "version": "railway-cli-2026-10-18-v1"
+    },
+    "CPU_USAGE": {
+      "unit": "vCPU-minute",
+      "minor_numerator": "2000",
+      "denominator": "43200",
+      "effective_date": "2026-10-18",
+      "version": "railway-cli-2026-10-18-v1"
+    },
+    "NETWORK_TX_GB": {
+      "unit": "GB",
+      "minor_numerator": "5",
+      "denominator": "1",
+      "effective_date": "2026-10-18",
+      "version": "railway-cli-2026-10-18-v1"
+    },
+    "DISK_USAGE_GB": {
+      "unit": "GB-minute",
+      "minor_numerator": "15",
+      "denominator": "43200",
+      "effective_date": "2026-10-18",
+      "version": "railway-cli-2026-10-18-v1"
+    },
+    "BACKUP_USAGE_GB": {
+      "unit": "GB-minute",
+      "minor_numerator": "15",
+      "denominator": "43200",
+      "effective_date": "2026-10-18",
+      "version": "railway-cli-2026-10-18-v1"
+    }
+  }
+}

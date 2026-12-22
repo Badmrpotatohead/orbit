@@ -1,0 +1,14 @@
+{
+  "name": "orbit-wsl-gate-b1",
+  "private": true,
+  "version": "1.0.0",
+  "dependencies": {
+    "@electron/rebuild": "3.7.2",
+    "better-sqlite3": "12.8.0",
+    "electron": "33.4.11",
+    "keytar": "7.9.0",
+    "node-pty": "1.1.0",
+    "sharp": "0.34.5"
+  }
+}
+

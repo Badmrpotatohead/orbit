@@ -1,0 +1,42 @@
+---
+// Unlisted index of the Orbit feature explainers: noindex, kept out of the
+// sitemap (astro.config.mjs) and out of the site navigation. Onboarding emails
+// link to the per-video pages; this page is where "all videos" goes.
+import Base from '../../layouts/Base.astro';
+import { learnVideos, formatDuration } from '../../lib/learn-videos';
+import '../../styles/learn.css';
+
+export const prerender = true;
+---
+<Base
+  chrome="none"
+  title="Learn Orbit | Orbit"
+  description="Short videos, one Orbit feature each."
+  canonical="https://www.orbitdev.app/learn"
+  ogImage={learnVideos[0]?.thumbnailUrl}
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="learn-page" aria-labelledby="learn-title">
+    <div class="learn-eyebrow">▎ learn</div>
+    <h1 id="learn-title">Orbit, one feature at a time.</h1>
+    <p class="learn-lede">Short videos, one Orbit feature each.</p>
+
+    <ul class="learn-grid">
+      {learnVideos.map((v) => (
+        <li class="learn-card">
+          <a href={`/learn/${v.slug}`}>
+            <img src={v.posterUrl} width="1280" height="720" loading="lazy" decoding="async" alt="" />
+            <div class="learn-card-body">
+              <div class="learn-card-kicker">{String(v.number).padStart(2, '0')} · {v.feature} · {formatDuration(v.durationSeconds)}</div>
+              <p class="learn-card-title">{v.question}</p>
+            </div>
+          </a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="learn-actions">
+      <a class="learn-cta" href="/#join">Try Orbit free →</a>
+    </div>
+  </section>
+</Base>

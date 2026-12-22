@@ -1,0 +1,10 @@
+[Unit]
+Description=Watch for Orbit Linux helper update requests
+
+[Path]
+PathExistsGlob=/var/lib/orbit-node/.orbit/update-inbox/*.json
+Unit=orbit-node-updater.service
+MakeDirectory=true
+
+[Install]
+WantedBy=multi-user.target

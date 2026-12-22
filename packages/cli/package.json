@@ -1,0 +1,19 @@
+{
+  "name": "@sivants/orbit-cli",
+  "version": "0.1.0",
+  "description": "Command-line client for Orbit.",
+  "type": "module",
+  "bin": {
+    "orbit": "./bin/orbit.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cli-table3": "^0.6.5",
+    "commander": "^13.0.0"
+  },
+  "optionalDependencies": {
+    "keytar": "^7.9.0"
+  }
+}

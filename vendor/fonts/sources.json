@@ -1,0 +1,277 @@
+{
+  "description": "Full CSS API responses; no text or icon_names subsets. URLs are provenance, not runtime dependencies.",
+  "fonts": [
+    {
+      "family": "plus-jakarta-sans",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&display=swap",
+      "files": [
+        {
+          "file": "plus-jakarta-sans-2d1b84bf087e9921.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIuaomQNQcsA88c7O9yZ4KMCoOg4Koz4yOqhMva.woff2",
+          "sha256": "2d1b84bf087e9921c9dabfc8de79f53df33e9cc6257302a1093cf45c841590ef",
+          "bytes": 1768
+        },
+        {
+          "file": "plus-jakarta-sans-69af893929eaeb37.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIuaomQNQcsA88c7O9yZ4KMCoOg4Koz4yGqhMva.woff2",
+          "sha256": "69af893929eaeb378d43027595a7cf61251c1e46411515e7c1fa10d3d6e7ffd5",
+          "bytes": 9112
+        },
+        {
+          "file": "plus-jakarta-sans-7524d4b5f8292011.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIuaomQNQcsA88c7O9yZ4KMCoOg4Koz4yCqhMva.woff2",
+          "sha256": "7524d4b5f829201192882f775b90d78dbd9f9b3014ea729cfb7a47f5261ec7cb",
+          "bytes": 23224
+        },
+        {
+          "file": "plus-jakarta-sans-bb113d8f5be89636.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIuaomQNQcsA88c7O9yZ4KMCoOg4Koz4y6qhA.woff2",
+          "sha256": "bb113d8f5be89636a9a31ffa0966762126546b98be171d6fa81115abb2cd5352",
+          "bytes": 29600
+        },
+        {
+          "file": "plus-jakarta-sans-c46a510ab43925a5.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko70yyygA.woff2",
+          "sha256": "c46a510ab43925a55ecfe6c2d5fad0ce1902cd48ab276621d41f7afa42e4daee",
+          "bytes": 1716
+        },
+        {
+          "file": "plus-jakarta-sans-b275d1258601dda2.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko50yyygA.woff2",
+          "sha256": "b275d1258601dda240fc6a1d4a6cad56e691d898f5cdf1b0e4fd6ca0022d8e40",
+          "bytes": 8352
+        },
+        {
+          "file": "plus-jakarta-sans-38e3b8fd8045048e.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko40yyygA.woff2",
+          "sha256": "38e3b8fd8045048eb311d90170a4429ed2c8f405852dc3d91b5af8452758703f",
+          "bytes": 21728
+        },
+        {
+          "file": "plus-jakarta-sans-153fc85b70298bee.woff2",
+          "url": "https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2",
+          "sha256": "153fc85b70298beeb1d61a5f723331649e7f23bb77302a66e61cb3e2fbdb5e79",
+          "bytes": 27348
+        }
+      ]
+    },
+    {
+      "family": "material-symbols-outlined",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block",
+      "files": [
+        {
+          "file": "material-symbols-outlined-967832370940b0ee.woff2",
+          "url": "https://fonts.gstatic.com/s/materialsymbolsoutlined/v374/kJEPBvYX7BgnkSrUwT8OhrdQw4oELdPIeeII9v6oDMzBwG-RpA6RzaxHMPdY40KH8nGzv3fzfVJO1Q.woff2",
+          "sha256": "967832370940b0eee9c2f8e0a2a875f20d5841cf569530b09ba05a4b6f93924d",
+          "bytes": 1137516
+        }
+      ]
+    },
+    {
+      "family": "geist",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap",
+      "files": [
+        {
+          "file": "geist-2317fa4bb293c9c0.woff2",
+          "url": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwRGFWfOw.woff2",
+          "sha256": "2317fa4bb293c9c0b110e18315d529235c47a0ddd3338cea3d8c7955e927899e",
+          "bytes": 7420
+        },
+        {
+          "file": "geist-6894439694946a58.woff2",
+          "url": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwYGFWfOw.woff2",
+          "sha256": "6894439694946a589d157ece003086960a6a4013d74a813dab7602efdb3d8c09",
+          "bytes": 15084
+        },
+        {
+          "file": "geist-8fa40e5d24824773.woff2",
+          "url": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwTGFWfOw.woff2",
+          "sha256": "8fa40e5d248247735eb97a0bd593b8852440430600d6ba01364c31fe0abc1fe1",
+          "bytes": 8004
+        },
+        {
+          "file": "geist-824f485b5d26e2f2.woff2",
+          "url": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwSGFWfOw.woff2",
+          "sha256": "824f485b5d26e2f2da3c2b236132ece1bc8e4e43373452950bb0e40548b4313f",
+          "bytes": 16512
+        },
+        {
+          "file": "geist-19f9c92546aa300c.woff2",
+          "url": "https://fonts.gstatic.com/s/geist/v5/gyByhwUxId8gMEwcGFU.woff2",
+          "sha256": "19f9c92546aa300c312235e3125af1b81394d8db9a4bc4a425cd5b641d2d54e1",
+          "bytes": 29400
+        }
+      ]
+    },
+    {
+      "family": "geist-mono",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&display=swap",
+      "files": [
+        {
+          "file": "geist-mono-cd8800999070b729.woff2",
+          "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrodmgPn.woff2",
+          "sha256": "cd8800999070b729e1cc0bf7a48da6c3ac096a044251171b9a7574b56d96d4b4",
+          "bytes": 6176
+        },
+        {
+          "file": "geist-mono-4866787fc952dbdb.woff2",
+          "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrMdmgPn.woff2",
+          "sha256": "4866787fc952dbdbd591d6923d67bc21c2d894b93f34ab69d0cdf25d47bfb2df",
+          "bytes": 12940
+        },
+        {
+          "file": "geist-mono-5bb66d8319ba1602.woff2",
+          "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFg08vz7ehw.woff2",
+          "sha256": "5bb66d8319ba1602bb2eb67dce8d79c2b4687be8ce183a0574433e949b3c60ad",
+          "bytes": 5812
+        },
+        {
+          "file": "geist-mono-d39b60889a94a527.woff2",
+          "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrgdmgPn.woff2",
+          "sha256": "d39b60889a94a527a7f73c7988a2d6efb6c081614aef683b0b386c02d74c2175",
+          "bytes": 7696
+        },
+        {
+          "file": "geist-mono-1a189eb997c3e2ec.woff2",
+          "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrkdmgPn.woff2",
+          "sha256": "1a189eb997c3e2ece68373e387afaec9e8617424186c4b1ab3cff7c54ba6223b",
+          "bytes": 14696
+        },
+        {
+          "file": "geist-mono-684ad5b531f81d43.woff2",
+          "url": "https://fonts.gstatic.com/s/geistmono/v6/or3nQ6H-1_WfwkMZI_qYFrcdmg.woff2",
+          "sha256": "684ad5b531f81d43c1e8c7038262d5db7cdc1f68006e04d6c7769efa8d33c8cc",
+          "bytes": 23128
+        }
+      ]
+    },
+    {
+      "family": "material-symbols-rounded",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block",
+      "files": [
+        {
+          "file": "material-symbols-rounded-0865c62d7fda358c.woff2",
+          "url": "https://fonts.gstatic.com/s/materialsymbolsrounded/v375/sykg-zNym6YjUruM-QrEh7-nyTnjDwKNJ_190Fjzag.woff2",
+          "sha256": "0865c62d7fda358cd4cdb77792b758afa66fae2c4159fa3fb04a2c1d05700e9e",
+          "bytes": 5399668
+        }
+      ]
+    },
+    {
+      "family": "inter",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      "files": [
+        {
+          "file": "inter-ca157063339ac4ad.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2JL7SUc.woff2",
+          "sha256": "ca157063339ac4ad418f214f3abfed119b0798ab4d377386ce5c9e5a7a435ebd",
+          "bytes": 25960
+        },
+        {
+          "file": "inter-71d5ee93cc1e9f1d.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa0ZL7SUc.woff2",
+          "sha256": "71d5ee93cc1e9f1d520a3a8b66456de18c7879d8df09d57fcd2eaff75fef0075",
+          "bytes": 18748
+        },
+        {
+          "file": "inter-6e9e020a25f9b56d.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2ZL7SUc.woff2",
+          "sha256": "6e9e020a25f9b56d418f2c085b1d3c09725a4da23fe693a5b463064606732190",
+          "bytes": 11232
+        },
+        {
+          "file": "inter-1be3448e292fbf05.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1pL7SUc.woff2",
+          "sha256": "1be3448e292fbf05ffe176fe1e43f135013d50b1e7d324ad1a558f623d3bb6f6",
+          "bytes": 18996
+        },
+        {
+          "file": "inter-5c66f9e07e90c6d4.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa2pL7SUc.woff2",
+          "sha256": "5c66f9e07e90c6d4ac4922cc68d60de26c17b1858e677fb5e603fce3952b3ff2",
+          "bytes": 10252
+        },
+        {
+          "file": "inter-34b9c504cab7a73e.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa25L7SUc.woff2",
+          "sha256": "34b9c504cab7a73e37b746343a449132e56cf7b5481af2cb81dc74dcff25c956",
+          "bytes": 85068
+        },
+        {
+          "file": "inter-3100e775e8616cd2.woff2",
+          "url": "https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2",
+          "sha256": "3100e775e8616cd2611beecfa23a4263d7037586789b43f035236a2e6fbd4c62",
+          "bytes": 48256
+        }
+      ]
+    },
+    {
+      "family": "jetbrains-mono",
+      "stylesheet": "https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@300;400;500;600&display=swap",
+      "files": [
+        {
+          "file": "jetbrains-mono-593ccd6fe36e299e.woff2",
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD2OwG_TA.woff2",
+          "sha256": "593ccd6fe36e299e151aeae4521be9bfe83ac487d96d7cdb44f50be4a04041c7",
+          "bytes": 2028
+        },
+        {
+          "file": "jetbrains-mono-d274604c40757f98.woff2",
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD_OwG_TA.woff2",
+          "sha256": "d274604c40757f98f07df623a8b8fb5194508a6fa4f5413a7a107f09e3b7452a",
+          "bytes": 12108
+        },
+        {
+          "file": "jetbrains-mono-ee863198077f3093.woff2",
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD4OwG_TA.woff2",
+          "sha256": "ee863198077f3093ffa81c072581cc4bd608a04e60a8a9c0b846396ce4f14109",
+          "bytes": 9004
+        },
+        {
+          "file": "jetbrains-mono-2288795da89dd97e.woff2",
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD0OwG_TA.woff2",
+          "sha256": "2288795da89dd97e648954b96e22b4501bd85dfc453264460b252f888b582ca2",
+          "bytes": 7504
+        },
+        {
+          "file": "jetbrains-mono-79bfdab9ba467e26.woff2",
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD1OwG_TA.woff2",
+          "sha256": "79bfdab9ba467e26eea4122e6f2567e188dd8a09a8c730d501fc487c4ab99c6e",
+          "bytes": 15196
+        },
+        {
+          "file": "jetbrains-mono-18be452724bfdc23.woff2",
+          "url": "https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbV2o-flEEny0FZhsfKu5WU4xD7OwE.woff2",
+          "sha256": "18be452724bfdc236c074ca94a249a7f41a86752c7d04ab258ce9ed5651f6a7e",
+          "bytes": 40404
+        }
+      ]
+    }
+  ],
+  "licenses": [
+    {
+      "file": "licenses/plusjakartasans-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/plusjakartasans/OFL.txt"
+    },
+    {
+      "file": "licenses/geist-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/geist/OFL.txt"
+    },
+    {
+      "file": "licenses/geistmono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/geistmono/OFL.txt"
+    },
+    {
+      "file": "licenses/inter-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/inter/OFL.txt"
+    },
+    {
+      "file": "licenses/jetbrainsmono-OFL.txt",
+      "url": "https://raw.githubusercontent.com/google/fonts/main/ofl/jetbrainsmono/OFL.txt"
+    },
+    {
+      "file": "licenses/material-symbols-APACHE.txt",
+      "url": "https://raw.githubusercontent.com/google/material-design-icons/master/LICENSE"
+    }
+  ]
+}

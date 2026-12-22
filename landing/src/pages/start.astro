@@ -1,0 +1,56 @@
+---
+import Base from '../layouts/Base.astro';
+import SignupDownload from '../components/SignupDownload.astro';
+import { startCopy as copy } from '../content/start-copy.mjs';
+export const prerender = true;
+---
+<Base chrome="none" siteNavigation={false} title={copy.title} description={copy.sub} canonical="/start">
+  <div class="start-page">
+    <header><a class="brand" href="https://www.orbitdev.app/" aria-label={copy.home}><img src="/assets/orbit-icon-512.png" alt="" width="32" height="32" />{copy.brand}</a><span>{copy.byline}</span></header>
+    <div class="start-grid">
+      <section aria-labelledby="start-title">
+        <h1 id="start-title">{copy.headline}</h1>
+        <p class="intro">{copy.sub}</p>
+        <ul>{copy.bullets.map((bullet) => <li>{bullet}</li>)}</ul>
+      </section>
+      <section class="join" aria-labelledby="join-title">
+        <h2 id="join-title">{copy.cta}</h2>
+        <p>{copy.ctaNote}</p>
+        <SignupDownload source="start_page" />
+      </section>
+    </div>
+    <aside class="learn"><a class="atlas" href="https://www.orbitdev.app/docs/atlas/">{copy.learn}</a><div class="lessons">{copy.lessons.map((lesson) => <a href={lesson.url}>{lesson.label}</a>)}<a href="https://www.orbitdev.app/blog">{copy.blog}</a></div></aside>
+    <footer><span>{copy.byline}</span><a href="https://www.orbitdev.app/terms">{copy.terms}</a><a href="https://www.orbitdev.app/privacy">{copy.privacy}</a></footer>
+  </div>
+</Base>
+<style>
+  .start-page { max-width: 1160px; margin: auto; padding: 26px 32px 20px; }
+  header, .brand, footer { display: flex; align-items: center; gap: 12px; }
+  header { justify-content: space-between; margin-bottom: 28px; }
+  header > span, footer { color: var(--muted); font-size: 12px; font-family: var(--font-mono); }
+  .brand { font-size: 20px; font-weight: var(--fw-bold); text-decoration: none; color: var(--text-hi); }
+  .start-grid { display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); align-items: center; gap: 48px; }
+  h1 { font-size: clamp(32px, 3.3vw, 40px); line-height: 1.1; letter-spacing: -1.3px; margin: 0 0 20px; text-wrap: balance; }
+  .intro { font-size: 15.5px; line-height: 1.55; color: var(--text); margin: 0 0 20px; }
+  ul { padding-left: 20px; margin: 0; color: var(--text); font-size: 14px; }
+  li { padding-left: 4px; margin: 10px 0; }
+  li::marker { color: var(--green); }
+  .join { padding: 26px; border: 1px solid var(--amber-line); border-top: 4px solid var(--amber); border-radius: var(--radius-card); background: var(--surface-hi); box-shadow: var(--shadow-card); }
+  h2 { font-size: 22px; line-height: 1.2; margin: 0 0 8px; }
+  .join > p { font-size: 14px; color: var(--text); margin: 0; }
+  .learn { border-top: 1px solid var(--border-hi); margin-top: 24px; padding-top: 20px; }
+  a { color: var(--amber); text-underline-offset: 4px; }
+  a:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 4px; }
+  .atlas { font-size: 16px; font-weight: var(--fw-semibold); }
+  .lessons { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-top: 10px; font-size: 13px; }
+  footer { margin-top: 20px; flex-wrap: wrap; }
+  footer span { margin-right: auto; }
+  @media (max-width: 760px) {
+    .start-page { padding: 20px; }
+    header { margin-bottom: 28px; }
+    .start-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+    .join { padding: 20px; }
+    h1 { letter-spacing: -.8px; }
+    .lessons { flex-direction: column; }
+  }
+</style>

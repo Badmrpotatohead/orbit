@@ -1,0 +1,40 @@
+/* Reach handoff shell/card/field/button dimensions, using Orbit's live palette. */
+* { box-sizing: border-box; }
+html, body { margin: 0; height: 100%; }
+body { font: 13px/1.5 'Geist', sans-serif; color: var(--parchment-text); background: var(--parchment-background); }
+.r-panel { height: 100%; display: flex; flex-direction: column; container-type: inline-size; }
+.r-head { display: flex; gap: 9px; align-items: center; padding: 14px; border-top: 3px solid var(--parchment-amber); border-bottom: 1px solid var(--parchment-border); background: var(--parchment-background-raised); }
+h1 { margin: 0; font-size: 15px; font-weight: 600; color: var(--parchment-text-high); }
+h2 { margin: 0 0 6px; font-size: 14px; font-weight: 600; color: var(--parchment-text-high); }
+p { margin: 0 0 12px; }
+.msr { font-family: 'Material Symbols Rounded'; font-size: 22px; color: var(--parchment-amber); }
+.r-tag, .r-foot, .r-meta { font: 11px/1.5 'Geist Mono', monospace; color: var(--parchment-text-muted-accessible); }
+.r-pill { margin-left: auto; border: 1px solid var(--parchment-border-strong); border-radius: 999px; padding: 2px 8px; font-size: 11px; color: var(--parchment-text-high); }
+.r-body { padding: 16px 18px 20px; display: flex; flex-direction: column; gap: 16px; flex: 1; overflow: auto; }
+.r-body > * { flex-shrink: 0; }
+.r-card { padding: 14px 16px; border: 1px solid var(--parchment-border); border-radius: 10px; background: var(--parchment-surface); }
+.r-field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.r-flabel { font-size: 11px; font-weight: 600; color: var(--parchment-text-muted-accessible); }
+.r-input { width: 100%; min-height: 34px; padding: 6px 10px; border: 1px solid var(--parchment-border-strong); border-radius: 7px; background: var(--parchment-surface); color: var(--parchment-text-high); font: inherit; }
+.r-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.r-btn { padding: 6px 12px; min-height: 30px; border: 1px solid var(--parchment-border-strong); border-radius: 7px; background: var(--parchment-surface); color: var(--parchment-text-high); font: 600 12px 'Geist', sans-serif; cursor: pointer; }
+.r-btn.primary { background: var(--parchment-amber); color: var(--parchment-surface); border-color: var(--parchment-amber); }
+.r-btn.danger { color: var(--parchment-red); }
+.r-btn:hover { border-color: var(--parchment-amber); }
+.r-btn:disabled { opacity: .5; cursor: default; }
+:focus-visible { outline: 2px solid var(--parchment-amber); outline-offset: 3px; }
+.r-help { color: var(--parchment-text-muted-accessible); font-size: 12px; }
+.r-callout { border-left: 3px solid var(--parchment-yellow); padding: 10px 12px; background: var(--parchment-surface-low); border-radius: 7px; }
+.r-project { display: flex; align-items: center; gap: 10px; padding: 9px 0; cursor: pointer; }
+.r-project input { appearance: none; flex: 0 0 18px; height: 18px; margin: 0; border-radius: 4px; border: 1px solid var(--parchment-border-strong); background: var(--parchment-surface); cursor: pointer; }
+.r-project input:checked { background: var(--parchment-amber); border-color: var(--parchment-amber); box-shadow: inset 0 0 0 3px var(--parchment-surface); }
+fieldset { margin: 0; padding: 0; border: 0; }
+legend { font-weight: 600; color: var(--parchment-text-high); margin-bottom: 6px; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 12px; margin: 12px 0; }
+dt { color: var(--parchment-text-muted-accessible); } dd { margin: 0; overflow-wrap: anywhere; }
+ul { list-style: none; margin: 0; padding: 0; }
+.r-request { display: flex; justify-content: space-between; gap: 12px; border-top: 1px solid var(--parchment-border); padding: 10px 0; }
+.r-request span { overflow-wrap: anywhere; }
+.r-request b { font-family: 'Geist Mono', monospace; white-space: nowrap; color: var(--parchment-text-high); }
+.r-foot { display: flex; justify-content: space-between; gap: 12px; padding: 8px 14px; border-top: 1px solid var(--parchment-border); background: var(--parchment-background-raised); }
+@container (max-width: 380px) { .r-body { padding: 12px; } .r-tag { display: none; } .r-foot { flex-wrap: wrap; } }

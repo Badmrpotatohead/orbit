@@ -1,0 +1,36 @@
+import assert from 'node:assert/strict';
+import { execFileSync } from 'node:child_process';
+import { mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const helper = pathToFileURL(resolve('landing/src/lib/content-dates.mjs')).href;
+mkdirSync('.orbit/tmp', { recursive: true });
+const fixture = mkdtempSync(resolve('.orbit/tmp/content-dates-'));
+const git = (args, env = {}) => execFileSync('git', args, { cwd: fixture, encoding: 'utf8', windowsHide: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...env } });
+const commit = (year) => {
+  git(['add', '.']);
+  git(['-c', 'user.name=Content date QA', '-c', 'user.email=qa@example.invalid', 'commit', '-m', '[Orbit] Prompt #8322 — content date fixture'], { GIT_AUTHOR_DATE: `${year}-01-02T12:00:00Z`, GIT_COMMITTER_DATE: `${year}-01-02T12:00:00Z` });
+};
+mkdirSync(join(fixture, 'src/pages'), { recursive: true });
+mkdirSync(join(fixture, 'src/content'), { recursive: true });
+mkdirSync(join(fixture, 'orbit-docs/src/data'), { recursive: true });
+writeFileSync(join(fixture, 'orbit-docs/astro.config.mjs'), 'export default {};');
+writeFileSync(join(fixture, 'src/pages/index.astro'), 'First publication');
+writeFileSync(join(fixture, 'orbit-docs/src/data/public-glossary.json'), '[]');
+git(['init', '--quiet']);
+commit(2000);
+writeFileSync(join(fixture, 'src/pages/index.astro'), 'Reviewed content');
+commit(2001);
+const readDates = (cwd) => JSON.parse(execFileSync(process.execPath, ['--input-type=module', '-e', `const m=await import(${JSON.stringify(helper)}); console.log(JSON.stringify(m.contentDates('src/pages/index.astro')))`], { cwd, encoding: 'utf8', windowsHide: true }));
+const expected = { published: '2000-01-02', updated: '2001-01-02' };
+assert.deepEqual(readDates(fixture), expected);
+writeFileSync(join(fixture, 'src/content/content-revisions.json'), JSON.stringify({ 'src/pages/index.astro': { ...expected, sha256: createHash('sha256').update('Reviewed content').digest('hex') } }));
+commit(2002);
+const shallow = join(fixture, 'shallow');
+git(['clone', '--quiet', '--depth=1', pathToFileURL(fixture).href, shallow]);
+assert.deepEqual(readDates(shallow), expected, 'A matching revision snapshot preserves known dates in a shallow clone');
+writeFileSync(join(shallow, 'src/content/content-revisions.json'), '{}');
+assert.deepEqual(readDates(shallow), {}, 'An unknown shallow boundary must not become a freshness date');
+console.log('Content dates passed: real publication/revision history, hash-matched snapshots, and honest shallow-clone fallback.');

@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 7C2 deterministic visual fixture</title>
+  <style>
+    :root { color-scheme:light; font-family:Geist,Inter,system-ui,sans-serif; background:#E8E0D0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:start center; padding:28px; color:#2A2117; }
+    .shell { width:min(720px,100%); border:1px solid #C9BB9D; border-radius:18px; background:#F5F0E8; box-shadow:0 18px 52px rgba(60,40,15,.2); }
+    .header { display:flex; align-items:center; gap:10px; padding:16px 20px; border-bottom:1px solid #E2D7BD; background:#EDE5D2; border-radius:18px 18px 0 0; }
+    .dot { width:13px; height:13px; border-radius:50%; background:#3A8758; }
+    h1 { margin:0; font-size:16px; }
+    .content { padding:18px; }
+    @media(max-width:600px) { body { padding:8px; } .shell { border-radius:14px; } .content { padding:10px; } }
+  </style>
+</head>
+<body>
+  <main class="shell" id="project-settings-modal-overlay">
+    <div class="header"><span class="dot"></span><h1 class="psm-title" tabindex="-1">Native Linux fixture</h1></div>
+    <div class="content"><div id="command-root"></div></div>
+  </main>
+  <script src="../../src/modules/project-command-editors.js"></script>
+  <script>
+    const PROJECT = 'project_11111111-1111-4111-8111-111111111111';
+    const REGISTRATION = 'registration_22222222-2222-4222-8222-222222222222';
+    const AUTHORITY = '33333333-3333-4333-8333-333333333333';
+    const scenario = new URLSearchParams(location.search).get('scenario') || 'direct';
+    const direct = (role, generation=1) => ({
+      generation,
+      authority:{ nodeId:AUTHORITY, registrationId:REGISTRATION },
+      platform:'linux',
+      commandMode:'exec',
+      migrationStatus:'migrated_exec_active',
+      approvalRequired:false,
+      commandRecord:{
+        schemaVersion:1,
+        mode:'exec',
+        executable:'/usr/bin/node',
+        args:['','  ','雪','"quoted"','$(literal)'],
+        cwd:{ base:'project', relative:'.' },
+        environment:{
+          inherit:'orbit-safe-v1',
+          set:{ NODE_ENV:{ kind:'literal', value:'production' }, SIGNING:{ kind:'secretRef', service:'release/signing' } },
+          unset:['DEBUG'],
+        },
+        timeout:{ milliseconds:1800000, graceMilliseconds:5000 },
+        output:{ maxStdoutBytes:131072, maxStderrBytes:131072, maxLogBytes:8388608 },
+      },
+      preservedLegacy:{ original:null, sourceDigest:null },
+      role,
+      policies:{
+        cwdPolicy:'Registered project directory and contained relative paths only',
+        environment:'Orbit safe inherited environment with literal values, secure references, and explicit unsets',
+      },
+    });
+    const managed = [
+      direct({ scope:'managed', serverName:'web' }),
+      {
+        ...direct({ scope:'managed', serverName:'legacy' }, 4),
+        commandMode:'legacy',
+        migrationStatus:'edit_required',
+        commandRecord:null,
+        preservedLegacy:{ original:'npm run dev && node scripts/check.mjs', sourceDigest:'legacy-digest' },
+      },
+    ];
+    const release = [
+      direct({ scope:'target', targetId:'linux', name:'build' }),
+      direct({ scope:'target', targetId:'linux', name:'verify' }),
+      direct({ scope:'root', name:'verify' }),
+      direct({ scope:'root', name:'version' }),
+      direct({ scope:'root', name:'releaseNotes' }),
+    ];
+    const fetchFixture = async (url, options={}) => {
+      if (url === '/api/nodes') return {
+        ok:true,
+        json:async()=>({
+          nodes:[{ nodeId:AUTHORITY, platform:'linux', environment:'wsl2' }],
+          projections:{ projects:[{
+            projectId:PROJECT,
+            registrationId:REGISTRATION,
+            registrationRevision:2,
+            authorityNodeId:AUTHORITY,
+            platform:'linux',
+            environment:'wsl2',
+            routingGeneration:3,
+            routingState:scenario === 'recovery' ? 'recovery_required' : 'active',
+          }], tombstones:[] },
+        }),
+      };
+      const envelope = JSON.parse(options.body);
+      if (envelope.operationType === 'managed-command.read') return { ok:true, json:async()=>({ status:'completed', data:{ records:managed } }) };
+      if (envelope.operationType === 'release-command.read') return { ok:true, json:async()=>({ status:'completed', data:{ records:release } }) };
+      if (envelope.operationType.endsWith('.write') && scenario === 'error') return {
+        ok:false,
+        json:async()=>({ status:'failed', code:'generation_conflict', error:{ code:'generation_conflict' }, retryable:true }),
+      };
+      if (envelope.payload?.commandRecord?.mode === 'retain-shell') {
+        managed[1] = {
+          ...managed[1],
+          generation:5,
+          commandMode:'shell',
+          migrationStatus:'shell_confirmation_required',
+          commandRecord:{
+            schemaVersion:1,
+            mode:'shell',
+            shell:{ family:'posix-sh' },
+            cwd:{ base:'project', relative:'.' },
+            environment:{ inherit:'orbit-safe-v1', set:{}, unset:[] },
+            timeout:{}, output:{},
+          },
+        };
+        return { ok:true, json:async()=>({ status:'completed', data:{ generation:5, importantActionToken:'approval:visual' } }) };
+      }
+      return { ok:true, json:async()=>({ status:'completed', data:{ generation:2 } }) };
+    };
+    (async()=>{
+      const controller = await ProjectCommandEditors.mount({
+        root:document.getElementById('command-root'),
+        projectId:PROJECT,
+        fetchImpl:fetchFixture,
+      });
+      if (['migration','approval'].includes(scenario)) {
+        controller.selected.managed = 'managed:legacy';
+        controller.render();
+      }
+      if (scenario === 'approval') {
+        await controller.retainShell('managed', document.querySelector('[data-action="retain-shell"]'));
+      }
+      if (scenario === 'error') {
+        controller.error = { code:'generation_conflict', message:'This command changed elsewhere. Your unsaved edits are preserved.' };
+        controller.render();
+      }
+      window.__visual = {
+        scenario,
+        dialog:!!document.querySelector('[role="dialog"]'),
+        horizontalOverflow:document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        viewport:{ width:innerWidth, height:innerHeight },
+        editorBounds:document.querySelector('#command-root')?.getBoundingClientRect().toJSON() || null,
+        activeElement:document.activeElement?.getAttribute('data-action') || document.activeElement?.tagName,
+      };
+      document.body.dataset.visual = btoa(encodeURIComponent(JSON.stringify(window.__visual)));
+    })();
+  </script>
+</body>
+</html>

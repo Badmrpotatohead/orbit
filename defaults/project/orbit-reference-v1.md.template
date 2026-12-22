@@ -1,0 +1,31 @@
+# {{PROJECT_NAME}} Feature Registry - v1
+_Canonical Tier 1 registry for this project. Last reconciled: {{RECONCILED_DATE}}_
+_Project slug: `{{SLUG}}`._
+_This is the first curated registry snapshot for this project; it is not an Orbit software-version number or a copy of Orbit's product registry._
+_Read-only after reconciliation. Add new shipped capabilities to `context/core/{{SLUG}}-reference-delta.md`._
+
+## Purpose and scope
+
+This file is the concise, user-facing index of confirmed shipped capabilities for {{PROJECT_NAME}}. It records what users can do and where they can find it. It does not copy implementation detail or prompt-by-prompt history. Deep mechanics belong in Tier 2 specs. The compact `COMPLETION_LOG.md` index and the full `COMPLETION_LOG.archive.md` contain execution history.
+
+## Reconciliation rules
+
+1. Fold only genuinely new user-facing capabilities from the delta.
+2. Update an existing entry for an iteration; do not create duplicate feature rows.
+3. Exclude refactors, performance work, copy/style changes, and fixes that restore an already documented capability.
+4. After folding, clear processed delta entries and update the reconciled date.
+5. A later `{{SLUG}}-reference-vN.md` is a curated snapshot of this registry, not a product release number. The delta always targets the highest existing N.
+
+## Entry schema
+
+```md
+### [Feature name]
+- **UI location:** [where the user finds it, or "n/a"]
+- **MCP tool:** [tool name or "none"]
+- **Status:** Shipped (#NNNN)
+- **Summary:** [what it does, 1-2 sentences]
+- **Condensed:** [optional one-line Reference-browser summary]
+- **Deep dive:** [Tier 2 spec path, or "spec needed"]
+```
+
+---

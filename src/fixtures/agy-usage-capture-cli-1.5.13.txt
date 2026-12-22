@@ -1,0 +1,176 @@
+[?9001h[?1004h]7501;?[?25l[2J[m[H]0;X:\Profiles\tester\AppData\Local\agy\bin\agy.exe[?25h[>4m[?1049h[?2004h[>4;2m[>5u[?u[2J[K
+     [38;5;179m▄[38;5;208m[48;5;208m▀[38;5;203m[48;5;209m▀[49m▄[K[m
+    [38;5;149m[48;5;113m▀[38;5;143m[48;5;107m▀[38;5;173m[48;5;173m▀[38;5;209m[48;5;209m▀[38;5;203m[48;5;167m▀▀[m[K
+   [38;5;107m[48;5;113m▀[38;5;71m[48;5;72m▀[38;5;72m[48;5;68m▀[38;5;67m[49m▀[38;5;103m▀[38;5;98m[48;5;68m▀[38;5;97m[48;5;62m▀[38;5;132m[48;5;97m▀[m[K
+  [38;5;78m▄[48;5;74m▀[38;5;73m▀[m    [38;5;68m[48;5;69m▀▀[49m▄[K[m
+ [38;5;75m▄[38;5;79m[48;5;75m▀[38;5;75m[49m▀      [38;5;69m▀[48;5;69m▀[49m▄[K[m
+[K
+ Welcome to the [38;5;69mAntigravity CLI[m. You are currently not signed in.[K
+[K
+ ⣷  Signing in...[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[?25l[120C[>4m[<1u[?1049l[>4;2m[>5u[?u[0 q[H[K
+      [38;5;179m▄[38;5;208m[48;5;208m▀[38;5;203m[48;5;209m▀[49m▄        [94m[1mAntigravity CLI 1.5.13[m[K
+     [38;5;149m[48;5;113m▀[38;5;143m[48;5;107m▀[38;5;173m[48;5;173m▀[38;5;209m[48;5;209m▀[38;5;203m[48;5;167m▀▀[m       [90morbit@sivants.local[K[m
+    [38;5;107m[48;5;113m▀[38;5;71m[48;5;72m▀[38;5;72m[48;5;68m▀[38;5;67m[49m▀[38;5;103m▀[38;5;98m[48;5;68m▀[38;5;97m[48;5;62m▀[38;5;132m[48;5;97m▀[m      [90m/work/orbit[m
+   [38;5;78m▄[48;5;74m▀[38;5;73m▀[m    [38;5;68m[48;5;69m▀▀[49m▄[K[m
+  [38;5;75m▄[38;5;79m[48;5;75m▀[38;5;75m[49m▀      [38;5;69m▀[48;5;69m▀[49m▄[K[m
+[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[94m
+>[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[9;3H[?25h[?25l[11;1HGemini 3.7 Flash (Low) (authenticating) · in 0 / out 0[9;3H[?25h[?25l[11;25Hidle) · in 0 / out 0[K[9;3H[?25h[?25l[4;17H  [90mGemini 4 Neon (High)[K[5;19H/work/orbit[33m[8;1H⚠ Warning[K[34m[1m
+  ⎿  [37m[22m"Gemini 3.7 Flash (Low)" is no longer available. Using "Gemini 4 Neon (High)".[m
+[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[94m
+>[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+Gemini 3.7 Flash (Low) (idle) · in 0 / out 0[12;3H[?25h[?25l[90mAuto mode: edits & safe commands auto-approved (shift+tab to cycle)[m[14;8H4 Neon (High) (idle) · in 0 / out 0 · wk 96.2%[12;3H[?25h[?25l[11;1H[K
+ [33m┃ [m[1mIntroducing Gemini 4 Neon[22m[K
+ [33m┃ [mOur best balance of intelligence, cost, and latency. Get building today with Neon.[K
+ [33m┃ [90mesc to dismiss[K
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[94m
+> [90mAuto mode: edits & safe commands auto-approved (shift+tab to cycle)
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[m
+Gemini 4 Neon (High) (idle) · in 0 / out 0 · wk 96.2%[16;3H[?25h[?25l[90m[3;36H (Google AI Pro)[16;3H[?25h[m[?25l/[K[94m[18;1H> /add-dir[32X[m[2m[32CAdd a directory to the workspace[22m
+  /agents[33X[2m[33CList available custom agents[22m
+  /artifact[31X[2m[31CView and review artifacts[22m
+  /btw[36X[2m[36CAsk a side question without interrupting the current task[22m
+  /changelog[30X[2m[30CShow release notes and changes
+   ↓ 91 more[22m[25;1H  [94m[1m↑/↓[90m[22m Navigate · [94m[1menter[90m[22m Select · [94m[1mtab[90m[22m Complete[m
+Gemini 4 Neon (High) (idle) · in 0 / out 0 · wk 96.2%[16;4H[?25h[?25l[94m/usage[18;4Husage  [m[2mView model quota usage[22m[K
+[K
+  [94m[1m↑/↓[90m[22m Navigate · [94m[1menter[90m[22m Select · [94m[1mtab[90m[22m Complete[K[m
+Gemini 4 Neon (High) (idle) · in 0 / out 0 · wk 96.2%[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[16;9H[?25h[0 q[?25l[34m[1m[H  ⎿  [37m[22m"Gemini 3.7 Flash (Low)" is no longer available. Using "Gemini 4 Neon (High)".[m
+[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[94m
+>[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[37m[1m
+└ Models & Quota[m[8;1H  Account: [94morbit@sivants.local[m
+[K[1m
+GEMINI MODELS[22m
+  [2mModels within this group: Gemini 4 Neon, Gemini 4 Hydrogen, Orchestrator (Neon), Gemini 3.8 Flash[22m
+[K
+  [1mWeekly Limit Remaining[22m[K
+    [[32m████████████████████████████████████████████████[m[2m░░[22m][2m 96.22%[22m
+    [32mRefreshes in 148h 49m[K[m
+[K
+  [1mFive Hour Limit Remaining[22m[K
+    [[32m████████████████████████████████████████████████[m[2m░░[22m][2m 96.15%[32m[22m[19;5HRefreshes in 20m[m
+[K
+[K[1m
+CLAUDE AND GPT MODELS[22m
+  [2mModels within this group: Claude Opus 5.5, Claude Sonnet 5.5, GPT-OSS 120B[22m[25;1H  [1mWeekly Limit Remaining[22m[26;5H[[32m██████████████████████████████████████████████████[m][2m 100.00%[32m[22m[27;5HQuota available[m[29;1H  [1mFive Hour Limit Remaining[22m[30;5H[[32m██████████████████████████████████████████████████[m][2m 100.00%[32m[22m[31;5HQuota available[m[1m[34;1HGEMINI 4 ARGON[22m
+  [2mFor paid Pro plans, Argon quota is separate. Higher Argon quota (included as part of the larger Gemini quota bucket) i[22m[37;1H  [1mGemini 4 Argon Weekly Limit[22m[38;5H[[32m██████████████████████████████████████████████████[m][2m 100.00%[32m[22m[39;5HQuota available[m[42;1H  [90m│[m[2mWithin each group, models share a weekly limit and a 5-hour limit. Quota is[22m
+  [90m│[m[2mconsumed proportionally to the cost of the tokens. Thus, limits will last[22m
+  [90m│[m[2mlonger with shorter tasks or using more cost-effective models. The 5-hour[22m
+  [90m│[m[2mlimit smooths out aggregate demand to fairly distribute global capacity[22m
+  [90m│[m[2macross all users, while your weekly limit is tied directly to your individual
+  (1–37 of 38 lines)[22m[49;1H  [94m[1m↑/↓[90m[22m Scroll · [94m[1mpgup/pgdown[90m[22m Page · [94m[1mctrl+end[90m[22m Bottom · [94m[1mctrl+home[90m[22m Top · [94m[1mesc[90m[22m Close[m
+Gemini 4 Neon (High) (idle) · in 0 / out 0 · wk 96.2%

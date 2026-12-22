@@ -1,0 +1,10 @@
+---
+// Return page after a cancelled credit top-up (#8604). Nothing to refresh: no charge was made.
+import BillingReturn from '../../components/BillingReturn.astro';
+export const prerender = true;
+---
+<BillingReturn
+  title="Top-up cancelled"
+  heading="Top-up cancelled."
+  lines={["No charge was made and your credit balance is unchanged. Go back to Orbit whenever you are ready."]}
+/>

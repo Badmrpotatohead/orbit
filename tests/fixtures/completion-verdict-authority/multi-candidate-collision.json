@@ -1,0 +1,34 @@
+{
+  "fixtureVersion": 1,
+  "capturedAt": "2026-07-13T05:12:00.000Z",
+  "captureSource": "Deterministic collision companion to captured historical fixtures",
+  "historicalShape": "duplicate exact prompt identifier",
+  "queueRow": {
+    "id": 8993,
+    "project": "orbit",
+    "prompt_number": "5094",
+    "authoritative_prompt_number": "5094",
+    "status": "failed",
+    "verdict_source": null,
+    "terminal_reason": {
+      "state": "FAILED",
+      "headline": "Failed"
+    }
+  },
+  "completionEntries": [
+    {
+      "entryId": "captured:duplicate:0",
+      "number": "5094",
+      "queueRowId": null,
+      "status": "✅ Shipped",
+      "commit": "7cb03cf"
+    },
+    {
+      "entryId": "captured:duplicate:1",
+      "number": "5094",
+      "queueRowId": null,
+      "status": "✅ Shipped",
+      "commit": "7cb03cf"
+    }
+  ]
+}

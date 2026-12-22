@@ -1,0 +1,14 @@
+---
+// Return page after a completed credit top-up (#8604). The balance comes from the account;
+// the page promises no timing beyond "once Stripe confirms the payment".
+import BillingReturn from '../../components/BillingReturn.astro';
+export const prerender = true;
+---
+<BillingReturn
+  title="Top-up received"
+  heading="Top-up received."
+  lines={[
+    "Your credits are added once Stripe confirms the payment. Go back to Orbit to see your balance.",
+    "If the balance has not changed after a few minutes, reopen the credits screen, then restart Orbit if it still looks wrong.",
+  ]}
+/>

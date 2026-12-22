@@ -1,0 +1,487 @@
+---
+// Apollo · embedded chat panel.
+// 3-column layout: conv rail / thread / setup checklist. Per README §Panel content #2.
+const checklist = [
+  { label: 'Coding agent configured', done: false },
+  { label: 'Claude auth mode',        done: true  },
+  { label: 'Sivants connected',       done: true  },
+  { label: 'Tunnel active',           done: true  },
+  { label: 'Add MCP to Claude',       done: false },
+  { label: 'First real project + prompt', done: true },
+];
+---
+<div class="ap-shell">
+  <div class="ap-chrome">
+    <span class="material-symbols-rounded icon" aria-hidden="true">rocket_launch</span>
+    <span class="title">Apollo<small>orbit</small></span>
+    <span class="spacer"></span>
+    <button class="gh-btn" type="button">Export</button>
+    <button class="gh-btn" type="button">Hand off</button>
+  </div>
+
+  <div class="ap-status-row">
+    <span class="pip muted">idle</span>
+    <span class="pip green">9 projects</span>
+    <span class="pip green">last active · 3m ago</span>
+  </div>
+
+  <div class="ap-context">
+    <span class="material-symbols-rounded" aria-hidden="true">auto_awesome</span>
+    Orbit Apollo AI — context loaded (global)
+  </div>
+
+  <div class="ap-layout">
+    <div class="ap-conv-rail">
+      <div class="ap-new-chat">
+        New chat <span class="kb">⌃+N</span>
+      </div>
+      <div class="ap-search">
+        <span class="material-symbols-rounded">search</span>
+        Search history…
+      </div>
+      <div class="ap-conv-h">
+        Conversations <span class="n">1</span>
+      </div>
+      <div class="ap-conv active">
+        <span class="ttl">Investigating stale orbit stash…</span>
+        <span class="material-symbols-rounded more" aria-hidden="true">more_horiz</span>
+      </div>
+    </div>
+
+    <div class="ap-thread">
+      <div class="ap-msg you">
+        The Orbit queue is paused due to a stale stash on the orbit project. Please investigate this for me:
+        <ol>
+          <li>Run <code>git stash show -p</code></li>
+          <li>Summarize in plain English</li>
+          <li>Recommend whether to drop or pop the stash</li>
+          <li>Ask me to confirm before taking action</li>
+        </ol>
+        <div class="ap-msg-meta">
+          <span>Age: ~0h old</span><br/>
+          <span>Stash message: [orbit-autostash queue=4398 prompt=2509 origin=pre-pull]</span>
+        </div>
+      </div>
+
+      <div class="ap-msg apollo">
+        I have investigated the stale stash. Here is the status:
+        <div class="h3">1. Stashed changes</div>
+        The stash metadata indicates an automatic stash created before a <code>pre-pull</code> for prompt <strong>#2509</strong>.
+        <div class="h3">2. Summary</div>
+        Looking at your recent completions, #2508 was completed at 13:36 and #2510 at 14:04. Prompt #2509 appears to have been skipped.
+        <div class="h3">3. Recommendation</div>
+        <strong>I recommend dropping the stash.</strong> You've shipped up to #2515 since it was created. Popping it would cause merge conflicts.
+        <div class="h3">4. Action</div>
+        Please confirm if you'd like me to proceed with <code>git stash drop</code>.
+        <div class="artifact">ARTIFACT</div>
+      </div>
+
+      <div class="ap-quick">yes proceed</div>
+    </div>
+
+    <div class="ap-checklist">
+      <h4>Setup Checklist <span class="meta">4 of 6</span></h4>
+      {checklist.map((c) => (
+        <div class={`ap-check ${c.done ? 'done' : ''}`}>
+          <span class="box" aria-hidden="true">
+            {c.done && <span class="material-symbols-rounded">check</span>}
+          </span>
+          <span class="label">{c.label}</span>
+          {!c.done && <span class="ask">Ask Apollo →</span>}
+        </div>
+      ))}
+    </div>
+  </div>
+
+  <div class="ap-composer">
+    <div class="input">Ask Apollo…</div>
+    <button class="mic" type="button" aria-label="Voice input">
+      <span class="material-symbols-rounded">mic</span>
+    </button>
+    <span class="cont">CONTINUOUS</span>
+    <button class="send" type="button" aria-label="Send">
+      <span class="material-symbols-rounded">arrow_forward</span>
+    </button>
+  </div>
+
+  <div class="ap-foot">
+    <span class="model">gemini-3.1-flash-lite</span>
+    <span class="right">
+      <span>Memory</span>
+      <span>Preferences</span>
+    </span>
+  </div>
+</div>
+
+<style>
+  .ap-shell {
+    display: flex; flex-direction: column;
+    background: var(--bg);
+    height: 100%;
+  }
+  .ap-chrome {
+    height: 40px;
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 10px;
+    padding: 0 14px;
+    flex-shrink: 0;
+  }
+  .ap-chrome .icon { color: var(--amber); font-size: 18px; }
+  .ap-chrome .title {
+    font-size: 13px; font-weight: var(--fw-semibold);
+    color: var(--text-hi);
+  }
+  .ap-chrome .title small {
+    margin-left: 6px;
+    font-family: var(--font-mono); font-size: 10.5px;
+    color: var(--muted); font-weight: var(--fw-medium);
+  }
+  .ap-chrome .spacer { flex: 1; }
+  .ap-chrome .gh-btn {
+    height: 26px; padding: 0 10px;
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    font-size: 11.5px; font-weight: var(--fw-medium);
+    color: var(--text);
+    cursor: pointer;
+  }
+  .ap-chrome .gh-btn:hover { background: var(--surface-hi); color: var(--text-hi); }
+
+  .ap-status-row {
+    display: flex; gap: 6px;
+    padding: 8px 14px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg);
+  }
+  .pip {
+    display: inline-flex; align-items: center;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: var(--fw-semibold);
+    color: var(--text-hi); letter-spacing: 0.3px;
+  }
+  .pip.muted { color: var(--muted); background: var(--bg-raised); }
+  .pip.green { color: var(--green); background: var(--green-dim); border-color: var(--green-line); }
+
+  .ap-context {
+    display: flex; align-items: center; gap: 6px;
+    padding: 8px 14px;
+    background: var(--green-dim);
+    border-bottom: 1px solid var(--green-line);
+    font-size: 11.5px; color: var(--green);
+    font-weight: var(--fw-semibold);
+  }
+  .ap-context .material-symbols-rounded { font-size: 13px; }
+
+  .ap-layout {
+    flex: 1;
+    display: grid;
+    grid-template-columns: 180px 1fr 220px;
+    min-height: 0;
+  }
+
+  .ap-conv-rail {
+    background: var(--bg-raised);
+    border-right: 1px solid var(--border);
+    padding: 10px 8px;
+    display: flex; flex-direction: column; gap: 6px;
+    overflow-y: auto;
+  }
+  .ap-new-chat {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px;
+    background: var(--amber);
+    color: var(--on-amber);
+    border-radius: var(--radius-input);
+    font-size: 12px; font-weight: var(--fw-semibold);
+  }
+  .ap-new-chat .kb {
+    font-family: var(--font-mono); font-size: 9.5px;
+    background: rgba(255, 255, 255, 0.15);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .ap-search {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    font-size: 11.5px; color: var(--muted);
+  }
+  .ap-search .material-symbols-rounded { font-size: 13px; }
+  .ap-conv-h {
+    padding: 6px 10px 2px;
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    letter-spacing: 1.1px; text-transform: uppercase;
+    display: flex; align-items: center; gap: 5px;
+  }
+  .ap-conv-h .n {
+    background: var(--bg-deep);
+    font-family: var(--font-mono); font-size: 9.5px;
+    padding: 1px 5px; border-radius: var(--radius-pill);
+    color: var(--muted);
+  }
+  .ap-conv {
+    display: flex; align-items: center; gap: 6px;
+    padding: 7px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    font-size: 11.5px;
+  }
+  .ap-conv.active { background: var(--amber-dim); border-color: var(--amber-line); }
+  .ap-conv .ttl {
+    flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    color: var(--text-hi); font-weight: var(--fw-medium);
+  }
+  .ap-conv .more { font-size: 14px; color: var(--muted); }
+
+  .ap-thread {
+    padding: 14px;
+    overflow-y: auto;
+    display: flex; flex-direction: column; gap: 12px;
+    min-height: 0;
+  }
+  .ap-msg {
+    padding: 12px 14px;
+    border-radius: var(--radius-card);
+    font-size: 13px; line-height: 1.55;
+    color: var(--text);
+    max-width: 88%;
+  }
+  .ap-msg.you {
+    align-self: flex-end;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+  }
+  .ap-msg.apollo {
+    align-self: flex-start;
+    background: var(--surface);
+    border: 1px solid var(--green-line);
+    box-shadow: 0 0 0 3px var(--green-dim);
+  }
+  .ap-msg ol { margin: 6px 0; padding-left: 22px; }
+  .ap-msg .h3 {
+    margin-top: 8px;
+    font-size: 12px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+    text-transform: uppercase; letter-spacing: 0.4px;
+  }
+  .ap-msg code {
+    font-family: var(--font-mono);
+    background: var(--bg);
+    border: 1px solid var(--border);
+    padding: 1px 5px; border-radius: 3px;
+    font-size: 11.5px;
+    color: var(--amber-hi);
+  }
+  .ap-msg .artifact {
+    margin-top: 8px;
+    display: inline-block;
+    padding: 2px 7px;
+    background: var(--purple-dim);
+    color: var(--purple);
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    letter-spacing: 0.4px;
+    border-radius: 3px;
+  }
+  .ap-msg-meta {
+    margin-top: 6px;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .ap-quick {
+    align-self: flex-start;
+    padding: 5px 11px;
+    background: var(--amber);
+    color: var(--on-amber);
+    border-radius: var(--radius-pill);
+    font-size: 12px; font-weight: var(--fw-semibold);
+  }
+
+  .ap-checklist {
+    background: var(--bg-raised);
+    border-left: 1px solid var(--border);
+    padding: 12px 10px;
+    display: flex; flex-direction: column; gap: 5px;
+    overflow-y: auto;
+  }
+  .ap-checklist h4 {
+    margin: 0 0 8px;
+    font-size: 12px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .ap-checklist h4 .meta {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--green); font-weight: var(--fw-semibold);
+    background: var(--green-dim);
+    padding: 1px 6px; border-radius: var(--radius-pill);
+  }
+  .ap-check {
+    display: flex; align-items: center; gap: 7px;
+    padding: 6px 8px;
+    border-radius: var(--radius-input);
+    font-size: 11.5px;
+    color: var(--text-hi);
+  }
+  .ap-check .box {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    border: 1.5px solid var(--border-hi);
+    background: var(--surface);
+    display: grid; place-items: center;
+    flex-shrink: 0;
+  }
+  .ap-check.done .box {
+    background: var(--green);
+    border-color: var(--green);
+  }
+  .ap-check.done .box .material-symbols-rounded {
+    font-size: 10px;
+    color: var(--on-amber);
+  }
+  .ap-check.done .label {
+    text-decoration: line-through;
+    color: var(--muted);
+  }
+  .ap-check .label { flex: 1; }
+  .ap-check .ask {
+    font-family: var(--font-mono); font-size: 9.5px; font-weight: var(--fw-bold);
+    color: var(--amber);
+    letter-spacing: 0.3px;
+  }
+
+  .ap-composer {
+    display: flex; align-items: center; gap: 8px;
+    padding: 10px 14px;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .ap-composer .input {
+    flex: 1;
+    padding: 9px 12px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    color: var(--muted);
+    font-size: 12.5px;
+  }
+  .ap-composer .mic {
+    width: 32px; height: 32px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    color: var(--muted);
+    display: grid; place-items: center;
+    cursor: pointer;
+  }
+  .ap-composer .cont {
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    color: var(--green);
+    background: var(--green-dim);
+    padding: 2px 7px; border-radius: 3px;
+    letter-spacing: 0.4px;
+  }
+  .ap-composer .send {
+    width: 32px; height: 32px;
+    background: var(--amber);
+    color: var(--on-amber);
+    border: none;
+    border-radius: var(--radius-input);
+    display: grid; place-items: center;
+    cursor: pointer;
+    box-shadow: var(--shadow-button-primary);
+  }
+
+  .ap-foot {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 14px;
+    background: var(--bg-raised);
+    border-top: 1px solid var(--border);
+    flex-shrink: 0;
+  }
+  .ap-foot .model {
+    font-family: var(--font-mono); font-size: 10px;
+    color: var(--blue);
+    background: var(--blue-dim);
+    padding: 2px 7px; border-radius: var(--radius-pill);
+    font-weight: var(--fw-semibold);
+  }
+  .ap-foot .right {
+    display: inline-flex; gap: 12px;
+    font-size: 10.5px;
+    color: var(--muted);
+  }
+
+  @media (max-width: 1024px) {
+    .ap-layout {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .ap-conv-rail,
+    .ap-checklist {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ap-thread {
+      grid-column: 1;
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 640px) {
+    .ap-chrome,
+    .ap-status-row,
+    .ap-context,
+    .ap-composer,
+    .ap-foot {
+      padding-left: 10px;
+      padding-right: 10px;
+    }
+
+    .ap-chrome .gh-btn,
+    .ap-composer .cont,
+    .ap-foot .right {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .ap-status-row {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .ap-msg {
+      max-width: 100%;
+      font-size: 12.5px;
+    }
+  }
+</style>

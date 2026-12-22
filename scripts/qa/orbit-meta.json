@@ -1,0 +1,13 @@
+{
+  "description": "Orbit Meta scripts — Orbit project only. Auto-skip on all other projects.",
+  "scripts": [
+    "qa-cli-scroll",
+    "qa-queue-health",
+    "qa-mcp-tools",
+    "qa-server-health",
+    "qa-completion-log",
+    "qa-config-schema",
+    "qa-flash-stuck-message",
+    "qa-sidebar-error-dot-refresh"
+  ]
+}

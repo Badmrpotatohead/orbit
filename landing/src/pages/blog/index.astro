@@ -1,0 +1,43 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export const prerender = true;
+
+const posts = (await getCollection('blog')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf()
+);
+
+function readingMinutes(body: string): number {
+  const words = body.split(/\s+/).filter(Boolean).length;
+  return Math.max(1, Math.ceil(words / 200));
+}
+
+function formatDate(d: Date): string {
+  return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+}
+---
+<Base title="Blog | Orbit" description="Writing from the Orbit team." chrome="none" band={{ image: '/images/stations/wide.webp', eyebrow: '▎ blog', title: 'Notes from the office.', lede: 'Writing from the Orbit team.' }}>
+  <h1>Blog</h1>
+  {posts.length === 0 ? (
+    <p>No articles yet.</p>
+  ) : (
+    <ul>
+      {posts.map((post) => {
+        const minutes = readingMinutes(post.body ?? '');
+        return (
+          <li>
+            <article>
+              <h2><a href={`/blog/${post.slug}`}>{post.data.title}</a></h2>
+              <p>{post.data.excerpt}</p>
+              <p>
+                <time datetime={post.data.publishedAt.toISOString()}>{formatDate(post.data.publishedAt)}</time>
+                {' · '}{minutes} min read
+              </p>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
+  )}
+</Base>

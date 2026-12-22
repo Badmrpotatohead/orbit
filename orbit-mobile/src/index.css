@@ -1,0 +1,216 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --apollo-header-voice-cleanup: 3753;
+  --orbit-viewport-width: 100vw;
+  --orbit-viewport-height: 100vh;
+  --orbit-safe-area-top: env(safe-area-inset-top, 0px);
+  --orbit-safe-area-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+@supports (height: 100dvh) {
+  :root {
+    --orbit-viewport-height: 100dvh;
+  }
+}
+
+html, body, #root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: #F5F0E8;
+  color: #2A2117;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes mobile-cli-caret {
+  0%, 49% {
+    opacity: 0.85;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @keyframes jiggle {
+    0%, 100% {
+      transform: rotate(-1.5deg);
+    }
+    50% {
+      transform: rotate(1.5deg);
+    }
+  }
+}
+
+/* Ensure layout elements wrap cleanly down to 320px width without horizontal overflow */
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  max-width: 100vw;
+  overflow-x: hidden;
+}
+
+@media (max-width: 400px) {
+  html, body, #root {
+    max-width: 100vw !important;
+    overflow-x: hidden !important;
+  }
+
+  /* Force text, code and pre elements to wrap cleanly on tiny screens */
+  span, p, h1, h2, h3, h4, h5, h6, a, code, pre, button, label, td, th {
+    overflow-wrap: break-word !important;
+    word-break: break-word !important;
+  }
+
+  /* Pre blocks should wrap code instead of stretching container */
+  pre, code {
+    white-space: pre-wrap !important;
+  }
+
+  /* Prevent containers and elements with margins/paddings from pushing layout boundaries */
+  div, section, aside, main, header, footer, article {
+    max-width: 100% !important;
+    box-sizing: border-box !important;
+  }
+
+  /* Keep inputs and controls inside the screen */
+  input, textarea, select, button {
+    max-width: 100% !important;
+  }
+}
+
+/* Chrome can retain a wide layout viewport after a fold. Mirror the narrow
+   rules from above from the corrected React root instead of that stale width. */
+#root[data-orbit-narrow-layout='true'] {
+  overflow-x: hidden !important;
+}
+
+#root[data-orbit-narrow-layout='true'] :is(span, p, h1, h2, h3, h4, h5, h6, a, code, pre, button, label, td, th) {
+  overflow-wrap: break-word !important;
+  word-break: break-word !important;
+}
+
+#root[data-orbit-narrow-layout='true'] :is(pre, code) {
+  white-space: pre-wrap !important;
+}
+
+#root[data-orbit-narrow-layout='true'] :is(div, section, aside, main, header, footer, article) {
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+#root[data-orbit-narrow-layout='true'] :is(input, textarea, select, button) {
+  max-width: 100% !important;
+}
+
+#root[data-orbit-narrow-layout='true'] .orbit-responsive-dialog-scrim {
+  align-items: flex-end;
+}
+
+#root[data-orbit-narrow-layout='true'] .orbit-responsive-dialog-panel {
+  max-width: 100%;
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+/* Mobile theme: all existing token consumers update without remounting. */
+:root {
+  --orbit-bg: #F5F0E8;
+  --orbit-bgRaised: #EDE5D2;
+  --orbit-surface: #FFFFFF;
+  --orbit-surfaceHi: #FBF6EA;
+  --orbit-surfaceLo: #F0E9D8;
+  --orbit-border: #E2D7BD;
+  --orbit-borderHi: #C9BB9D;
+  --orbit-textHi: #2A2117;
+  --orbit-text: #4A3F30;
+  --orbit-textMuted: #8A7E66;
+  --orbit-textDim: #B5A788;
+  --orbit-amber: #7B4F1E;
+  --orbit-amberHi: #9C6428;
+  --orbit-amberDim: rgba(123,79,30,0.10);
+  --orbit-amberSoft: rgba(123,79,30,0.05);
+  --orbit-amberLine: rgba(123,79,30,0.25);
+  --orbit-blue: #2E5DA8;
+  --orbit-blueDim: rgba(46,93,168,0.10);
+  --orbit-green: #3A8758;
+  --orbit-greenDim: rgba(58,135,88,0.13);
+  --orbit-red: #B23A3A;
+  --orbit-redDim: rgba(178,58,58,0.10);
+  --orbit-yellow: #B58A2E;
+  --orbit-yellowDim: rgba(181,138,46,0.14);
+  --orbit-purple: #7C4A8E;
+  --orbit-purpleDim: rgba(124,74,142,0.10);
+  --orbit-orange: #A65A2C;
+  --apollo-bg: #fbf9f4;
+  --apollo-surfaceContainer: #f0eee9;
+  --apollo-surfaceHigh: #eae8e3;
+  --apollo-surfaceHighest: #e3e0d9;
+  --apollo-onSurface: #1b1c19;
+  --apollo-onSurfaceVariant: #554336;
+  --apollo-onSurfaceMuted: #7a6857;
+  --apollo-textDim: #7a6857;
+  --apollo-outline: #887364;
+  --apollo-outlineVariant: #dbc2b0;
+  --apollo-outlineFaint: #ece4d8;
+  --apollo-primary: #8d4b00;
+  --apollo-primaryContainer: #b15f00;
+  --apollo-onPrimaryContainer: #ffffff;
+  --apollo-inversePrimary: #ffb77d;
+  --apollo-glow: #ffb77d;
+  --apollo-tertiary: #006096;
+  --apollo-error: #ba1a1a;
+  --apollo-errorContainer: #ffdad6;
+  --apollo-msgBg: #e4ede8;
+  --apollo-sidebarBg: #f7f5f1;
+}
+:root[data-theme="dark"] {
+  --orbit-bg: #191b1f;
+  --orbit-bgRaised: #22252b;
+  --orbit-surface: #282c33;
+  --orbit-surfaceHi: #30353d;
+  --orbit-surfaceLo: #20242a;
+  --orbit-border: #424650;
+  --orbit-borderHi: #656b77;
+  --orbit-textHi: #f2ede5;
+  --orbit-text: #ded8cd;
+  --orbit-textMuted: #b4b0a7;
+  --orbit-textDim: #9e9a93;
+  --orbit-amber: #d79a5b;
+  --orbit-amberHi: #ffc286;
+  --orbit-amberDim: rgba(215,154,91,.16);
+  --orbit-amberSoft: rgba(215,154,91,.08);
+  --orbit-amberLine: rgba(215,154,91,.4);
+  --orbit-blue: #8cbaff;
+  --orbit-green: #7bcc94;
+  --orbit-red: #ff9494;
+  --orbit-yellow: #e7c86c;
+  --orbit-purple: #d6a3e5;
+  --orbit-orange: #eeb083;
+  --apollo-bg: #191b1f;
+  --apollo-surfaceContainer: #282c33;
+  --apollo-surfaceHigh: #30353d;
+  --apollo-surfaceHighest: #3b4049;
+  --apollo-onSurface: #f2ede5;
+  --apollo-onSurfaceVariant: #ded8cd;
+  --apollo-onSurfaceMuted: #b4b0a7;
+  --apollo-textDim: #9e9a93;
+  --apollo-outline: #858079;
+  --apollo-outlineVariant: #55514b;
+  --apollo-outlineFaint: #383b41;
+  --apollo-primary: #ffc286;
+  --apollo-primaryContainer: #754310;
+  --apollo-onPrimaryContainer: #ffdcbe;
+  --apollo-error: #ff9494;
+  --apollo-errorContainer: #562c2c;
+  --apollo-msgBg: #243c34;
+  --apollo-sidebarBg: #22252b;
+}
+html, body, #root { background: var(--orbit-bg); color: var(--orbit-textHi); }

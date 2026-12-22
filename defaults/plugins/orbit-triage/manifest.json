@@ -1,0 +1,18 @@
+{
+  "id": "orbit-triage",
+  "name": "Triage",
+  "version": "1.3.1",
+  "description": "Bring Triage fix requests into Orbit for your approval.",
+  "author": "sivants",
+  "entry": "index.js",
+  "secretScope": "private",
+  "permissions": ["toasts:write"],
+  "approvalOperations": ["triage_connect_project"],
+  "mcp": { "tools": ["orbit_triage_status", "orbit_triage_connect_project", "orbit_triage_tickets"] },
+  "panelTools": ["triage_pair", "triage_unpair", "triage_status", "triage_sync_now", "triage_set_allowed", "triage_pause"],
+  "panel": { "page": "panel.html", "icon": "inbox", "tooltip": "Triage", "position": "bottom" },
+  "config": [
+    { "key": "INSTALL_TOKEN", "label": "Triage install token", "type": "secret" },
+    { "key": "BASE_URL", "label": "Triage bridge address", "type": "string", "default": "https://triage.studioanchor.app/api/bridge/v1" }
+  ]
+}

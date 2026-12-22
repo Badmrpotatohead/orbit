@@ -1,0 +1,56 @@
+/* Touch shell — desktop retains the handoff's compact controls. */
+.touch .title-row { padding:10px 10px 6px; gap:8px; }
+.touch .apollo-logo { display:none; }
+.touch .button,.touch .link-button,.touch .draft-filters button,.touch .provider-segments button,.touch .review-filters button,.touch input:not([type=checkbox]),.touch select { min-height:44px; font-size:14px; }
+.touch .button { padding:0 16px; }
+.touch .icon-button { width:44px; height:44px; }
+.touch .tabs { padding:0 4px; }
+.touch .tab { min-height:44px; flex:1; justify-content:center; font-size:13.5px; }
+.touch .mode-pill { height:44px; font-size:12.5px; }
+.touch .consent { font-size:14px; }
+.touch .consent input { width:20px; height:20px; }
+.touch .disclosure>summary { min-height:48px; }
+.touch .tool-row .button { flex:1; }
+.touch .pending-review-callout .button { min-height:44px; }
+.touch .session-primary #kill { display:none; }
+.touch #transcript .feed-item p { font-size:14.5px; }
+.touch:has(#mobile-stop-bar:not([hidden])) .panel-body { padding-bottom:100px; }
+.touch #mobile-stop-bar:not([hidden]) { display:flex; position:fixed; bottom:0; left:0; right:0; z-index:4; padding:10px 12px calc(12px + env(safe-area-inset-bottom)); background:var(--bg-raised); border-top:1px solid var(--line); }
+.touch #mobile-stop { width:100%; }
+.touch:has(#mobile-stop-bar:not([hidden])) footer { bottom:76px; }
+.touch .feed { max-height:420px; }
+
+.touch .input-wrap { min-height:44px; }
+.touch .pending-review-callout>.link-button { min-height:44px; }
+
+.touch .draft-card .button { min-height:44px; font-size:14px; }
+.touch .draft-card .draft-metadata>summary { min-height:44px; }
+
+.touch .join-actions { align-items:center; }
+.touch .join-actions>#join-reason { min-width:130px; }
+
+/* #8140 Private Apollo conversation. */
+.assistant-card { display:flex; flex-direction:column; gap:8px; }
+.assistant-card .section-head { margin-bottom:0; flex-wrap:wrap; }
+.assistant-messages { max-height:420px; overflow-y:auto; overscroll-behavior:contain; display:flex; flex-direction:column; gap:8px; }
+.assistant-message { padding:9px 11px; border:1px solid var(--line); border-radius:7px; background:var(--surface-hi); overflow-wrap:anywhere; }
+.assistant-message p { white-space:pre-wrap; margin:4px 0; }
+.assistant-speaker { font-size:11px; color:var(--muted); }
+.assistant-user { margin-left:20px; }
+#assistant-form { display:flex; flex-direction:column; gap:6px; }
+#assistant-input { resize:vertical; min-height:58px; }
+#assistant-state { margin:0; }
+.assistant-secondary .feed { max-height:260px; }
+@media(max-width:900px) { .assistant-messages { max-height:350px; } }
+
+.assistant-retracted { border-style:dashed; }
+.assistant-retracted>p:not(.assistant-message-state) { color:var(--muted); text-decoration:line-through; }
+.assistant-message-state { display:block; font-size:11px; color:var(--muted); margin-top:4px; }
+
+/* Private meeting context and review proposals (#8148). */
+.assistant-join-options { margin-block: 12px; }
+.assistant-join-options textarea { width: 100%; box-sizing: border-box; }
+.assistant-proposal { border-inline-start: 2px solid currentColor; padding-inline-start: 12px; margin-block: 12px; }
+.assistant-proposal p, .assistant-citation p { white-space: pre-wrap; overflow-wrap: anywhere; }
+.assistant-citation { margin-block: 8px; overflow-wrap: anywhere; }
+.assistant-citation summary { cursor: pointer; }

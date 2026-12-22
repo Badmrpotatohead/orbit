@@ -1,0 +1,7 @@
+---
+// The old "confirm your email" holding page. Signup no longer needs a
+// confirm step, so anything still pointing here goes to the signup form.
+export const prerender = false;
+
+return Astro.redirect('/#join', 302);
+---

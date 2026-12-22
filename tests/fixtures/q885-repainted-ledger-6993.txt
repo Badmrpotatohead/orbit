@@ -1,0 +1,18 @@
+<completion_report>
+STATUS: Shipped
+SUMMARY: Recovered an honest repainting TUI ledger.
+FILES: src/prompt-log.js, src/server.js
+COMMIT: abcdef1234567890abcdef1234567890abcdef12
+NOTES: none
+VERIFICATION:
+PASx[4GS | Fresh Git head | command: git rev-parse HEAD; result: matched
+PASx[4GS | Validator output | command: node validator.mjs; result: allPassed=true
+PASx[4GS | Production disabled | command: git show; result: disabled
+PASx[4GS | No superseded runner | command: git cat-file -e; result: absent
+PASx[4GS | Raw replay retained | command: node --test; result: unchanged
+PASx[4GS | Clean sidecar persisted | command: node --test; result: written
+NOT-RUx[7GN | Database preflight | reason: credentials unavailable
+NOT-RUx[7GN | Live deployment proof | reason: production access unavailable
+FAIx[4GL | Fresh deployment equals authorization | command: git rev-parse; result: mismatch
+FAIx[4GL | Production deployment exactly matches | command: git ls-remote; result: mismatch
+</completion_report>

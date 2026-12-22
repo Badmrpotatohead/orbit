@@ -1,0 +1,58 @@
+---
+// One unlisted page per Orbit feature explainer (src/data/learn-videos.json):
+// the video with poster and captions, the episode's own one-line description,
+// its docs page when there is one, and the next episode. noindex, outside the
+// sitemap and the site navigation; the onboarding emails link here.
+import Base from '../../layouts/Base.astro';
+import { learnVideos, formatDuration, type LearnVideo } from '../../lib/learn-videos';
+import '../../styles/learn.css';
+
+export const prerender = true;
+
+export function getStaticPaths() {
+  return learnVideos.map((video, i) => ({
+    params: { slug: video.slug },
+    props: { video, next: learnVideos[(i + 1) % learnVideos.length] },
+  }));
+}
+
+const { video, next } = Astro.props as { video: LearnVideo; next: LearnVideo };
+const total = learnVideos.length;
+---
+<Base
+  chrome="none"
+  title={`${video.title} | Orbit`}
+  description={video.description}
+  canonical={`https://www.orbitdev.app/learn/${video.slug}`}
+  ogImage={video.thumbnailUrl}
+  ogType="video.other"
+>
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="learn-page" aria-labelledby="learn-title">
+    <div class="learn-eyebrow"><a href="/learn">▎ learn</a> · {String(video.number).padStart(2, '0')} of {total} · {video.feature}</div>
+    <h1 id="learn-title">{video.question}</h1>
+
+    <div class="learn-player">
+      <video controls playsinline preload="metadata" crossorigin="anonymous" poster={video.posterUrl} width="1920" height="1080">
+        <source src={video.videoUrls['1080p']} type="video/mp4" media="(min-width: 1000px)" />
+        <source src={video.videoUrls['720p']} type="video/mp4" />
+        <track kind="captions" src={video.captionsUrl} srclang="en" label="English" default />
+        <a href={video.videoUrls['720p']}>Download the video</a>
+      </video>
+    </div>
+
+    <p class="learn-lede">{video.description}</p>
+    <div class="learn-meta">
+      <span class="learn-duration">{formatDuration(video.durationSeconds)}</span>
+      {video.docs && <a class="learn-link" href={video.docs.url}>Read the docs: {video.docs.label} →</a>}
+    </div>
+
+    <div class="learn-actions">
+      <a class="learn-cta" href="/#join">Try Orbit free →</a>
+      <a class="learn-next" href={`/learn/${next.slug}`}>
+        <small>Next video</small>
+        <span>{next.feature}: {next.question}</span>
+      </a>
+    </div>
+  </section>
+</Base>

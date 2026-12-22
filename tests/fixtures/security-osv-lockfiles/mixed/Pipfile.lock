@@ -1,0 +1,58 @@
+{
+    "_meta": {
+        "hash": {
+            "sha256": "fixture"
+        },
+        "requires": {
+            "python_version": "3.11"
+        },
+        "sources": [
+            {
+                "name": "pypi",
+                "url": "https://pypi.org/simple",
+                "verify_ssl": true
+            },
+            {
+                "name": "corp",
+                "url": "https://pypi.internal.example/simple",
+                "verify_ssl": true
+            }
+        ]
+    },
+    "default": {
+        "flask": {
+            "hashes": [
+                "sha256:fixture"
+            ],
+            "index": "pypi",
+            "version": "==2.0.0"
+        },
+        "requests": {
+            "hashes": [
+                "sha256:fixture"
+            ],
+            "index": "pypi",
+            "version": "==2.32.4"
+        },
+        "internal-lib": {
+            "editable": true,
+            "path": "C:\\Users\\Test User\\My Projects\\internal-lib"
+        },
+        "vendor-sdk": {
+            "git": "https://github.com/example/vendor-sdk.git",
+            "ref": "main"
+        },
+        "corp-utils": {
+            "hashes": [
+                "sha256:fixture"
+            ],
+            "index": "corp",
+            "version": "==1.0.0"
+        },
+        "loose-pin": {
+            "index": "pypi",
+            "version": ">=1.0.0"
+        }
+    },
+    "develop": {}
+}

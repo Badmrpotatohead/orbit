@@ -1,0 +1,3 @@
+# Pinned Semgrep input for the Security test toolchain lock.
+# Regenerate the hashed lock with the command in tools.json.
+semgrep==1.177.0

@@ -1,0 +1,27 @@
+{
+  "id": "orbit-discord",
+  "name": "Discord",
+  "version": "1.1.2",
+  "description": "Build notifications, channel monitoring, and Apollo digests for Discord",
+  "author": "sivants",
+  "entry": "index.js",
+  "permissions": ["queue:read", "projects:read", "toasts:write"],
+  "mcp": {
+    "tools": [
+      "discord_read",
+      "discord_channels",
+      "discord_digest",
+      "discord_monitor_add"
+    ]
+  },
+  "panel": {
+    "page": "panel.html",
+    "icon": "forum",
+    "tooltip": "Discord",
+    "position": "bottom"
+  },
+  "config": [
+    { "key": "BOT_TOKEN", "label": "Bot Token", "type": "secret" },
+    { "key": "WEBHOOK_URL", "label": "Default Webhook URL (optional)", "type": "secret" }
+  ]
+}

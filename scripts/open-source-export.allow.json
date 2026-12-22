@@ -1,0 +1,1478 @@
+[
+  {
+    "file": "defaults/project/.github/workflows/flow-tests.yml.template",
+    "rule": "database-password",
+    "hashes": [
+      "1dd51fd35103917a93baf7d5fa76d13ec73e88eaeeb77d84a8e621acff1d67df"
+    ],
+    "reason": "The local PostgreSQL service uses the fixture password declared in the flow-test workflow."
+  },
+  {
+    "file": "packages/twins-kit/README.md",
+    "rule": "database-password",
+    "hashes": [
+      "1dd51fd35103917a93baf7d5fa76d13ec73e88eaeeb77d84a8e621acff1d67df"
+    ],
+    "reason": "The local PostgreSQL service uses the fixture password declared in the flow-test workflow."
+  },
+  {
+    "file": "scripts/security-sweep-harness.mjs",
+    "rule": "aws",
+    "hashes": [
+      "358efa9ad8a3e6a373e6204c41403408f028b04ce1c1714ad1f2d01e5ebe0f1a"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "scripts/test-codex-pty-exec-fingerprint.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "1309963dab3cae125d42568ae430292d99fda434b2652b974de464228eedad7f",
+      "75c7aad3f8f175653696978db4e3d67fa72cd9b4d85242ee10ba1444aad0c6a3",
+      "afae8815b750cc5c0c6ca624612d37fe0686132ebe5ab6df94b7085e18c98949"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "scripts/verify-phase-1c-a.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "scripts/wsl-node/phase7d1-editor-controller-live.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "837f190329b9140762c0b7001536f52e27a74decee8ee09073fd7b0ff8a55a0e",
+      "9fafba3fae16d39046080087c1691252cb1f482be4c4e3c0b4e401d0a27856bb"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "src/apollo/bindings/read.test.js",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/apollo/bindings/read.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "4ce1c7a619deed2c9e97883d2415100b4c07dd4ffeac919ceaa6bdca30799a2d"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "src/apollo/secret-scan.test.js",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/apollo/secret-scan.test.js",
+    "rule": "private-key",
+    "hashes": [
+      "b5045e8bb3393f387f898371680fb9cd825fb6d0ef63002896e59b84c0ee0795"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "src/apollo/secret-scan.test.js",
+    "rule": "jwt",
+    "hashes": [
+      "d0568c313d1c5d0b44c4e9894b01d8a901ee8438c063ade71cef42d01617c444"
+    ],
+    "reason": "Seeded jwt test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/benchmark-runresult.test.js",
+    "rule": "openai",
+    "hashes": [
+      "570945b67fe425d42f3439fe8908bd1f1ecea51a60af26d376f6dd46d9294ddc",
+      "a9a525f5998b467bdaa375c1806673efba16256a8927067c782faec80e424662",
+      "bb28b6467b41697f1174e120f70fbc1acd9ffeb057f7aa47ef73cddf28d5aee4"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/benchmark-runresult.test.js",
+    "rule": "github",
+    "hashes": [
+      "3f16990659ea0ea360fc5fcad02d91e8ec749039dc37bfbf4409ee5e41328615",
+      "ae8754608195aafb81001fbdb911f6019eb8b13fa6e5ef7229ea71b0b9a7f976",
+      "e05e46768f0eb7513173c354fc22fccb443400c52c923cabc18914942edb509a"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/benchmark-runresult.test.js",
+    "rule": "aws",
+    "hashes": [
+      "743554670c6065b3f7f13ac4f07e392f977b3556ceb7457411633c454bcbece8",
+      "b36a18adf436211e5a904289b118c089d9a6c20785b3f7990c2aed1090f17200"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/benchmark-runresult.test.js",
+    "rule": "slack",
+    "hashes": [
+      "a212effa3e2c519a7d3c09eb298cce5d3354e4246ee1a55353157655c263361b",
+      "a5c3a8f89ee7699f805c73a4bb1a1b1affbb20ac878b62f3e050610b7bea4606"
+    ],
+    "reason": "Seeded slack test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/benchmark-runresult.test.js",
+    "rule": "private-key",
+    "hashes": [
+      "68821aacf22b2e47996d2f20373487c4cd05ee85becbeaa214d4b3bf91300e12"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "src/glossary/__tests__/exclusions.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "7bf2224fb4ce78d36c5afa0974d76343cf44f3870490487f8cf4f9840f8ba6fa"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "src/redact.test.js",
+    "rule": "openai",
+    "hashes": [
+      "6c5cc3c286fd527279a7495d7af236f78e4945a3b6a59e207eb7ebb44bed7d6a"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/redact.test.js",
+    "rule": "jwt",
+    "hashes": [
+      "fa1c0d28faaa08fd253344769128ca6985715b94369c58da4f0b27059fe453aa"
+    ],
+    "reason": "Seeded jwt test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "src/redact.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "41746fa91376deb4968d008326e51a5ee5454e65b52568999c5fce3160caef13"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "test/fixtures/firebase-config.js",
+    "rule": "google",
+    "hashes": [
+      "a9ce740c8d18c4edc7ed389bbd012267fcfc0f37ee6e1c2c28608fa2f64d3abc"
+    ],
+    "reason": "Synthetic Google API key used by the QA secrets scanner fixture."
+  },
+  {
+    "file": "test/fixtures/malicious-secret.js",
+    "rule": "google",
+    "hashes": [
+      "fdba3d465ec9276e80ca9d0a18cf526406155720029359fc8ee2ebc935d9148b"
+    ],
+    "reason": "Synthetic Google API key used by the QA secrets scanner fixture."
+  },
+  {
+    "file": "tests/agent-cli-spawn.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "011e0770ad1fad057a2bfc6925b80acdd8211df3949bcd1da0bc01f093f51b09",
+      "959786e113e61b1fc8f0fd5b29b3af763c3fc1257bf1146f3ff04b5ec874bf56"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-harness-runtime-6447.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "c64006befb8fc31cfd52cfe71cb8b21ef4fc655a74035658be840100ffea2e27"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-scorecard-8585.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "82be8a4d9cdebab78235e6d0618fdea34065fcb6f498073283ff4ec7376e551a"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/agent-sessions-capability-grant-6853.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "96984e18c60c3e0dee607e72e3d42b0bbab8452ffc443292e7374a1053fef927"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-capture-gate-6853.test.mjs",
+    "rule": "anthropic",
+    "hashes": [
+      "05a849b834a70c7a0d1c7530fd095641875e988c78dede4e1ba9025082eda557"
+    ],
+    "reason": "Seeded anthropic test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/agent-sessions-capture-gate-6853.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "440db89644f050d4f1e8138e41ca2bd184b6466d808580a2bf7a8249eb7cc8ab",
+      "86fee66e785df967ad9656a77ae0d9c56ef1bd7985058b7df2fd29c69b006bb7",
+      "b60864b29240c084d4907bcf20bcb43c335a4bce77e744611723dca439ea27b7",
+      "cc47d384d096419a6f65a621d6c4a94b26a273d0d78cd2e91574bc9c9659f47b",
+      "e868de6b4385ee322c5192022ec06d40d8d346a1b32bd74911112b7b9f5d4e97"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-conditional-auth-7059.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "41b87ac14d3ca0763c38a1d9ea06d430f6834488280297ddadbd0dc8c9991342",
+      "481ecb9b7bb9855457c4fd7ab5c72258116e3c4a64d85a1be64954749851b734",
+      "ed367575943aadf657702b1f88e554a0024b6634e4b9b5d88d8ca3c1cd732a50"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/agent-sessions-conditional-auth-7059.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "1a5063cac5c6f28547f19a981b8c5c4cb85b8afc4abbbf98aca1bd604546f4e1"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-hostile-text-6853.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "8615898ecd59e94e30777e7389a96243a7a97c3fc715712db9bd6c45b97f63ae"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-idle-policy.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "53c4aec530dd9251bb83651604847f2bfad6c60e95d181cf07fe5c421be1d525"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-message-broker.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "e6241044f2c07bceeb0dc1338dcc81c9e78c6d43e09d1759eb73f6942812de8a"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-permission-broker.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "26ec8c4184931b0c512b696a1faaf508ae1e92fd767d151e8d010718afcd851b",
+      "b9ed9346f90d6ecab2ee4d92467054d928b02cfbda9512018ed8d939005caa03"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-runtime-6853.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "c4ac5d5a701f1e291973c96496dc47bbcaac4d3b533bead971e7fdfb1bb07c0c",
+      "cc47d384d096419a6f65a621d6c4a94b26a273d0d78cd2e91574bc9c9659f47b",
+      "d9a4e77a482e66a070aebf857da997108a82047c1a06229743a5f7c274f9eb80"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agent-sessions-session-environment.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "1a5063cac5c6f28547f19a981b8c5c4cb85b8afc4abbbf98aca1bd604546f4e1"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/agentless-dispatch-credential-gate.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "1fd4f4719a177b79d5a8efab100b644feebee08860e794b690cde83591161e46",
+      "6deac7de8d082139688d509dbe53d78504efdd59c0f5332409f028fbaa0da060"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/antigravity-publication-refusal-copy-7577.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "79466df58b05de442781594681c2e890fd40dbb4fb68eba00ee59af25f90780d",
+      "d103ca71907e8a405a5cb8bd452af8f71e2d3c1ea652a6427392f3df01eb91b4"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/apollo-action-gate-7648.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "9572ea7f984422754cb7094506697d881e5b83313354c819467ec220c7bbdde1"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/apollo-onboarding-build-prompt.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "3f8f7b64d437194916015d97bce4be0e0a351639f7767a4475fb97e3d6f16317",
+      "d80337f46b00e6c274558b11d2a176689558219a289ced7565fffe8a9466dfb4"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/app-read-tools-8512.test.mjs",
+    "rule": "anthropic",
+    "hashes": [
+      "a53cbb7cd616d3afa994d0593f3eb0152d23e779022b4b32ccf95b3cfe03e72e"
+    ],
+    "reason": "Seeded anthropic test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/app-read-tools-8512.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "82bc6d8191b54aab96d90bf5a5e6f945c97c4217200392581f4a6081b75217fe"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/app-read-tools-8512.test.mjs",
+    "rule": "jwt",
+    "hashes": [
+      "b7f58c89378dbd37d81a99e676c77d9bbbddec9f7e49e1e42c71ad463bb26a01"
+    ],
+    "reason": "Seeded jwt test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/app-read-tools-8515.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "12eb1550df406b994566436c737eeb8b0b197f1ccf4112c6e1b2897e1e54e25e",
+      "ad5f5dd51f5f7554848ed2cbb4ebd6e945706b85a3945a0f21d01807d5595a96",
+      "d4991c027dcf86737812de6da9e163e094097ac2843a0b67aeae5b8514b3d0d3",
+      "ece6aa93aa83fb9f94517973cb0802b3b02c87732f4b2a6581c6e82eb411c063"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/app-read-tools-8518.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "9132dc0dcc9cf928267c977a5b8bb9b8351ea9b0bfd44de5080e9ff4d06b1719"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/benchmark-corpus-everyday-8587.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "c3d771e75fdb25e7f069f3dfa7d1472313e1b8cfaccc91e14c64e804bfb656fd",
+      "e7617a2573d5a2fcdf91fa0a9885024476aa6af9a7e42a883c5c066223bad221",
+      "ecd37a8052cfac103c5ad244846441a31a58b6d991bc411bdf814f8f9fa19899"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/benchmark-raw-response.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "a9a525f5998b467bdaa375c1806673efba16256a8927067c782faec80e424662"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/benchmark-worktree-reclamation-8096.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "18c81207a23912241f875ef1e76ce3751e1103ba31a3361a7c09bc995673ebd6",
+      "7a5ac61e0880fdf7fbdfa75fd2c3e32585636239db8052876358cce67aca95a8",
+      "ba41f07bb33bbda5624db1a2a5914e180f75ceb20aff72a14ea7e0880675f6e6",
+      "f6bb5eafcb5de74a6fb18c5c80c6d9d446f85921e3c496ab622938424a624307"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/codewhale-reasoning-effort-7578.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "62e5253fcfb67ff2308ba4f407efedcb27b8e068856f93e5623c8439faa06e1c"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/compute-isolation/test_scene_guard.py",
+    "rule": "user-path",
+    "hashes": [
+      "d29d0d2a5480fc14eba471fb574b819f4be84208b19fb42f8eaaefec6656564f"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/compute-launcher-8621.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "94141b0f65bafa340bfaf0a0f410c9984ad46bac3308a31f93984240ebb29a09",
+      "9a0255672ed3a480b586813deb95e498da0f9d2a76de2862584fd8b60098aae5",
+      "b258c4b8a395d2e716ed804c705bbce4cfc1b21410666852bfea8bf35e17d13d"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/compute-launcher-install-8625.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "225c107aec7230a536308e65585a43628ff16ef7e8bb15454c347bccc212573c",
+      "972ce974f9bc87bdb4e3031aee07f99fdb0f478a62ba979d8072215d4dd1b4c5"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/compute-template-8621.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "fa1ebbbd436566cc7f8ac01a190500f8354810484fb8d438f05b90ff958410d5"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/dcg-hook-detection.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "8f0d8b5972e462eb555d389476061605ff0230a8695f67a9ef81e3724f2e7d27"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/deploy-secret-boundaries-8057.test.mjs",
+    "rule": "database-password",
+    "hashes": [
+      "8de60b3086979df876722d1e3f0e87af50f0dee9b22b645ddfcef772e20e0237"
+    ],
+    "reason": "Seeded database-password test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/dispatch-release-notes-7175.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "3631b5f17840df1cb0575b3708c982cf0ad5f89a00a1b1af1dcdf21f75b9a1cf"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/dispatch-release-notes-7175.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "f785c3e4353c3f99d07ebc025cb8c740d596e3256064267af3874a4eab66aeb4"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/feedback-error-report-6364.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "6c5cc3c286fd527279a7495d7af236f78e4945a3b6a59e207eb7ebb44bed7d6a"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/feedback-log-redaction-4788.test.mjs",
+    "rule": "anthropic",
+    "hashes": [
+      "47f4ebdc7b354eda0cc065d709ffc86a0aeecf5196944bd21e124114438cdcaf"
+    ],
+    "reason": "Seeded anthropic test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/feedback-log-redaction-4788.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "faaa7b43e631a9e9a3242da86d987ec050a9f0db84884dbddce714774b2f761c"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/first-run-setup-8526.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "09e83b73ce4a413540cc46d00717187b569a674308429c50474e88ef90fca638",
+      "2df3382b7b8708459d3d035b8b6df23e629a4765f48dc8555bce857b4e971579",
+      "54b514adb5d56a128cf62572595de19f94175de97973a1314cdfa0ec1ce1f0f7",
+      "5af556368d039103866ca0e60f9cd285d7d568e657c972931b0109acaa0e31e5",
+      "96d7f5276fc56dbbf6866193b1665dc234f9216d1d2fbcdd6d5564d92f6526c6",
+      "baa2fbd92351cfe8279de107bf67b8e53711840c5a9a19e6bd879637e0cdac41",
+      "c2b18f8adcc6b8a8dfecba6b1b71f72bca14c9a939526e206a96b307c11301fd",
+      "c48675753bfe37173e266d2c5ec71c113a17d5d5d764697c9bda14656c595a92",
+      "dd052aef33b16bb99fafea41c00687e2784cefce7df2fcb2f284ebf788dd6156",
+      "fc1fb94c3749bb01523bd6940a147c2804536999bf33dcaad4a43b7bdaa05486"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/first-run-setup-8526.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "1dd2caf0a66fac9e72a331ed61804b38dfbe5502d001f2255542819ec842ae4d",
+      "27e57d7a37fd7cb8437fcf62d355c899b944b2b944c51dc9bcfcd24e691b6f38",
+      "4029a6b3ab0d0b133e68daa70c46280a3feb8f38256244efa8e6152f90cc1441",
+      "92e6fab070838d66f6eea4b6662e8465ef28304d50808009a50e0ce817395db7",
+      "d80834e4c46127c23200c7d838e3cba4dbdf6e1cb74bbba19c95342eeba01912",
+      "e153a623374faa669bf70840a741f13278765fc1627a046bc5f1261fc7393ce6"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/memtrace-settings-list-banner.txt",
+    "rule": "user-path",
+    "hashes": [
+      "997a998f2c6cdee8c974218f783362ba736860125cd287ea3b129f69b20f6d65"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/Gemfile.lock",
+    "rule": "user-path",
+    "hashes": [
+      "e99706783e9b4e65ba783c3dedfddfb53732f4cf4af6fdc50b92c34906ddff3f"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/Pipfile.lock",
+    "rule": "user-path",
+    "hashes": [
+      "8222a68a3c7a2dd128cf96d28c8a68c3e1516d5470063e4063c94bbaa5cacc81"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/composer.lock",
+    "rule": "user-path",
+    "hashes": [
+      "bae27dbc36d569935e14ddfc97ed0ab60e1f2fe1cb503eef07e04a3c0bf6c2e1"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/pnpm-lock.yaml",
+    "rule": "user-path",
+    "hashes": [
+      "4a045902e8c2548d7e1e4b8aa6a3e51749ff42252a39420b9a2bf170a7e2a631",
+      "d176978f66f5976c831b5305ab57e5bc6b3f05ac2b12e3889ef0037b30bf9584"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/poetry.lock",
+    "rule": "user-path",
+    "hashes": [
+      "90e3777b9df838a0cbf21b23bea636e815df11b889eedc80ab0df7e8df1596a8"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/uv.lock",
+    "rule": "user-path",
+    "hashes": [
+      "e6d6483777013e4ef629e52761214367194604c3638954852d7bfe83fff2bc15"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/yarn-berry.lock",
+    "rule": "user-path",
+    "hashes": [
+      "a4f445975ef8e4c770793d99cd967a8a982cd8336afcc613f91f1108f4ed6e9d",
+      "fcfb38a0d066c406bfd4cd06d0ec854ec8a59851404cf173f75659477a051dce"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/fixtures/security-osv-lockfiles/mixed/yarn.lock",
+    "rule": "user-path",
+    "hashes": [
+      "d9c93a48cfe07eea360dd00c376042d672267c055078a6e6e6d2e77ffe1b158c"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/git-publish-state-5406.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "d66f4cc7d7c08ec57ca73717f8625478602fd28781494d2876f871b01f4f35b9"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/git-secret-gates-7886.test.mjs",
+    "rule": "private-key",
+    "hashes": [
+      "0b420734227b36a6dc4deb40392fe0cccd6fce6737aff68e6d1368a2fe77a566"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "tests/git-secret-gates-7886.test.mjs",
+    "rule": "jwt",
+    "hashes": [
+      "02125b3428811b3e01d3c07c1f79edd4238e0f5555aa0be43d9e319a69e3444a"
+    ],
+    "reason": "Seeded jwt test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/git-traffic-reduction-7188.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "8483bb354fef1d8f0b56582eb070eabf491f179012326c591502f0b808de3522"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/helpers/itsaplan-orbit-host.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "9903ca4296a0ba828700905baf16434ae02f5a1c4e492d095bb40d56b8619c2a"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/image-studio-restart-7593.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "bd4321d661f1279c5454b7ad0f5d7a2a5506607af1e2aed08bc6a89da62a4746",
+      "d4657a4ad44c4d274432d934387a503297a5a80af6031dcbe55990a15796acdb"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/index-janitor-5590.test.mjs",
+    "rule": "private-key",
+    "hashes": [
+      "d8aff3f6a56235fd932b9ab162b0e642349b4a5dc8a29231f3faff0b0302f3bb"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "tests/kill-stale-orbit-filter.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "2fa31f39098411ad757ee63c442b55fab9f057d75684ad995394f0d634d853d0",
+      "73515fcd4bea2663abf07a5d27db939ff26e23b6e63c9ebde8ef012c055605c8",
+      "bf8c9c60e0e46b9513896b35d5fb6876fd1d02b5445c7b5f49877f6db32c12da"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/machine-health-8543.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "ca91c2e1570fee4dbc7b571bb10168efbdbd41150509dcae9579e6d4baa4e059"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/machine-health-8543.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "3e80eb0e46138b73b4c08a0302d95a75848a996d8769d930dab636e3d06dc817"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/mcp-workspace-read-roots-7611.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "1cf00a7242ee4a5b346b2f4394f7cf8ffc1ea8a54c25a6c0ea0301a420637be6",
+      "3a98c2cdae406876ead4e216596d2c10ba0712356a7dc66b49dde00c597eb1bf",
+      "56a6883bf0b9748cc17f445678c3ebb54816dd49fa8f3e4261ce576459fd0454",
+      "95954a0a0668b210f45a208e1da9c6da18e7186760b57fbfc992e21bb154537f",
+      "9ea40525a7a127b57e87594715c2f92ef47db7a1390d0fb5ec7a3aa01743c4b5",
+      "d2179d185aeddbc78c89024782272ae027ec6d245f76dc447e4f2295c8f671d7",
+      "f54cf2698da214eb836e13f3ac58709b4b0696e0b9a32c8097a2a532f79ebd84"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/mcp-workspace-read-roots-7611.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "5c3139c2fee84abb042891663dd25d5146f09c6ba79e10bc475d788845589f79",
+      "a7b9a817bd65f0251f67e025209599328308e225f7aa4b15856fd0f1c069d723"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-agent-config-6639.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "5092e747e0bc04ad244cc33f3fec3cad9db539986f301f9e64277276eb7d8630"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-freshness-reconciliation.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "9feb6a7419c48d4f35b67060938b3a93ec493573fd37f26e64094fc436a86bb1"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-recovery.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "2c1b7a0fd8891c20f88774dadab805b9c0ee68066c7acc9ae8bf66842255f711",
+      "809811ff7156cb54dd19226be2bdc9d7d95b50d8087e98761a294c8b3df05894",
+      "bd0d71e0edf2322ffdb52f62e68be57ee2fcb93c19a37c36036f0aceee2d0ad8"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-start-backoff-8596.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "4edb4d1e52634ceeda6d4d7b0671c958b0f830ee72e4e82d865790a5ff11cb46"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-startup-helpers-4747.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "0885a1371574983f8cef4014fd8a16553e6723928884f1c5fba3eacb3808cdbf",
+      "79aa740a71f722728419f3aa2383f6315751b1cca57b92e284e88396e1d111c7",
+      "9229e1d41c41bea449bbcd4d2718677104b1376b8a5edbc41239ac0c8f1feeb9",
+      "b7b8c673952a269343c12430edaf902e5d9533ddee9b6fd4871377e9bf08374b",
+      "c9bffd89544bad9a572166ffd03d09e99453f31a3ad37ba63c2f504d6f970bba",
+      "dc4b4222a1e9cf99cf51b364807dbaf19e134e902177df3f7abcc01622b312a5",
+      "e5fe33638cf2ca3eed724afa14af05435bfcdaad435f538e2f992e2189030e2b"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-windows-paths-8052.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "240728eb714149ceb7c27d49b1ef15257912401f11092fec579b27df163d9bc8"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-workspace-parent.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "36a7cc664a21ef32d8fbe3a8869ae88bd204deb56b6bc057219652dc43494287"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/memtrace-workspace-selection-8367.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "4c9bc63e94e78e5a02a6d92daa6a6431731835638282979939de529eaf2aaa07"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/migration-release-gate-6547.test.mjs",
+    "rule": "database-password",
+    "hashes": [
+      "1d1629fe6584cca7bdb8fdf5dda8aad7e7145f4d37688809e25e071deafd2b74",
+      "7c9942a8fc61d50fdad9aca2ed2eaaa472b291984e2a35c650baf3e8b0e070b0"
+    ],
+    "reason": "Seeded database-password test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/node-endpoint-identity-6372.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "29a402650e94c56108d052ea1283ca6bff54f9bdf146f91051e2d844edc39c35"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/orbit-itsaplan-e2e.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "47876611065563d20ede34aa6f33b4cb56fc618eadbc2a3ff378e2b357611f22",
+      "b835cb5c75e1ddca22d2c3359f54e727c69d780049bbbba2c58cbb4188e2ffdb"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/orbit-itsaplan-plugin.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "252be4e190095110a19a7933c8fc1bb5596b488e49d6abd55e6c218261798a88"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/orbit-itsaplan-safety.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "b0730f8938cf5c0399db0f784ddadd9b0eefac385082af79c375b758bdf378a3"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/orbit-itsaplan-safety.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "5d90eece819804c83f738eacad98d5c6e5ad7d5077070baa02b93b0210061f0c",
+      "f6ee8b62e8d94588f2c3b4b8fa492df5dac0c3c4ed227ff7aec24ab9c40bf98b"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/orbit-triage-safety.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "0657ffabd72958618448593cacfec3db2a814f164aeef9c0d422de84b4db7702"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/orbit-triage-safety.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "0657ffabd72958618448593cacfec3db2a814f164aeef9c0d422de84b4db7702",
+      "392f46261cd98ce428fdca2074a7b517d383e382a11a599dc370e4f68c769162"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/origin-sync-preflight-6516.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "d5866ca594bf4d89b4269a9bf5bf10d46e1cebafbbd1c8421d7d86ba6e1de68a"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/performance-plateau-truth-6704.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "11cadbeda68679cbd09b607929ad94865301cdb542ce003ba61d96e368d57557"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/process-tree-authority-7144.test.mjs",
+    "rule": "anthropic",
+    "hashes": [
+      "8378df1c2c9591eb64c89b1de4cb2ea2bca3e0b47c28796ba3a5891af0e660eb",
+      "f530817be7961ca3adbac0c73e19acd706a1845c4f4985035293e12f675906ee"
+    ],
+    "reason": "Seeded anthropic test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/process-tree-authority-7144.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "4528f0bd2a4c8a9d1a513fb329f87b2fa0d489e277508f3044039cf432c4512b"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/process-tree-authority-7144.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/process-tree-authority-7144.test.mjs",
+    "rule": "database-password",
+    "hashes": [
+      "f69a32207c70044fac192847546f3085cbf43a94451a002f710703e1939e064b"
+    ],
+    "reason": "Seeded database-password test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/production-queue-guard.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "21256c1fa8594e8b5e7bf7688ad849631d34ee926406f0d8be7175a17eda1d40",
+      "5c370a2cca9f58cf8144b20ccc1cae628b7192bd2fd1c66917d792550830ab88"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/project-database-environment-8610.test.mjs",
+    "rule": "database-password",
+    "hashes": [
+      "6d5071d6f34786161e7e3d75f69a46d1928d8f29bad3e3b39d97df1cd262777a"
+    ],
+    "reason": "Seeded database-password test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/projects-root-config.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "0d7a5b58923c74315a7344b277552c96c545176884cb7f9c5d41517587c1331f",
+      "2fc59e48c43192bddfb05cf3f8a27a53fb7f29c171d0a03c3aa39799bfbdddb6",
+      "3296d4f4ec34ebfee58e9bf476e84f125273350a3da8ef9c24cf998347311e5c",
+      "33df19c3be4f5fb153897f18477974f20fd55e21d31ca46dd5834a01961e1a94",
+      "42432342a3390f6352337a652cb20d74ec2f44a4007351758c375163eb85ef2b",
+      "4fa370776ad1ba0de7dd02e5fdcfc3de4d6fd544c686c0e8d93561761ae46a1c",
+      "6aed56476e423072cd550b9b1c47fedf0a3add02606bf33545491d55634e4f2a",
+      "768b570c851ccbf48056358f72dbf1c2c803b924df604266337c6d869a91e0a1",
+      "8c900a1c42ef987cf962e82f2d8694f0a5a90425777ff9cd8a08a543d7489a18",
+      "99d7e05082d1c401d4b04be33572407435d7a264e9823b6d38c5cdee3bef8667",
+      "efaeb90dcff1040aca87a4b7a93186394304796a1155b2201b221b9575e72807",
+      "f76dc206da8c92b5596ab229a5d8375e65dfdee631f7edca767774a086df3bb6"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/release-test-gate-7583.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "962420b2ed9ac82b05ede4fd8a09b8f9c9bea0ab714e02e527eacc0b86c7498c"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/reset-transaction-5267.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "2410ba5aa164a517843e7ca85af282b1504fcaef328f9e7f17a3d2e772d24dfb",
+      "3b158f8bf0ddb52248ac7dd4618a644c04fb71d420beaaa97e6b06313dceb231",
+      "6173655cb642384f6cef16a42467f21f7b546f07e9ec4ca17f9f4aae4e7e90c4",
+      "c5ac68dffc74431ee8a6497205edd3947e2dc70a534d4c4c1ebcada36f16df56",
+      "f395b4b42e5a8ce3ac48ca1cada831c4b256c82108b32009b0b52fcc2fab6a03"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/retry-successor-stress-6815.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "03375237113302a475f0e68ac0feb0a62815060a9eaa3108a6e338be44a10214"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/run-process-exit-diagnostic-7620.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "d67ee745ad52ec11f518527f9dcbd613d798585dad89b4dbe614409be94beb69"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/runpod-mcp-asar-unpacked-path.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "66acf58944a8b8d60ee2604fdf7c9e1b69f9f8121061c883ba13984807f13ff9",
+      "78547462a92a5baaecb2ac0faa9b5dd5c80951ba0ddcb1c582d5670e5b49337d"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/security-account.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-ambient.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "358efa9ad8a3e6a373e6204c41403408f028b04ce1c1714ad1f2d01e5ebe0f1a"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-campaign.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "221f7abad687c9a0a4c5d51f9283f5f25cd8dac2f34ac222eeb5354dcd875d7f",
+      "ba94fef946060f5e556722d1f1f4e5e6de65a57de8a3f830c8f130b58031e523"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-commands.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "19fa6964d4da6609b204fb79f5b297c91f1e18f34c2f473f571da49068d1ee07",
+      "a4067a323f921cd8e17f2627775082db4045fa18163f3f3fb550b498be268cbd"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/security-commands.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "04d8ff80b09000edfe8ddd12af35a553b7560be5adfd3d7ca73154ddb48e49b2",
+      "0f518320a185398f23fd677b5e240bba1a9b545637d8c83f8a1b5265de3365e1",
+      "308e238aa20a17308c36579a09d79c0705f26398e223abca14f893d5f047cfc5",
+      "69016c399dccc5ead37ea0b614bea373f21e848a5e34da7079ff50db87853a56",
+      "d20c333fc582f252ec36ddadc9f307c49a7c833d2e48cd9210f082875f3a48ba",
+      "de2b785b0ec0c2cf7b56f19a9146ffe4a35a221c851f1fe3bd3671664dab0358"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/security-config-checks.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "27bbad26f0449857c205fb77e97180a54f75a7cbeccb971c20c5aaf11bde4c8f"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-config-checks.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "358efa9ad8a3e6a373e6204c41403408f028b04ce1c1714ad1f2d01e5ebe0f1a"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-deep-map-fallback.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-deep.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-deep.test.mjs",
+    "rule": "private-key",
+    "hashes": [
+      "0982a8f727dc167e68527e53706a83207dcb1e8218c82d2a405d0f489f393efc"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "tests/security-evidence-8191.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "aab087007f28e3512c99728a37d81480232f4befabcb1f3d78e2a48208b6c36d"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/security-mcp-tools.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "841ded4fd983839546fd422ea302a4dfe86feab5d4969f662d5ae441c1d8ee85"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-mcp-tools.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "473b386aa10f760e746d238b903950d0bf49d0b3bdcb3fc8b80f6ba73fdce29c"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/security-safety.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "ba50cfe90b95a4d32e3544911a7cc4fb953177c722720927e250e5ea8adb71f0",
+      "f155a4090835cf2ef60a75ddc4547b2b20a57c3d43568b6d48242b5ffceccced"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-safety.test.mjs",
+    "rule": "private-key",
+    "hashes": [
+      "04b7f05421b2813cfee7fd333f3032be136343c1c49d33a3f3e47971c76c6c0c"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "tests/security-scanners.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "46eb12352e801d0b8907174aa272b0d9d4a414fef2e1c8be66ceab11910d7fd0",
+      "841ded4fd983839546fd422ea302a4dfe86feab5d4969f662d5ae441c1d8ee85"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-scanners.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3",
+      "358efa9ad8a3e6a373e6204c41403408f028b04ce1c1714ad1f2d01e5ebe0f1a",
+      "eaf2a7c5cba87a715f216673632e7824c37fdf6a21f86399d20b02717293a174"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-scanners.test.mjs",
+    "rule": "private-key",
+    "hashes": [
+      "140f9c962a08fc140bfe6cb27228dfe30f2e0a2ebf2e9ae5c11652b65ea5cbb1"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "tests/security-semantic.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "b49290453b9795347aacc128980fdc025aab5c72be2261a2501b6223f1278609"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-service.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "841ded4fd983839546fd422ea302a4dfe86feab5d4969f662d5ae441c1d8ee85"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-service.test.mjs",
+    "rule": "private-key",
+    "hashes": [
+      "6f513a45793de2ea6cb6c434ad181c1c90e9ef5fc464f5e159d5be8273808c5e"
+    ],
+    "reason": "PEM marker in synthetic scanner or redaction input."
+  },
+  {
+    "file": "tests/security-store.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "59d20efcd55e922f114450db8762dec07662286b554e936ec0b9f1a148f7687d",
+      "a3edfcc8de6e774edbc1fe7fa32705ce43301dd3ee7fbea39901e27b2b767c88",
+      "c5988f95044fbaa2bd149bfc96340c1bacb8b6095d846468348b0a081594162c",
+      "d66ae5dbc115dad52787f89cd448aa32eb4e924fb8cc4eb4bc2d33599e825988"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/security-workflow.test.mjs",
+    "rule": "aws",
+    "hashes": [
+      "1a5d44a2dca19669d72edf4c4f1c27c4c1ca4b4408fbb17f6ce4ad452d78ddb3"
+    ],
+    "reason": "Seeded aws test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/sentry.test.js",
+    "rule": "stripe",
+    "hashes": [
+      "bf5622eac6f1d9c01ed6981492bab10c2c3f9530075b70392918e2a0415e8042"
+    ],
+    "reason": "Seeded stripe test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/sentry.test.js",
+    "rule": "github",
+    "hashes": [
+      "12ee70f74d8e9547879081681ac54a35e263efb2667d7ae0616b4b40f5ebf1d1"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/sentry.test.js",
+    "rule": "user-path",
+    "hashes": [
+      "7e1a3850238fc5a1308ca74742c492500e65e6f5178b01a9a7d5dfea7b5a5925",
+      "a9599ed9320d6e2311a6af45e04bdfec06d79e27d11912502fc3f3a2c2e01f0a"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/server-death-ux-6681.test.mjs",
+    "rule": "openai",
+    "hashes": [
+      "82be8a4d9cdebab78235e6d0618fdea34065fcb6f498073283ff4ec7376e551a"
+    ],
+    "reason": "Seeded openai test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/server-detect-4860.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "32bfc1d4a62bd625a8993f4b80e3d2170b7bff1d58dde738d044b760c8170786"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/server-venv-preflight.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "56c1634ee92c426d2799646432baa0f7e1b49fee3d262d9923f76d01c9f6ce78",
+      "ebbea0024296e076eadf72980ff1e8759a6bb28abfe70cec996957b7d137597b"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/session-authority-resolver-7423.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "b7e22ba60808365bc457e8052fa178d3354bda581ae9d5f9391d233988e75818",
+      "d0372a0b6732581a4d25463ef52b31b8cb2e50649fa1c9ca5925360232eae966",
+      "fd2ebe2ea9c73dd09ff1b04cb852eaf527b95a1e65f873da119cfdcdc7ed7ee1"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/sessions-workspace-runtime-7927b.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "cc47d384d096419a6f65a621d6c4a94b26a273d0d78cd2e91574bc9c9659f47b"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/spawn-cwd-inside-asar.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "86243abdfb7a0bcb5098fe5c053f7db877f8d0631102fedd0b5f21adfafeb18e"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/startup-failure-diagnostics-7390.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "0e203136c6d200baeb6782bef3963e5e1b3dc3e39f4c42b17cb875b5c9f3da83"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/usage-sender-8588.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "80aa97a5d71dd234c5af8d2422daff02ced4d4cf0edd02cbe01e20a2cfd4d6da"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/user-facing-errors.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "ae8754608195aafb81001fbdb911f6019eb8b13fa6e5ef7229ea71b0b9a7f976"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/vault-redaction-6502.test.mjs",
+    "rule": "anthropic",
+    "hashes": [
+      "9d19097045eb89463ba677afa386c4e0aa92f0ab07e1679d52e12760706d378a",
+      "a54628c7fc71c5abc524ee04b98517be02161857df9f889c8a3d9481c6e5b744"
+    ],
+    "reason": "Seeded anthropic test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/vault-redaction-6502.test.mjs",
+    "rule": "github",
+    "hashes": [
+      "cb0f6f8508a924bb26427f4025393fc4bc3e2db7e99287cf06d007b2b956a72b"
+    ],
+    "reason": "Seeded github test value used to exercise handling of sensitive input."
+  },
+  {
+    "file": "tests/worktree-linked-dependencies-volume-8294.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "267f81bc982ca9c8a84dee610f919cb67d31955baa69a4d32269364dcd380e73",
+      "2e01c6564ab5884a519d3e9bc5b8ea658bdca4b637ac3d233b35c5836b2c9e1f"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/wsl-helper-connect.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "d5fd9f84a80e54e0bc8c721ee2e78f24dc506143c4e6cae52fa1df249a5f7034"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/wsl-linux-setup-guide-5868.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "34f8f918abd0992f09066ae65e3b73697ffbda9497b7767ebda2ab8fff13e0c5"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/wsl-phase7b1-authority-projection-5813.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "0119e7cf7c6fcae6c046f935e7ca6c2f623f18a8d4dd3e27bfbbffc306a17667"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "tests/wsl-phase7d1-editor-controller-5829.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "9fafba3fae16d39046080087c1691252cb1f482be4c4e3c0b4e401d0a27856bb",
+      "ca2590c202b2cbee1b915429da1b967a80e6563e22e986c9a812f79a41c0f818"
+    ],
+    "reason": "Synthetic Windows path used by this fixture to exercise path handling."
+  },
+  {
+    "file": "defaults/skills/orbit-benchmark/SKILL.md",
+    "rule": "drive-path",
+    "hashes": [
+      "a61008d0b88e174a6681388f0a6a52d97efdec0ff61ef09f05da5b480e2a0c45"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "src/compute/launcher/README.md",
+    "rule": "drive-path",
+    "hashes": [
+      "7ac5cee48e432b676cee505084cb059d6ae4d0b1fdd3e790d20b6803d682cb83",
+      "f17b0e6ddc6037cde5f99a0e88ee2f39fd2634b7cabcaeb8a27afe82552b946d"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "src/session-watch.js",
+    "rule": "drive-path",
+    "hashes": [
+      "2e9034355117fd93e1b20be889f6760ab1156416f66a84edcc9ff5223149a2a4",
+      "6a2b2740748b7a62ea09e983412cf00af99fdbfd8613d6ba43c528fb819b5ca1",
+      "89c3d5343fd8f538fe585ff8d89f71468745f1d061a4f46ec66a93733785999b",
+      "cd038cda61bf93b36c77aebebaec1c208f5db4591d111b45e10220f751facce4"
+    ],
+    "reason": "Drive-letter matching code for session attribution; no real path."
+  },
+  {
+    "file": "tests/benchmark-pty-stall-evidence-8669.test.mjs",
+    "rule": "anthropic",
+    "hashes": [
+      "ec158eddceb2026cc48a2a9c0e4ba61b5427daa81afbbacf534d6067d4f70aae"
+    ],
+    "reason": "Fake fixture key used to test redaction of benchmark logs."
+  },
+  {
+    "file": "tests/benchmark-pty-stall-evidence-8669.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "38d0316e6da0a9fa3bd3d67d1264c605b9847371ca19645efc887ef564351cd7"
+    ],
+    "reason": "Synthetic Windows user path used by this test fixture."
+  },
+  {
+    "file": "tests/benchmark-pty-stall-evidence-8669.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "afd601507cbdf9d1bc4e05d023e231c05101802fddcc9c7e105467fa40fbeb03"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "tests/benchmark-run-usage-8678.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "15be6527df29307bd1200b0a76ee100604622c29ab6072979307023fbc640cba",
+      "55772fdb52e314cf6fed0613c4090fa31047435c9049b82eb7fd197611ede972",
+      "68092c9799a1eed45418199a14878cbd42d9c230f3cf4dda3c2cf777429f0479",
+      "7ae253b2e59745d3db9d0c256d1bce70bfa961088f1faec51970195ae3ae1ccf",
+      "8dae988f869f7a150099e7f129d78f5e01be97b0a697c084a0412d4ea07f3e37",
+      "c4fe9ac243ead4c7fb7e612d2e6c53789ed71d10789532f0e61f8f8720f33687",
+      "cab154043fdce5dc1d69983a24d2d37d2f3303c3f34c4275689f86918cc201e6",
+      "cc059fb016aa23e5a03cb99d3e8ca196ed794463cdd6c6766b9f418f8c418b21",
+      "d58b99a52ad4856ecf414524a29e46d022d3983e23f843aa20dc7cd5718d9c8a"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "tests/benchmark-setup-check-8670.test.mjs",
+    "rule": "user-path",
+    "hashes": [
+      "ef59de67b9fc5d09cfd08a3d431df157dfc0d1086a76090c0aff3510a1fe7b74"
+    ],
+    "reason": "Synthetic Windows user path used by this test fixture."
+  },
+  {
+    "file": "tests/benchmark-setup-check-8670.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "8f003899d73ff3ab6bb1a7b5e5b888d25b087cab29771762499f75b2f21907e1",
+      "9d6e4cb5bffb01a3f3b5204526c2cf0e28565d43896a558cf6310106d8b4f614"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "tests/compute-launcher-8621.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "3eb65bd8b1662a8d213e38ee3a6331f96a9d824c44a6aec4980f91ddaf58c3db"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "tests/compute-render-engines.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "1a27f679faead5834621398e25124c850cb0a503aad972ef280c3db9791c0889",
+      "375268394f0daa144c420a98d14de0a0f79d5e84d9d172dbf28b2d32321070dd",
+      "62837b6edc2552c72fa40d58032d32d032b7895f106b80f26162b70a355e545c",
+      "7fbb316d9a907959a1e20eb4c193a2f263fda054c7ef66fc2f85589eb4906c9a",
+      "eedfa335e841a89de1fade3dfc3e49e5cf93b6c74387e60a5396d3bdeb5639c6"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "tests/session-watch-8613.test.mjs",
+    "rule": "drive-path",
+    "hashes": [
+      "0ab7c2e838b99b9f9daf89885d1b39bb793247cb353ea8bb1b6cf651423d5d79",
+      "5469d0442808fe91991a4528a83f807e6bc8f5c7b6aeb8e0ef55eb5c32bf61b3",
+      "6585a951082ac1b799ece91ea89a281e9fa716687467682eb8d91e3384630707",
+      "78801f705347a6817a83d444ff3e3bf5df56a37a386d940969f2f6992813df98",
+      "9008194b9d6a3916b891fe4d62057a7b99236d311b4ddc23da737dd62b773eaf",
+      "f6b21cc58d11b2b0f12466e416f596cd750ff473e451d91c8c7d8c9a76c65c04"
+    ],
+    "reason": "Example or synthetic drive path used in documentation, path matching or tests; no personal data."
+  },
+  {
+    "file": "vendor/mermaid.min.js",
+    "rule": "drive-path",
+    "hashes": [
+      "6850de458cf4ad943297c3145a2ef2f5f14e42607401a5077352a1a7c42f32a3"
+    ],
+    "reason": "Minified mermaid library code; the match is a regular expression, not a path."
+  }
+]

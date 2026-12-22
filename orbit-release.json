@@ -1,0 +1,52 @@
+{
+  "displayName": "Orbit by Sivants",
+  "platforms": {
+    "win": {
+      "buildCommand": "npm run release:win",
+      "verifyCommand": "node scripts/verify-asar.mjs",
+      "artifacts": [
+        "dist/*.exe",
+        "dist/latest.yml",
+        "dist/*.blockmap",
+        "dist/RELEASE-TESTS-*.md"
+      ]
+    },
+    "mac": {
+      "buildCommand": "npm run release:mac",
+      "verifyCommand": "node scripts/verify-asar.mjs",
+      "artifacts": [
+        "dist/*.dmg",
+        "dist/latest-mac.yml",
+        "dist/RELEASE-TESTS-*.md"
+      ]
+    },
+    "linux": {
+      "buildCommand": "npm run release:linux",
+      "verifyCommand": "node scripts/verify-asar.mjs",
+      "artifacts": [
+        "dist/*.AppImage",
+        "dist/*.deb",
+        "dist/latest-linux.yml",
+        "dist/RELEASE-TESTS-*.md"
+      ]
+    }
+  },
+  "signing": {
+    "win": {
+      "env": {
+        "AZURE_TENANT_ID": { "vault": "azure_tenant_id:azure_tenant_id" },
+        "AZURE_CLIENT_ID": { "vault": "azure_client_id:azure_client_id" },
+        "AZURE_CLIENT_SECRET": { "vault": "azure" }
+      }
+    }
+  },
+  "releaseNotesCommand": "node scripts/release-notes.mjs",
+  "versionCommand": "node scripts/version.mjs",
+  "publish": {
+    "provider": "github",
+    "repo": "Badmrpotatohead/orbit-releases",
+    "draft": true,
+    "autoTargets": ["win", "mac"]
+  },
+  "artifactRetention": { "keepBuilds": 2 }
+}

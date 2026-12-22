@@ -1,0 +1,677 @@
+---
+// Project Window panel — full Orbit app shell (titlebar + 156px inner nav + content).
+// Status pane is the default-active surface; Completions, Queue, Servers are alternate tabs.
+const innerNav = [
+  { key: 'status',      icon: 'monitor_heart',  label: 'Status',        active: true,  badge: null },
+  { key: 'completions', icon: 'receipt_long',   label: 'Completions',   badge: '100' },
+  { key: 'queue',       icon: 'stack',          label: 'Queue',         badge: '4'   },
+  { key: 'servers',     icon: 'terminal',       label: 'Servers',       dot: 'green' },
+  { key: 'apollo',      icon: 'forum',          label: 'Apollo',        dot: 'green' },
+  { key: 'roadmap',     icon: 'timeline',       label: 'Roadmap' },
+  { key: 'cli',         icon: 'code',           label: 'CLI' },
+  { key: 'files',       icon: 'folder',         label: 'Files' },
+  { key: 'git',         icon: 'commit',         label: 'Git' },
+  { key: 'preview',     icon: 'preview',        label: 'Preview' },
+  { key: 'docs',        icon: 'description',    label: 'Docs' },
+  { key: 'codegraph',   icon: 'graph_3',        label: 'Code Graph' },
+  { key: 'mobile',      icon: 'phone_iphone',   label: 'Mobile Builds' },
+];
+
+const recentShips = [
+  { num: '#2597', title: 'Apollo tool surface cleanup',           tm: '2m'  },
+  { num: '#2596', title: 'Daily summary + Activity panel count fix', tm: '14m' },
+  { num: '#2595', title: 'Activity panel graph line missing',     tm: '26m' },
+  { num: '#2592', title: 'Cleanup: Apollo tool surface mismatch', tm: '1h'  },
+];
+
+const liveServers = [
+  { name: 'npm run dev',  port: ':5173', uptime: '2h up'  },
+  { name: 'orbit serve',  port: ':3001', uptime: '14h up' },
+  { name: 'vite preview', port: ':4173', uptime: '40m up' },
+];
+---
+<div class="pw-shell">
+  <div class="pw-titlebar">
+    <div class="lights" aria-hidden="true">
+      <span></span><span></span><span></span>
+    </div>
+    <div class="tab active"><span class="sw amber"></span>Orbit</div>
+    <div class="tab"><span class="sw blue"></span>Pipeline</div>
+    <div class="tab"><span class="sw green"></span>Apollo</div>
+  </div>
+
+  <div class="pw-body">
+    <nav class="pw-side" aria-label="Project surfaces">
+      <div class="id">
+        <span class="ic" aria-hidden="true"><i></i></span>
+        <span class="nm">Orbit<small>α.4 · main</small></span>
+      </div>
+      {innerNav.map((tab) => (
+        <button
+          class={`pw-tab ${tab.active ? 'active' : ''}`}
+          data-pw-tab={tab.key}
+          type="button"
+        >
+          <span class="material-symbols-rounded" aria-hidden="true">{tab.icon}</span>
+          <span class="lab">{tab.label}</span>
+          {tab.badge && <span class="b">{tab.badge}</span>}
+          {tab.dot && <span class={`d ${tab.dot}`}></span>}
+        </button>
+      ))}
+    </nav>
+
+    <div class="pw-content">
+      <!-- Status pane -->
+      <div class="pw-tabpane active" data-pw-pane="status">
+        <div class="status-top">
+          <div class="st-card-l">
+            <div class="st-ring">
+              <span class="pct">62<small>% complete</small></span>
+            </div>
+            <div class="nm">Orbit</div>
+            <div class="st-pill-row">
+              <span class="st-pill active">Active</span>
+              <span class="st-pill">Shipped</span>
+              <span class="st-pill">Paused</span>
+            </div>
+            <div class="st-adjust">
+              <span class="lbl">Adjust</span>
+              <div class="track">
+                <div class="fill"></div>
+                <div class="thumb"></div>
+              </div>
+              <span class="val">62%</span>
+            </div>
+            <div class="st-btn-row">
+              <button type="button" class="run"><span class="material-symbols-rounded">bolt</span>Run prompt</button>
+              <button type="button" class="pause"><span class="material-symbols-rounded">pause</span>Pause</button>
+            </div>
+          </div>
+
+          <div class="st-stats">
+            <div class="st-tile"><div class="k"><span class="material-symbols-rounded">check_circle</span>Shipped · week</div><div class="v">23</div><div class="s">Rolling 7-day · 18 in last 24h</div></div>
+            <div class="st-tile"><div class="k"><span class="material-symbols-rounded">stack</span>Queued</div><div class="v amber">4</div><div class="s">From cached queue · ETA 4m</div></div>
+            <div class="st-tile"><div class="k"><span class="material-symbols-rounded">dns</span>Servers up</div><div class="v green">3</div><div class="s">npm run dev, orbit serve, vite preview</div></div>
+            <div class="st-tile"><div class="k"><span class="material-symbols-rounded">commit</span>Branch</div><div class="v small">main</div><div class="s">2 commits ahead of stable</div></div>
+            <div class="st-tile"><div class="k"><span class="material-symbols-rounded">rocket_launch</span>Last ship</div><div class="v amber medium">#2597</div><div class="s">2 minutes ago</div></div>
+            <div class="st-tile"><div class="k"><span class="material-symbols-rounded">bolt</span>Auto-execute</div><div class="v green small">On</div><div class="s">default tier · caps at $$</div></div>
+          </div>
+        </div>
+
+        <div class="status-mid">
+          <div class="st-card">
+            <div class="st-card-h">Recent ships</div>
+            <div class="cl-list">
+              {recentShips.map((row) => (
+                <div class="cl-row">
+                  <span class="badge green"><span class="material-symbols-rounded">check</span></span>
+                  <span class="num">{row.num}</span>
+                  <span class="title">{row.title}</span>
+                  <span class="time">{row.tm}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="st-card">
+            <div class="st-card-h green">Live servers</div>
+            <div class="cl-list">
+              {liveServers.map((s) => (
+                <div class="cl-row">
+                  <span class="badge green"><span class="material-symbols-rounded">check</span></span>
+                  <span class="title">{s.name}</span>
+                  <span class="num">{s.port}</span>
+                  <span class="time">{s.uptime}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <div class="st-card">
+          <div class="st-card-h">Accent</div>
+          <div class="st-accent">
+            <span class="sw amber"></span>
+            <span class="sw yellow active"></span>
+            <span class="sw purple"></span>
+            <span class="sw red"></span>
+            <span class="sw green"></span>
+            <span class="sw orange"></span>
+            <span class="sw blue"></span>
+            <span class="val">#B58A2E</span>
+            <button class="apply-btn" type="button">Apply</button>
+            <span class="auto">Auto-execute · On</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completions pane -->
+      <div class="pw-tabpane" data-pw-pane="completions" hidden>
+        <div class="pw-stats-row">
+          <div class="pw-stat"><div class="k">Fetched</div><div class="v">100</div><div class="s">latest</div></div>
+          <div class="pw-stat"><div class="k">Today</div><div class="v">18</div><div class="s">dated</div></div>
+          <div class="pw-stat"><div class="k">This week</div><div class="v amber">72</div><div class="s">rolling 7d</div></div>
+          <div class="pw-stat"><div class="k">Validated</div><div class="v green">68</div><div class="s">saved</div></div>
+          <div class="pw-stat"><div class="k">Review</div><div class="v">24</div><div class="s">unvalidated</div></div>
+          <div class="pw-stat"><div class="k">Failed</div><div class="v red">8</div><div class="s">errors</div></div>
+        </div>
+        <div class="pw-row-head">Recent · today</div>
+        <div class="cl-list">
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="num">#1373a</span><span class="title">Fix Ember chat height barrier (permanent)</span><span class="time">12m</span></div>
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="num">#1372a</span><span class="title">Add Ember's Blog section + Ember Says integration</span><span class="time">16m</span></div>
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="num">#1371a</span><span class="title">Ember chat height barrier QA stress test</span><span class="time">26m</span></div>
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="num">#1370a</span><span class="title">Per-100g labeling cleanup</span><span class="time">42m</span></div>
+          <div class="cl-row"><span class="badge amber"><span class="material-symbols-rounded">progress_activity</span></span><span class="num">#1374a</span><span class="title">Hooks for new app icon variants</span><span class="time">running</span></div>
+          <div class="cl-row"><span class="badge red"><span class="material-symbols-rounded">close</span></span><span class="num">#1368a</span><span class="title">Ghost ship: tunnel-health retried 4×</span><span class="time">2h</span></div>
+        </div>
+      </div>
+
+      <!-- Queue pane -->
+      <div class="pw-tabpane" data-pw-pane="queue" hidden>
+        <div class="pw-row-head">Awaiting approval · 4</div>
+        <div class="cl-list compact">
+          <div class="cl-row queue"><span class="badge amber"><span class="material-symbols-rounded">stack</span></span><span class="num">#2598</span><span class="title">Re-thread queue toasts through new SSE completion-card</span><span class="cost md">$$</span><span class="time">2m</span></div>
+          <div class="cl-row queue risky"><span class="badge red"><span class="material-symbols-rounded">warning</span></span><span class="num">#142</span><span class="title">Rotate Stripe prod key + re-sign webhooks (Sandbox)</span><span class="cost hi">$$$</span><span class="time">5m</span></div>
+        </div>
+      </div>
+
+      <!-- Servers pane -->
+      <div class="pw-tabpane" data-pw-pane="servers" hidden>
+        <div class="pw-row-head">Active</div>
+        <div class="cl-list">
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="title">npm run dev</span><span class="num">:5173</span><span class="time">2h uptime</span></div>
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="title">orbit serve</span><span class="num">:3001</span><span class="time">14h uptime</span></div>
+          <div class="cl-row"><span class="badge green"><span class="material-symbols-rounded">check</span></span><span class="title">vite preview</span><span class="num">:4173</span><span class="time">40m uptime</span></div>
+          <div class="cl-row"><span class="badge red"><span class="material-symbols-rounded">close</span></span><span class="title">memtrace daemon</span><span class="num">:3030</span><span class="time">timeout</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+  .pw-shell {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 0;
+    overflow: hidden;
+    display: flex; flex-direction: column;
+    box-shadow: var(--shadow-card-lg);
+    height: 100%;
+  }
+  .pw-titlebar {
+    height: var(--pt-h);
+    background: var(--bg-raised);
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: stretch;
+    padding-left: 10px;
+    position: relative;
+    flex-shrink: 0;
+  }
+  .pw-titlebar::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+    background: var(--amber);
+  }
+  .pw-titlebar .lights { display: flex; align-items: center; gap: 5px; padding-right: 14px; }
+  .pw-titlebar .lights span { width: 8px; height: 8px; border-radius: var(--radius-pill); }
+  .pw-titlebar .lights span:nth-child(1) { background: var(--tl-red); }
+  .pw-titlebar .lights span:nth-child(2) { background: var(--tl-amber); }
+  .pw-titlebar .lights span:nth-child(3) { background: var(--tl-green); }
+  .pw-titlebar .tab {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 12px 0 9px; margin-top: 6px;
+    height: 28px;
+    color: var(--muted);
+    font-size: 11.5px; font-weight: var(--fw-medium);
+    border-radius: 7px 7px 0 0;
+    border: 1px solid transparent; border-bottom: none;
+  }
+  .pw-titlebar .tab.active {
+    background: var(--surface);
+    color: var(--text-hi);
+    font-weight: var(--fw-semibold);
+    border-color: var(--border);
+  }
+  .pw-titlebar .tab .sw {
+    width: 11px; height: 11px; border-radius: 3px;
+  }
+  .pw-titlebar .tab .sw.amber { background: var(--amber); }
+  .pw-titlebar .tab .sw.blue  { background: var(--blue); }
+  .pw-titlebar .tab .sw.green { background: var(--green); }
+
+  .pw-body {
+    display: grid; grid-template-columns: 156px 1fr;
+    flex: 1; min-height: 0;
+    background: var(--bg);
+  }
+  .pw-side {
+    background: var(--bg-raised);
+    border-right: 1px solid var(--border);
+    padding: 8px 6px;
+    display: flex; flex-direction: column; gap: 1px;
+    overflow-y: auto;
+    position: relative;
+  }
+  .pw-side .id {
+    padding: 6px 8px 10px; margin-bottom: 4px;
+    border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .pw-side .id .ic {
+    width: 18px; height: 18px; border-radius: 5px;
+    background: rgba(123, 79, 30, 0.16);
+    display: grid; place-items: center;
+    box-shadow: inset 0 0 0 1px rgba(123, 79, 30, 0.30);
+  }
+  .pw-side .id .ic i { width: 7px; height: 7px; border-radius: 2px; background: var(--amber); display: block; }
+  .pw-side .id .nm {
+    font-size: 12px; font-weight: var(--fw-semibold); color: var(--text-hi); letter-spacing: -0.1px;
+  }
+  .pw-side .id .nm small {
+    display: block;
+    font-family: var(--font-mono); font-size: 9.5px;
+    color: var(--amber-hi); font-weight: var(--fw-semibold);
+    margin-top: 1px;
+  }
+  .pw-tab {
+    display: flex; align-items: center; gap: 8px;
+    padding: 6px 8px;
+    background: transparent; border: none;
+    border-radius: 5px;
+    color: var(--text);
+    font-family: var(--font-sans); font-size: 11.5px; font-weight: var(--fw-medium);
+    text-align: left; cursor: pointer; width: 100%;
+    transition: background var(--dur-quick) var(--ease-snap);
+}
+  .pw-tab:hover { background: var(--surface-hi); color: var(--text-hi); }
+  .pw-tab.active {
+    background: color-mix(in srgb, var(--amber) 16%, transparent);
+    color: var(--amber);
+    font-weight: var(--fw-semibold);
+    box-shadow: inset 2px 0 0 var(--amber);
+}
+  .pw-tab .material-symbols-rounded { font-size: 14px; opacity: 0.75; }
+  .pw-tab.active .material-symbols-rounded { opacity: 1; }
+  .pw-tab .lab { flex: 1; }
+  .pw-tab .b {
+    background: var(--amber);
+    color: var(--on-amber);
+    font-family: var(--font-mono);
+    font-size: 8.5px; font-weight: var(--fw-bold);
+    padding: 1px 5px; border-radius: var(--radius-pill);
+    letter-spacing: 0.3px;
+  }
+  .pw-tab .d {
+    width: 5px; height: 5px; border-radius: var(--radius-pill);
+  }
+  .pw-tab .d.green { background: var(--green); }
+
+  .pw-content {
+    padding: 14px;
+    overflow-y: auto;
+    background: var(--bg);
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .pw-tabpane { display: none; flex-direction: column; gap: 12px; }
+  .pw-tabpane.active { display: flex; }
+
+  .status-top {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 10px;
+  }
+  .status-mid {
+    display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px;
+  }
+
+  .st-card-l {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+    align-items: stretch;
+  }
+  .st-ring {
+    width: 110px; height: 110px;
+    border-radius: 50%;
+    background: conic-gradient(var(--amber) 62%, var(--border) 62%);
+    margin: 0 auto;
+    position: relative;
+}
+  .st-ring::before {
+    content: ""; position: absolute; inset: 8px;
+    background: var(--surface); border-radius: 50%;
+}
+  .st-ring .pct {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1;
+    pointer-events: none;
+    font-family: var(--font-mono);
+    font-size: 22px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+}
+  .st-ring .pct small {
+    display: block;
+    font-size: 9px; color: var(--muted);
+    font-weight: var(--fw-medium);
+    margin-top: 3px;
+}
+  .st-card-l .nm { font-weight: var(--fw-semibold); color: var(--text-hi); text-align: center; }
+  .st-pill-row { display: flex; gap: 4px; justify-content: center; }
+  .st-pill {
+    padding: 3px 9px; border-radius: var(--radius-pill);
+    background: var(--bg-raised);
+    color: var(--muted);
+    font-size: 10.5px; font-weight: var(--fw-semibold);
+  }
+  .st-pill.active { background: var(--amber-dim); color: var(--amber); }
+  .st-adjust {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 10.5px; color: var(--muted);
+  }
+  .st-adjust .lbl { font-weight: var(--fw-semibold); }
+  .st-adjust .track {
+    flex: 1; height: 5px; border-radius: var(--radius-pill);
+    background: var(--bg-raised);
+    position: relative;
+  }
+  .st-adjust .fill {
+    position: absolute; left: 0; top: 0; bottom: 0;
+    width: 62%;
+    background: var(--amber);
+    border-radius: var(--radius-pill);
+  }
+  .st-adjust .thumb {
+    position: absolute; left: 62%; top: 50%;
+    width: 11px; height: 11px;
+    transform: translate(-50%, -50%);
+    background: var(--surface);
+    border: 2px solid var(--amber);
+    border-radius: 50%;
+  }
+  .st-adjust .val { font-family: var(--font-mono); font-weight: var(--fw-bold); color: var(--text-hi); }
+  .st-btn-row { display: flex; gap: 6px; }
+  .st-btn-row button {
+    flex: 1; height: 32px;
+    background: var(--amber);
+    color: var(--on-amber);
+    border: none;
+    border-radius: 7px;
+    font-weight: var(--fw-semibold); font-size: 12px;
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    cursor: pointer;
+  }
+  .st-btn-row .pause {
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+  }
+  .st-btn-row button .material-symbols-rounded { font-size: 13px; }
+
+  .st-stats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+    align-content: start;
+  }
+  .st-tile {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input-lg);
+    padding: 9px 10px;
+  }
+  .st-tile .k {
+    display: flex; align-items: center; gap: 4px;
+    font-family: var(--font-mono);
+    font-size: 8.5px; font-weight: var(--fw-bold);
+    color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .st-tile .k .material-symbols-rounded { font-size: 11px; }
+  .st-tile .v {
+    font-family: var(--font-mono);
+    font-size: 22px; font-weight: var(--fw-bold);
+    color: var(--text-hi); letter-spacing: -0.5px;
+  }
+  .st-tile .v.amber  { color: var(--amber-hi); }
+  .st-tile .v.green  { color: var(--green); }
+  .st-tile .v.red    { color: var(--red); }
+  .st-tile .v.small  { font-size: 14px; }
+  .st-tile .v.medium { font-size: 18px; }
+  .st-tile .s { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+
+  .st-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .st-card-h {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 10px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    letter-spacing: 1.1px; text-transform: uppercase;
+  }
+  .st-card-h::before {
+    content: ""; width: 5px; height: 5px; border-radius: var(--radius-pill);
+    background: var(--amber);
+  }
+  .st-card-h.green::before { background: var(--green); }
+
+  .st-accent { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .st-accent .sw {
+    width: 18px; height: 18px; border-radius: 5px;
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .st-accent .sw.amber  { background: var(--amber); }
+  .st-accent .sw.yellow { background: var(--yellow); }
+  .st-accent .sw.purple { background: var(--purple); }
+  .st-accent .sw.red    { background: var(--red); }
+  .st-accent .sw.green  { background: var(--green); }
+  .st-accent .sw.orange { background: var(--orange); }
+  .st-accent .sw.blue   { background: var(--blue); }
+  .st-accent .sw.active { outline: 2px solid var(--text-hi); outline-offset: 1px; }
+  .st-accent .val {
+    margin-left: 6px;
+    font-family: var(--font-mono); font-size: 11px;
+    color: var(--text-hi);
+  }
+  .st-accent .apply-btn {
+    margin-left: auto;
+    padding: 4px 10px;
+    background: var(--amber);
+    color: var(--on-amber);
+    border: none; border-radius: var(--radius-input);
+    font-size: 11px; font-weight: var(--fw-semibold);
+    cursor: pointer;
+  }
+  .st-accent .auto {
+    font-family: var(--font-mono); font-size: 9.5px;
+    color: var(--green); font-weight: var(--fw-semibold);
+  }
+
+  .cl-list { display: flex; flex-direction: column; gap: 4px; }
+  .cl-list.compact { gap: 6px; }
+  .cl-row {
+    display: flex; align-items: center; gap: 9px;
+    padding: 6px 10px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 11.5px;
+  }
+  .cl-row.queue { border-left: 3px solid var(--amber); }
+  .cl-row.queue.risky { border-left-color: var(--red); }
+  .cl-row .badge {
+    width: 18px; height: 18px; border-radius: 5px;
+    display: grid; place-items: center;
+  }
+  .cl-row .badge.green { background: var(--green-dim); color: var(--green); }
+  .cl-row .badge.red   { background: var(--red-dim);   color: var(--red); }
+  .cl-row .badge.amber { background: var(--amber-dim); color: var(--amber); }
+  .cl-row .badge .material-symbols-rounded { font-size: 12px; }
+  .cl-row .num { font-family: var(--font-mono); color: var(--amber-hi); font-weight: var(--fw-medium); font-size: 10.5px; }
+  .cl-row .title {
+    flex: 1; min-width: 0;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    font-weight: var(--fw-medium); color: var(--text-hi);
+  }
+  .cl-row .time { font-family: var(--font-mono); color: var(--dim); font-size: 9.5px; }
+  .cl-row .cost {
+    font-family: var(--font-mono); font-size: 9px; font-weight: var(--fw-bold);
+    padding: 1px 5px; border-radius: 3px;
+  }
+  .cl-row .cost.md { background: var(--yellow-dim); color: var(--yellow); }
+  .cl-row .cost.hi { background: var(--red-dim);    color: var(--red); }
+
+  .pw-stats-row { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+  .pw-stat {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    padding: 9px 10px;
+  }
+  .pw-stat .k {
+    font-family: var(--font-mono); font-size: 8.5px; font-weight: var(--fw-bold);
+    color: var(--muted); letter-spacing: 1px; text-transform: uppercase;
+    margin-bottom: 2px;
+  }
+  .pw-stat .v { font-family: var(--font-mono); font-size: 16px; font-weight: var(--fw-bold); color: var(--text-hi); }
+  .pw-stat .v.green { color: var(--green); }
+  .pw-stat .v.amber { color: var(--amber-hi); }
+  .pw-stat .v.red   { color: var(--red); }
+  .pw-stat .s { font-size: 9.5px; color: var(--muted); margin-top: 1px; }
+
+  .pw-row-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 0 2px;
+    font-size: 10px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    letter-spacing: 1.1px; text-transform: uppercase;
+  }
+  .pw-row-head::before {
+    content: ""; width: 5px; height: 5px; border-radius: var(--radius-pill);
+    background: var(--amber);
+  }
+
+  @media (max-width: 1024px) {
+    .pw-body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto minmax(0, 1fr);
+    }
+
+    .pw-side {
+      flex-direction: row;
+      align-items: center;
+      gap: 4px;
+      padding: 8px 12px;
+      border-right: 0;
+      border-bottom: 1px solid var(--border);
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+      box-shadow: inset -20px 0 18px -18px rgba(42, 33, 23, 0.45);
+    }
+
+    .pw-side::after {
+      content: "";
+      position: sticky;
+      right: -12px;
+      width: 28px;
+      align-self: stretch;
+      flex: 0 0 28px;
+      margin-left: -28px;
+      pointer-events: none;
+      background: linear-gradient(90deg, rgba(237, 229, 210, 0), var(--bg-raised));
+    }
+
+    .pw-side .id {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    .pw-tab {
+      flex: 0 0 auto;
+      width: auto;
+      min-width: max-content;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-pill);
+      background: var(--surface);
+      white-space: nowrap;
+    }
+
+    .pw-tab.active {
+      box-shadow: inset 0 -2px 0 var(--amber);
+    }
+
+    .pw-content {
+      min-width: 0;
+    }
+  }
+
+  @media (max-width: 700px) {
+    .pw-titlebar .tab:not(.active) {
+      display: none;
+    }
+
+    .pw-titlebar {
+      padding-left: 8px;
+    }
+
+    .pw-content {
+      padding: 10px;
+    }
+
+    .status-top,
+    .status-mid,
+    .st-stats,
+    .pw-stats-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .cl-row {
+      min-width: 0;
+    }
+
+    .st-accent .apply-btn {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script>
+  // Inner Project Window tab switching.
+  const host = document.querySelector('[data-panel="project-window"]');
+  if (host) {
+    host.querySelectorAll<HTMLButtonElement>('[data-pw-tab]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.pwTab;
+        host.querySelectorAll<HTMLElement>('.pw-tab').forEach((b) => {
+          b.classList.toggle('active', b.dataset.pwTab === target);
+        });
+        host.querySelectorAll<HTMLElement>('.pw-tabpane').forEach((p) => {
+          const active = p.dataset.pwPane === target;
+          p.classList.toggle('active', active);
+          p.hidden = !active;
+        });
+      });
+    });
+  }
+</script>

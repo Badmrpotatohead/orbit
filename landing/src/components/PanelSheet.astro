@@ -1,0 +1,335 @@
+---
+// PanelSheet — single shared dialog scaffold. Sidebar buttons set the active
+// panel via data-sheet="<key>" + data-sheet-title/data-sheet-icon/data-sheet-size.
+// The JS swaps the active <section data-panel="<key>"> into view.
+//
+// Sizes (data-size): full | apollo | wide | medium | compact.
+//
+// Panel content components are rendered as <slot /> children — each wrapped in
+// <section data-panel="..."> hidden by default. JS reveals the matching one.
+
+import ProjectWindow from './panels/ProjectWindow.astro';
+import Apollo        from './panels/Apollo.astro';
+import Memtrace      from './panels/Memtrace.astro';
+import Vault         from './panels/Vault.astro';
+import ImageStudio   from './panels/ImageStudio.astro';
+import Sandbox       from './panels/Sandbox.astro';
+import MobileSetup   from './panels/MobileSetup.astro';
+---
+
+<div class="sheet-overlay" id="sheetOverlay" data-state="closed" hidden></div>
+
+<aside
+  class="sheet"
+  id="sheet"
+  role="dialog"
+  aria-modal="true"
+  aria-hidden="true"
+  aria-labelledby="sheetTitle"
+  data-size="compact"
+  data-state="closed"
+  hidden
+>
+  <header class="sheet-header">
+    <h3 id="sheetTitle">
+      <span class="material-symbols-rounded" id="sheetIcon" aria-hidden="true">desktop_windows</span>
+      <span id="sheetTitleText">Panel</span>
+    </h3>
+    <span class="spacer"></span>
+    <button id="sheetClose" type="button" aria-label="Close panel">
+      <span class="material-symbols-rounded">close</span>
+    </button>
+  </header>
+  <div class="sheet-body" id="sheetBody">
+    <section class="panel-host" data-panel="project-window" hidden><ProjectWindow /></section>
+    <section class="panel-host" data-panel="apollo"         hidden><Apollo /></section>
+    <section class="panel-host" data-panel="memtrace"       hidden><Memtrace /></section>
+    <section class="panel-host" data-panel="vault"          hidden><Vault /></section>
+    <section class="panel-host" data-panel="image-studio"   hidden><ImageStudio /></section>
+    <section class="panel-host" data-panel="sandbox"        hidden><Sandbox /></section>
+    <section class="panel-host" data-panel="mobile"         hidden><MobileSetup /></section>
+  </div>
+</aside>
+
+<style is:global>
+  .sheet-overlay,
+  .sheet {
+    --sidebar-width: var(--sb-w, 190px);
+    --sheet-anchor-left: var(--sidebar-width);
+  }
+
+  .sheet-overlay {
+    position: absolute;
+    top: var(--tb-h);
+    left: var(--sheet-anchor-left);
+    right: 0;
+    bottom: 0;
+    background: rgba(20, 17, 12, 0.32);
+    backdrop-filter: blur(2px);
+    -webkit-backdrop-filter: blur(2px);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--dur-slow) var(--ease-snap);
+    z-index: var(--z-overlay);
+  }
+  .sheet-overlay[data-state="open"] {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  .sheet {
+    position: absolute;
+    top: calc(var(--tb-h) + 24px);
+    bottom: auto;
+    left: var(--sheet-anchor-left);
+    right: auto;
+    width: min(var(--sheet-width, 440px), max(0px, calc(100% - var(--sheet-anchor-left) - var(--rail-w))));
+    height: min(60%, calc(100% - var(--tb-h) - 48px));
+    background: var(--bg);
+    border-right: 1px solid var(--border-hi);
+    box-shadow: var(--shadow-sheet);
+    z-index: 115;
+    opacity: 0;
+    transform: scale(0);
+    transform-origin: top left;
+    transition:
+      transform var(--dur-slow) var(--ease-swift),
+      opacity var(--dur-swift) var(--ease-snap);
+    display: flex; flex-direction: column;
+    overflow: hidden;
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .sheet[data-state="open"] {
+    opacity: 1;
+    transform: scale(1);
+    pointer-events: auto;
+  }
+  .sheet[data-size="compact"] { --sheet-width: 400px; }
+  .sheet[data-size="medium"]  { --sheet-width: 460px; }
+  .sheet[data-size="wide"]    { --sheet-width: 640px; }
+  .sheet[data-size="apollo"]  { --sheet-width: 720px; }
+  .sheet[data-size="full"]    { --sheet-width: 680px; border-right: 1px solid var(--border-hi); }
+  .sheet[data-panel="memtrace"][data-size="compact"] { --sheet-width: 480px; }
+  .sheet[data-panel="mobile"][data-size="compact"] { --sheet-width: 460px; }
+  .sheet[data-panel="vault"][data-size="medium"] { --sheet-width: 520px; }
+  .sheet[data-panel="sandbox"][data-size="medium"] { --sheet-width: 560px; }
+  .sheet[data-panel="image-studio"][data-size="wide"] { --sheet-width: 750px; }
+
+  /* Full / apollo: panel takes the entire sheet body (no padding) */
+  .sheet[data-size="full"]   .sheet-body,
+  .sheet[data-size="apollo"] .sheet-body {
+    padding: 0;
+    gap: 0;
+  }
+
+  .sheet-header {
+    display: flex; align-items: center; gap: 10px;
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--border);
+    background: var(--bg-raised);
+    flex-shrink: 0;
+  }
+  .sheet-header h3 {
+    margin: 0;
+    font-size: 13px;
+    font-weight: var(--fw-semibold);
+    letter-spacing: -0.1px;
+    color: var(--text-hi);
+    display: flex; align-items: center; gap: 8px;
+  }
+  .sheet-header h3 .material-symbols-rounded {
+    font-size: 17px;
+    color: var(--amber);
+  }
+  .sheet-header .spacer { flex: 1; }
+  .sheet-header button {
+    width: 28px; height: 28px; padding: 0;
+    background: transparent; border: none;
+    color: var(--muted); cursor: pointer;
+    border-radius: 5px;
+    display: grid; place-items: center;
+  }
+  .sheet-header button:hover {
+    background: var(--surface-hi);
+    color: var(--text-hi);
+  }
+  .sheet-header button:focus-visible {
+    outline: 2px solid var(--amber);
+    outline-offset: 1px;
+  }
+  .sheet-header button .material-symbols-rounded { font-size: 16px; }
+
+  .sheet-body {
+    flex: 1; overflow-y: auto;
+    padding: 14px 18px 24px;
+    display: flex; flex-direction: column; gap: 14px;
+    min-height: 0;
+  }
+
+  .panel-host { display: contents; }
+  .panel-host[hidden] { display: none; }
+
+  @media (max-width: 1024px) {
+    .sheet-overlay { left: 0; }
+    .sheet {
+      --sidebar-width: 0px;
+      --sheet-anchor-left: 0px;
+    }
+    .sheet {
+      left: 0;
+      width: 100%;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .sheet {
+      transform: none;
+      transition: opacity var(--dur-swift) var(--ease-snap);
+    }
+    .sheet[data-state="open"] {
+      transform: none;
+    }
+  }
+</style>
+
+<script>
+  const sheet     = document.getElementById('sheet') as HTMLElement | null;
+  const overlay   = document.getElementById('sheetOverlay') as HTMLElement | null;
+  const titleText = document.getElementById('sheetTitleText');
+  const sheetIcon = document.getElementById('sheetIcon');
+  const sheetBody = document.getElementById('sheetBody');
+  const closeBtn  = document.getElementById('sheetClose') as HTMLButtonElement | null;
+
+  if (sheet && overlay && titleText && sheetIcon && sheetBody && closeBtn) {
+    let lastTrigger: HTMLElement | null = null;
+    const windowContainer = sheet.closest('.app-window-container') as HTMLElement | null;
+    let resizeObserver: ResizeObserver | null = null;
+    let resizeFrame = 0;
+
+    const showPanel = (key: string) => {
+      sheetBody.querySelectorAll<HTMLElement>('.panel-host').forEach((host) => {
+        host.hidden = host.dataset.panel !== key;
+      });
+    };
+
+    const getMobileBp = (): number => {
+      const raw = getComputedStyle(document.documentElement).getPropertyValue('--bp-md').trim();
+      return raw ? parseInt(raw, 10) : 1024;
+    };
+
+    const syncSheetAnchor = () => {
+      const isMobile = window.innerWidth <= getMobileBp();
+      if (isMobile) {
+        // CSS media query owns layout on mobile — remove any inline override so it takes effect.
+        if (windowContainer) {
+          windowContainer.style.removeProperty('--sheet-anchor-left');
+        } else {
+          sheet.style.removeProperty('--sheet-anchor-left');
+          overlay.style.removeProperty('--sheet-anchor-left');
+        }
+        return;
+      }
+      const anchorLeft = windowContainer
+        ? `${Math.round(windowContainer.querySelector<HTMLElement>('#orbitSidebar')?.getBoundingClientRect().width ?? 0)}px`
+        : 'var(--sidebar-width)';
+      if (windowContainer) {
+        windowContainer.style.setProperty('--sheet-anchor-left', anchorLeft);
+      } else {
+        sheet.style.setProperty('--sheet-anchor-left', anchorLeft);
+        overlay.style.setProperty('--sheet-anchor-left', anchorLeft);
+      }
+    };
+
+    const queueAnchorSync = () => {
+      window.cancelAnimationFrame(resizeFrame);
+      resizeFrame = window.requestAnimationFrame(syncSheetAnchor);
+    };
+
+    syncSheetAnchor();
+
+    if (windowContainer && 'ResizeObserver' in window) {
+      resizeObserver = new ResizeObserver(() => {
+        queueAnchorSync();
+      });
+      resizeObserver.observe(windowContainer);
+    }
+
+    window.addEventListener('resize', queueAnchorSync, { passive: true });
+
+    const openSheet = (trigger: HTMLElement) => {
+      const key   = trigger.dataset.sheet;
+      const title = trigger.dataset.sheetTitle || (trigger.textContent || '').trim();
+      const icon  = trigger.dataset.sheetIcon  || 'open_in_new';
+      const size  = trigger.dataset.sheetSize  || 'compact';
+      if (!key) return;
+
+      lastTrigger = trigger;
+      syncSheetAnchor();
+      titleText.textContent = title;
+      sheetIcon.textContent = icon;
+      sheet.setAttribute('data-size', size);
+      sheet.setAttribute('data-panel', key);
+      sheet.setAttribute('aria-label', title);
+
+      showPanel(key);
+
+      const sidebar = document.getElementById('orbitSidebar') as HTMLElement | null;
+      const sidebarToggle = document.getElementById('sidebarToggle') as HTMLButtonElement | null;
+      const isMobileLayout = window.innerWidth <= getMobileBp();
+      const sidebarIsDefaultOpen = sidebar?.classList.contains('open') && sidebar.dataset.userExpanded !== 'true';
+      if (sidebar && sidebarToggle && isMobileLayout && sidebarIsDefaultOpen) {
+        sidebar.classList.remove('open');
+        sidebarToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      sheet.hidden = false;
+      overlay.hidden = false;
+      // Force reflow so the transition runs.
+      void sheet.offsetWidth;
+      sheet.setAttribute('data-state', 'open');
+      overlay.setAttribute('data-state', 'open');
+      sheet.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('sheet-open');
+      closeBtn.focus();
+    };
+
+    const closeSheet = () => {
+      sheet.setAttribute('data-state', 'closed');
+      overlay.setAttribute('data-state', 'closed');
+      sheet.setAttribute('aria-hidden', 'true');
+      document.body.classList.remove('sheet-open');
+      const triggerToFocus = lastTrigger;
+      window.setTimeout(() => {
+        sheet.hidden = true;
+        overlay.hidden = true;
+      }, 320);
+      if (triggerToFocus) {
+        triggerToFocus.focus();
+      }
+      lastTrigger = null;
+    };
+
+    document.querySelectorAll<HTMLElement>('[data-sheet]').forEach((el) => {
+      el.addEventListener('click', (e) => {
+        e.preventDefault();
+        openSheet(el);
+      });
+    });
+
+    overlay.addEventListener('click', closeSheet);
+    closeBtn.addEventListener('click', closeSheet);
+      document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && sheet.getAttribute('data-state') === 'open') {
+        e.preventDefault();
+        closeSheet();
+      }
+    });
+
+    window.addEventListener('beforeunload', () => {
+      window.removeEventListener('resize', queueAnchorSync);
+      resizeObserver?.disconnect();
+      window.cancelAnimationFrame(resizeFrame);
+    });
+  }
+</script>

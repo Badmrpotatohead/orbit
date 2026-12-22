@@ -1,0 +1,50 @@
+{
+  "provenance": {
+    "kind": "extracted-live-canary",
+    "queueRowId": 9594,
+    "prompt": "BLC #995 retry",
+    "note": "Frozen from the q9594 row, completion-log timeline, anchored-session metadata, and emitted agent report described by the canary. Session paths are basename-redacted; the ordering fields are preserved."
+  },
+  "row": {
+    "id": 9594,
+    "project": "blc",
+    "prompt_number": "995",
+    "started_at": "2026-07-18 13:39:45",
+    "completed_at": "2026-07-18 13:46:24",
+    "observed_wrong_status": "partial"
+  },
+  "anchor": "ORBIT_CODEX_RUN_ANCHOR:blc:9594:blc--q9594:fc9dd94a-4032-4ad3-88eb-4e9e6a7debbc",
+  "sessionCandidates": [
+    {
+      "path": "rollout-killed-first-attempt.jsonl",
+      "sessionId": "q9594-killed-first-attempt",
+      "startTimestamp": "2026-07-18T13:31:02.000Z",
+      "hasCompleteFinalMessage": false,
+      "attempt": "killed-first-attempt"
+    },
+    {
+      "path": "rollout-retry-attempt.jsonl",
+      "sessionId": "q9594-retry-attempt",
+      "startTimestamp": "2026-07-18T13:39:50.000Z",
+      "hasCompleteFinalMessage": true,
+      "attempt": "retry"
+    }
+  ],
+  "timeline": [
+    "clean channel unavailable (anchor matched 2 session jsonl files)",
+    "shared run-window scan attributed prompt #995 implementation commit 247d352 beneath HEAD 7050afc",
+    "completion writer append failed after the agent-authored entry already existed",
+    "auto-commit skip detected the existing substantive entry"
+  ],
+  "agentReport": {
+    "status": "Shipped",
+    "commit": "247d352",
+    "source": "agent_report"
+  },
+  "expected": {
+    "queueStatus": "completed",
+    "projectionStatus": "Shipped",
+    "verdictSource": "agent_report",
+    "commit": "247d352"
+  }
+}

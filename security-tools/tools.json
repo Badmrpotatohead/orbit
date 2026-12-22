@@ -1,0 +1,26 @@
+{
+  "semgrep": {
+    "version": "1.177.0",
+    "module": "semgrep",
+    "platforms": ["win32", "darwin", "linux"],
+    "python": {
+      "min": "3.10",
+      "max": "3.13"
+    },
+    "lockFile": "semgrep.lock.txt",
+    "generate": "uv pip compile --universal --generate-hashes --python-version 3.10 --output-file security-tools/semgrep.lock.txt security-tools/semgrep.in",
+    "verify": "node scripts/provision-security-test-tools.mjs --verify-lock"
+  },
+  "pip-audit": {
+    "version": "2.9.0",
+    "module": "pip_audit",
+    "platforms": ["win32", "darwin", "linux"],
+    "python": {
+      "min": "3.10",
+      "max": "3.13"
+    },
+    "lockFile": "pip-audit.lock.txt",
+    "generate": "uv pip compile --universal --generate-hashes --python-version 3.10 --output-file security-tools/pip-audit.lock.txt security-tools/pip-audit.in",
+    "verify": "node scripts/provision-security-test-tools.mjs --verify-lock --tool pip-audit"
+  }
+}

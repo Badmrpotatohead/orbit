@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Linux project setup guide fixture</title>
+  <style>
+    :root { color-scheme:light; font-family:Geist,Inter,system-ui,sans-serif; background:#E8E0D0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; color:#2A2117; background:radial-gradient(circle at 20% 10%,#F7F1E6,#DED3C0 72%); }
+    .orbit-shell { min-height:100vh; display:grid; grid-template-columns:180px 1fr; }
+    .sidebar { padding:22px 14px; background:#2D2822; color:#F5E8D1; }
+    .brand { font-weight:800; letter-spacing:.08em; }
+    .nav { margin-top:28px; display:grid; gap:8px; color:#CDBD9F; font-size:12px; }
+    .nav span { padding:8px 10px; border-radius:8px; }
+    .nav span:first-child { background:#4B4135; color:#fff; }
+    .workspace { padding:28px; }
+    .workspace h1 { margin:0; font-size:20px; }
+    .workspace p { color:#756A55; font-size:12px; }
+    .settings-card { width:min(680px,100%); margin-top:20px; padding:18px; border:1px solid #C9BB9D; border-radius:14px; background:#F5F0E8; box-shadow:0 16px 42px rgba(60,40,15,.14); }
+    .settings-row { padding:12px; border:1px solid #E2D7BD; border-radius:9px; background:#fff; }
+    .settings-row strong { display:block; font-size:12px; }
+    .settings-row span { display:block; margin-top:4px; color:#756A55; font-size:11px; }
+    #open-guide { margin-top:14px; min-height:36px; padding:8px 13px; border:0; border-radius:8px; background:#7B4F1E; color:#fff; font-weight:700; }
+    @media(max-width:650px) { .orbit-shell{grid-template-columns:1fr}.sidebar{display:none}.workspace{padding:12px}.settings-card{margin-top:12px} }
+  </style>
+</head>
+<body>
+  <div class="orbit-shell">
+    <aside class="sidebar"><div class="brand">ORBIT</div><div class="nav"><span>Projects</span><span>Pipeline</span><span>Setup</span><span>Settings</span></div></aside>
+    <main class="workspace"><h1>Project Settings</h1><p>Fixture project</p><div class="settings-card">
+      <div class="settings-row"><strong>Execution environment</strong><span>Choose where Orbit runs this project.</span></div>
+      <button id="open-guide" type="button">How Linux projects work</button>
+    </div></main>
+  </div>
+  <script src="../../src/modules/linux-helper-update-ui.js"></script>
+  <script src="../../src/modules/linux-project-setup-guide.js"></script>
+  <script>
+    const PROJECT = 'project_44444444-4444-4444-8444-444444444444';
+    const LINUX = '22222222-2222-4222-8222-222222222222';
+    const scenario = new URLSearchParams(location.search).get('scenario') || 'first-time';
+    const baseNode = {
+      nodeId:LINUX,
+      nodeLabel:'Ubuntu workspace',
+      platform:'linux',
+      environment:'wsl2',
+      distributionInstance:'Ubuntu-24.04',
+      distribution:'ubuntu',
+      distributionVersion:'24.04',
+      ubuntuVersion:'24.04',
+      architecture:'x64',
+      systemdAvailable:true,
+      systemd:{supported:true,state:'running'},
+      online:true,
+      setupState:'ready',
+      credentialState:'ready',
+      updateState:'current',
+      compatibilityState:'compatible',
+      capabilities:['project-routing-v1','project-files-v1'],
+      applicationVersion:'2.163.12',
+      agentClis:[
+        {id:'claude',label:'Claude Code',state:'ready'},
+        {id:'codex',label:'Codex',state:scenario === 'cli-sign-in' ? 'sign_in_required' : 'ready'},
+        {id:'antigravity',label:'Antigravity',state:'not_installed'},
+      ],
+      compatibilityResult:{compatible:true,code:null,update:{required:false,optional:false},capabilities:{unsupported:[]}},
+      updateStatus:{journalState:'committed'},
+    };
+    if (scenario === 'helper-update') {
+      baseNode.updateState = 'required';
+      baseNode.updateRequired = true;
+      baseNode.availableVersion = '2.164.0';
+      baseNode.compatibilityResult = {compatible:false,code:'update_required',update:{required:true,optional:false},capabilities:{unsupported:[]}};
+      baseNode.updateStatus = {journalState:'committed',availableVersion:'2.164.0'};
+    }
+    if (scenario === 'troubleshooting') baseNode.online = false;
+    const linuxRegistration = {
+      projectId:PROJECT,
+      registrationId:'registration_66666666-6666-4666-8666-666666666666',
+      registrationRevision:1,
+      authorityNodeId:LINUX,
+      platform:'linux',
+      environment:'wsl2',
+      pathDisplay:'/home/user/projects/my-app',
+      availability:'available',
+      capabilities:['project-routing-v1','project-files-v1'],
+      routingGeneration:2,
+      routingState:'active',
+    };
+    const windowsRegistration = {
+      ...linuxRegistration,
+      authorityNodeId:'11111111-1111-4111-8111-111111111111',
+      platform:'windows',
+      environment:'desktop',
+      pathDisplay:'C:\\projects\\fixture',
+    };
+    const controller = {
+      projectAgentId:'codex',
+      projectSlug:'fixture',
+      selectedNodeId:scenario === 'ready' ? LINUX : null,
+      source:scenario === 'ready' ? linuxRegistration : windowsRegistration,
+      target:scenario === 'ready' ? linuxRegistration : null,
+      root:document.querySelector('.settings-card'),
+    };
+    const stepByScenario = {
+      'first-time':'install',
+      'missing-ubuntu':'install',
+      'helper-update':'helper',
+      'project-path':'project',
+      'cli-sign-in':'agent',
+      'ready':'ready',
+      'troubleshooting':'helper',
+      'narrow':'project',
+    };
+    const payload = scenario === 'missing-ubuntu'
+      ? {ok:true,nodes:[],linuxReadiness:{schemaVersion:1,available:true,state:'no_supported_ubuntu',distributions:[]}}
+      : scenario === 'first-time'
+        ? {ok:true,nodes:[],linuxReadiness:{schemaVersion:1,available:true,state:'supported_stopped',distributions:[{name:'Ubuntu-24.04',state:'stopped',wslVersion:2,ubuntuVersion:'24.04',supported:true}]}}
+        : {ok:true,nodes:[baseNode],linuxReadiness:{schemaVersion:1,available:true,state:'supported_found',distributions:[{name:'Ubuntu-24.04',state:'running',wslVersion:2,ubuntuVersion:'24.04',supported:true}]}};
+    const fetchFixture = async () => ({ok:true,json:async () => JSON.parse(JSON.stringify(payload))});
+    (async () => {
+      await LinuxProjectSetupGuide.open({
+        projectId:PROJECT,
+        projectSlug:'fixture',
+        projectAgentId:'codex',
+        routingController:controller,
+        fetchImpl:fetchFixture,
+        returnFocus:document.getElementById('open-guide'),
+        initialStep:stepByScenario[scenario],
+      });
+      if (scenario === 'troubleshooting') document.querySelector('.lpsg-trouble').open = true;
+      const dialog = document.querySelector('.lpsg');
+      window.__setupGuideVisual = {
+        scenario,
+        panel:document.querySelector('[data-guide-panel]')?.dataset.guidePanel || null,
+        dialog:!!dialog,
+        activeElement:document.activeElement?.getAttribute('data-action') || document.activeElement?.tagName,
+        viewport:{width:innerWidth,height:innerHeight},
+        horizontalOverflow:document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        dialogBounds:dialog?.getBoundingClientRect().toJSON() || null,
+        projectRuleVisible:/must already exist inside Ubuntu/i.test(document.body.innerText),
+        governUnavailable:/Experimental—currently unavailable/.test(document.body.innerText),
+      };
+      document.body.dataset.visual = btoa(encodeURIComponent(JSON.stringify(window.__setupGuideVisual)));
+    })();
+  </script>
+</body>
+</html>

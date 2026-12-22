@@ -1,0 +1,27 @@
+{
+  "entitled": true,
+  "liveCount": 5875,
+  "totalCount": 5875,
+  "decisions": [
+    {
+      "id": "15535129900419482268",
+      "title": "The revision folds in every critical review point: dedicated integration worktree with a project-scoped lock instead of touching the live checkout, persisted transaction states with idempotent crash recovery, separate `run_commit_hash` / `integrated_commit_hash` fields so the agent's original hash is never destroyed, exact-attributed-commit integration (never branch tip), `FINALIZING_BLOCKED: run_branch_conflict` instead of mislabeling conflicts as incomplete evidence, worktree-aware non-force branch cleanup decoupled from push state, and patch-id-verified twin detection with mandatory dry-run for the 8-branch reconciliation — which must call the same integration service, not reimplement it.",
+      "factStatus": "observed",
+      "decidedBy": "claude-fable-5",
+      "decidedAt": "1784557044095000",
+      "touchedFiles": 0,
+      "superseded": false,
+      "repo": null
+    },
+    {
+      "id": "9467864770577438273",
+      "title": "Security/behavior constraints stated across the session and in memory (must persist): Never reference the time/hour (STANDING RULE); no over-promising (\"ends it for good\"); always commit AND push changes immediately, include `[vercel skip]` by default; verify prompt numbers before writing; never mass-delete Discord messages (I declined and guided user to clone-and-recreate channel); credentials entered by user via vault UI (I stored the Play JSON via the vault endpoint at explicit request); never edit ~/.orbit/config.json autonomously as a workaround (but numbering repair was explicitly requested and done queue-idle with backup + restart); prompt-number allocator rewrites must keep consulting suppressedNumberRanges/renumberMap.",
+      "factStatus": "observed",
+      "decidedBy": "ChrisPC",
+      "decidedAt": "1784471264730000",
+      "touchedFiles": 0,
+      "superseded": false,
+      "repo": null
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+---
+import { atlasHref } from '../lib/public-content.js';
+
+const { pathSlug = '' } = Astro.props;
+// A real link for readers and crawlers without JavaScript: the Atlas hub from a
+// path page, the map itself on the hub. With JavaScript it toggles the map.
+const mapHref = pathSlug ? atlasHref() : '#atlas-map';
+---
+
+<section class="ga-atlas-interactive" id="atlas-map" data-atlas-root data-path-slug={pathSlug} aria-label="Interactive Learning Atlas">
+  <a class="ga-atlas-mobile-toggle" href={mapHref} role="button" data-atlas-toggle aria-expanded="false">View map</a>
+  <div class="ga-atlas-mount" data-atlas-mount></div>
+</section>
+
+<script>
+  import { mountPublicAtlas } from '../lib/interactive-atlas.js';
+  document.querySelectorAll('[data-atlas-root]').forEach((root) => mountPublicAtlas(root));
+</script>

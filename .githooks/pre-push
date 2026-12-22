@@ -1,0 +1,215 @@
+#!/bin/sh
+# .githooks/pre-push
+#
+# Runs the same checks as the "Fast required checks" CI job, in the same order
+# and with the same flags, before anything leaves the machine.
+#
+# Why this exists: between 2026-08-09 and 2026-08-10 every CI failure on this
+# repo (9 of them) came from exactly two of these steps — the performance
+# hot-path gate and the route-auth inventory snapshot — and nothing else failed
+# at all. Both are baseline/snapshot gates: they fail when a change adds
+# something to a tracked surface without regenerating the committed baseline.
+# They are cheap and deterministic, but they only ran in CI, so every author
+# learned about the trip from a red email minutes after pushing.
+#
+# Source-sensitive checks below run against the Git objects named by stdin,
+# never against unrelated edits in this checkout.
+#
+# Whole-tree checks judge the TIP of each ref being pushed, measured once
+# against the remote sha it is replacing. The credential gate separately checks
+# introductions in every outgoing commit, because removal at the tip leaves
+# the credential in published history. Between #6886 (2026-08-31) and
+# #7184 (2026-09-05) they were: #7184's 15-commit push meant 15 scratch checkouts and
+# 75 test runs, about 45 minutes, during which master moved three times and the push
+# was rejected non-fast-forward — so the range grew and the retry was slower again. A
+# hook that takes longer than the interval between landings on master can never
+# succeed on a busy day. Only the tip lands, so only the tip is judged, and that also
+# means a fix committed ON TOP of a bad earlier commit satisfies the tree checks.
+#
+# Budget: the whole hook must finish in under three minutes with warm node_modules.
+# Each step reports its result without invoking an external clock command.
+# Keep checks bounded and make expensive steps cheaper — do not add exemptions.
+#
+# Enable for your clone:   node scripts/install-git-hooks.mjs
+#   (equivalently)          git config core.hooksPath .githooks
+#
+# Bypass intentionally (developers only):   git push --no-verify
+# The Orbit queue runner MUST NOT bypass this check.
+
+REPO_ROOT=$(git rev-parse --show-toplevel 2>/dev/null)
+if [ -z "$REPO_ROOT" ]; then
+  REPO_ROOT="."
+fi
+
+cd "$REPO_ROOT" || exit 0
+
+# Hooks run outside Orbit's process tree, but can inherit ORBIT_CONFIG_DIR from
+# an Electron-launched shell.  Keep every gate in a fresh directory.  The
+# prompt ledger gate receives the previous queue path explicitly and clones it
+# before reading; it never opens that file itself.
+# A read-only audit that may not open the live queue at all exports a scoped
+# ledger projection through the gate's own read path instead (see
+# src/prompt-number-ledger-projection.js) and names it here; the gate then
+# validates against that projection and still refuses uncovered numbers.
+LEDGER_SOURCE_DIR="${ORBIT_CONFIG_DIR:-$HOME/.orbit}"
+GATE_CONFIG_DIR="${TMPDIR:-/tmp}/orbit-prepush-config.$$"
+mkdir -p "$GATE_CONFIG_DIR" || exit 1
+export ORBIT_CONFIG_DIR="$GATE_CONFIG_DIR"
+
+# Nothing to validate when every ref in this push is a deletion.
+HAS_UPDATE=0
+REFS_FILE="${TMPDIR:-/tmp}/orbit-prepush-refs.$$"
+REF_RESULTS_FILE="${TMPDIR:-/tmp}/orbit-prepush-ref-results.$$"
+PUSH_RANGES_FILE="${TMPDIR:-/tmp}/orbit-prepush-ranges.$$"
+PUSHED_MESSAGES_FILE="${TMPDIR:-/tmp}/orbit-prepush-messages.$$"
+trap 'rm -rf "$GATE_CONFIG_DIR"; rm -f "$REFS_FILE" "$REF_RESULTS_FILE" "$PUSH_RANGES_FILE" "$PUSHED_MESSAGES_FILE" /tmp/orbit-prepush-out.$$' EXIT HUP INT TERM
+while read -r _local_ref local_sha _remote_ref _remote_sha; do
+  printf '%s %s %s %s\n' "$_local_ref" "$local_sha" "$_remote_ref" "$_remote_sha" >>"$REFS_FILE"
+  [ -z "$local_sha" ] && continue
+  case "$local_sha" in
+    0000000000000000000000000000000000000000) ;;
+    *)
+      HAS_UPDATE=1
+      case "$_remote_sha" in
+        0000000000000000000000000000000000000000|'')
+          printf '%s\n' "$local_sha" >>"$PUSH_RANGES_FILE"
+          ;;
+        *)
+          printf '%s..%s\n' "$_remote_sha" "$local_sha" >>"$PUSH_RANGES_FILE"
+          ;;
+      esac
+      ;;
+  esac
+done
+if [ "$HAS_UPDATE" -eq 0 ]; then
+  exit 0
+fi
+
+while read -r push_range; do
+  git log --format=%B "$push_range"
+done <"$PUSH_RANGES_FILE" >"$PUSHED_MESSAGES_FILE"
+
+PARKED_STASH_FOUND=0
+TAB=$(printf '\tX')
+TAB=${TAB%X}
+while IFS="$TAB" read -r stash_ref stash_subject; do
+  case "$stash_subject" in
+    *"parked for #"*" push"*)
+      prompt_number=$(printf '%s\n' "$stash_subject" | sed -n 's/.*parked for #\([0-9][0-9]*\) push.*/\1/p')
+      [ -n "$prompt_number" ] || continue
+
+      if grep -E -q "(^|[^0-9])#$prompt_number([^0-9]|$)" "$PUSHED_MESSAGES_FILE"; then
+        printf '\n[pre-push] Push blocked: %s is marked "%s" and prompt #%s appears in commits being pushed.\n' \
+          "$stash_ref" "$stash_subject" "$prompt_number" >&2
+        PARKED_STASH_FOUND=1
+      else
+        printf '[pre-push] Warning: %s is marked "%s" but prompt #%s is not in commits being pushed; allowing this push.\n' \
+          "$stash_ref" "$stash_subject" "$prompt_number" >&2
+      fi
+      ;;
+  esac
+done <<EOF
+$(git stash list --format='%gd%x09%gs')
+EOF
+
+if [ "$PARKED_STASH_FOUND" -ne 0 ]; then
+  cat >&2 <<'REMEDY'
+Do not use a stash to park tracked work for a merge or push. Instead, commit the work (on a branch if needed), merge, resolve conflicts, then push.
+REMEDY
+  exit 1
+fi
+
+# A checkout without a dependency tree (Claude Code's .claude/worktrees/<name>, or any
+# plain `git worktree add`) cannot run a single gate. Until #8015 every gate was
+# reported FAILED with baseline-regeneration advice, although nothing had run. Report
+# the one real cause once, with the supported remedy, and stop. The -d fallback covers
+# an older pushed tree that predates the preflight script.
+if [ -f scripts/dependency-tree-preflight.mjs ]; then
+  node scripts/dependency-tree-preflight.mjs --purpose pre-push --remote "$1" || exit 1
+elif [ ! -d node_modules ]; then
+  printf '\n[dependencies] Push blocked: dependencies missing (no node_modules in %s).\nPush this branch from a checkout that has the dependency tree. Never npm install in a worktree.\n' "$REPO_ROOT" >&2
+  exit 1
+fi
+
+FAILED=""
+LEDGER_FAILURE_OUTPUT=""
+
+run_step() {
+  step_name="$1"
+  shift
+  printf '[pre-push] %s... ' "$step_name"
+  if "$@" >/tmp/orbit-prepush-out.$$ 2>&1; then
+    printf 'ok\n'
+  else
+    printf 'FAILED\n'
+    tail -n 25 /tmp/orbit-prepush-out.$$ >&2
+    if [ "$step_name" = "Prompt-number ledger gate" ]; then
+      LEDGER_FAILURE_OUTPUT=$(cat /tmp/orbit-prepush-out.$$)
+    fi
+    FAILED="$FAILED\n  - $step_name"
+  fi
+  rm -f /tmp/orbit-prepush-out.$$
+}
+
+run_ref_steps() {
+  rm -f "$REF_RESULTS_FILE"
+  # One checkout at the pushed tip; every gate below runs there exactly once. None of
+  # these can be narrowed to the changed paths without weakening them: the scope guard
+  # and all four snapshots are whole-tree inventories (an edit in one file can add or
+  # orphan an entry attributed to another), so the honest scoping is "once, globally".
+  node scripts/run-pre-push-at-refs.mjs --refs-file "$REFS_FILE" --results-file "$REF_RESULTS_FILE" --secrets \
+    --command "Scope guard (repo-wide)"        node scripts/precommit-scope-guard.mjs --all \
+    --command "IPC channel parity"             node scripts/run-electron-node-test.mjs --test-force-exit tests/ipc-channel-parity-6064.test.mjs \
+    --command "Route-auth inventory snapshot"  node scripts/run-electron-node-test.mjs --test-force-exit tests/route-auth-inventory-6065.test.mjs \
+    --command "Declared-vocabulary coverage"   node scripts/run-electron-node-test.mjs --test-force-exit tests/declared-vocabulary-writers-6063.test.mjs \
+    --command "MCP write acting-node coverage" node scripts/run-electron-node-test.mjs --test-force-exit tests/mcp-write-acting-node-6408.test.mjs \
+    --command "Linked Git probe runtime"      node scripts/git-probe-runtime-gate.mjs
+
+  if [ -f "$REF_RESULTS_FILE" ]; then
+    while IFS='|' read -r result step_name; do
+      [ -z "$step_name" ] && continue
+      if [ "$result" = "FAIL" ]; then
+        FAILED="$FAILED\n  - $step_name"
+      fi
+    done <"$REF_RESULTS_FILE"
+  else
+    # A setup/parser failure can happen before the helper has a per-gate ledger.
+    # Fail every named gate rather than collapsing them into an opaque result.
+    for step_name in \
+      "Credential history" \
+      "Scope guard (repo-wide)" \
+      "IPC channel parity" \
+      "Route-auth inventory snapshot" \
+      "Declared-vocabulary coverage" \
+      "MCP write acting-node coverage" \
+      "Linked Git probe runtime"
+    do
+      printf '[pre-push] %s... FAILED\n' "$step_name"
+      FAILED="$FAILED\n  - $step_name"
+    done
+  fi
+}
+
+run_ref_steps
+run_step "Prompt-number ledger gate"      node scripts/run-electron-node-script.mjs scripts/prompt-number-pre-push-gate.mjs --refs-file "$REFS_FILE" --db "$LEDGER_SOURCE_DIR/queue.db" ${ORBIT_PROMPT_LEDGER_PROJECTION:+--ledger-projection "$ORBIT_PROMPT_LEDGER_PROJECTION"}
+run_step "Performance hot-path gate"      node scripts/performance-hotpath-gate.mjs --refs-file "$REFS_FILE" --explain
+run_step "Duplicate top-level functions"  node scripts/check-duplicate-top-level-functions.mjs --refs-file "$REFS_FILE"
+
+if [ -n "$FAILED" ]; then
+  LEDGER_PROMPT_NUMBER=$(printf '%s\n' "$LEDGER_FAILURE_OUTPUT" | sed -n 's/.*Prompt #\([[:alnum:]][[:alnum:]]*\) is allocated.*/\1/p' | head -n 1)
+  LEDGER_PROMPT_COMMIT_SHA=""
+  if [ -n "$LEDGER_PROMPT_NUMBER" ]; then
+    LEDGER_PROMPT_COMMIT_SHA=$(while IFS= read -r push_range; do
+      git log --format='%H%x09%s' "$push_range"
+    done <"$PUSH_RANGES_FILE" | while IFS="$TAB" read -r commit_sha subject; do
+      case "$subject" in
+        (*"Prompt #$LEDGER_PROMPT_NUMBER "*) printf '%s\n' "$commit_sha"; break ;;
+      esac
+    done)
+  fi
+  node scripts/pre-push-failure-summary.mjs "$FAILED" "$LEDGER_PROMPT_NUMBER" "$LEDGER_PROMPT_COMMIT_SHA" >&2
+  exit 1
+fi
+
+printf '[pre-push] all checks passed\n'
+exit 0

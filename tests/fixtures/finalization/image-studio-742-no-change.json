@@ -1,0 +1,40 @@
+{
+  "row": {
+    "id": 10187,
+    "project": "image-studio",
+    "prompt_number": "742",
+    "status": "failed",
+    "verdict": "failed",
+    "verdict_source": "evidence_timeout",
+    "expected_outcome": "commit",
+    "started_at": "captured",
+    "report_seen_at": "captured",
+    "report_status": "Partial",
+    "report_summary": "The requested fix already exists, no changes were needed, and 11 relevant tests passed.",
+    "terminal_reason": "{\"state\":\"WORK_NOT_COMMITTED\",\"headline\":\"No implementation commit found\",\"evidence\":{}}",
+    "metadata": "{\"worktreeIntegration\":{\"state\":\"already-done\",\"mode\":\"no-new-commits\",\"changedPaths\":[],\"diagnosticRunCommit\":\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\",\"citedCommit\":\"bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\",\"processExit\":{\"exitCode\":0,\"signal\":null,\"killedByMonitor\":false}}}"
+  },
+  "result": {
+    "exitCode": 0,
+    "signal": null,
+    "killedByMonitor": false,
+    "headBefore": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "headAfter": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "completionReport": {
+      "status": "Partial",
+      "summary": "The requested fix already exists, no changes were needed, and 11 relevant tests passed.",
+      "files": [],
+      "commit": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "verification": {
+        "ok": true,
+        "passed": 11,
+        "failed": 0
+      }
+    },
+    "verification": {
+      "ok": true,
+      "passed": 11,
+      "failed": 0
+    }
+  }
+}

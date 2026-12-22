@@ -1,0 +1,55 @@
+{
+    "_readme": [
+        "This file locks the dependencies of your project to a known state"
+    ],
+    "content-hash": "fixture",
+    "packages": [
+        {
+            "name": "Monolog/Monolog",
+            "version": "v2.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/Seldaek/monolog.git",
+                "reference": "abc123"
+            },
+            "dist": {
+                "type": "zip"
+            }
+        },
+        {
+            "name": "psr/log",
+            "version": "3.0.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-fig/log.git",
+                "reference": "ghi789"
+            },
+            "dist": {
+                "type": "zip"
+            }
+        },
+        {
+            "name": "internal/local-tool",
+            "version": "1.0.0",
+            "dist": {
+                "type": "path",
+                "url": "C:\\Users\\Test User\\My Projects\\local-tool"
+            }
+        },
+        {
+            "name": "vendor/sdk",
+            "version": "dev-main",
+            "version_normalized": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/example/vendor-sdk.git",
+                "reference": "abc123"
+            },
+            "dist": {
+                "type": "zip"
+            }
+        }
+    ],
+    "packages-dev": [],
+    "platform": {}
+}

@@ -1,0 +1,15 @@
+---
+// Renders text in which a bare docs path ("See /docs/concepts/sandbox/ for
+// details.") becomes a link titled after the page it points to.
+import { docsLinkSegments } from '../lib/seo.js';
+
+interface Props {
+  text: string;
+  titles: Map<string, string>;
+}
+
+const { text, titles } = Astro.props;
+const segments = docsLinkSegments(text, titles);
+---
+
+{segments.map((segment) => (segment.href ? <a href={segment.href}>{segment.text}</a> : segment.text))}

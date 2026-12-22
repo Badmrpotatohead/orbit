@@ -1,0 +1,73 @@
+# Orbit
+
+> Orbit (by Sivants) lets you run AI coding agents in parallel: Claude Code, Codex and Gemini share one office on Windows, macOS and Ubuntu (Linux). This desktop agent manager gives each run a private git worktree, one durable queue, an approval gate and a permanent record of what shipped, verified against git.
+
+## What Orbit does
+
+- **One queue for every project and machine** — work survives reboots, and you can queue work before bed and read the results in the morning.
+- **Isolated runs** — each run gets its own git worktree, so two agents working in the same repository never share a working copy.
+- **Verdicts from git, not from the agent** — whether something shipped is decided from the commit, the diff and the tests, never from the agent's own summary.
+- **Completion ledger** — a permanent record of what cleared, which outlives the session, the harness and the machine.
+- **Approval gate** — nothing reaches your main branch without clearing it.
+- **Any agent, any model** — Claude Code, Codex, Gemini, Grok, DeepSeek, Kimi, GLM, Llama, anything OpenRouter fronts, and anything OpenCode can run. They share the same queue, context and secrets vault.
+- **Subscription mode by default** — Orbit drives each agent through the login its CLI already has, so work counts against your existing Claude or ChatGPT plan instead of per-token billing. Your own provider key or Sivants Credits also work.
+- **Memtrace** — ships with Orbit and indexes your code, so you can ask what a change would break before anyone makes it.
+- **Phone app** — post work, read the pipeline, approve a run and talk to Apollo (Orbit's co-pilot) from iOS or Android.
+- **Beyond coding** — Sivants Studio makes images, icons, video and 3D assets; Sweep checks a built interface against its mockup; Dispatch builds and releases to TestFlight, the Play Store, Vercel or Railway; Security mode scans a project and runs approved fixes through the same verification.
+
+Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only).
+
+## Pricing
+
+- Orbit is in alpha and is free while it's in alpha (not free forever). Anyone can sign up; the invite code is emailed right away.
+- Paid tiers arrive at beta.
+- After alpha, new users get their first 14 days free.
+
+## Requirements and privacy
+
+- Windows, macOS or Ubuntu (Linux). The desktop app installs on Windows 10 or later and on Apple Silicon Macs; Ubuntu 22.04 and 24.04 projects run through the Orbit Linux helper, with the Orbit window on Windows.
+- A coding agent on your PATH (Claude Code, Codex CLI or Antigravity), which Orbit can detect and configure during onboarding. A provider key is optional.
+- Orbit runs on your own machine and your repositories stay there. Secrets live in a vault. Whatever a prompt sends to a model goes to that provider on the terms of the key it used, and nowhere else.
+
+## Key pages
+
+- [Home](https://www.orbitdev.app/): what Orbit is and how the office works
+- [Features](https://www.orbitdev.app/features): every feature in the Orbit alpha
+- [FAQ](https://www.orbitdev.app/faq): agents, cost, requirements, and how Orbit decides what shipped
+- [Pricing](https://www.orbitdev.app/pricing): alpha and beta pricing
+- [Install](https://www.orbitdev.app/install): download for Windows or macOS, and set up Ubuntu (Linux) projects
+- [Compare](https://www.orbitdev.app/compare): Orbit vs T3 Code, AgentsRoom, Claude Squad, Conductor, Superset and Vibe Kanban
+- [Orbit vs Conductor](https://www.orbitdev.app/vs/conductor): features, tradeoffs and Conductor alternatives
+- [Orbit vs Claude Squad](https://www.orbitdev.app/vs/claude-squad): desktop queue and terminal workflows compared
+- [Changelog](https://www.orbitdev.app/changelog): release history
+- [Glossary](https://www.orbitdev.app/docs/glossary/): plain-language definitions of 340+ software, AI and Orbit terms, from Git and coding agents to MCP, worktrees and local models, each with how it relates to Orbit
+- [Learning Atlas: How Orbit agents use tools](https://www.orbitdev.app/docs/atlas/orbit-agent-tool-loop/): Apollo, MCP, tool use and the agentic loop
+- [Learning Atlas: Writing prompts for coding agents](https://www.orbitdev.app/docs/atlas/prompting-detailed-vs-loose/): when to chat, when to loop, and when to write a full spec
+- [Learning Atlas: Coding harness landscape](https://www.orbitdev.app/docs/atlas/coding-harness-landscape/): Codex CLI, Claude Code, Aider, Cline, Cursor, Windsurf and Devin compared
+- [Learning Atlas: From app prompt to hosted UI](https://www.orbitdev.app/docs/atlas/vibe-to-ui-deploy/): Bolt, Lovable and v0 to shadcn/ui, Next.js and Vercel
+- [Learning Atlas: Running your first local model](https://www.orbitdev.app/docs/atlas/running-your-first-local-model/): Ollama, llama.cpp, GGUF and quantization
+- [Learning Atlas: Mobile app release tracks](https://www.orbitdev.app/docs/atlas/mobile-release-tracks/): React Native, Expo, Fastlane, TestFlight and Play Store testing
+
+## Blog
+
+- [So your agent pushed your API key to GitHub (and why deleting it doesn't fix anything)](https://www.orbitdev.app/blog/agent-pushed-api-key-to-github): Revoking leaked keys and keeping secrets out of code.
+- [The dead internet is in my replies... here's what I'm trying](https://www.orbitdev.app/blog/the-dead-internet-is-in-my-replies): Spotting bot replies and trying a community for real game makers.
+- [Git, explained by a musician who had no idea what it was back in February](https://www.orbitdev.app/blog/git-explained-by-a-musician): Git commits, pushes, and recovering a working save point.
+- [What's the right way to write a prompt? It depends how much of the answer you already know](https://www.orbitdev.app/blog/write-a-prompt): When to talk, loop, or spell out a prompt.
+
+## Documentation
+
+- [What is Orbit](https://www.orbitdev.app/docs/start/what-is-orbit/)
+- [Install Orbit](https://www.orbitdev.app/docs/start/install/)
+- [Connect a coding agent](https://www.orbitdev.app/docs/start/connect-agent/)
+- [Your first prompt](https://www.orbitdev.app/docs/start/first-prompt/)
+- [Plans and free trial](https://www.orbitdev.app/docs/start/plans/)
+- [Architecture overview](https://www.orbitdev.app/docs/concepts/architecture/)
+- [The prompt queue](https://www.orbitdev.app/docs/concepts/prompt-queue/)
+- [Glossary](https://www.orbitdev.app/docs/glossary/): definitions for every term on the site
+- [Learning Atlas](https://www.orbitdev.app/docs/atlas/): 24 guided learning paths through the glossary
+- [Full docs sitemap](https://www.orbitdev.app/docs/sitemap-index.xml)
+
+## About
+
+Orbit is made by Sivants LLC (https://sivants.com).

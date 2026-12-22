@@ -1,0 +1,43 @@
+[Unit]
+Description=Orbit Headless WSL Node
+Requires=orbit-credential-broker.service
+After=network-online.target orbit-credential-broker.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+# Rendered by orbit-node-admin.sh at install/upgrade/repair time. The helper runs
+# as the person who installed it, not as a locked-down service account: their
+# repositories live in their own home, and Claude Code and Codex are installed and
+# signed in there. A service that cannot enter /home cannot open either.
+User=@ORBIT_HELPER_USER@
+Group=@ORBIT_HELPER_GROUP@
+SupplementaryGroups=orbit-node-access
+Environment=ORBIT_NODE_MODE=wsl-node
+Environment=ORBIT_BOOT_HAS_WINDOW=0
+Environment=ORBIT_IS_PACKAGED=1
+Environment=ELECTRON_RUN_AS_NODE=1
+# The CLIs' own configuration (~/.claude, ~/.codex) is what readiness and
+# seedIsolatedConfig read, so HOME must be the person's real home.
+Environment=HOME=@ORBIT_HELPER_HOME@
+ExecStart=/usr/bin/orbit-node
+Restart=on-failure
+RestartSec=3
+# Managed servers are durable authority-owned work. The service process may
+# restart without systemd killing independently verified managed descendants;
+# explicit authenticated server.stop remains their only cleanup authority.
+KillMode=process
+NoNewPrivileges=yes
+PrivateTmp=yes
+ProtectSystem=strict
+# No ProtectHome. It is the single directive that made a person's own repository
+# unopenable by their own helper; per-project exceptions would have been a
+# workaround for running as the wrong user.
+ReadWritePaths=/var/lib/orbit-node @ORBIT_HELPER_HOME@
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+LockPersonality=yes
+TimeoutStartSec=45
+TimeoutStopSec=20
+
+[Install]
+WantedBy=multi-user.target

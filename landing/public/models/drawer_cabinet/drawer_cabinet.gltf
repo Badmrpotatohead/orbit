@@ -1,0 +1,254 @@
+{
+  "asset": {
+    "generator": "glTF-Transform v4.5.0",
+    "version": "2.0"
+  },
+  "accessors": [
+    {
+      "type": "SCALAR",
+      "componentType": 5123,
+      "count": 47526,
+      "normalized": false,
+      "byteOffset": 0,
+      "bufferView": 0
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5120,
+      "count": 13770,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 1
+    },
+    {
+      "type": "VEC3",
+      "componentType": 5122,
+      "count": 13770,
+      "max": [
+        19874,
+        32767,
+        8501
+      ],
+      "min": [
+        -19874,
+        -32767,
+        -8501
+      ],
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 2
+    },
+    {
+      "type": "VEC2",
+      "componentType": 5123,
+      "count": 13770,
+      "normalized": true,
+      "byteOffset": 0,
+      "bufferView": 3
+    }
+  ],
+  "bufferViews": [
+    {
+      "buffer": 1,
+      "byteOffset": 0,
+      "byteLength": 95052,
+      "target": 34963,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 0,
+          "byteLength": 17902,
+          "mode": "TRIANGLES",
+          "byteStride": 2,
+          "count": 47526
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 95052,
+      "byteLength": 55080,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 17904,
+          "byteLength": 21082,
+          "mode": "ATTRIBUTES",
+          "filter": "OCTAHEDRAL",
+          "byteStride": 4,
+          "count": 13770
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 150132,
+      "byteLength": 110160,
+      "target": 34962,
+      "byteStride": 8,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 38988,
+          "byteLength": 49510,
+          "mode": "ATTRIBUTES",
+          "byteStride": 8,
+          "count": 13770
+        }
+      }
+    },
+    {
+      "buffer": 1,
+      "byteOffset": 260292,
+      "byteLength": 55080,
+      "target": 34962,
+      "byteStride": 4,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "buffer": 0,
+          "byteOffset": 88500,
+          "byteLength": 37554,
+          "mode": "ATTRIBUTES",
+          "byteStride": 4,
+          "count": 13770
+        }
+      }
+    }
+  ],
+  "samplers": [
+    {
+      "magFilter": 9729,
+      "minFilter": 9987,
+      "wrapS": 10497,
+      "wrapT": 10497
+    }
+  ],
+  "textures": [
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 1
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 0
+        }
+      }
+    },
+    {
+      "sampler": 0,
+      "extensions": {
+        "EXT_texture_webp": {
+          "source": 2
+        }
+      }
+    }
+  ],
+  "images": [
+    {
+      "name": "drawer_cabinet_nor_gl",
+      "mimeType": "image/webp",
+      "uri": "textures/drawer_cabinet_nor_gl_1k.webp"
+    },
+    {
+      "name": "drawer_cabinet_diff",
+      "mimeType": "image/webp",
+      "uri": "textures/drawer_cabinet_diff_1k.webp"
+    },
+    {
+      "name": "drawer_cabinet_metallic.png-drawer_cabinet_roughness.png",
+      "mimeType": "image/webp",
+      "uri": "textures/drawer_cabinet_arm_1k.webp"
+    }
+  ],
+  "buffers": [
+    {
+      "uri": "drawer_cabinet.bin",
+      "byteLength": 126056
+    },
+    {
+      "byteLength": 315372,
+      "extensions": {
+        "EXT_meshopt_compression": {
+          "fallback": true
+        }
+      }
+    }
+  ],
+  "materials": [
+    {
+      "name": "drawer_cabinet",
+      "doubleSided": true,
+      "pbrMetallicRoughness": {
+        "baseColorTexture": {
+          "index": 0
+        },
+        "metallicRoughnessTexture": {
+          "index": 2
+        }
+      },
+      "normalTexture": {
+        "index": 1
+      }
+    }
+  ],
+  "meshes": [
+    {
+      "name": "Cube.001",
+      "primitives": [
+        {
+          "attributes": {
+            "NORMAL": 1,
+            "POSITION": 2,
+            "TEXCOORD_0": 3
+          },
+          "mode": 4,
+          "material": 0,
+          "indices": 0
+        }
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "name": "drawer_cabinet",
+      "translation": [
+        -1.1920928955078125e-7,
+        0.9406269788742065,
+        -0.0036108791828155518
+      ],
+      "scale": [
+        0.9406269788742065,
+        0.9406269788742065,
+        0.9406269788742065
+      ],
+      "mesh": 0
+    }
+  ],
+  "scenes": [
+    {
+      "name": "Scene",
+      "nodes": [
+        0
+      ]
+    }
+  ],
+  "scene": 0,
+  "extensionsUsed": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ],
+  "extensionsRequired": [
+    "EXT_meshopt_compression",
+    "EXT_texture_webp",
+    "KHR_mesh_quantization"
+  ]
+}

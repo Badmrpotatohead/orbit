@@ -1,0 +1,29 @@
+{
+  "name": "orbit-landing",
+  "version": "1.0.0",
+  "description": "Orbit marketing site (orbitdev.app)",
+  "type": "module",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "node scripts/embed-docs.mjs && astro build",
+    "build:docs": "node scripts/embed-docs.mjs",
+    "build:site": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "private": true,
+  "author": "Chris Rupp",
+  "license": "UNLICENSED",
+  "dependencies": {
+    "@astrojs/mdx": "^4.3.14",
+    "@astrojs/sitemap": "^3.7.2",
+    "@astrojs/vercel": "^9.0.5",
+    "astro": "^5.18.1",
+    "gray-matter": "^4.0.3",
+    "posthog-js": "^1.433.10",
+    "posthog-node": "^5.52.4",
+    "remark-gfm": "^4.0.1",
+    "three": "^0.170.0"
+  }
+}

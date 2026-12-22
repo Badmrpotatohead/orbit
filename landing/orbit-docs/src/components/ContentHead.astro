@@ -1,0 +1,10 @@
+---
+import Default from '@astrojs/starlight/components/Head.astro';
+import { contentDates, docsDateSource } from '../../../src/lib/content-dates.mjs';
+const { entry } = Astro.locals.starlightRoute;
+const dates = contentDates(docsDateSource(entry.filePath, Astro.url.pathname));
+const schema = { '@context': 'https://schema.org', '@type': 'WebPage', name: entry.data.title,
+  url: new URL(Astro.url.pathname, Astro.site).href, datePublished: dates.published, dateModified: dates.updated };
+---
+<Default><slot /></Default>
+<script type="application/ld+json" set:html={JSON.stringify(schema).replace(/</g, '\\u003c')} />

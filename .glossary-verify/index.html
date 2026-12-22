@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Atlas — verification harness</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap" rel="stylesheet" />
+<!-- Same load order as dashboard.html -->
+<link rel="stylesheet" href="../src/dashboard.generated.css" />
+<link rel="stylesheet" href="../src/dashboard.css" />
+<style>
+  html, body { margin: 0; height: 100%; }
+  body { display: flex; flex-direction: column; background: #efe8d8; }
+  #atlas-host { flex: 1; display: flex; min-height: 0; }
+</style>
+</head>
+<body>
+<!-- Mirrors the dashboard.html shell: a flex container holding the panel. -->
+<div id="atlas-host">
+  <div id="atlas-mode-panel">
+    <div class="atlas-mode-shell" id="atlas-mode-shell"></div>
+  </div>
+</div>
+
+<!-- Real runtime — all 298 terms / 16 categories -->
+<script src="../src/modules/glossary-runtime.js"></script>
+<script src="../src/modules/glossary-ui.js"></script>
+
+<script>
+  window.orbit = { shell: { openExternal: function (u) { console.log('[openExternal]', u); } } };
+  // Minimal mirror of dashboard.html's enterAtlasMode / exitAtlasMode.
+  window.enterAtlasMode = function () {
+    document.getElementById('atlas-mode-panel').classList.add('active');
+    if (typeof window.renderAtlasMode === 'function') window.renderAtlasMode();
+  };
+  window.exitAtlasMode = function () {
+    document.getElementById('atlas-mode-panel').classList.remove('active');
+    if (typeof window.teardownAtlasMode === 'function') window.teardownAtlasMode();
+    console.log('[atlas] exitAtlasMode');
+  };
+  window.addEventListener('load', function () {
+    setTimeout(window.enterAtlasMode, 220);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,327 @@
+name: Linux helper
+run-name: Linux helper ${{ inputs.tag }}
+
+# Builds the headless Linux helper (Electron 33.4.11 linux-x64 plus
+# better-sqlite3, node-pty and keytar rebuilt against it) from the SAME commit
+# as the Windows release, and attaches it to that version's DRAFT release.
+#
+# Publishing a release starts this job — scripts/publish-release.mjs dispatches
+# it when the release machine has no locally built helper — so cutting a
+# release needs no extra step. Running it by hand from the Actions tab does the
+# same thing for a retry.
+#
+# This is not a second builder. Every byte is produced by
+# scripts/wsl-node/package-release-asset.mjs --in-distro, which sequences the
+# one artifact builder (build-artifact.mjs), the one contract
+# (package-contract.mjs) and the one verifier (verify-package.py). The only
+# thing this file adds is a Linux host to run them on.
+#
+# It MUST stay on ubuntu-22.04. glibc is forward- but not backward-compatible,
+# so a helper linked on 24.04 would not load on Ubuntu 22.04, which the package
+# contract still supports. The packaging script refuses a non-22.04 host by
+# name (build_host_glibc_floor). If GitHub ever retires this runner image, move
+# the job into a `container: ubuntu:22.04` rather than raising the floor.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Exact existing Orbit version tag to package"
+        required: true
+      version:
+        description: "Orbit version to cross-check (defaults to package.json at the chosen tag)"
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  # One helper build per tag. A second publish of the same version joins the
+  # first rather than racing it onto the release.
+  group: linux-helper-${{ inputs.tag }}
+  cancel-in-progress: false
+
+jobs:
+  authorize:
+    name: Bind version tag to one source commit
+    runs-on: ubuntu-22.04
+    outputs:
+      sha: ${{ steps.bind.outputs.sha }}
+      tag: ${{ steps.bind.outputs.tag }}
+      version: ${{ steps.bind.outputs.version }}
+    steps:
+      - name: Require a trusted workflow and bind an authorized version tag
+        id: bind
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_REF: ${{ github.ref }}
+          REQUESTED_TAG: ${{ inputs.tag }}
+          REQUESTED_VERSION: ${{ inputs.version }}
+        run: |
+          set -euo pipefail
+          [ "$WORKFLOW_REF" = "refs/heads/master" ] || {
+            echo "Linux helper publication must run from the trusted master workflow." >&2
+            exit 1
+          }
+          [[ "$REQUESTED_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([.-][0-9A-Za-z.-]+)?$ ]] || {
+            echo "Refusing non-version tag $REQUESTED_TAG." >&2
+            exit 1
+          }
+          version="${REQUESTED_TAG#v}"
+          [ -z "$REQUESTED_VERSION" ] || [ "$REQUESTED_VERSION" = "$version" ] || {
+            echo "Requested version $REQUESTED_VERSION does not match $REQUESTED_TAG." >&2
+            exit 1
+          }
+          tag_ref="$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$REQUESTED_TAG")"
+          [ "$(jq -r '.object.type' <<<"$tag_ref")" = "tag" ] || {
+            echo "Linux helper publication requires an annotated release tag." >&2
+            exit 1
+          }
+          tag_object="$(gh api "repos/$GITHUB_REPOSITORY/git/tags/$(jq -r '.object.sha' <<<"$tag_ref")")"
+          [ "$(jq -r '.object.type' <<<"$tag_object")" = "commit" ] || {
+            echo "Release tag $REQUESTED_TAG does not point directly to a commit." >&2
+            exit 1
+          }
+          resolved_sha="$(jq -r '.object.sha' <<<"$tag_object")"
+          [[ "$resolved_sha" =~ ^[0-9a-f]{40}$ ]] || exit 1
+          compare_status="$(gh api "repos/$GITHUB_REPOSITORY/compare/$resolved_sha...master" --jq .status)"
+          [ "$compare_status" = "ahead" ] || [ "$compare_status" = "identical" ] || {
+            echo "Tag $REQUESTED_TAG is not reachable from trusted master." >&2
+            exit 1
+          }
+          {
+            echo "sha=$resolved_sha"
+            echo "tag=$REQUESTED_TAG"
+            echo "version=$version"
+          } >> "$GITHUB_OUTPUT"
+
+  package:
+    name: Package the Linux helper
+    needs: authorize
+    runs-on: ubuntu-22.04
+    outputs:
+      artifact-id: ${{ steps.helper-artifact.outputs.artifact-id }}
+    steps:
+      # The workflow always comes from trusted master. The separately resolved
+      # tag commit is the only candidate code this job checks out or executes.
+      - name: Checkout the release commit
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ needs.authorize.outputs.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          # Pinned by the package contract: the helper's own runtime is
+          # Electron 33.4.11, and this is the Node the build host uses.
+          node-version: '20.18.3'
+          cache: 'npm'
+
+      - name: Resolve and bind the version
+        id: version
+        shell: bash
+        env:
+          REQUESTED_VERSION: ${{ inputs.version }}
+          REQUESTED_REF: ${{ needs.authorize.outputs.tag }}
+          AUTHORIZED_SHA: ${{ needs.authorize.outputs.sha }}
+        run: |
+          set -euo pipefail
+          [ "$(git rev-parse HEAD)" = "$AUTHORIZED_SHA" ] || {
+            echo "Checkout is not the authorized release commit." >&2
+            exit 1
+          }
+          package_version="$(node -p "require('./package.json').version")"
+          version="${REQUESTED_VERSION:-$package_version}"
+          if [ "$version" != "$package_version" ]; then
+            echo "The requested version $version is not what $REQUESTED_REF carries ($package_version)." >&2
+            exit 1
+          fi
+          # A helper may only ever be published for the version its own commit
+          # declares. A tag that disagrees with package.json is refused here,
+          # before anything is built.
+          case "$REQUESTED_REF" in
+            v[0-9]*)
+              if [ "${REQUESTED_REF#v}" != "$package_version" ]; then
+                echo "Tag $REQUESTED_REF does not carry Orbit $package_version." >&2
+                exit 1
+              fi
+              ;;
+          esac
+          {
+            echo "version=$version"
+            echo "tag=v$version"
+            echo "archive=orbit-linux-helper-$version-linux-x64.tar.gz"
+            echo "manifest=orbit-linux-helper-$version-linux-x64.manifest.json"
+            echo "repo=$(node -p "require('./orbit-release.json').publish.repo")"
+          } >> "$GITHUB_OUTPUT"
+
+      - name: Install the Linux build toolchain
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends \
+            build-essential libsecret-1-dev pkg-config python3 python3-cryptography
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Stage the Electron linux-x64 runtime
+        shell: bash
+        run: |
+          set -euo pipefail
+          node node_modules/electron/install.js
+          mkdir -p "$HOME/orbit-wsl-node-build"
+          # The packaging script prunes dev dependencies, so the runtime is
+          # copied out of node_modules first, exactly as the WSL path does.
+          cp -a node_modules/electron/dist "$HOME/orbit-wsl-node-build/electron-dist"
+
+      - name: Package and verify the helper
+        id: package
+        shell: bash
+        env:
+          ORBIT_WSL_BUILD_ROOT: /home/runner/orbit-wsl-node-build
+          VERSION: ${{ steps.version.outputs.version }}
+          ARCHIVE: ${{ steps.version.outputs.archive }}
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          node scripts/wsl-node/package-release-asset.mjs \
+            --in-distro --version "$VERSION" --out "dist/$ARCHIVE" \
+            --built-on "github-actions ubuntu-22.04" | tee package-summary.json
+          # package-release-asset.mjs already ran verify-package.py against the
+          # unpacked artifact; this is the desktop's own gate, run here so a
+          # helper that Orbit would refuse never reaches a release.
+          node --input-type=module -e '
+            import { readFileSync } from "node:fs";
+            import { selectLinuxHelperReleaseAssets, verifyHelperReleaseAsset } from "./src/linux-helper-release-asset.js";
+            const files = selectLinuxHelperReleaseAssets(process.env.VERSION, "dist");
+            if (files.length !== 2) throw new Error("expected both helper files in dist/");
+            const manifest = JSON.parse(readFileSync(files[1], "utf8"));
+            const other = verifyHelperReleaseAsset(manifest, { expectedVersion: "0.0.1" });
+            if (other.ok || other.code !== "helper_asset_version_mismatch") {
+              throw new Error("the helper manifest was not refused for a different version");
+            }
+            console.log("verified " + files.length + " helper files for " + process.env.VERSION);
+          '
+
+      - name: Upload the helper as a workflow artifact
+        id: helper-artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: orbit-linux-helper-${{ steps.version.outputs.version }}
+          path: |
+            dist/${{ steps.version.outputs.archive }}
+            dist/${{ steps.version.outputs.manifest }}
+          if-no-files-found: error
+          retention-days: 7
+
+  publish:
+    name: Attach authorized helper to its release
+    needs: [authorize, package]
+    runs-on: ubuntu-22.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      # The build job has no publication credential. This job has no candidate
+      # checkout or dependency execution, so candidate code cannot read it.
+      - name: Download the authorized helper
+        if: needs.package.outputs.artifact-id != ''
+        uses: actions/download-artifact@v4
+        with:
+          artifact-ids: ${{ needs.package.outputs.artifact-id }}
+          merge-multiple: true
+          path: dist
+
+      - name: Attach the helper to the release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.ORBIT_RELEASES_TOKEN }}
+          REPO: Badmrpotatohead/orbit-releases
+          TAG: ${{ needs.authorize.outputs.tag }}
+          VERSION: ${{ needs.authorize.outputs.version }}
+          ARCHIVE: orbit-linux-helper-${{ needs.authorize.outputs.version }}-linux-x64.tar.gz
+          MANIFEST: orbit-linux-helper-${{ needs.authorize.outputs.version }}-linux-x64.manifest.json
+        run: |
+          set -euo pipefail
+          if [ -z "${GH_TOKEN:-}" ]; then
+            echo "The repository secret ORBIT_RELEASES_TOKEN is not set, so this job cannot attach the helper to $REPO." >&2
+            echo "Add a token with contents:write on $REPO, then re-run this job. The built helper is on this run as a workflow artifact." >&2
+            exit 1
+          fi
+          [ -f "dist/$ARCHIVE" ] && [ -f "dist/$MANIFEST" ] || {
+            echo "Authorized helper artifact is incomplete for $TAG." >&2
+            exit 1
+          }
+          manifest_version="$(jq -r '.applicationVersion // empty' "dist/$MANIFEST")"
+          [ "$manifest_version" = "$VERSION" ] || {
+            echo "Helper manifest version $manifest_version does not match $TAG." >&2
+            exit 1
+          }
+          manifest_tag="$(jq -r '.releaseTag // empty' "dist/$MANIFEST")"
+          [ "$manifest_tag" = "$TAG" ] || {
+            echo "Helper manifest release tag $manifest_tag does not match $TAG." >&2
+            exit 1
+          }
+          release="$(gh release view "$TAG" --repo "$REPO" --json isDraft,assets 2>/dev/null || true)"
+          if [ -z "$release" ]; then
+            echo "There is no release $TAG on $REPO yet. Orbit stages drafts untagged, so the tag appears only when the release goes live - going live is what starts this job. Re-run this job after that; the built helper is on this run as a workflow artifact." >&2
+            exit 1
+          fi
+          # A live release is fine to attach to. Adding an asset that is not there
+          # is not modifying the release, and the never-overwrite check below still
+          # refuses to replace one that exists. Requiring a draft made this step
+          # unreachable: Orbit stages drafts UNTAGGED, so `gh release view $TAG`
+          # finds nothing until the release goes live - at which point it is no
+          # longer a draft. Both guards together could never be satisfied at once,
+          # and 2.163.36 shipped with no helper because of it.
+          for file in "$ARCHIVE" "$MANIFEST"; do
+            if jq -e --arg name "$file" '.assets[] | select(.name == $name)' <<<"$release" >/dev/null; then
+              mkdir -p existing-assets
+              gh release download "$TAG" --repo "$REPO" --pattern "$file" --dir existing-assets
+              if ! cmp -s "dist/$file" "existing-assets/$file"; then
+                echo "Existing release asset $file does not match the authorized helper artifact." >&2
+                exit 1
+              fi
+              echo "already attached and verified: $file"
+              continue
+            fi
+            # Never overwrite: an asset that already exists under this name with
+            # different bytes is a fault to look at, not something to replace.
+            gh release upload "$TAG" "dist/$file" --repo "$REPO"
+            echo "attached: $file"
+          done
+
+      # Read-only report. No unattended deletion, write token, environment
+      # setting, or release-candidate checkout is introduced here. The run is
+      # still completing, so a later operator must reverify and approve its
+      # exact artifact interactively; failed publication retains it for 7 days.
+      - name: Report verified staging cleanup evidence (no deletion)
+        continue-on-error: true
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+          WORKFLOW_SHA: ${{ github.sha }}
+          SOURCE_REPO: ${{ github.repository }}
+          RUN_ID: ${{ github.run_id }}
+          ARTIFACT_ID: ${{ needs.package.outputs.artifact-id }}
+          VERSION: ${{ needs.authorize.outputs.version }}
+        run: |
+          set -euo pipefail
+          mkdir -p .orbit/tmp/trusted-cleanup
+          gh api "repos/$SOURCE_REPO/contents/scripts/linux-helper-artifact-cleanup.mjs?ref=$WORKFLOW_SHA" \
+            --jq .content | base64 --decode > .orbit/tmp/trusted-cleanup/cleanup.mjs
+          echo '### Linux helper staging artifact — deletion disabled' >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          if node .orbit/tmp/trusted-cleanup/cleanup.mjs \
+            --run-id "$RUN_ID" --artifact-id "$ARTIFACT_ID" --version "$VERSION" \
+            > .orbit/tmp/trusted-cleanup/report.json 2> .orbit/tmp/trusted-cleanup/blocked.json; then
+            cat .orbit/tmp/trusted-cleanup/report.json >> "$GITHUB_STEP_SUMMARY"
+          else
+            cat .orbit/tmp/trusted-cleanup/blocked.json >> "$GITHUB_STEP_SUMMARY"
+          fi
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

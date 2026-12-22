@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prompt header modal static harness</title>
+<link rel="stylesheet" href="../../src/theme-tokens.css">
+<link rel="stylesheet" href="../../src/dashboard.css">
+<body>
+<h1>Complete a prompt header</h1>
+<label>Theme <select id="theme"><option>light</option><option>dark</option></select></label>
+<label>Missing <select id="missing"><option>audit</option><option>complexity</option><option>title</option><option>all</option></select></label>
+<button id="open">Open modal</button>
+<p>Answer the final missing part to submit. Cancel preserves the draft.</p>
+<pre id="result" aria-live="polite"></pre>
+<script type="module">
+import { completePromptHeader } from '../../src/modules/prompt-header-modal.js';
+const lines = ['[Orbit] Prompt #NEXT — Harness task', 'complexity: medium', 'audit: false'];
+document.querySelector('#theme').onchange = event => document.documentElement.classList.toggle('dark', event.target.value === 'dark');
+document.querySelector('#open').onclick = async () => {
+  const missing = document.querySelector('#missing').value;
+  const draft = lines.filter((line, index) => missing !== 'all' && ['title', 'complexity', 'audit'][index] !== missing).join('\n') + '\n\nDo the task.';
+  const completed = await completePromptHeader(draft, 'Orbit');
+  document.querySelector('#result').textContent = completed === null ? `Cancelled. Draft unchanged:\n${draft}` : `Submitted automatically:\n${completed}`;
+};
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+{
+  "mappingVersion": "2026-07-25",
+  "provider": "xai",
+  "fixtures": [
+    {
+      "name": "non-streaming-text",
+      "endpoint": "/v1/chat/completions",
+      "body": {
+        "model": "grok-4.6",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant."
+          },
+          {
+            "role": "user",
+            "content": "Run the benchmark task."
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      }
+    },
+    {
+      "name": "non-streaming-image",
+      "endpoint": "/v1/chat/completions",
+      "body": {
+        "model": "grok-4.6",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant."
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "text",
+                "text": "Inspect the attached image."
+              },
+              {
+                "type": "image_url",
+                "image_url": {
+                  "url": "data:image/png;base64,aW1hZ2U="
+                }
+              }
+            ]
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      }
+    }
+  ]
+}

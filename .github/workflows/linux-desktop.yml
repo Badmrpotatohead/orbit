@@ -1,0 +1,58 @@
+name: Linux desktop smoke
+
+# MANUAL ONLY, like CI (operator decision 2026-09-13: Actions minutes are
+# billed). Run it before a Linux release or after touching platform code:
+# it packages the Linux desktop app, checks the package contents and boots it
+# headlessly until the server answers /api/health.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  smoke:
+    name: Package and boot the Linux desktop app
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install build and runtime dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes libsecret-1-dev xvfb dbus-x11 libgtk-3-0t64 libnss3 libgbm1 libasound2t64
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Linux port unit tests
+        run: node scripts/run-electron-node-test.mjs tests/linux-desktop-port.test.mjs
+
+      - name: Stage build inputs available outside a release machine
+        run: |
+          node scripts/update-sw-cache-version.mjs
+          node scripts/verify-provider-icons.mjs
+          node electron/make-icon.mjs
+          node scripts/bundle-memtrace.mjs
+          node scripts/bake-memtrace-license.mjs
+          node scripts/bake-sentry-dsn.mjs
+          npm run build:css
+
+      - name: Package (unpacked dir)
+        run: npx electron-builder --linux dir --x64 --config scripts/electron-builder-linux-smoke.cjs --publish never
+
+      - name: Verify package contents
+        run: node scripts/verify-linux-package.mjs dist/linux-unpacked
+
+      - name: Boot headlessly
+        run: bash scripts/linux-desktop-smoke.sh dist/linux-unpacked 180

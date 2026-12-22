@@ -1,0 +1,154 @@
+[
+  {
+    "file": "src/blocked-finalization-write.js",
+    "symbols": [
+      "writeTerminalIntegrationConflict"
+    ]
+  },
+  {
+    "file": "src/dispatch-approval-authority.js",
+    "symbols": [
+      "park",
+      "revokeApprovalGraph",
+      "run",
+      "transitionStaleApprovalToActionable"
+    ]
+  },
+  {
+    "file": "src/chain-eligibility.js",
+    "symbols": [
+      "claimChainMemberLaunch"
+    ]
+  },
+  {
+    "file": "src/chain-recovery.js",
+    "symbols": [
+      "cancelRemainingChain"
+    ]
+  },
+  {
+    "file": "src/mcp-server.js",
+    "symbols": [
+      "executeMcpToolUnframed"
+    ]
+  },
+  {
+    "file": "src/mechanical-stall-healer.js",
+    "symbols": [
+      "healAbandonedRows"
+    ]
+  },
+  {
+    "file": "src/native-approval-authority.js",
+    "symbols": [
+      "commitRows"
+    ]
+  },
+  {
+    "file": "src/opencode-broker-recovery.js",
+    "symbols": [
+      "requeueBrokerDisconnectedRun"
+    ]
+  },
+  {
+    "file": "src/prompt-review-store.js",
+    "symbols": [
+      "reserveStandardReviewRetry"
+    ]
+  },
+  {
+    "file": "src/queue.js",
+    "symbols": [
+      "_afterInsertDispatchApproval",
+      "_applyAbandonedLaunchAttempt",
+      "_attachSubtaskWorktree",
+      "_claimPromptForRunnerWithDbInTransaction",
+      "_clearFailedWhere",
+      "_createSubtaskQueueEntrySerialized",
+      "_finalizeCoordinatorSpawnerRows",
+      "_markCoordinatorChildPrompt",
+      "_releaseFromWaitingWithAuthority",
+      "_restoreUnqueuedRow",
+      "acceptLateRelayMove",
+      "applyCanonicalVerdict",
+      "applyPublishedBlockedSettlement",
+      "clearAwaitingInput",
+      "confirmPendingPrompt",
+      "editPendingPrompt",
+      "expirePendingConfirmations",
+      "holdClaimedPromptForManualPause",
+      "importLegacyTerminalVerdicts",
+      "linkCoordinatorSpawnerAndRetire",
+      "markAwaitingInput",
+      "markLaunchFailed",
+      "markLaunchNotAccepted",
+      "markLaunchRunning",
+      "markNeedsInput",
+      "markUsageBlocked",
+      "migrateLegacyLaunchCapacityWaitRows",
+      "promoteShippedWaitingRow",
+      "reconcilePausedLaunchFailures",
+      "recordBrokerReconciliationOutcome",
+      "recordDependencyBaselineWait",
+      "recordLaunchAttemptFailure",
+      "recordLaunchDeferral",
+      "recoverOrphanCoordinator",
+      "releaseLaunchClaim",
+      "releasePreLaunchHold",
+      "releasePreLaunchHolds",
+      "reservePromptForRelayMove",
+      "resetToPending",
+      "resetToPendingApproval",
+      "resetToPendingWithRetry",
+      "resetWaitingToPendingApproval",
+      "resumeParkedNeedsInput",
+      "resumeUsageBlocked",
+      "retrySameRowNoWork",
+      "setPreLaunchHold",
+      "setWaiting",
+      "settleRelayMoveAck",
+      "settleWaitingLifecycleRow",
+      "updateStatus"
+    ]
+  },
+  {
+    "file": "src/routes/queue.js",
+    "symbols": [
+      "mountQueueRoutes"
+    ]
+  },
+  {
+    "file": "src/queue-native-actions.js",
+    "symbols": [
+      "performQueueActions"
+    ]
+  },
+  {
+    "file": "src/retry-successor.js",
+    "symbols": [
+      "createRetrySuccessorWithDb"
+    ]
+  },
+  {
+    "file": "src/server.js",
+    "symbols": [
+      "_enterClaudeAuthDown",
+      "_handleProcessExitUnsafe",
+      "_settleClaudeAuthLoss",
+      "_startClaudeAuthDownWatch",
+      "createApp"
+    ]
+  },
+  {
+    "file": "src/slot-ownership-reconciler.js",
+    "symbols": [
+      "repairCandidate"
+    ]
+  },
+  {
+    "file": "src/slot-state-leases.js",
+    "symbols": [
+      "enforceExpiredLaunchStageDeadlines"
+    ]
+  }
+]

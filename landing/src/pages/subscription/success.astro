@@ -1,0 +1,14 @@
+---
+// Return page after a completed subscription checkout (#8604). Wording matches the app: it
+// re-reads the plan each time Settings → Account opens (30-second cache) and at startup.
+import BillingReturn from '../../components/BillingReturn.astro';
+export const prerender = true;
+---
+<BillingReturn
+  title="Payment received"
+  heading="Payment received."
+  lines={[
+    "Pro turns on once Stripe confirms the payment. Go back to Orbit and open the Account section in Settings to see your plan.",
+    "Orbit re-checks your plan each time that screen opens. If it still says Free, wait a minute and open it again; if it has not changed, restart Orbit.",
+  ]}
+/>

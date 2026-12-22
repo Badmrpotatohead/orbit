@@ -1,0 +1,75 @@
+{
+  "fixtureVersion": 1,
+  "sanitized": true,
+  "rows": [
+    {
+      "sourceQueueRowId": 9830,
+      "project": "orbit",
+      "prompt_number": "7101",
+      "status": "failed",
+      "verdict": "failed",
+      "verdict_source": "inferred",
+      "verdict_evidence": { "source": "classifier", "evidence": { "writer": "session-finalizer" } },
+      "terminal_reason": { "state": "FAILED", "headline": "Session ended before its result was reconciled" },
+      "expected_outcome": "commit",
+      "commit_verified_hash": "$COMMIT_VERIFIED",
+      "reported_commit_hash": null,
+      "deterministic_note": null,
+      "correction_history": []
+    },
+    {
+      "sourceQueueRowId": 9826,
+      "project": "orbit",
+      "prompt_number": "7102",
+      "status": "partial",
+      "verdict": "partial",
+      "verdict_source": "inferred",
+      "verdict_evidence": { "source": "classifier", "evidence": { "writer": "protected-commit-finalizer" } },
+      "terminal_reason": { "state": "WORK_NOT_COMMITTED", "headline": "Commit evidence was not attached" },
+      "expected_outcome": "commit",
+      "commit_verified_hash": null,
+      "reported_commit_hash": null,
+      "completion_log_commit": "$COMPLETION_LOG",
+      "deterministic_note": null,
+      "correction_history": []
+    },
+    {
+      "sourceQueueRowId": 9814,
+      "project": "orbit",
+      "prompt_number": "7103",
+      "status": "evidence_incomplete",
+      "verdict": "evidence_incomplete",
+      "verdict_source": "evidence_timeout",
+      "verdict_evidence": { "source": "evidence_timeout", "evidence": { "writer": "completion-evidence-timeout" } },
+      "terminal_reason": { "state": "EVIDENCE_INCOMPLETE", "headline": "Evidence collection timed out" },
+      "expected_outcome": "commit",
+      "commit_verified_hash": null,
+      "reported_commit_hash": "$REPORTED_COMMIT",
+      "deterministic_note": null,
+      "correction_history": []
+    },
+    {
+      "sourceQueueRowId": 9823,
+      "project": "orbit",
+      "prompt_number": "7104",
+      "status": "partial",
+      "verdict": "partial",
+      "verdict_source": "inferred",
+      "verdict_evidence": { "source": "classifier", "evidence": { "writer": "remote-finalizer" } },
+      "terminal_reason": { "state": "REMOTE_STATUS_UNKNOWN", "headline": "Remote status unavailable" },
+      "expected_outcome": "commit",
+      "commit_verified_hash": null,
+      "reported_commit_hash": null,
+      "deterministic_note": "Deterministic completion note: $DETERMINISTIC_NOTE",
+      "correction_history": [
+        {
+          "event_type": "completion_log_correction",
+          "old_verdict": "failed",
+          "new_verdict": "partial",
+          "correction_reason": "manual_override",
+          "transition_key": "sanitized-manual-repair-history"
+        }
+      ]
+    }
+  ]
+}

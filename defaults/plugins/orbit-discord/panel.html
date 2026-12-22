@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Discord</title>
+  <style>
+    :root { color-scheme: dark; }
+    body {
+      margin: 0;
+      padding: 16px;
+      font: 13px/1.45 "Segoe UI", system-ui, sans-serif;
+      background: #1b1c19;
+      color: #e2d7bd;
+    }
+    h1 { font-size: 16px; margin: 0 0 8px; }
+    p { margin: 0 0 10px; color: #b5a788; }
+    .status { padding: 10px 12px; border-radius: 8px; background: #252420; border: 1px solid #3a3428; }
+    code { font-family: ui-monospace, Consolas, monospace; font-size: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Discord</h1>
+  <p>Orbit’s Discord connection. Configure the bot token and webhook in Settings → Plugins.</p>
+  <div class="status" id="status">Checking connection…</div>
+  <script>
+    async function load() {
+      const el = document.getElementById('status');
+      try {
+        const res = await fetch('/api/plugins/orbit-discord/status');
+        const data = await res.json();
+        if (data && data.connected) {
+          el.textContent = 'Connected as ' + (data.username || 'Discord');
+        } else {
+          el.innerHTML = 'Not connected. Add <code>orbit-discord.BOT_TOKEN</code> or a webhook in Settings → Plugins.';
+        }
+      } catch (err) {
+        el.textContent = 'Could not read Discord status.';
+      }
+    }
+    load();
+  </script>
+</body>
+</html>

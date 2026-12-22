@@ -1,0 +1,194 @@
+---
+// Image Studio panel (wide). Per README §Panel content #5.
+---
+<span class="sheet-placeholder">
+  <span class="material-symbols-rounded" aria-hidden="true">image</span>
+  Mocked — real screenshots coming
+</span>
+
+<div class="p-modes">
+  <span class="p-mode active">Image Mode</span>
+  <span class="p-mode">Video Mode</span>
+  <span class="p-mode">Icon Gen</span>
+  <span class="p-mode">World</span>
+</div>
+
+<div class="p-input-block">
+  <div class="p-input-prompt">Describe your creative vision…</div>
+  <div class="p-input-tools">
+    <span><span class="material-symbols-rounded" aria-hidden="true">person_add</span> + character</span>
+    <span><span class="material-symbols-rounded" aria-hidden="true">image</span> Use reference image</span>
+  </div>
+</div>
+
+<div>
+  <div class="p-h">Provider</div>
+  <div class="p-provider">
+    <span class="star" aria-hidden="true">✦</span>
+    Balanced — FLUX Dev (~$0.03/img)
+    <span class="rec">★ Recommended</span>
+    <span class="material-symbols-rounded chev" aria-hidden="true">expand_more</span>
+  </div>
+</div>
+
+<div class="img-row">
+  <div>
+    <div class="p-h">Variations</div>
+    <div class="p-num-grid">
+      <div class="p-num">1</div>
+      <div class="p-num">2</div>
+      <div class="p-num">3</div>
+      <div class="p-num active">4</div>
+    </div>
+  </div>
+  <div>
+    <div class="p-h">Style</div>
+    <div class="p-select">
+      Default
+      <span class="chev">▾</span>
+    </div>
+  </div>
+</div>
+
+<div>
+  <div class="p-h">Aspect ratio</div>
+  <div class="p-ratio-row">
+    <span class="p-ratio">Square 1:1</span>
+    <span class="p-ratio active">Landscape 16:9</span>
+    <span class="p-ratio">Portrait 9:16</span>
+  </div>
+</div>
+
+<div class="p-btn-row">
+  <button class="p-btn wide" type="button">
+    <span class="material-symbols-rounded">visibility</span>Preview
+  </button>
+  <button class="p-btn solid wide" type="button">
+    <span class="material-symbols-rounded">auto_awesome</span>Generate
+  </button>
+</div>
+
+<div class="p-card">
+  <div class="p-h">Latest generation</div>
+  <div class="img-canvas">[ image · 4 variations ]</div>
+  <div class="img-meta">
+    <span>Pass #1</span><span class="sep">·</span>
+    <span>FLUX Dev</span><span class="sep">·</span>
+    <span>16:9</span><span class="sep">·</span>
+    <span>1.4s</span>
+  </div>
+</div>
+
+<style is:global>
+  .p-modes {
+    display: flex; gap: 22px;
+    border-bottom: 1px solid var(--border);
+  }
+  .p-mode {
+    padding: 8px 2px;
+    font-size: 13px; font-weight: var(--fw-semibold);
+    color: var(--muted);
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+  }
+  .p-mode.active {
+    color: var(--amber);
+    border-bottom-color: var(--amber);
+  }
+
+  .p-input-block {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 16px 14px;
+  }
+  .p-input-prompt {
+    font-size: 14px; color: var(--dim);
+    line-height: 1.4;
+    min-height: 50px;
+  }
+  .p-input-tools {
+    display: flex; align-items: center; gap: 14px;
+    padding-top: 8px; margin-top: 8px;
+    border-top: 1px solid var(--border);
+    font-size: 11px; color: var(--muted);
+  }
+  .p-input-tools .material-symbols-rounded { font-size: 13px; vertical-align: -2px; }
+
+  .p-provider {
+    margin-top: 4px;
+    padding: 8px 12px;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11.5px; color: var(--text-hi);
+  }
+  .p-provider .star { color: var(--amber); }
+  .p-provider .rec {
+    background: var(--yellow-dim);
+    color: var(--yellow);
+    font-size: 10.5px; font-weight: var(--fw-semibold);
+    padding: 1px 6px; border-radius: 3px;
+    margin-left: 4px;
+  }
+  .p-provider .chev { font-size: 12px; color: var(--muted); margin-left: 4px; }
+
+  .img-row {
+    display: flex; align-items: center; gap: 22px;
+    flex-wrap: wrap;
+  }
+
+  .p-num-grid { display: flex; gap: 6px; }
+  .p-num {
+    width: 28px; height: 28px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    display: grid; place-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+  .p-num.active {
+    background: var(--amber);
+    color: var(--on-amber);
+    border-color: var(--amber);
+  }
+
+  .p-ratio-row {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-pill);
+    padding: 2px;
+  }
+  .p-ratio {
+    padding: 4px 12px;
+    border-radius: var(--radius-pill);
+    font-size: 11px; font-weight: var(--fw-semibold);
+    color: var(--muted);
+  }
+  .p-ratio.active {
+    background: var(--amber);
+    color: var(--on-amber);
+  }
+
+  .img-canvas {
+    aspect-ratio: 16 / 9;
+    background: linear-gradient(135deg, var(--canvas-from), var(--canvas-to));
+    border-radius: var(--radius-input-lg);
+    display: grid; place-items: center;
+    color: var(--canvas-fg);
+    font-size: 12px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.4px;
+  }
+  .img-meta {
+    margin-top: 8px;
+    display: flex; align-items: center; gap: 8px;
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--muted);
+  }
+  .img-meta .sep { color: var(--dim); }
+</style>

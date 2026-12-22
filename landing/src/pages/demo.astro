@@ -1,0 +1,48 @@
+---
+// 760px and wider defaults to desktop; ?view=mobile|desktop overrides it.
+// Set PUBLIC_DEMO_URL (see landing/.env.example) to the deployed demo bundle's URL.
+import Base from '../layouts/Base.astro';
+import LiveDemo from '../components/LiveDemo.astro';
+
+// Static page: the demo URL is a build-time env var and ?view= is read in the browser.
+export const prerender = true;
+---
+<Base
+  chrome="none"
+  title="Live demo | Orbit"
+  description="Try the real Orbit dashboard in your browser, running on simulated data. No account or install."
+>
+  <main class="page">
+    <LiveDemo />
+
+    <section class="cta" aria-labelledby="demo-cta-title">
+      <div>
+        <h2 id="demo-cta-title">Like what you see? Run it on your own projects.</h2>
+        <p>The real thing works on your repos, with the agents and subscriptions you already have. Free while in alpha.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn-primary" href="/install" data-cta="download">Download Orbit <span class="material-symbols-rounded" aria-hidden="true">arrow_forward</span></a>
+        <a class="btn-ghost" href="/#join">Get your invite code</a>
+      </div>
+    </section>
+  </main>
+
+  <style>
+    .page { width: calc(100% - 48px); margin: 0 24px; padding: 0 0 56px; font-family: var(--font-sans); color: var(--text-hi); }
+
+    .cta { margin-top: 56px; padding: 28px 32px; display: flex; align-items: center; justify-content: space-between; gap: 28px; flex-wrap: wrap; background: #16110E; color: #F5F0E8; border-radius: var(--radius-modal); }
+    .cta h2 { margin: 0; font-size: 22px; letter-spacing: -0.4px; line-height: 1.2; color: #FBF6EA; }
+    .cta p { margin: 8px 0 0; max-width: 54ch; font-size: 14.5px; line-height: 1.55; color: rgba(245, 240, 232, 0.78); }
+    .cta-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+    .btn-primary, .btn-ghost { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 18px; border-radius: 9px; font-family: var(--font-sans); font-size: 14px; font-weight: var(--fw-semibold); text-decoration: none; }
+    .btn-primary { background: #F5F0E8; color: #2A2117; }
+    .btn-primary:hover { background: #fff; }
+    .btn-primary .material-symbols-rounded { font-size: 17px; }
+    .btn-ghost { color: #F5F0E8; border: 1px solid rgba(245, 240, 232, 0.35); font-weight: var(--fw-medium); }
+    .btn-ghost:hover { border-color: rgba(245, 240, 232, 0.7); }
+
+    @media (max-width: 899px) {
+      .cta { padding: 24px 20px; }
+    }
+  </style>
+</Base>

@@ -1,0 +1,157 @@
+---
+title: "Best tools to run AI coding agents in parallel (2026)"
+publishedAt: "2026-10-23"
+excerpt: "Compare 13 ways to run parallel coding agents: platforms, isolation, review, remote machines, prices and licenses, with dated first-party sources."
+author: "Chris Rupp"
+---
+
+The best tool depends on what you need to coordinate: independent terminal sessions, a visual review workspace, cloud workers, or a queue across projects and computers. Start with the table, then choose around your actual workflow.
+
+**Disclosure and method:** this article is published by Orbit's maker. These are published capabilities checked against each project's own site, documentation or README on **October 23, 2026**, not hands-on performance scores. Every row links to its entry's dated sources, which cover both the table and the prose. “Not advertised” means those sources do not establish the capability; it does not mean the capability is impossible. Prices exclude agent subscriptions, model usage and infrastructure unless stated otherwise. No ratings or popularity counts are used.
+
+## At a glance
+
+Scroll horizontally to compare all eight columns. “Verification” describes the available review or checking workflow, not a guarantee that generated code is correct. Worktrees separate working files; they do not sandbox processes or eliminate merge conflicts.
+
+<div className="roundup-table" role="region" aria-label="Parallel coding agent tool comparison" tabIndex={0}>
+
+| Tool / sources | Platforms | Agents | Isolation | Verification | Multi-machine | Price | License |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| [Claude Squad](#claude-squad) | macOS/Linux; Windows needs tmux setup | Claude Code, Codex, Gemini, Aider | Git worktrees | Diff review | Fleet not advertised | Free to build/use | AGPL-3.0 |
+| [Conductor](#conductor) | Mac; iOS access | Claude Code, Codex, Cursor, OpenCode | Local workspaces; cloud microVMs | Diff / PR review | Cloud workspaces | Free local; Pro $50/month | Source license not advertised |
+| [Superset](#superset) | macOS; experimental Linux; no Windows build | CLI agents | Git worktrees | Diffs, tests, previews | Remote hosts; paid remote access | Free local; Pro $20/user/month | Source-available ELv2 |
+| [Vibe Kanban](#vibe-kanban) | Local browser UI | Claude Code, Codex, Gemini and others | Git worktrees | Inline review, preview, PRs | Remote services being removed | Local use continues; subscriptions ended | Apache-2.0 |
+| [Crystal](#crystal) | Legacy; replaced by Nimbalyst | Legacy Claude Code / Codex manager | Legacy workflow | Check successor | Not established for legacy app | No current offer established | MIT repository |
+| [Emdash](#emdash) | macOS, Windows, Linux | Claude Code, Codex, OpenCode and others | Git worktrees | Diffs, PRs, CI checks | SSH/SFTP remote projects | No app fee listed in cited README | Apache-2.0 |
+| [Parallel Code](#parallel-code) | macOS, Linux | Claude Code, Codex, Gemini and others | Git worktrees | Diffs and review before merge | Fleet not advertised | Free; no platform fee | MIT |
+| [Nimbalyst](#nimbalyst) | macOS, Windows, Linux; iOS companion | Claude Code, Codex; additional providers | Git worktrees | Accept/reject visual diffs | Fleet not established by cited sources | Free individual app | MIT |
+| [Codex app](#codex-app) | Current desktop docs: macOS, Windows, Linux | Codex | Worktree mode | Code review; agent-run checks | Remote connections | Free and paid plans; limits apply | App terms; separate open harness |
+| [Cursor background / cloud agents](#cursor-background--cloud-agents) | Web, desktop, iOS access; Ubuntu cloud runtime | Cursor agents | Isolated cloud VMs | Build, test, browser interaction | Cloud; self-hosted execution options | Premium $30/month; usage terms apply | Service terms |
+| [Native Claude Code](#native-claude-code) | See vendor platform setup | Claude Code | Optional worktrees | Delegate review / tests | No fleet scheduler established here | Existing Claude access / usage | Vendor terms |
+| [Manual worktrees + tmux](#manual-git-worktrees--tmux) | tmux on Unix-like systems | Your installed CLIs | Git worktrees | Your tests, diffs and CI | Manual host management | No orchestration fee | Git GPLv2; tmux permissive |
+| [Orbit](#orbit) | Windows, Apple Silicon Mac; Ubuntu helper | Claude Code, Codex, Gemini and others | Private Git worktree per run | Git-checked verdicts and ledger | Queue across machines | Free during alpha; invite code | AGPL-3.0-only |
+
+</div>
+
+## Claude Squad
+
+Consider Claude Squad when you want a terminal interface around several local agents. Its README documents configurable programs, background work and a diff view; it requires tmux and gh. The installer handles macOS/Linux and describes additional tmux setup for Windows. It is a useful option if you already prefer terminal tools and want to manage sessions without adopting a desktop workspace.
+
+Diff inspection remains your responsibility. We found no fleet scheduler advertised in these sources. The free-use description above refers to building and using the licensed software; model access is separate. See [Orbit vs Claude Squad](/vs/claude-squad) for the terminal-versus-queue tradeoff.
+
+**Sources checked October 23, 2026:** [README](https://github.com/smtg-ai/claude-squad#readme), [installer](https://github.com/smtg-ai/claude-squad/blob/main/install.sh), [AGPL license](https://github.com/smtg-ai/claude-squad/blob/main/LICENSE.md).
+
+## Conductor
+
+Conductor is worth considering for a Mac workflow that can move into shared cloud workspaces. Its docs describe separate task workspaces and a path through diff review, pull requests and merging. Its current site lists Claude Code, Codex, Cursor and OpenCode, plus isolated cloud microVMs and iOS access.
+
+Local Mac workspaces are free with your own agent access. Pro is listed at $50/month and includes cloud workspaces and mobile access. No source-code license is advertised on the cited product pages. For Conductor alternatives, compare the local, remote and licensing requirements in this table, then read [Orbit vs Conductor](/vs/conductor).
+
+**Sources checked October 23, 2026:** [product](https://www.conductor.build/), [documentation](https://www.conductor.build/docs), [pricing](https://www.conductor.build/pricing).
+
+## Superset
+
+Superset puts CLI agents, terminals, diff review and browser previews in a worktree workspace. Its README lists macOS builds, experimental Linux support and no Windows build yet. It explicitly reminds users to run relevant tests before committing. This is a good candidate when you want an integrated review environment around the CLIs you already use.
+
+The free tier covers local individual workspaces. Pro lists remote access and automations at $20/user/month, or $16 billed yearly. Remote hosts are documented separately. The repository uses Elastic License 2.0, so describe it as source-available when comparing licenses.
+
+**Sources checked October 23, 2026:** [README](https://github.com/superset-sh/superset#readme), [product and remote hosts](https://superset.sh/), [pricing](https://superset.sh/pricing), [license](https://github.com/superset-sh/superset/blob/main/LICENSE.md).
+
+## Vibe Kanban
+
+Vibe Kanban combines agent workspaces with inline diff feedback, application previews and PR workflows. Its docs launch a local browser UI with `npx vibe-kanban` and describe worktree creation. The README lists Claude Code, Codex, Gemini CLI and several other agents.
+
+**Check the transition before adopting it.** The maker's shutdown announcement says the project will continue with community maintenance, subscriptions have ended, and hosted issue management and remote services are being removed. Local agent workspaces remain the relevant use case; older hosted pricing and remote-access descriptions should not be treated as current promises.
+
+**Sources checked October 23, 2026:** [README](https://github.com/BloopAI/vibe-kanban#readme), [getting started](https://www.vibekanban.com/docs/getting-started), [shutdown announcement](https://www.vibekanban.com/blog/shutdown), [Apache license](https://github.com/BloopAI/vibe-kanban/blob/main/LICENSE).
+
+## Crystal
+
+Crystal belongs here because people still search for it, but it is a migration decision rather than a fresh recommendation. Its current README says it was deprecated and replaced by Nimbalyst. It identifies Crystal as the former multi-session assistant manager and directs users to the successor for active updates.
+
+The legacy repository retains an MIT license. We have not carried old platform, price or remote-work claims forward as current capabilities. If you are starting today, evaluate Nimbalyst below; if you already use Crystal, check the migration guidance first.
+
+**Sources checked October 23, 2026:** [Crystal README and migration guidance](https://github.com/stravu/crystal#readme), [legacy license](https://github.com/stravu/crystal/blob/main/LICENSE).
+
+## Emdash
+
+Emdash is a strong candidate when you need a desktop workspace on macOS, Windows or Linux, including remote projects over SSH/SFTP. Its README documents a Git worktree per task, multiple CLI providers, diff review, pull requests and CI-check inspection. Those are useful review tools; you still need to decide which checks prove your task is complete.
+
+The repository uses Apache-2.0. The cited README lists downloads without an app fee; that is not a promise about future services or agent costs. Remote development is an advertised capability, so multi-machine users should include it in their shortlist.
+
+**Sources checked October 23, 2026:** [README, downloads and license](https://github.com/generalaction/emdash#readme), [product](https://emdash.com/).
+
+## Parallel Code
+
+Parallel Code focuses on separate task branches and worktrees, then reviewing diffs and merging the result you want. Its site lists macOS and Linux, and agents including Claude Code, Codex and Gemini CLI. Its README describes free use with no extra platform fee, under MIT.
+
+Consider it for a straightforward local workspace or comparing two implementation approaches. The cited pages do not establish a multi-machine fleet scheduler. Review tools and visible check results help you inspect a result; they do not remove the need to run your project's acceptance checks.
+
+**Sources checked October 23, 2026:** [product](https://parallelcode.app/), [README](https://github.com/johannesjo/parallel-code#readme).
+
+## Nimbalyst
+
+Nimbalyst is useful when the work includes plans, documents, diagrams and code alongside parallel sessions. Its README describes worktree isolation, a session board and visual diffs you can accept or reject. It lists desktop support for macOS, Windows and Linux, plus an iOS companion. Claude Code and Codex are central integrations; the README marks OpenCode and Copilot as alpha and mentions a Gemini provider.
+
+The individual app is free and MIT licensed. Mobile session access is documented, but that alone does not establish a fleet scheduler across worker machines. Choose around its visual editing workflow, and verify any particular provider's maturity before depending on it.
+
+**Sources checked October 23, 2026:** [README](https://github.com/Nimbalyst/nimbalyst#readme), [app overview](https://nimbalyst.com/app/), [pricing](https://nimbalyst.com/pricing/).
+
+## Codex app
+
+If your work is primarily Codex, evaluate its native workspace before adding another tool. OpenAI documents parallel project threads, worktree isolation and agent-run checks. The former Codex app documentation now redirects to the ChatGPT desktop documentation, which lists macOS, Windows and Linux. Remote connections are documented too; check their platform requirements for your intended host setup.
+
+Free and paid access have usage limits and rollout conditions. Distinguish the desktop product's terms from the separately open Codex harness. This is a native Codex workflow; evaluate a cross-agent manager if coordinating Claude Code and Gemini CLI is also a requirement.
+
+**Sources checked October 23, 2026:** [desktop app](https://learn.chatgpt.com/docs/app), [parallel-task workflow](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex), [worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees), [remote connections](https://learn.chatgpt.com/docs/remote-connections), [pricing](https://learn.chatgpt.com/docs/pricing), [open harness distinction](https://developers.openai.com/blog/codex-as-a-platform).
+
+## Cursor background / cloud agents
+
+Cursor's current documentation calls these Cloud Agents. They run in isolated VMs and can build, test and interact with software through a browser. You can start them through web, desktop or mobile surfaces. Cursor-hosted runtimes use Ubuntu; self-hosted execution options are also documented, with the agent loop remaining in Cursor's cloud.
+
+Consider this when you want managed execution away from your laptop. It is Cursor's agent workflow rather than a launcher for your existing Claude Code, Codex and Gemini CLI sessions. Current pricing lists cloud agents on Premium at $30/month, with third-party model usage billed separately. Review the linked plan details before buying.
+
+**Sources checked October 23, 2026:** [Cloud Agents](https://cursor.com/docs/cloud-agent), [runtime choices](https://cursor.com/docs/cloud-agent/self-hosted/choose-runtime), [pricing and linked service terms](https://cursor.com/pricing).
+
+## Native Claude Code
+
+Claude Code already offers subagents and agent teams. Subagents run delegated tasks in their own context and report to the parent; teams coordinate separate sessions with a shared task list and messaging. Anthropic describes teams as experimental and documents limitations, including session recovery. These options can be sufficient when all participants are Claude Code and coordination fits within one task.
+
+Separate context is not automatically a separate checkout. Use the documented worktree workflow for independent file changes. You can delegate testing or review, but define the acceptance checks yourself. Agent usage still applies, and the cited features do not establish a cross-vendor fleet scheduler.
+
+**Sources checked October 23, 2026:** [subagents](https://code.claude.com/docs/en/sub-agents), [agent teams](https://code.claude.com/docs/en/agent-teams), [worktree workflow](https://code.claude.com/docs/en/common-workflows), [platform overview](https://code.claude.com/docs/en/overview), [terms and compliance](https://code.claude.com/docs/en/legal-and-compliance).
+
+## Manual Git worktrees + tmux
+
+For a few independent tasks, you may only need one worktree and terminal session per agent. Git documents creating multiple working trees from one repository; tmux manages persistent terminal sessions on Unix-like systems. Run your chosen CLI in each checkout, review each branch, run the checks and merge deliberately.
+
+This is a flexible baseline with no orchestration fee. You supply host management, task tracking, dependency setup and verification. Git uses GPLv2 and tmux's license permits use and modification without a fee; your agent's terms and costs remain separate. It is a fair choice when that manual coordination is small enough to manage comfortably.
+
+**Sources checked October 23, 2026:** [Git worktree manual](https://git-scm.com/docs/git-worktree), [tmux documentation](https://github.com/tmux/tmux/wiki), [Git license](https://github.com/git/git/blob/master/COPYING), [tmux license](https://github.com/tmux/tmux/blob/master/COPYING).
+
+## Orbit
+
+Orbit fits developers who want a durable queue across projects and machines, approval gates, private Git worktrees and a permanent completion ledger. Claude Code, Codex and Gemini can work through the same system. Orbit checks completion against Git evidence rather than relying only on an agent's final message. That helps track what landed; it still takes meaningful tests and review to establish correctness.
+
+**Limitations:** Orbit is in alpha and requires an invite code. It is free during alpha, with agent costs separate. The desktop app runs on Windows 10+ and Apple Silicon Macs. Ubuntu 22.04/24.04 projects run through the Orbit Linux helper, with the Orbit window on Windows; this is not a native Linux desktop download. Orbit is **licensed under AGPL-3.0-only**.
+
+Read the platform guides for [Windows](/windows), [Apple Silicon Macs](/mac), and [Ubuntu projects through the Linux helper on Windows](/linux).
+
+**Sources checked October 23, 2026:** [public product facts](/llms.txt), [installation](/install), [pricing](/pricing), [license](/license). See the full [features](/features) and [comparison](/compare).
+
+## How to choose
+
+For a step-by-step starting point, read [How to run multiple Claude Code agents at once](/blog/run-multiple-claude-code-agents), including native options, manual worktrees and tmux, and adding Codex.
+
+Start with a small real task and decide what evidence you want before merging it. These are selection criteria, not benchmark rankings:
+
+- **Terminal workflow:** compare Claude Squad with manual worktrees and tmux. You may already have enough tooling.
+- **Mixed CLI agents:** shortlist tools whose supported agents match the CLIs you actually run. Check provider maturity and platform builds.
+- **Visual review:** try the diff, preview and document workflows. A comfortable review loop matters more than a large session count.
+- **Remote work:** distinguish a remote session, a cloud VM and a queue that assigns work across machines. They solve different problems.
+- **License and budget:** distinguish permissive or copyleft software from source-available products and managed services. Free orchestration does not include unlimited model usage.
+- **Completion tracking:** inspect a finished task's commit, diff and test evidence. Decide whether you need a lasting record across projects or whether session history is enough.
+
+For Conductor alternatives, start with the platform and local-versus-cloud columns. For an open-source AI coding agent orchestrator, inspect the actual licenses linked above; MIT, Apache-2.0 and AGPL have different obligations. For a free tool to run parallel AI coding agents, compare the free local options and native features with your existing agent access.
+
+If Orbit's queue and ledger match your needs, read [how the tools compare](/compare), explore [Orbit's features](/features), check [alpha pricing](/pricing), and follow the [installation guide](/install).

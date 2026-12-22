@@ -1,0 +1,242 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import DocsLinkedText from '../../components/DocsLinkedText.astro';
+import '../../styles/glossary-atlas.css';
+import { atlasHref, docsHref, entries, glossaryHref, pathsByTermSlug } from '../../lib/public-content.js';
+import { glossaryTermSeo } from '../../lib/glossary-seo.js';
+import { docsTitles } from '../../lib/docs-titles.js';
+import {
+  NOINDEX_HEAD,
+  absoluteUrl,
+  breadcrumbList,
+  clampDescription,
+  docsLinkText,
+  faqPage,
+  jsonLdHead,
+  ogImageHead,
+  shortTitleHead,
+} from '../../lib/seo.js';
+
+export function getStaticPaths() {
+  const pathIndex = pathsByTermSlug();
+  return entries.map((entry) => ({
+    params: { slug: entry.slug },
+    props: { entry, inPaths: pathIndex.get(entry.slug) || [] },
+  }));
+}
+
+const { entry, inPaths } = Astro.props;
+const titles = await docsTitles();
+const seo = glossaryTermSeo(entry);
+
+const resolvedRelated = entry.relatedTerms.filter((related) => related.status === 'resolved');
+const unresolvedRelated = entry.relatedTerms.filter((related) => related.status !== 'resolved');
+const categoryHref = entry.category
+  ? `${glossaryHref()}?category=${encodeURIComponent(entry.category)}`
+  : glossaryHref();
+const pageUrl = absoluteUrl(glossaryHref(entry.slug));
+
+// schema.org DefinedTerm: tells search engines this page is a definition that
+// belongs to the Orbit glossary, which is what earns definition-style results.
+const definedTerm = {
+  '@context': 'https://schema.org',
+  '@type': 'DefinedTerm',
+  name: entry.term,
+  description: entry.shortDef,
+  url: pageUrl,
+  ...(entry.synonyms.length > 0 && { alternateName: entry.synonyms }),
+  inDefinedTermSet: {
+    '@type': 'DefinedTermSet',
+    name: 'Orbit Glossary',
+    url: absoluteUrl(glossaryHref()),
+  },
+};
+
+const breadcrumbs = breadcrumbList([
+  { name: 'Docs', href: docsHref('') },
+  { name: 'Glossary', href: glossaryHref() },
+  { name: entry.term, href: glossaryHref(entry.slug) },
+]);
+
+// FAQPage only when the page shows a FAQ, with the answers exactly as shown.
+const faqLd =
+  seo.faq.length > 0
+    ? faqPage(seo.faq.map(({ q, a }) => ({ q, a: docsLinkText(a, titles) })))
+    : null;
+
+const head = [
+  { tag: 'script', attrs: { type: 'application/ld+json' }, content: JSON.stringify(definedTerm) },
+  faqLd ? jsonLdHead(breadcrumbs, faqLd) : jsonLdHead(breadcrumbs),
+  ...ogImageHead(`/docs/og/glossary/${entry.slug}.png`, `${entry.term} — Orbit Glossary`),
+  ...shortTitleHead(entry.term, entry.term.replace(/\s*\([^)]*\)\s*$/, '')),
+  ...(seo.noindex ? [NOINDEX_HEAD] : []),
+];
+---
+
+<StarlightPage
+  frontmatter={{
+    title: entry.term,
+    description: clampDescription(entry.shortDef),
+    head,
+  }}
+>
+  <nav class="ga-breadcrumb" aria-label="Breadcrumb">
+    <a href={docsHref('')}>Docs</a> › <a href={glossaryHref()}>Glossary</a>
+    {entry.category && <> · <a href={categoryHref}>{entry.category}</a></>}
+  </nav>
+
+  {
+    entry.synonyms.length > 0 && (
+      <p class="ga-term-meta">
+        <span class="ga-tag">Also called</span>
+        {entry.synonyms.join(', ')}
+      </p>
+    )
+  }
+
+  <section class="ga-section">
+    <h2 id="what-is">What is {entry.term}?</h2>
+    <p class="ga-term-lead"><DocsLinkedText text={seo.answer} titles={titles} /></p>
+    {seo.answer !== entry.shortDef && <p>{entry.shortDef}</p>}
+    {entry.fullEntry.whatItIs && <p>{entry.fullEntry.whatItIs}</p>}
+  </section>
+
+  {
+    seo.relation && (
+      <section class="ga-section">
+        <h2>How it relates to Orbit</h2>
+        <p>
+          <DocsLinkedText text={seo.relation} titles={titles} />
+        </p>
+      </section>
+    )
+  }
+
+  {
+    entry.whenToUse && (
+      <section class="ga-section">
+        <h2>When you would use it</h2>
+        <p>{entry.whenToUse}</p>
+      </section>
+    )
+  }
+
+  {
+    entry.commonOps.length > 0 && (
+      <section class="ga-section">
+        <h2>Common operations</h2>
+        <ul>
+          {entry.commonOps.map((op) => (
+            <li>{op}</li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  {
+    seo.faq.length > 0 && (
+      <section class="ga-section ga-faq">
+        <h2>Frequently asked questions</h2>
+        {seo.faq.map(({ q, a }) => (
+          <>
+            <h3>{q}</h3>
+            <p>
+              <DocsLinkedText text={a} titles={titles} />
+            </p>
+          </>
+        ))}
+      </section>
+    )
+  }
+
+  <section class="ga-section">
+    <h2>Related terms</h2>
+    {
+      entry.relatedTerms.length === 0 ? (
+        <p>No related terms are recorded for this entry yet.</p>
+      ) : (
+        <>
+          <ul class="ga-related">
+            {resolvedRelated.map((related) => (
+              <li>
+                <a href={glossaryHref(related.slug)}>{related.resolvedTerm}</a>
+              </li>
+            ))}
+            {unresolvedRelated.map((related) => (
+              <li>
+                <span title="Not defined in this glossary yet">{related.term}</span>
+              </li>
+            ))}
+          </ul>
+          {unresolvedRelated.length > 0 && (
+            <p class="ga-count">Dashed terms are named in the source but do not have a page here yet.</p>
+          )}
+        </>
+      )
+    }
+  </section>
+
+  {
+    seo.seeAlso.length > 0 && (
+      <section class="ga-section">
+        <h2>In the Orbit docs</h2>
+        <ul class="ga-related">
+          {seo.seeAlso
+            .filter((href) => titles.has(href))
+            .map((href) => (
+              <li>
+                <a href={href}>{titles.get(href)}</a>
+              </li>
+            ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <section class="ga-section">
+    <h2>Where this is taught</h2>
+    {
+      inPaths.length === 0 ? (
+        <p>
+          No learning path uses this term yet. Browse the <a href={atlasHref()}>Learning Atlas</a> for guided
+          sequences through related ideas.
+        </p>
+      ) : (
+        <ul class="ga-related">
+          {inPaths.map((path) => (
+            <li>
+              <a href={atlasHref(path.slug)}>{path.title}</a>
+            </li>
+          ))}
+        </ul>
+      )
+    }
+  </section>
+
+  {
+    entry.goingDeeper.length > 0 && (
+      <section class="ga-section">
+        <h2>Going deeper</h2>
+        <ul>
+          {entry.goingDeeper.map((reference) => (
+            <li>
+              <a href={reference.url} rel="noopener noreferrer">
+                {reference.label}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )
+  }
+
+  <aside class="ga-orbit-cta" aria-label="About Orbit">
+    <p>
+      This glossary is part of <strong>Orbit</strong>, a desktop app where coding agents like Claude Code and Codex
+      work through one queue across all your projects, and every run is checked against git before it counts as
+      shipped. Free while in alpha.
+    </p>
+    <a href="/#join">Get your invite →</a>
+  </aside>
+</StarlightPage>

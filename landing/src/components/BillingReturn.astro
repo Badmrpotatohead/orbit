@@ -1,0 +1,44 @@
+---
+// Shared body for the pages Stripe sends people back to after checkout, a
+// top-up or the billing portal (#8604). One heading (the band title), two or
+// three plain lines, no script and nothing read from the address. Each page
+// sets noindex and is kept out of the sitemap in astro.config.mjs.
+import Base from '../layouts/Base.astro';
+
+export interface Props {
+  title: string;
+  heading: string;
+  lines: string[];
+  link?: { href: string; label: string };
+}
+
+const { title, heading, lines, link } = Astro.props;
+---
+<Base
+  chrome="none"
+  band={{ image: '/images/stations/gate.webp', eyebrow: '▎ billing', title: heading }}
+  title={`${title} | Orbit`}
+  description={lines[0]}
+>
+  <meta slot="head" name="robots" content="noindex, nofollow" />
+  <div class="page">
+    {lines.map((line) => <p>{line}</p>)}
+    {link && <p><a href={link.href}>{link.label}</a></p>}
+  </div>
+
+  <style>
+    .page {
+      max-width: 620px; margin: 0 auto;
+      padding: 96px 32px 100px;
+      font-family: var(--font-sans); color: var(--text);
+      font-size: 16px; line-height: 1.6;
+    }
+    .page p { margin: 0; }
+    .page p + p { margin-top: 14px; }
+    .page a { color: var(--amber); }
+
+    @media (max-width: 640px) {
+      .page { padding: 64px 20px 80px; }
+    }
+  </style>
+</Base>

@@ -1,0 +1,72 @@
+/* #8213 — uses Orbit's shared theme tokens. */
+*{box-sizing:border-box}html,body{height:100%;margin:0}body{font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;background:var(--theme-color-background);color:var(--theme-color-on-background)}
+.apollo-live-window{height:100%;display:flex;flex-direction:column;overflow:hidden;border:1px solid var(--semantic-ap-outline-faint)}
+.al-window-titlebar{display:flex;align-items:center;gap:8px;min-height:46px;padding:0 10px 0 16px;flex-shrink:0;background:var(--theme-color-background);border-bottom:1px solid var(--semantic-ap-outline-faint);-webkit-app-region:drag;user-select:none}
+.al-window-wordmark{font-size:16px;font-weight:700;white-space:nowrap}.al-window-wordmark span{font-weight:400;color:var(--semantic-ap-on-surface-muted)}
+.al-window-titlebar .al-tabs{order:2;margin-left:auto;flex:none;padding:0}.al-window-controls{order:3;display:flex;gap:4px;-webkit-app-region:no-drag}
+.al-window-controls button{width:30px;height:30px;border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;font-size:20px;cursor:pointer}.al-window-controls button:hover{background:var(--theme-color-surface-container-high)}.al-window-controls button:focus-visible{outline:2px solid var(--theme-color-primary)}
+.apollo-live-window .al-header,.apollo-live-window .al-banner,.apollo-live-window .al-composer{flex-shrink:0}.apollo-live-window .al-lane .apollo-msg{padding:14px;border-radius:16px;background:var(--theme-color-surface-container-high);line-height:1.6}.apollo-live-window .al-lane .apollo-msg.user{background:var(--theme-color-primary-container);margin-left:28px}.apollo-live-window .al-lane .apollo-msg.assistant{margin-right:12px}.apollo-live-window .al-button[aria-pressed=true]{background:var(--theme-color-primary-container)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+
+/* #8382 — a focused meeting companion using the host's light/dark palette. */
+.apollo-live-window{--live-muted:var(--parchment-text-muted-accessible,var(--semantic-ap-on-surface-muted));border-radius:12px}
+.apollo-live-window .apollo-live-body{background:var(--theme-color-background)}
+.al-window-titlebar{min-height:48px;padding-left:20px}
+.al-window-wordmark{font-size:17px;letter-spacing:-.5px}
+.al-window-wordmark span{color:var(--theme-color-primary);font-weight:500}
+.apollo-live-window .al-button{font-size:12px;font-weight:500;border-radius:8px;min-height:32px;padding:6px 10px;background:transparent;transition:background .12s}
+.apollo-live-window .al-button:hover:not(:disabled){background:var(--theme-color-surface-container-high)}
+.apollo-live-window .al-header{padding:18px 20px 14px;background:var(--theme-color-background)}
+.apollo-live-window .al-meeting{font-size:14px;line-height:1.5;margin-bottom:5px;overflow-wrap:anywhere}
+.apollo-live-window .al-elapsed,.apollo-live-window .al-state{font-size:11px;line-height:1.6;color:var(--live-muted)}
+.apollo-live-window .al-controls{gap:6px;margin-top:14px;flex-wrap:wrap}
+.apollo-live-window .al-private{font-size:11px;font-weight:600;color:var(--live-muted);margin-right:auto;display:flex;align-items:center;gap:6px}
+.apollo-live-window .al-private::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--theme-color-primary)}
+.apollo-live-window .al-details-button{order:1}
+.apollo-live-window .al-options{order:2;position:relative}
+.apollo-live-window .al-stop{order:3;color:var(--theme-color-error);border-color:color-mix(in srgb,var(--theme-color-error) 25%,transparent)}
+.al-options>summary{cursor:pointer;list-style:none}
+.al-options>summary::-webkit-details-marker{display:none}
+.al-options>summary:focus-visible{outline:2px solid var(--theme-color-primary);outline-offset:2px}
+.al-options[open]>summary{background:var(--theme-color-surface-container-high)}
+.al-options-content{position:absolute;z-index:5;right:0;top:38px;width:260px;max-width:calc(100vw - 40px);max-height:55vh;overflow:auto;padding:10px;display:grid;gap:6px;background:var(--theme-color-background);border:1px solid var(--semantic-ap-outline-faint);border-radius:12px;box-shadow:0 8px 28px #0002}
+.al-options-content>.al-button{text-align:left}
+.apollo-live-window .al-services{margin:0;padding:8px 4px;font-size:12px}
+.apollo-live-window .al-services .live-service-choices{grid-template-columns:minmax(0,1fr)}
+.apollo-live-window .al-banner[hidden]{display:none}
+.apollo-live-window .al-banner{margin:12px 16px 0;padding:12px 14px;border-radius:10px;font-size:12px;line-height:1.5;display:grid;color:var(--theme-color-on-background)}
+.apollo-live-window .al-banner-warning{background:var(--theme-color-surface-container-high);border-left:3px solid var(--theme-color-primary)}
+.apollo-live-window .al-lane{padding:22px 20px;scrollbar-width:thin}
+.apollo-live-window .al-empty{padding:clamp(14px,5vh,44px) 4px 16px;color:var(--live-muted);line-height:1.7;max-width:420px;margin:auto}
+.apollo-live-window .al-empty-mark{width:44px;height:44px;display:grid;place-items:center;border-radius:14px;background:var(--theme-color-primary-container);color:var(--theme-color-on-primary-container);font-size:22px;font-weight:700;margin-bottom:20px}
+.apollo-live-window .al-empty h2{font-size:22px;line-height:1.25;letter-spacing:-.6px;font-weight:650;color:var(--theme-color-on-background);margin:0 0 12px}
+.apollo-live-window .al-empty p{font-size:13px;margin:0;max-width:36ch}
+.al-starters{display:grid;gap:8px;margin-top:24px}
+.apollo-live-window .al-starters .al-button{text-align:left;padding:11px 12px;background:var(--theme-color-background);border-radius:10px}
+.apollo-live-window .al-lane .apollo-msg{padding:15px 16px;border-radius:12px;line-height:1.65;background:var(--theme-color-surface-container);font-size:13px}
+.apollo-live-window .al-lane .apollo-msg.user{background:var(--theme-color-primary-container)}
+.apollo-live-window .al-kind{font-size:10px;font-weight:650;color:var(--live-muted);margin-bottom:8px}
+.apollo-live-window .al-text{line-height:1.7}
+.apollo-live-window .al-composer{margin:8px 16px 0;padding:12px;border-radius:14px;align-items:flex-end;background:var(--theme-color-background);border-color:var(--parchment-border-strong,var(--semantic-ap-outline-faint));box-shadow:0 2px 8px #00000006}
+.apollo-live-window .al-composer:focus-within{border-color:var(--theme-color-primary);box-shadow:0 0 0 2px color-mix(in srgb,var(--theme-color-primary) 12%,transparent)}
+.apollo-live-window .al-input{font-size:13px;line-height:1.5;padding:5px 2px;min-height:36px;resize:none;outline:none}
+.apollo-live-window .al-send{background:var(--theme-color-primary);color:var(--theme-color-on-primary);padding:8px 14px;border:0}
+.apollo-live-window .al-send:hover:not(:disabled){background:var(--theme-color-primary);filter:brightness(.93)}
+.apollo-live-window .al-send:disabled{background:var(--theme-color-surface-container-high);color:var(--live-muted)}
+.al-composer-hint{padding:8px 20px 14px;font-size:10px;color:var(--live-muted);text-align:center;flex-shrink:0}
+@media(max-width:360px){.apollo-live-window .al-header,.apollo-live-window .al-lane{padding:14px}.apollo-live-window .al-controls{gap:4px}.apollo-live-window .al-private{width:100%}.al-window-titlebar{padding-left:14px}.apollo-live-window .al-empty h2{font-size:20px}}
+/* #8390 — conversation first; the notebook is a separate reading surface. */
+.apollo-live-window .al-header{padding:12px 20px 10px}
+.apollo-live-window .al-controls{margin-top:8px}
+.apollo-live-window .al-header .al-meeting[hidden],.apollo-live-window .al-stop[hidden]{display:none}
+.apollo-live-window .al-lane{padding:22px 20px 12px}
+.apollo-live-window .al-lane .apollo-msg.assistant{background:transparent;padding:0 0 18px;margin:0;border:0;border-radius:0}
+.apollo-live-window .al-lane .apollo-msg.user{padding:12px 15px;margin:0 0 18px 30px;border-radius:16px 16px 4px 16px;background:var(--theme-color-surface-container-high);color:var(--theme-color-on-background)}
+.apollo-live-window .al-lane .apollo-msg .al-kind{text-transform:none;font-size:11px;letter-spacing:0;color:var(--theme-color-primary);margin-bottom:7px}
+.apollo-live-window .al-lane .apollo-msg.user .al-kind{color:var(--live-muted)}
+.apollo-live-window .al-lane .apollo-msg>.al-button{font-size:11px;min-height:26px;padding:3px 7px;border:0;color:var(--live-muted)}
+.apollo-live-window .al-text{font-size:13px;line-height:1.7}
+.apollo-live-window .al-banner{margin:10px 16px 0;padding:9px 12px;font-size:11px}
+.apollo-live-window .al-banner-warning{border-left-width:2px}
+.apollo-live-window .al-notes-panel{background:var(--theme-color-surface-container-low,var(--theme-color-background))}
+.apollo-live-window .al-composer{margin-top:0}

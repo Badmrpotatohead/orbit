@@ -1,0 +1,355 @@
+{
+  "$comment": "Orbit feature explainers for the unlisted /learn pages and the onboarding emails. Media is built and uploaded to Vercel Blob (store orbit-learn-videos) by explainer-engine `node scripts/feature-web.mjs --upload`, which writes out/work/web/manifest.json; this list is that manifest plus the docs links. description is the episode's own narration (descriptionFrom says which line). thumbnailUrl is a 1200x630 card that already carries a play button, so put it in an email as a plain linked image. A new episode (Ledger, Apollo Live) appears on the site once it has an entry here; until then nothing is shown.",
+  "version": 1,
+  "videos": [
+    {
+      "slug": "first-5-minutes",
+      "number": 0,
+      "feature": "Getting started",
+      "question": "Your first 5 minutes with Orbit",
+      "title": "Your first 5 minutes with Orbit",
+      "description": "Here's the whole path, from the website to your first shipped task, every step shown.",
+      "descriptionFrom": "script: hook (after its first sentence)",
+      "durationSeconds": 149,
+      "pageUrl": "https://www.orbitdev.app/learn/first-5-minutes",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/first-5-minutes/first-5-minutes-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/first-5-minutes/first-5-minutes-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/first-5-minutes/first-5-minutes-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/first-5-minutes/first-5-minutes-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/first-5-minutes/first-5-minutes.vtt",
+      "docs": {
+        "label": "First run",
+        "url": "https://www.orbitdev.app/docs/start/first-run/"
+      }
+    },
+    {
+      "slug": "queue",
+      "number": 1,
+      "feature": "Queue",
+      "question": "How do I run five prompts without babysitting each one?",
+      "title": "Queue - How do I run five prompts without babysitting each one?",
+      "description": "Orbit's queue does that waiting for you. Write all five up front. They sit on the Launchpad until you approve, then Orbit runs them and files the results in History.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 99,
+      "pageUrl": "https://www.orbitdev.app/learn/queue",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/queue/queue-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/queue/queue-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/queue/queue-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/queue/queue-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/queue/queue.vtt",
+      "docs": {
+        "label": "Prompt queue",
+        "url": "https://www.orbitdev.app/docs/concepts/prompt-queue/"
+      }
+    },
+    {
+      "slug": "sessions",
+      "number": 2,
+      "feature": "Sessions",
+      "question": "What is my agent actually doing right now?",
+      "title": "Sessions - What is my agent actually doing right now?",
+      "description": "Orbit shows you. Open the CLI tab, and your agent's real terminal is live. Watch it read files, make edits and run tests, even on your phone.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 96,
+      "pageUrl": "https://www.orbitdev.app/learn/sessions",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sessions/sessions-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sessions/sessions-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sessions/sessions-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sessions/sessions-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sessions/sessions.vtt",
+      "docs": {
+        "label": "Agent sessions",
+        "url": "https://www.orbitdev.app/docs/reference/agent-sessions/"
+      }
+    },
+    {
+      "slug": "needs-you",
+      "number": 3,
+      "feature": "Needs You",
+      "question": "Five agents running. Which one is waiting on me?",
+      "title": "Needs You - Five agents running. Which one is waiting on me?",
+      "description": "Orbit's Needs You gathers the decisions only you can make into one list, with a count in the top bar.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 82,
+      "pageUrl": "https://www.orbitdev.app/learn/needs-you",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/needs-you/needs-you-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/needs-you/needs-you-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/needs-you/needs-you-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/needs-you/needs-you-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/needs-you/needs-you.vtt",
+      "docs": {
+        "label": "Needs You",
+        "url": "https://www.orbitdev.app/docs/reference/pipeline-history/#needs-you"
+      }
+    },
+    {
+      "slug": "history",
+      "number": 4,
+      "feature": "History",
+      "question": "Did it actually ship?",
+      "title": "History - Did it actually ship?",
+      "description": "Orbit checks git instead of taking the agent's word. Every finished run lands in History with a verdict, like Shipped, Partial implementation, or Failed.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 88,
+      "pageUrl": "https://www.orbitdev.app/learn/history",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/history/history-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/history/history-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/history/history-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/history/history-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/history/history.vtt",
+      "docs": {
+        "label": "Pipeline and History",
+        "url": "https://www.orbitdev.app/docs/reference/pipeline-history/"
+      }
+    },
+    {
+      "slug": "apollo",
+      "number": 5,
+      "feature": "Apollo",
+      "question": "Can I just ask what happened across my projects?",
+      "title": "Apollo - Can I just ask what happened across my projects?",
+      "description": "Apollo is the assistant built into Orbit. It can read every project you've added, your queue of upcoming prompts, and what already shipped. So you just ask, in plain words.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 84,
+      "pageUrl": "https://www.orbitdev.app/learn/apollo",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/apollo/apollo-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/apollo/apollo-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/apollo/apollo-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/apollo/apollo-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/apollo/apollo.vtt",
+      "docs": {
+        "label": "Apollo",
+        "url": "https://www.orbitdev.app/docs/concepts/apollo/"
+      }
+    },
+    {
+      "slug": "coordinator",
+      "number": 6,
+      "feature": "Coordinator",
+      "question": "Any mix of agents on one job",
+      "title": "Coordinator - Any mix of agents on one job",
+      "description": "Orbit's Coordinator runs one job across different agents. It splits the job into pieces, and each piece can go to Claude Code, Codex, Antigravity, Grok, DeepSeek, even a model on your own computer, all in one run.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 91,
+      "pageUrl": "https://www.orbitdev.app/learn/coordinator",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/coordinator/coordinator-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/coordinator/coordinator-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/coordinator/coordinator-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/coordinator/coordinator-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/coordinator/coordinator.vtt",
+      "docs": {
+        "label": "Coordinator",
+        "url": "https://www.orbitdev.app/docs/concepts/coordinator/"
+      }
+    },
+    {
+      "slug": "sweep",
+      "number": 7,
+      "feature": "Sweep",
+      "question": "Why doesn't my app look like my mockup?",
+      "title": "Sweep - Why doesn't my app look like my mockup?",
+      "description": "Sweep is built into Orbit. It lays your running app over your mockup, at the same screen size, and pins the differences.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 93,
+      "pageUrl": "https://www.orbitdev.app/learn/sweep",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sweep/sweep-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sweep/sweep-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sweep/sweep-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sweep/sweep-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/sweep/sweep.vtt",
+      "docs": {
+        "label": "Sweep",
+        "url": "https://www.orbitdev.app/docs/reference/sweep/"
+      }
+    },
+    {
+      "slug": "memtrace",
+      "number": 8,
+      "feature": "Memtrace",
+      "question": "Why does my agent keep re-reading my code?",
+      "title": "Memtrace - Why does my agent keep re-reading my code?",
+      "description": "Memtrace comes with Orbit. It turns your projects into a map of your code: each function, and what calls it.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 89,
+      "pageUrl": "https://www.orbitdev.app/learn/memtrace",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/memtrace/memtrace-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/memtrace/memtrace-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/memtrace/memtrace-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/memtrace/memtrace-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/memtrace/memtrace.vtt",
+      "docs": {
+        "label": "Memtrace",
+        "url": "https://www.orbitdev.app/docs/concepts/memtrace/"
+      }
+    },
+    {
+      "slug": "security",
+      "number": 9,
+      "feature": "Security",
+      "question": "Is the app my agent built actually safe?",
+      "title": "Security - Is the app my agent built actually safe?",
+      "description": "Orbit's Security mode audits your projects for keys and passwords saved in code, libraries with known flaws, and risky code patterns.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 86,
+      "pageUrl": "https://www.orbitdev.app/learn/security",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/security/security-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/security/security-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/security/security-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/security/security-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/security/security.vtt",
+      "docs": {
+        "label": "Security",
+        "url": "https://www.orbitdev.app/docs/concepts/security/"
+      }
+    },
+    {
+      "slug": "benchmark",
+      "number": 10,
+      "feature": "Benchmark",
+      "question": "Which agent is actually best at my code?",
+      "title": "Benchmark - Which agent is actually best at my code?",
+      "description": "Orbit's Benchmark mode runs one task from your project on several AI models, or agents like Claude Code and Codex, side by side, each in its own copy.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 95,
+      "pageUrl": "https://www.orbitdev.app/learn/benchmark",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/benchmark/benchmark-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/benchmark/benchmark-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/benchmark/benchmark-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/benchmark/benchmark-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/benchmark/benchmark.vtt",
+      "docs": {
+        "label": "Benchmark mode",
+        "url": "https://www.orbitdev.app/docs/concepts/benchmark-mode/"
+      }
+    },
+    {
+      "slug": "deploy",
+      "number": 11,
+      "feature": "Deploy",
+      "question": "It shipped. Did your live site update?",
+      "title": "Deploy - It shipped. Did your live site update?",
+      "description": "Orbit's Deploy tab connects your project to its host, Vercel or Railway: the service that puts your site on the internet. One look tells you if the latest version is live, still building, or failed.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 86,
+      "pageUrl": "https://www.orbitdev.app/learn/deploy",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/deploy/deploy-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/deploy/deploy-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/deploy/deploy-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/deploy/deploy-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/deploy/deploy.vtt",
+      "docs": {
+        "label": "Deploy health",
+        "url": "https://www.orbitdev.app/docs/how-to/deploy-health/"
+      }
+    },
+    {
+      "slug": "dispatch",
+      "number": 12,
+      "feature": "Dispatch",
+      "question": "How do I get my app onto TestFlight and Google Play?",
+      "title": "Dispatch - How do I get my app onto TestFlight and Google Play?",
+      "description": "Dispatch is Orbit's release tab. Each lane builds your app for iPhone or Android. One click builds it, signs it, and uploads it.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 91,
+      "pageUrl": "https://www.orbitdev.app/learn/dispatch",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/dispatch/dispatch-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/dispatch/dispatch-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/dispatch/dispatch-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/dispatch/dispatch-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/dispatch/dispatch.vtt",
+      "docs": {
+        "label": "Mobile Builds tab",
+        "url": "https://www.orbitdev.app/docs/reference/project-window/#mobile-builds-tab"
+      }
+    },
+    {
+      "slug": "mobile",
+      "number": 13,
+      "feature": "Mobile",
+      "question": "Can I check on my agents from my phone?",
+      "title": "Mobile - Can I check on my agents from my phone?",
+      "description": "Orbit's phone app connects to the Orbit on your computer. Your computer keeps doing the work. Your phone shows you what's happening, and lets you step in.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 82,
+      "pageUrl": "https://www.orbitdev.app/learn/mobile",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/mobile/mobile-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/mobile/mobile-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/mobile/mobile-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/mobile/mobile-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/mobile/mobile.vtt",
+      "docs": {
+        "label": "Orbit on your phone",
+        "url": "https://www.orbitdev.app/docs/start/mobile/"
+      }
+    },
+    {
+      "slug": "studio",
+      "number": 14,
+      "feature": "Sivants Studio",
+      "question": "Can my agent make my app's images too?",
+      "title": "Sivants Studio - Can my agent make my app's images too?",
+      "description": "Orbit has that built in: Sivants Studio. It makes images, icon sets and video, and saves each one straight into your project's assets folder.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 93,
+      "pageUrl": "https://www.orbitdev.app/learn/studio",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/studio/studio-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/studio/studio-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/studio/studio-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/studio/studio-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/studio/studio.vtt",
+      "docs": {
+        "label": "Sivants Studio",
+        "url": "https://www.orbitdev.app/docs/how-to/image-studio/"
+      }
+    },
+    {
+      "slug": "reach",
+      "number": 15,
+      "feature": "Reach",
+      "question": "People sign up and never hear from me again",
+      "title": "Reach - People sign up and never hear from me again",
+      "description": "Reach is an email service, and Orbit comes with its plugin. Write a short series of emails once, a sequence, and Reach sends it to every new signup, spaced out over days.",
+      "descriptionFrom": "script: what",
+      "durationSeconds": 90,
+      "pageUrl": "https://www.orbitdev.app/learn/reach",
+      "posterUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/reach/reach-poster.jpg",
+      "thumbnailUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/reach/reach-thumb.jpg",
+      "videoUrls": {
+        "1080p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/reach/reach-1080p.mp4",
+        "720p": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/reach/reach-720p.mp4"
+      },
+      "captionsUrl": "https://7wjrk4lxlrkodgxr.public.blob.vercel-storage.com/learn/reach/reach.vtt",
+      "docs": null
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "mappingVersion": "2026-07-25",
+  "provider": "deepseek",
+  "fixtures": [
+    {
+      "name": "non-streaming-text",
+      "endpoint": "/v1/chat/completions",
+      "body": {
+        "model": "deepseek-v4-pro",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You are a helpful assistant."
+          },
+          {
+            "role": "user",
+            "content": "Run the benchmark task."
+          }
+        ],
+        "stream": false,
+        "temperature": 0
+      }
+    }
+  ]
+}

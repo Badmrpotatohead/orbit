@@ -1,0 +1,279 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import '../../styles/glossary-atlas.css';
+import {
+  ALPHABET,
+  atlasCounts,
+  atlasHref,
+  categories,
+  docsHref,
+  glossaryCounts,
+  glossaryHref,
+  groupedEntries,
+  searchHaystack,
+  entries,
+} from '../../lib/public-content.js';
+import { noindexGlossarySlugs } from '../../lib/glossary-seo.js';
+import { absoluteUrl, breadcrumbList, jsonLdHead } from '../../lib/seo.js';
+
+const groups = groupedEntries();
+const presentLetters = new Set(groups.map(([letter]) => letter));
+const description = `Plain-language definitions for ${glossaryCounts.published} software, AI and Orbit terms, with category filters and A-Z navigation.`;
+
+// schema.org DefinedTermSet naming every indexable term on this page, so the
+// hub reads as the glossary that each term page's inDefinedTermSet points to.
+const termSet = {
+  '@type': 'DefinedTermSet',
+  '@id': `${absoluteUrl(glossaryHref())}#set`,
+  name: 'Orbit Glossary',
+  description,
+  url: absoluteUrl(glossaryHref()),
+  hasDefinedTerm: entries
+    .filter((entry) => !noindexGlossarySlugs.has(entry.slug))
+    .map((entry) => ({ '@type': 'DefinedTerm', name: entry.term, url: absoluteUrl(glossaryHref(entry.slug)) })),
+};
+const breadcrumbs = breadcrumbList([
+  { name: 'Docs', href: docsHref('') },
+  { name: 'Glossary', href: glossaryHref() },
+]);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Glossary',
+    description,
+    tableOfContents: false,
+    head: [jsonLdHead(termSet, breadcrumbs)],
+  }}
+>
+  <p class="ga-lede">
+    Every term Orbit uses, written for someone who has not seen it before. Start typing to filter, narrow by
+    category, or jump to a letter. Each term has its own page with the longer explanation, when you would use it,
+    and the terms next to it.
+  </p>
+
+  <p class="ga-stats">
+    <span><strong>{glossaryCounts.published}</strong> terms published</span>
+    <span><strong>{glossaryCounts.categories}</strong> categories</span>
+    <span><a href={atlasHref()}>{atlasCounts.published} learning paths in the Atlas</a></span>
+  </p>
+
+  <div class="ga-controls">
+    <div class="ga-search">
+      <label for="ga-glossary-search">Search terms</label>
+      <input
+        type="search"
+        id="ga-glossary-search"
+        name="q"
+        placeholder="Try &quot;commit&quot;, &quot;worktree&quot; or &quot;token&quot;"
+        autocomplete="off"
+        spellcheck="false"
+        aria-describedby="ga-glossary-count"
+      />
+    </div>
+
+    <fieldset class="ga-filters" id="ga-glossary-filters">
+      <legend>Filter by category</legend>
+      <div class="ga-chips">
+        <button type="button" class="ga-chip" data-category="" aria-pressed="true">All categories</button>
+        {
+          categories.map((category) => (
+            <button type="button" class="ga-chip" data-category={category} aria-pressed="false">
+              {category}
+            </button>
+          ))
+        }
+      </div>
+    </fieldset>
+  </div>
+
+  <nav class="ga-alpha" aria-label="Jump to letter">
+    {
+      ALPHABET.map((letter) =>
+        presentLetters.has(letter) ? (
+          <a href={`#letter-${letter}`} data-letter={letter}>
+            {letter}
+          </a>
+        ) : (
+          <a aria-disabled="true" data-letter={letter} href="#ga-glossary-results" tabindex="-1">
+            {letter}
+          </a>
+        )
+      )
+    }
+  </nav>
+
+  <p class="ga-count" id="ga-glossary-count" role="status" aria-live="polite">
+    Showing all {glossaryCounts.published} terms.
+  </p>
+
+  <div id="ga-glossary-results">
+    {
+      groups.map(([letter, letterEntries]) => (
+        <section class="ga-group" id={`letter-${letter}`} data-group={letter}>
+          <h2>{letter}</h2>
+          <ul class="ga-list">
+            {letterEntries.map((entry) => (
+              <li
+                class="ga-item"
+                data-entry
+                data-category={entry.category}
+                data-haystack={searchHaystack(entry)}
+              >
+                <div class="ga-item-head">
+                  <a href={glossaryHref(entry.slug)}>{entry.term}</a>
+                  {entry.category && <span class="ga-tag">{entry.category}</span>}
+                </div>
+                <p>{entry.shortDef}</p>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))
+    }
+  </div>
+
+  <div class="ga-empty" id="ga-glossary-empty" hidden>
+    <p>No term matches that search.</p>
+    <p>Try a shorter word, clear the category filter, or browse the <a href={atlasHref()}>Learning Atlas</a>.</p>
+    <button type="button" class="ga-chip" id="ga-glossary-reset">Clear search and filters</button>
+  </div>
+
+  <aside class="ga-held" aria-labelledby="ga-glossary-held-heading">
+    <h2 id="ga-glossary-held-heading">Not published here</h2>
+    <p>
+      The glossary source holds {glossaryCounts.source} entries. {glossaryCounts.excluded} of them are deliberately
+      not published on this site:
+    </p>
+    <ul>
+      {
+        glossaryCounts.exclusionSummary.map((bucket) => (
+          <li>
+            <strong>{bucket.count}</strong> {bucket.classification} — {bucket.reason}
+          </li>
+        ))
+      }
+    </ul>
+    <p>
+      Nothing is dropped silently. See <a href={docsHref('reference/glossary-learning/')}>Glossary &amp; Learning
+      Atlas</a> for how this content is produced.
+    </p>
+  </aside>
+
+<script>
+  const search = document.getElementById('ga-glossary-search');
+  const filters = document.getElementById('ga-glossary-filters');
+  const results = document.getElementById('ga-glossary-results');
+  const count = document.getElementById('ga-glossary-count');
+  const empty = document.getElementById('ga-glossary-empty');
+  const reset = document.getElementById('ga-glossary-reset');
+  const alpha = document.querySelector('.ga-alpha');
+
+  if (search && filters && results && count && empty) {
+    const items = Array.from(results.querySelectorAll('[data-entry]'));
+    const groups = Array.from(results.querySelectorAll('[data-group]'));
+    const chips = Array.from(filters.querySelectorAll('.ga-chip'));
+    const letterLinks = alpha ? Array.from(alpha.querySelectorAll('a[data-letter]')) : [];
+    const total = items.length;
+    let activeCategory = '';
+
+    const setCount = (shown) => {
+      if (shown === total) {
+        count.textContent = `Showing all ${total} terms.`;
+      } else if (shown === 1) {
+        count.textContent = `Showing 1 of ${total} terms.`;
+      } else {
+        count.textContent = `Showing ${shown} of ${total} terms.`;
+      }
+    };
+
+    const apply = () => {
+      const query = search.value.trim().toLowerCase();
+      let shown = 0;
+
+      for (const item of items) {
+        const matchesText = !query || (item.dataset.haystack || '').includes(query);
+        const matchesCategory = !activeCategory || item.dataset.category === activeCategory;
+        const visible = matchesText && matchesCategory;
+        item.hidden = !visible;
+        if (visible) shown += 1;
+      }
+
+      const liveLetters = new Set();
+      for (const group of groups) {
+        const anyVisible = Array.from(group.querySelectorAll('[data-entry]')).some((item) => !item.hidden);
+        group.hidden = !anyVisible;
+        if (anyVisible) liveLetters.add(group.dataset.group);
+      }
+
+      for (const link of letterLinks) {
+        const available = liveLetters.has(link.dataset.letter);
+        link.setAttribute('aria-disabled', available ? 'false' : 'true');
+        if (available) {
+          link.setAttribute('href', `#letter-${link.dataset.letter}`);
+          link.removeAttribute('tabindex');
+        } else {
+          link.setAttribute('href', '#ga-glossary-results');
+          link.setAttribute('tabindex', '-1');
+        }
+      }
+
+      empty.hidden = shown !== 0;
+      setCount(shown);
+    };
+
+    search.addEventListener('input', apply);
+    search.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && search.value !== '') {
+        event.preventDefault();
+        search.value = '';
+        apply();
+      }
+    });
+
+    filters.addEventListener('click', (event) => {
+      const chip = event.target instanceof Element ? event.target.closest('.ga-chip') : null;
+      if (!chip) return;
+      activeCategory = chip.dataset.category || '';
+      for (const other of chips) {
+        other.setAttribute('aria-pressed', other === chip ? 'true' : 'false');
+      }
+      apply();
+    });
+
+    if (reset) {
+      reset.addEventListener('click', () => {
+        search.value = '';
+        activeCategory = '';
+        for (const chip of chips) chip.setAttribute('aria-pressed', chip.dataset.category ? 'false' : 'true');
+        apply();
+        search.focus();
+      });
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey) return;
+      const active = document.activeElement;
+      const tag = active && active.tagName ? active.tagName.toLowerCase() : '';
+      if (tag === 'input' || tag === 'textarea' || tag === 'select') return;
+      event.preventDefault();
+      search.focus();
+    });
+
+    // Term pages link back with ?category=..., so a filtered view has to survive
+    // being opened directly or reloaded.
+    const params = new URLSearchParams(window.location.search);
+    const requestedQuery = params.get('q');
+    const requestedCategory = params.get('category');
+    if (requestedQuery) search.value = requestedQuery;
+    if (requestedCategory && chips.some((chip) => chip.dataset.category === requestedCategory)) {
+      activeCategory = requestedCategory;
+      for (const chip of chips) {
+        chip.setAttribute('aria-pressed', chip.dataset.category === requestedCategory ? 'true' : 'false');
+      }
+    }
+
+    apply();
+  }
+</script>
+</StarlightPage>

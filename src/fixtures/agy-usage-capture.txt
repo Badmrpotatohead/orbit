@@ -1,0 +1,225 @@
+[?9001h[?1004h[?25l[>4m[=0;1u[2J[m[H]0;X:\Profiles\tester\AppData\Local\agy\bin\agy.exe[?25h[?1049h[?2004h[>4;2m[=1;1u[?u[2J[K
+     [38;5;179m▄[38;5;208m[48;5;208m▀[38;5;203m[48;5;209m▀[49m▄[K[m
+    [38;5;149m[48;5;113m▀[38;5;143m[48;5;107m▀[38;5;173m[48;5;173m▀[38;5;209m[48;5;209m▀[38;5;203m[48;5;167m▀▀[m[K
+   [38;5;107m[48;5;113m▀[38;5;71m[48;5;72m▀[38;5;72m[48;5;68m▀[38;5;67m[49m▀[38;5;103m▀[38;5;98m[48;5;68m▀[38;5;97m[48;5;62m▀[38;5;132m[48;5;97m▀[m[K
+  [38;5;78m▄[48;5;74m▀[38;5;73m▀[m    [38;5;68m[48;5;69m▀▀[49m▄[K[m
+ [38;5;75m▄[38;5;79m[48;5;75m▀[38;5;75m[49m▀      [38;5;69m▀[48;5;69m▀[49m▄[K[m
+[K
+ Welcome to the [38;5;69mAntigravity CLI[m. You are currently not signed in.[K
+[K
+ ⣷  Signing in...[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[?25l[120C[2J[H[K
+     [38;5;179m▄[38;5;208m[48;5;208m▀[38;5;203m[48;5;209m▀[49m▄[K[m
+    [38;5;149m[48;5;113m▀[38;5;143m[48;5;107m▀[38;5;173m[48;5;173m▀[38;5;209m[48;5;209m▀[38;5;203m[48;5;167m▀▀[m[K
+   [38;5;107m[48;5;113m▀[38;5;71m[48;5;72m▀[38;5;72m[48;5;68m▀[38;5;67m[49m▀[38;5;103m▀[38;5;98m[48;5;68m▀[38;5;97m[48;5;62m▀[38;5;132m[48;5;97m▀[m[K
+  [38;5;78m▄[48;5;74m▀[38;5;73m▀[m    [38;5;68m[48;5;69m▀▀[49m▄[K[m
+ [38;5;75m▄[38;5;79m[48;5;75m▀[38;5;75m[49m▀      [38;5;69m▀[48;5;69m▀[49m▄[K[m
+[K
+ Welcome to the [38;5;69mAntigravity CLI[m. You are currently not signed in.[K
+[K
+ ⣯  Signing in...[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[120C[10;1H ⣟  ⡿  ⢿  ⣻  ⣽  ⣾  ⣷ [>4m[=0;1u[?1049l[>4;2m[=1;1u[?u[1 q[H[K
+      [38;5;179m▄[38;5;208m[48;5;208m▀[38;5;203m[48;5;209m▀[49m▄        [94m[1mAntigravity CLI 1.0.8[m[K
+     [38;5;149m[48;5;113m▀[38;5;143m[48;5;107m▀[38;5;173m[48;5;173m▀[38;5;209m[48;5;209m▀[38;5;203m[48;5;167m▀▀[m       [90morbit@sivants.local[K[m
+    [38;5;107m[48;5;113m▀[38;5;71m[48;5;72m▀[38;5;72m[48;5;68m▀[38;5;67m[49m▀[38;5;103m▀[38;5;98m[48;5;68m▀[38;5;97m[48;5;62m▀[38;5;132m[48;5;97m▀[m      [90mGemini 3.5 Flash (Low)[K[m
+   [38;5;78m▄[48;5;74m▀[38;5;73m▀[m    [38;5;68m[48;5;69m▀▀[49m▄     [90mC:/Sivants Projects/Orbit[K[m
+  [38;5;75m▄[38;5;79m[48;5;75m▀[38;5;75m[49m▀      [38;5;69m▀[48;5;69m▀[49m▄[K[m
+[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[94m
+>[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────
+? for shortcuts                                                                                   [K[m[2mGemini 3.5 Flash (Low)[22m
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[9;3H[?25h[?25l[90m[3;36H (Google AI Pro)[9;3H[?25h[m[?25l/[94m[11;1H> /add-dir[28X[m[2m[28CAdd a directory to the workspace[22m[K
+  /agents[29X[2m[29CList available custom agents[22m[K
+  /artifact[27X[2m[27CView and review artifacts[22m[K
+  /btw[32X[2m[32CAsk a side question without interrupting the current task[22m[K
+  /changelog[26X[2m[26CShow release notes and changes[22m[K[2m
+   ↓ 65 more[22m[K
+[K
+  [94m[1m↑/↓[90m[22m Navigate · [94m[1menter[90m[22m Select · [94m[1mtab[90m[22m Complete[K
+? for shortcuts                                                                                   [K[m[2mGemini 3.5 Flash (Low)[9;4H[?25h[?25l[22mu[94m[11;4Hrewind (undo)[22X[m[2m[22CRewind conversation to a previous message[22m
+  /usage[30X[2m[30CView model quota usage[22m[K
+  /exit[31X[2m[31CExit the CLI[22m[K
+  /logout[29X[2m[29CLog out[22m[K
+  /resume[29X[2m[29CBrowse and resume past conversations[16;6H13 [90m[22m[19;1Hesc to cancel  [9;5H[?25h[?25l[msa[94m[11;4Husage  [m[2mView model quota usage[22m[K
+[K
+  [94m[1m↑/↓[90m[22m Navigate · [94m[1menter[90m[22m Select · [94m[1mtab[90m[22m Complete[K
+esc to cancel                                                                                     [K[m[2mGemini 3.5 Flash (Low)[22m
+[K
+[K
+[K
+[K
+                                                                                                                        
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[9;7H[?25h[?25l[94m[9;3H/usage[?25h[?25l[m[9;3H[K[90m[11;1Hesc to cancel                                                                                     [K[m[2mGemini 3.5 Flash (Low)[22m
+[K
+[K
+                                                                                                                        
+[K
+[K
+[K
+[K
+                                                                                                                        
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K
+[K[9;3H[?25h[0 q[?25l[90m[H────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[94m
+>[K[90m
+────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────[37m[1m
+└ Models & Quota[m[K
+[K
+  Account: [94morbit@sivants.local[m[1m[8;1HGEMINI MODELS[22m[K
+  [2mModels within this group: Gemini Flash, Gemini Pro[22m
+[K
+  [1mWeekly Limit[22m[K
+    [[32m██████████████████████████████[m[2m░░░░░░░░░░░░░░░░░░░░[22m][2m 60.37%[22m[K
+    [32m60% remaining · Refreshes in 113h 36m[K[m
+[K
+  [1mFive Hour Limit[22m[K
+    [[33m███████████████████████[m[2m░░░░░░░░░░░░░░░░░░░░░░░░░░░[22m][2m 45.98%[22m[K
+    [33m46% remaining · Refreshes in 36m[K[m
+[K
+[K[1m
+CLAUDE AND GPT MODELS[22m[K
+  [2mModels within this group: Claude Opus, Claude Sonnet, GPT-OSS[22m[K
+[K
+  [1mWeekly Limit[22m[K
+    [[32m██████████████████████████████████████████████████[m][2m 100.00%[22m[K
+    [32mQuota available[K[m
+[K
+  [1mFive Hour Limit[22m[K
+    [[32m██████████████████████████████████████████████████[m][2m 100.00%[22m[K
+    [32mQuota available[K[m
+[K
+[K
+  [90m│[m[2mWithin each group, models share a weekly limit and a 5-hour limit. Quota is[22m[K
+  [90m│[m[2mconsumed proportionally to the cost of the tokens. Thus, limits will last[22m[K
+  [90m│[m[2mlonger with shorter tasks or using more cost-effective models. The 5-hour[22m[K
+  [90m│[m[2mlimit smooths out aggregate demand to fairly distribute global capacity[22m[K
+  [90m│[m[2macross all users, while your weekly limit is tied directly to your individual[22m[K
+  [90m│[m[2mtier.[22m[K
+[K
+  [94m[1m↑/↓[90m[22m Scroll · [94m[1mpgup/pgdown[90m[22m Page · [94m[1mctrl+end[90m[22m Bottom · [94m[1mctrl+home[90m[22m Top · [94m[1mesc[90m[22m Close[K
+? for shortcuts                                                                                   [K[m[2mGemini 3.5 Flash (Low)[22m[90m[40;1Hesc to cancel  [m[2m[12;61H42%[16;59H6.29%[22m

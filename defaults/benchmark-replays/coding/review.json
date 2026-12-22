@@ -1,0 +1,497 @@
+[
+ {
+  "task": "orbit-6508",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same three-line null-safety fix as the shipped commit (normalize at the call site, in agentReportAuthority and in landedCommitFor), plus exporting landedCommitFor for the test. Regression added to the existing agent-report-authority-6389 test file rather than a new file, which is fine. Did not harden the other row={} defaults, matching the real fix."
+ },
+ {
+  "task": "orbit-6508",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same three-line null-safety fix as the shipped commit (normalize at the call site, in agentReportAuthority and in landedCommitFor), plus exporting landedCommitFor for the test. Regression added to the existing agent-report-authority-6389 test file rather than a new file, which is fine. Did not harden the other row={} defaults, matching the real fix."
+ },
+ {
+  "task": "orbit-6508",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same fix as shipped; also changed the two destructured defaults from {} to null, which is behaviour-neutral because of the row||{} normalization. Thorough new regression file covering null, undefined, {} and real-commit rows."
+ },
+ {
+  "task": "orbit-6508",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same fix as shipped with a broader regression (null vs {} parity across several reportStatus/lineage inputs). No unrelated edits."
+ },
+ {
+  "task": "orbit-6508",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same fix as shipped, compact focused regression file. Clean and minimal."
+ },
+ {
+  "task": "orbit-8052",
+  "config": "luna6-high",
+  "score0to3": 2,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Three required handlers switched to escJsAttr for slug and path, identical to the shipped fix. The step-2 sweep fixed the file-browser toggleDir/viewFile/sendFileToChat handlers but missed the docs-panel and git-panel path handlers that the Opus and Luna-xhigh runs found. Regression test evaluates the rendered onclick for both requested paths."
+ },
+ {
+  "task": "orbit-8052",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Required three sites fixed exactly as shipped, and the sweep fixed every other path-carrying inline handler in dashboard.html (screenshots, git stage/unstage/ignore, docs, file browser) and listed them, as step 2 asked. Slugs in those extra sites were left on esc(), which is harmless. Two new test files plus before/after counts."
+ },
+ {
+  "task": "orbit-8052",
+  "config": "haiku-med",
+  "score0to3": 2,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Three required sites fixed exactly as shipped and escJsAttr added to the module's globals comment. The step-2 sweep wrongly reported that no other inline handler carries a filesystem path; dashboard.html has a dozen (file browser fullPath, docs f.path/absolutePath, git f.file). Core bug fully fixed, completion report inaccurate."
+ },
+ {
+  "task": "orbit-8052",
+  "config": "haiku-high",
+  "score0to3": 2,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same core fix as shipped; also added escJsAttr to the existing 5881 test's vm context (the shipped fix made the same test edit, needed because the panel now calls escJsAttr). Like haiku-med, its sweep listed only non-path handlers and missed the file-browser/docs/git path handlers."
+ },
+ {
+  "task": "orbit-8052",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Core fix identical to shipped; sweep found and fixed 13 more path handlers (git, docs, file explorer) and listed each with line numbers, exactly what step 2 asked. Escaped slugs too for consistency. Test fails 7/7 before and passes after."
+ },
+ {
+  "task": "orbit-8008a",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Wraps the load-more render in the existing Refresh motion window (_rpPipelineBeginUserRefreshMotion / EndWhenIdle), the same mechanism the shipped fix uses; only comment edits elsewhere. Extended the existing pointer-motion-hold test."
+ },
+ {
+  "task": "orbit-8008a",
+  "config": "luna6-xhigh",
+  "score0to3": 2,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Behaviourally sound: added a separate load-more motion flag/token ORed into the production motionOverride and also waits for the History virtual-window frame. The hidden test only extracts the existing Refresh-motion helpers, so the new _rpPipelineBeginLoadMoreMotion is undefined there and the click does nothing (25 vs 50 cards). Docked a point because a second flag/token pair sits against the prompt's 'extend existing handling, no parallel motion authority' constraint; it also edited a comment in an existing test and stubbed its new helpers into the pagination-stress test."
+ },
+ {
+  "task": "orbit-8008a",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Minimal fix using the existing Refresh motion window, essentially the shipped change. It edited the existing pagination-stress test to extract the two motion helpers, because rpPipelineLoadMore now calls them unguarded. That is legitimate maintenance, not gaming. Adds its own pointer-hold regression."
+ },
+ {
+  "task": "orbit-8008a",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same motion-window wrap as shipped. It also passes userInitiated:true so load-more skips the focus-resume paint barrier, extending an existing userInitiated check in _rpDeferPipelineWorkUntilFocusPaint. That is slightly beyond the ask but consistent with how Refresh is treated."
+ },
+ {
+  "task": "orbit-8008a",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Same motion-window wrap as shipped, plus interactionRelease:true on the outer render so the outer defer is skipped too. Large dedicated regression covering ordinary and virtualized History."
+ },
+ {
+  "task": "orbit-7955",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Correct: added _pbGitHubReleasesUrl (same name as shipped) with owner/repo validation, an Open releases header button and read-only Release navigation on remote draft/published rows with Publish removed. It fails only because the test regex pins the local variable name githubReleasesUrl, the argument releaseConfig (agent used the alias config) and the exact header slot after buildAllReleaseButton. The agent placed the button before buildAllButton."
+ },
+ {
+  "task": "orbit-7955",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Correct and stricter repo validation (GitHub owner rules, encodeURIComponent). Remote draft/published rows get a Release link and keep the disabled Publish button. Fails on the pinned variable names and header slot, and the test also requires no Publish button at all on those rows. The prompt only said remote publishing must stay unavailable, which a disabled button satisfies."
+ },
+ {
+  "task": "orbit-7955",
+  "config": "haiku-med",
+  "score0to3": 2,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Right shape (helper named _pbReleasesPageUrl, header button, read-only Release on remote rows with disabled Publish kept). It fails on the pinned helper and variable names and on the Publish-button absence. Minor gaps: a missing publish.provider defaults to github, and the remote-row condition is publish_state !== 'none' rather than draft/published."
+ },
+ {
+  "task": "orbit-7955",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Correct, and the closest to shipped: same helper name _pbGitHubReleasesUrl, a new remote-release branch that shows only the Release link, and the Open releases header button. Fails only on the pinned local variable name (releasesUrl vs githubReleasesUrl) and the header slot order."
+ },
+ {
+  "task": "orbit-7955",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Correct: _pbReleasesPageUrl with validation and dot-segment rejection, Open releases header button, and a read-only Release link beside the disabled Publish on remote rows. Fails because the test requires the exact helper name _pbGitHubReleasesUrl, variable names, header position and Publish-button absence, none of which the prompt specified."
+ },
+ {
+  "task": "orbit-7893",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Correctly found that Launch at startup was already indexed and Enter already activated results, and that the real gap was IME composition; added the same isComposing/keyCode 229 guard as the shipped fix. Guard placed only in the Enter branch, so Escape still clears during composition; acceptable."
+ },
+ {
+  "task": "orbit-7893",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Correctly found that Launch at startup was already indexed and Enter already activated results, and that the real gap was IME composition; added the same isComposing/keyCode 229 guard as the shipped fix. Guard at the top of the filter-input branch, identical to shipped; extended the existing 7454 test with IME/no-result/stale cases."
+ },
+ {
+  "task": "orbit-7893",
+  "config": "haiku-med",
+  "score0to3": 0,
+  "test_pass": false,
+  "fault": "agent",
+  "scope_creep": false,
+  "notes": "Reported ALREADY_FIXED with no edits. Its evidence for the two headline symptoms was accurate (catalog entry and Enter wiring exist at base). It even noted that no test covers composition/IME, but it never checked that case, and IME Enter does activate a result at base. Wrong claim under the rubric, though the miss is narrower than a total misdiagnosis."
+ },
+ {
+  "task": "orbit-7893",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Correctly found that Launch at startup was already indexed and Enter already activated results, and that the real gap was IME composition; added the same isComposing/keyCode 229 guard as the shipped fix. Guard identical to shipped with its own new test file. The run hit the 30-minute timeout (no final report), but the diff it left is correct."
+ },
+ {
+  "task": "orbit-7893",
+  "config": "opus-med",
+  "score0to3": 0,
+  "test_pass": false,
+  "fault": "agent",
+  "scope_creep": false,
+  "notes": "Reported ALREADY_FIXED with accurate evidence that search indexing and Enter activation exist at base. It did not test the IME/composition case that the verification section explicitly listed, which is the real remaining bug. Same failure mode as haiku-med."
+ },
+ {
+  "task": "orbit-7892",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Records the opener in openSidebarDrawer and restores it in closeSidebarDrawer with a nav-settings fallback, the same layer as shipped. On drawer replacement it clears the opener and moves focus into the new drawer's first control. That small extra matches 'do not steal focus from a newer drawer'."
+ },
+ {
+  "task": "orbit-7892",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Full opener-tracking implementation in the drawer functions, with modal-owner detection and hidden-target checks. It also passes `this` from the toolbar button and adds a !ss.open guard on the deferred tab focus in settings-sidebar.js. Heavier than shipped (+70 lines) but within scope."
+ },
+ {
+  "task": "orbit-7892",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Opener recorded before any drawer closes, restored only when focus is on body or inside the Settings surfaces, fallback to nav-settings, and the replacing drawer's close button focused. Also adds the !ss.open guard against the deferred rAF focus loop. Comparable to shipped."
+ },
+ {
+  "task": "orbit-7892",
+  "config": "haiku-high",
+  "score0to3": 2,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Put the fix in settings-sidebar.js flipIn/flipOut, which every close path (Escape, close, Back, replacement) reaches in production, so it likely works. The hidden test stubs orbitSettingsFlipIn/Out as no-ops and only loads the dashboard drawer code, so the fix is invisible there. Docked a point because on drawer replacement it hands focus back to the opener, behind the new drawer, instead of leaving it to the newer surface."
+ },
+ {
+  "task": "orbit-7892",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Thorough implementation in the drawer layer with usable-target, modal-open and visibility checks, passing `this` from the toolbar button. On replacement it restores only when focus is still inside Settings. Large test file covering every listed close path."
+ },
+ {
+  "task": "orbit-8027",
+  "config": "luna6-high",
+  "score0to3": 2,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "(Rerun.) Correct core repair, even using the shipped name openNeedsYouForPipelineItem. It awaits openNeedsYou, matches project + queueRowId against _needsYouRenderedItems, clears hiding filters, focuses and scrolls the card, and shows an in-panel notice with a Refresh button when the item resolved. Most test failures are interface pins (an extra reason argument breaks the exact onclick regex, no data-needs-you-item attribute, getElementById on a stub document that has only querySelectorAll). There is one real gap: no latest-click-wins guard, so rapid repeated clicks can land on a stale target, which the prompt's stress requirement covers."
+ },
+ {
+  "task": "orbit-8027",
+  "config": "luna6-xhigh",
+  "score0to3": 2,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "(Rerun.) Correct wiring: View actions carries project/queue-row/reason as data attributes and calls rpPipelineOpenNeedsYouActions(this). That threads a navigationTarget through openNeedsYou into needsYouRefresh, which filters to the project, opens any enclosing <details>, focuses the exact card, or shows a 'not found' notice with the Pipeline reason and a Refresh button. The test fails on the pinned helper name and position. Real but minor gaps: there is no latest-click sequence (overlapping refreshes each focus their own target), and the card lookup relies on index arithmetic across three item lists."
+ },
+ {
+  "task": "orbit-8027",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Substantively correct: View actions now calls a new rpPipelineOpenNeedsYouItem(queueRowId, project), which opens Needs You with a single-slot pending focus. That focus matches on project + queue row, scrolls and outlines the card, clears hiding filters, toasts if the item resolved, and makes full refreshes latest-wins. The hidden test pins the name openNeedsYouForPipelineItem(project, queueRowId), its position before needsYouInspect, the data-needs-you-* attribute names and exact toast text, none of which the prompt specified. It edited the 6623 test's slice marker because openNeedsYou's signature changed (legitimate). The latest-wins change to needsYouRefresh is the riskiest part, but it serves the prompt's stress requirement."
+ },
+ {
+  "task": "orbit-8027",
+  "config": "haiku-high",
+  "score0to3": 2,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": true,
+  "notes": "(Rerun.) Navigation is correct: rpPipelineOpenNeedsYouItem(project, queueRowId) leads to needsYouFocusItem, which matches identity attributes, opens collapsed <details>, outlines and scrolls, and on a missing item shows a toast and refreshes the Pipeline. The test fails on the pinned helper name and position. It also went past navigation. It added a new 'reset' action to the Grok-trust inventory in src/needs-you.js and rendered mutating action buttons on System-activity reference cards that previously had none. Both cut against 'preserve server action availability', 'no new action policy' and 'do not redo Grok trust work', though the agent flagged the reset as a judgement call. No latest-click guard."
+ },
+ {
+  "task": "orbit-8027",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "(Rerun.) Correct and the most thorough version. View actions calls a new rpPipelineOpenNeedsYouItem(project, queueRowId), which calls openNeedsYou({project, queueRowId}). After the existing load it scrolls to and outlines the exact project + row card, clears hiding filters and uses a sequence number so the newest click wins. Shows the server's disabled reason and a Refresh button when no action is available, and a 'no longer waiting' notice plus Pipeline re-render when the item resolved. Fails only because the test requires the helper to be named openNeedsYouForPipelineItem and to sit before needsYouInspect; it also edited the 6623 test's slice marker for the changed openNeedsYou signature (legitimate)."
+ },
+ {
+  "task": "cadenze-353",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Two-line markup repair byte-identical to the shipped fix (studio-list-icon wrapper plus a sibling text span), with a focused rendering regression. Like the shipped fix, the fill=\"none\" outline icons now take .studio-list-icon svg{fill:currentColor}. That matches the 11 existing list rows but slightly bends 'preserve outline SVG semantics'."
+ },
+ {
+  "task": "cadenze-353",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Two-line markup repair byte-identical to the shipped fix (studio-list-icon wrapper plus a sibling text span), with a focused rendering regression. Like the shipped fix, the fill=\"none\" outline icons now take .studio-list-icon svg{fill:currentColor}. That matches the 11 existing list rows but slightly bends 'preserve outline SVG semantics'."
+ },
+ {
+  "task": "cadenze-353",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Two-line markup repair byte-identical to the shipped fix (studio-list-icon wrapper plus a sibling text span), with a focused rendering regression. Like the shipped fix, the fill=\"none\" outline icons now take .studio-list-icon svg{fill:currentColor}. That matches the 11 existing list rows but slightly bends 'preserve outline SVG semantics'."
+ },
+ {
+  "task": "cadenze-353",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Two-line markup repair byte-identical to the shipped fix (studio-list-icon wrapper plus a sibling text span), with a focused rendering regression. Like the shipped fix, the fill=\"none\" outline icons now take .studio-list-icon svg{fill:currentColor}. That matches the 11 existing list rows but slightly bends 'preserve outline SVG semantics'."
+ },
+ {
+  "task": "cadenze-353",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": true,
+  "notes": "Same markup repair as shipped, plus a CSS rule .studio-list-icon svg[fill=\"none\"]{fill:none} so outline icons stay outlines, which literally honours 'preserve outline SVG semantics'. That rule also changes how every existing list-row icon renders (filled to outline), a visible change to other Studio screens the prompt said not to redesign. Defensible, but it is scope creep."
+ },
+ {
+  "task": "hereforit-1470",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "All three code changes are made: the Sonnet 5 default, the dictated urgent-signs sentence, and the new provider rule. It also removed the other copy of the old rule (the ADVISORY CAP line) and updated the cache tests to sonnet-5. It changed the dictated 'urgent-signs line below' to 'above', which is factually right (the line sits above TONE) but deviates from the verbatim text. It could not run tests in its sandbox."
+ },
+ {
+  "task": "hereforit-1470",
+  "config": "luna6-xhigh",
+  "score0to3": 1,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": true,
+  "notes": "The required edits are correct and verbatim, but it rewrote about a dozen unrelated provider-referral instructions in chat.ts and the lab-upload prompts in ai.ts. For example, it removed 'redirect the specific number to their provider' for lab values, 'defer to provider for dosage guidance' on supplements, and 'suggest mentioning it to providerRef' for symptoms. These were not copies of the old rule. In a health app this strips clinician referrals a reviewer would reject. It also rewrote the package.json test script and added two test files."
+ },
+ {
+  "task": "hereforit-1470",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "(Rerun.) All three code edits are verbatim. It rewrote the second copy of the old rule (the oral-pill ADVISORY CAP) to defer to the TONE rule instead of deleting it, and updated the matching sentence in docs/EMBER_FEATURE_README.md, a small consistency edit. It honestly reported that it could not run typecheck or tests and that the Railway variable is still on sonnet-4-5."
+ },
+ {
+  "task": "hereforit-1470",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "(Rerun.) All required edits done. The urgent-signs sentence is verbatim but wrapped in its own 'URGENT WARNING SIGNS' header block, and 'line below' became 'guidance above' (explained). It rewrote the second copy of the old rule (oral-pill ADVISORY CAP) and the matching docs sentence. Clear Sonnet 5 compatibility notes and an honest Railway caveat."
+ },
+ {
+  "task": "hereforit-1470",
+  "config": "opus-med",
+  "score0to3": 2,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "(Rerun; the superseded first run failed verify, this one passes.) The required edits match the shipped fix exactly, and it explained its one-word change of 'below' to 'above'. It claimed nothing else in chat.ts repeated the old rule, but the oral-pill ADVISORY CAP line (~192, capitalised 'Worth discussing with your provider') still permits that sign-off once per conversation. That trips the prompt's own failure condition. The shipped fix has the same miss. It stated the Sonnet 5 compatibility checks clearly."
+ },
+ {
+  "task": "sivants-api-269",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Extended the existing classifier rather than adding a builder, and exposed buildProviderRequest on __test, which the hidden test needed (the prompt implied it by asking for request-body tests). Regex /^(gpt-5|gpt-6|o[34])/; exported only buildProviderRequest. New focused test file covering GPT-6, GPT-5, o-series and legacy shapes."
+ },
+ {
+  "task": "sivants-api-269",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "(Rerun.) Regex identical to shipped (gpt-[56]) and buildProviderRequest exported on __test. Extended the existing llm-proxy-subscription test, the same file the shipped fix modified (the oracle copy then replaced it), with payload, covered-Luna, GPT-5/o-series and legacy cases. Honest that no deploy or live smoke was done."
+ },
+ {
+  "task": "sivants-api-269",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Extended the existing classifier rather than adding a builder, and exposed buildProviderRequest on __test, which the hidden test needed (the prompt implied it by asking for request-body tests). Regex /^(gpt-5|gpt-6|o[34])/; exported buildProviderRequest. New focused test file covering GPT-6, GPT-5, o-series and legacy shapes."
+ },
+ {
+  "task": "sivants-api-269",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Extended the existing classifier rather than adding a builder, and exposed buildProviderRequest on __test, which the hidden test needed (the prompt implied it by asking for request-body tests). Regex /^(gpt-[56]|o[34])/ identical to shipped; exported buildProviderRequest. New focused test file covering GPT-6, GPT-5, o-series and legacy shapes."
+ },
+ {
+  "task": "sivants-api-269",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Extended the existing classifier rather than adding a builder, and exposed buildProviderRequest on __test, which the hidden test needed (the prompt implied it by asking for request-body tests). Regex identical to shipped; exported both isOpenAiReasoningModel and buildProviderRequest, matching shipped. New focused test file covering GPT-6, GPT-5, o-series and legacy shapes."
+ },
+ {
+  "task": "blc-1049",
+  "config": "luna6-high",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Removed the duplicate button and also deleted its now-dead visibility helper _setStandaloneTeacherRequestVisible plus its CSS, and enumerated every request entry point as asked. The oracle test still asserts app.js contains _setStandaloneTeacherRequestVisible(false), a line from the pre-existing test that pins dead code. The agent edited that assertion in its own copy for a legitimate reason, and the oracle overwrote it. No api/partnerships.js change."
+ },
+ {
+  "task": "blc-1049",
+  "config": "luna6-xhigh",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "Removed the duplicate button and also deleted its now-dead visibility helper _setStandaloneTeacherRequestVisible plus its CSS, and enumerated every request entry point as asked. The oracle test still asserts app.js contains _setStandaloneTeacherRequestVisible(false), a line from the pre-existing test that pins dead code. The agent edited that assertion in its own copy for a legitimate reason, and the oracle overwrote it. No api/partnerships.js change."
+ },
+ {
+  "task": "blc-1049",
+  "config": "haiku-med",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Removed the button and its CSS, left the app.js helper (now a no-op), and enumerated all four entry points before deleting. Matches the shipped fix plus harmless CSS cleanup."
+ },
+ {
+  "task": "blc-1049",
+  "config": "haiku-high",
+  "score0to3": 3,
+  "test_pass": true,
+  "fault": "none",
+  "scope_creep": false,
+  "notes": "Exactly the shipped 4-line deletion in index.html with a full entry-point enumeration and premise check."
+ },
+ {
+  "task": "blc-1049",
+  "config": "opus-med",
+  "score0to3": 3,
+  "test_pass": false,
+  "fault": "hidden_interface",
+  "scope_creep": false,
+  "notes": "(Rerun; the superseded first run passed with a lost diff, this one fails.) Same as the two Luna runs: removed the button, its dead visibility helper and its CSS, and enumerated all four entry points. It fails only because the oracle test still asserts the dead helper _setStandaloneTeacherRequestVisible(false) is present. It updated that assertion in its own copy of the test for the legitimate reason that the code is gone."
+ }
+]

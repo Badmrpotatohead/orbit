@@ -1,0 +1,9 @@
+---
+import { contentDates } from '../lib/content-dates.mjs';
+const dates = contentDates(Astro.props.source);
+---
+{(dates.published || dates.updated) && <p class="content-dates">
+  {dates.published && <span>Published <time datetime={dates.published}>{dates.published}</time></span>}
+  {dates.updated && <span>Updated <time datetime={dates.updated}>{dates.updated}</time></span>}
+</p>}
+<style>.content-dates { max-width: 1080px; margin: 1.5rem auto; padding: 0 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap; color: var(--text); font: 0.875rem var(--font-sans); }</style>

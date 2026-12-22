@@ -1,0 +1,787 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Orbit — Sidebar</title>
+<style>
+  /* ───────── tokens ───────── */
+  :root {
+    --bg:            #F5F0E8;     /* cream */
+    --bg-2:          #EFE7DA;     /* slightly darker cream for tints */
+    --line:          rgba(60, 40, 20, 0.08);
+    --line-2:        rgba(60, 40, 20, 0.05);
+
+    --ink:           #2A1F12;     /* near-black warm */
+    --ink-2:         #4A3826;     /* secondary text */
+    --muted:         #8A7861;     /* tertiary / labels */
+    --muted-2:       #B6A892;     /* very muted */
+
+    --amber:         #7B4F1E;     /* primary dark amber */
+    --amber-soft:    rgba(123, 79, 30, 0.10);
+    --amber-ring:    rgba(123, 79, 30, 0.18);
+    --amber-hi:      #C57A2A;     /* warmer amber for accents */
+
+    --green-deep:    #2F4A2C;     /* logo green */
+    --ok:            #5BA15A;
+    --warn:          #E08A2A;
+    --bad:           #C4523C;
+    --info:          #3D7BD3;
+
+    --radius-pill:   999px;
+    --radius-row:    8px;
+
+    --row-h:         44px;
+
+    --shadow-card:   0 1px 0 rgba(60,40,20,0.04), 0 12px 32px -16px rgba(60,40,20,0.18);
+
+    --font:          ui-sans-serif, -apple-system, "SF Pro Text", "Segoe UI", Helvetica, Arial, sans-serif;
+    --mono:          ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+  }
+
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; height: 100%; }
+  body {
+    font-family: var(--font);
+    color: var(--ink);
+    background:
+      radial-gradient(1200px 800px at 20% 0%, #1d3447 0%, #0f1c27 60%, #0a141c 100%);
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    justify-content: flex-start;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* ───────── app chrome (just to frame the sidebar) ───────── */
+  .app {
+    display: flex;
+    align-items: stretch;
+    width: 100%;
+    height: 100vh;
+  }
+
+  /* ───────── sidebar shell ───────── */
+  .sidebar {
+    width: 280px;
+    flex: 0 0 280px;
+    height: 100vh;
+    background: var(--bg);
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    color: var(--ink);
+    font-size: 13px;
+    line-height: 1.25;
+    box-shadow: var(--shadow-card);
+    position: relative;
+    transition: width .24s cubic-bezier(.2,.7,.2,1), flex-basis .24s cubic-bezier(.2,.7,.2,1);
+    overflow: hidden;
+  }
+  .sidebar.collapsed { width: 64px; flex-basis: 64px; }
+
+  /* outer scroll area */
+  .scroll {
+    flex: 1 1 auto;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding: 0 12px 8px;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(60,40,20,0.18) transparent;
+  }
+  .scroll::-webkit-scrollbar { width: 8px; }
+  .scroll::-webkit-scrollbar-thumb { background: rgba(60,40,20,0.18); border-radius: 8px; }
+  .scroll::-webkit-scrollbar-track { background: transparent; }
+
+  /* ───────── header ───────── */
+  .header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 14px 10px;
+    flex: 0 0 auto;
+  }
+  .logo {
+    width: 34px; height: 34px;
+    border-radius: 50%;
+    background:
+      radial-gradient(120% 120% at 30% 25%, #3a5a36 0%, #2a4128 55%, #1f3220 100%);
+    display: grid; place-items: center;
+    flex: 0 0 auto;
+    box-shadow:
+      inset 0 0 0 1px rgba(255,255,255,0.06),
+      inset 0 -6px 10px rgba(0,0,0,0.18),
+      0 1px 0 rgba(0,0,0,0.04);
+  }
+  .logo svg { display: block; }
+  .brand {
+    display: flex; flex-direction: column;
+    min-width: 0; flex: 1 1 auto;
+  }
+  .brand .title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    line-height: 1.05;
+  }
+  .brand .sub {
+    font-size: 9px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    font-weight: 600;
+    margin-top: 3px;
+  }
+  .icon-btn {
+    width: 28px; height: 28px;
+    border-radius: 7px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink-2);
+    display: grid; place-items: center;
+    cursor: pointer;
+    transition: background .15s, border-color .15s, color .15s;
+    flex: 0 0 auto;
+  }
+  .icon-btn:hover { background: var(--bg-2); border-color: var(--line); }
+  .icon-btn svg { display: block; }
+
+  /* ───────── small caps label ───────── */
+  .label {
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    color: var(--muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    padding: 14px 4px 8px;
+  }
+
+  /* ───────── primary buttons row ───────── */
+  .actions {
+    display: flex;
+    gap: 6px;
+    padding: 0 0 4px;
+    align-items: center;
+  }
+  .btn {
+    height: 30px;
+    padding: 0 12px;
+    border-radius: var(--radius-pill);
+    font-size: 12.5px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    cursor: pointer;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    white-space: nowrap;
+    transition: background .15s, border-color .15s, color .15s, box-shadow .15s, transform .04s;
+    font-family: inherit;
+  }
+  .btn:active { transform: translateY(0.5px); }
+  .btn-primary {
+    background: linear-gradient(180deg, #8a5b25 0%, #6e4318 100%);
+    color: #FBEFD9;
+    box-shadow:
+      inset 0 1px 0 rgba(255,255,255,0.18),
+      0 1px 0 rgba(255,255,255,0.4),
+      0 2px 6px -2px rgba(123, 79, 30, 0.55);
+    flex: 1 1 auto;
+  }
+  .btn-primary:hover { filter: brightness(1.04); }
+  .btn-ghost {
+    border: 1px solid rgba(60,40,20,0.18);
+    color: var(--ink-2);
+    background: transparent;
+    flex: 0 0 auto;
+    padding: 0 10px;
+  }
+  .btn-ghost:hover { background: var(--bg-2); }
+  .global-dot {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--info);
+    margin-left: 4px;
+    box-shadow: 0 0 0 3px rgba(61,123,211,0.18);
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .global-dot::after {
+    content: ""; position: absolute; inset: 0;
+    border-radius: 50%;
+    background: var(--info);
+    animation: pulse 1.6s ease-out infinite;
+    opacity: .6;
+  }
+  @keyframes pulse {
+    0%   { transform: scale(1);   opacity: .55; }
+    80%  { transform: scale(2.4); opacity: 0;   }
+    100% { transform: scale(2.4); opacity: 0;   }
+  }
+
+  /* ───────── section header (Active / Paused / Shipped) ───────── */
+  .section-head {
+    display: flex; align-items: center;
+    gap: 6px;
+    padding: 10px 4px 6px;
+    cursor: pointer;
+    user-select: none;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .section-head .chev {
+    width: 12px; height: 12px;
+    display: inline-grid; place-items: center;
+    transition: transform .18s ease;
+    color: var(--muted);
+  }
+  .section-head.open .chev { transform: rotate(90deg); }
+  .section-head .count {
+    color: var(--muted);
+    font-weight: 500;
+    margin-left: 2px;
+  }
+  .section-body { display: none; }
+  .section-head.open + .section-body { display: block; }
+
+  /* ───────── project row ───────── */
+  .row-list { display: flex; flex-direction: column; gap: 4px; }
+
+  .row {
+    position: relative;
+    display: grid;
+    grid-template-columns: 16px 1fr auto;
+    column-gap: 8px;
+    align-items: center;
+    padding: 6px 8px 6px 6px;
+    border-radius: var(--radius-row);
+    min-height: var(--row-h);
+    cursor: pointer;
+    transition: background .12s;
+  }
+  .row:hover { background: rgba(60,40,20,0.035); }
+  .row.selected {
+    background: var(--amber-soft);
+    box-shadow: inset 0 0 0 1px var(--amber-ring);
+  }
+  .row.paused { opacity: 0.5; }
+
+  .row .pdot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    justify-self: center;
+    box-shadow: 0 0 0 2px rgba(60,40,20,0.05);
+  }
+  .row .meta { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+  .row .top {
+    display: flex; align-items: center; gap: 6px; min-width: 0;
+  }
+  .row .name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink);
+    letter-spacing: -0.005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    max-width: 96px;
+  }
+  .row .date {
+    font-size: 9px;
+    color: var(--ink);
+    opacity: .35;
+    font-weight: 500;
+    letter-spacing: 0.01em;
+  }
+
+  /* badges in middle */
+  .badge {
+    display: inline-flex; align-items: center;
+    height: 16px;
+    padding: 0 6px;
+    border-radius: 999px;
+    font-family: var(--mono);
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--ink-2);
+    background: rgba(60,40,20,0.07);
+    flex: 0 0 auto;
+  }
+  .badge.win {
+    color: var(--amber);
+    background: rgba(123,79,30,0.10);
+    font-family: var(--font);
+    font-weight: 700;
+    padding: 0 5px;
+  }
+
+  /* status dots on right */
+  .status {
+    display: flex; align-items: center;
+    gap: 4px;
+    padding-left: 4px;
+  }
+  .sdot {
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    display: inline-grid; place-items: center;
+    background: rgba(60,40,20,0.06);
+    position: relative;
+    flex: 0 0 auto;
+  }
+  .sdot::before {
+    content: "";
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #b6a892;
+  }
+  .sdot.git-dirty::before { background: var(--warn); }
+  .sdot.git-clean::before { background: #c6bba7; }
+  .sdot.agent-run::before {
+    background: var(--info);
+    animation: agentpulse 1.4s ease-out infinite;
+  }
+  .sdot.agent-idle::before { background: #c6bba7; }
+  .sdot.deploy-ok::before  { background: var(--ok); }
+  .sdot.deploy-fail::before{ background: var(--bad); animation: agentpulse 1.2s ease-out infinite; }
+  .sdot.deploy-none::before{ background: #c6bba7; }
+  @keyframes agentpulse {
+    0%   { box-shadow: 0 0 0 0 currentColor; }
+    100% { box-shadow: 0 0 0 5px transparent; }
+  }
+  .sdot.agent-run, .sdot.deploy-fail { color: rgba(61,123,211,0.45); }
+  .sdot.deploy-fail { color: rgba(196,82,60,0.45); }
+
+  /* ───────── tools list ───────── */
+  .tools { display: flex; flex-direction: column; gap: 1px; }
+  .tool {
+    display: grid;
+    grid-template-columns: 22px 1fr auto;
+    column-gap: 10px;
+    align-items: center;
+    padding: 8px 8px;
+    border-radius: var(--radius-row);
+    cursor: pointer;
+    color: var(--ink-2);
+    font-size: 13px;
+    font-weight: 500;
+    transition: background .12s, color .12s;
+  }
+  .tool:hover { background: rgba(60,40,20,0.04); color: var(--ink); }
+  .tool .ico { color: var(--ink-2); display: grid; place-items: center; }
+  .tool .label-r { display: flex; align-items: center; gap: 6px; }
+  .tool .count-badge {
+    background: var(--info);
+    color: #fff;
+    font-size: 10px;
+    font-weight: 700;
+    height: 18px;
+    min-width: 22px;
+    padding: 0 6px;
+    border-radius: 999px;
+    display: inline-grid; place-items: center;
+    letter-spacing: 0.02em;
+  }
+  .tool .signin {
+    color: var(--amber);
+    font-size: 12px;
+    font-weight: 600;
+    opacity: .8;
+  }
+  .tool .red-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--bad);
+    box-shadow: 0 0 0 3px rgba(196,82,60,0.18);
+  }
+
+  /* ───────── global context group ───────── */
+  .group-divider {
+    height: 1px; background: var(--line);
+    margin: 10px 4px 8px;
+  }
+  .gc-head {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 8px 8px;
+    color: var(--ink-2);
+    font-size: 12px;
+    font-weight: 600;
+  }
+  .gc-head .gc-ico { color: var(--ink-2); opacity: .65; }
+  .discord {
+    display: grid;
+    grid-template-columns: 22px 1fr;
+    column-gap: 10px;
+    align-items: center;
+    padding: 9px 8px;
+    border-radius: var(--radius-row);
+    background: rgba(88, 101, 242, 0.10);
+    color: #3c4bd0;
+    font-weight: 600;
+    font-size: 13px;
+    cursor: pointer;
+    box-shadow: inset 0 0 0 1px rgba(88,101,242,0.10);
+  }
+  .discord:hover { background: rgba(88,101,242,0.14); }
+
+  /* ───────── footer ───────── */
+  .footer {
+    flex: 0 0 auto;
+    border-top: 1px solid var(--line);
+    padding: 8px 12px 10px;
+    background: var(--bg);
+  }
+  .server {
+    display: flex; align-items: center; gap: 8px;
+    padding: 4px 2px 8px;
+    font-size: 12px;
+    color: var(--ink-2);
+    font-weight: 500;
+  }
+  .server .dots { display: inline-flex; gap: 3px; }
+  .server .d {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: #c6bba7;
+  }
+  .server .d.on { background: var(--ok); box-shadow: 0 0 0 2px rgba(91,161,90,0.18); }
+  .server .ver {
+    margin-left: auto;
+    color: var(--muted);
+    font-family: var(--mono);
+    font-size: 10.5px;
+    letter-spacing: 0.02em;
+  }
+  .controls { display: flex; gap: 6px; }
+  .controls .btn-mini {
+    flex: 1 1 0;
+    height: 26px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid rgba(60,40,20,0.18);
+    background: transparent;
+    color: var(--ink-2);
+    font-size: 11.5px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background .12s;
+  }
+  .controls .btn-mini:hover { background: var(--bg-2); }
+
+  /* collapse-toggle bar at very bottom (small chev) */
+  .collapse-bar {
+    border-top: 1px solid var(--line);
+    height: 22px;
+    display: grid; place-items: center;
+    cursor: pointer;
+    color: var(--muted);
+    background: var(--bg);
+  }
+  .collapse-bar:hover { color: var(--ink-2); background: var(--bg-2); }
+
+  /* ───────── collapsed state ───────── */
+  .sidebar.collapsed .scroll,
+  .sidebar.collapsed .brand,
+  .sidebar.collapsed .actions,
+  .sidebar.collapsed .label,
+  .sidebar.collapsed .section-head,
+  .sidebar.collapsed .section-body,
+  .sidebar.collapsed .footer .server .ver,
+  .sidebar.collapsed .footer .controls,
+  .sidebar.collapsed .group-divider { display: none; }
+  .sidebar.collapsed .header { justify-content: center; padding: 14px 0 10px; }
+  .sidebar.collapsed .header .icon-btn { display: none; }
+  .sidebar.collapsed .footer { padding: 8px; text-align: center; }
+
+  /* ───────── right side: just a faint reveal of the rest of the app ───────── */
+  .canvas {
+    flex: 1 1 auto;
+    color: rgba(255,255,255,0.45);
+    display: flex; align-items: flex-start; justify-content: flex-start;
+    padding: 18px 22px;
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <!-- ============ SIDEBAR ============ -->
+    <aside class="sidebar" id="sidebar" data-screen-label="Sidebar">
+
+      <!-- header -->
+      <div class="header">
+        <div class="logo" aria-label="Orbit logo">
+          <!-- rocket glyph -->
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M14.5 3.5c3 0 6 3 6 6 0 .9-.1 1.7-.3 2.4l-3.7 3.7-4.1-4.1 3.7-3.7c.7-.2 1.5-.3 2.4-.3z" stroke="#E9D9B6" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M12.4 11.6 8 16l-3-1 1-3 4.4-4.4 4 4z" fill="#D9B16B" stroke="#E9D9B6" stroke-width="1.2" stroke-linejoin="round"/>
+            <path d="m7.5 16.5-3 3M5.5 20.5l1.8-.5M9 19l-.5 1.8" stroke="#E9D9B6" stroke-width="1.3" stroke-linecap="round"/>
+            <circle cx="16.5" cy="8.5" r="1.4" fill="#2A4128" stroke="#E9D9B6" stroke-width="1.2"/>
+          </svg>
+        </div>
+        <div class="brand">
+          <div class="title">Orbit</div>
+          <div class="sub">MISSION CONTROL</div>
+        </div>
+        <button class="icon-btn" id="collapseBtn" aria-label="Collapse sidebar" title="Collapse">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+            <rect x="2.5" y="3" width="11" height="10" rx="2" stroke="currentColor" stroke-width="1.3"/>
+            <path d="M6.5 3v10" stroke="currentColor" stroke-width="1.3"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- scrolling area -->
+      <div class="scroll">
+        <div class="label">Projects</div>
+
+        <div class="actions">
+          <button class="btn btn-primary" id="newProjectBtn">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+              <path d="M5.5 1.5v8M1.5 5.5h8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+            </svg>
+            New Project
+          </button>
+          <button class="btn btn-ghost">
+            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" aria-hidden="true">
+              <path d="M5.5 1.5v7m0 0L3 6m2.5 2.5L8 6M1.5 9.5h8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            Import
+          </button>
+          <span class="global-dot" title="Global agent activity — running"></span>
+        </div>
+
+        <!-- ACTIVE -->
+        <div class="section-head open" data-section="active">
+          <span class="chev">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 2l4 3-4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Active <span class="count">7</span>
+        </div>
+        <div class="section-body">
+          <div class="row-list" id="activeList"></div>
+        </div>
+
+        <!-- PAUSED -->
+        <div class="section-head" data-section="paused">
+          <span class="chev">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 2l4 3-4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Paused <span class="count">6</span>
+        </div>
+        <div class="section-body">
+          <div class="row-list" id="pausedList"></div>
+        </div>
+
+        <!-- SHIPPED -->
+        <div class="section-head" data-section="shipped">
+          <span class="chev">
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M3 2l4 3-4 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+          Shipped <span class="count">0</span>
+        </div>
+        <div class="section-body">
+          <div style="padding: 6px 8px; font-size: 11.5px; color: var(--muted-2);">No shipped projects yet.</div>
+        </div>
+
+        <div class="label">Tools</div>
+        <div class="tools">
+          <div class="tool">
+            <span class="ico"><!-- settings -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/><path d="M8 1.5v1.7M8 12.8v1.7M14.5 8h-1.7M3.2 8H1.5M12.6 3.4l-1.2 1.2M4.6 11.4l-1.2 1.2M12.6 12.6l-1.2-1.2M4.6 4.6 3.4 3.4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </span>
+            <span class="label-r">Settings</span>
+            <span></span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- checklist -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><path d="m5.5 8 1.8 1.8L10.8 6" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="label-r">Audits</span>
+            <span class="count-badge">5</span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- hexagon -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="m8 1.6 5.2 3v6.8L8 14.4 2.8 11.4V4.6L8 1.6z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/></svg>
+            </span>
+            <span class="label-r">Sandbox Sessions</span>
+            <span></span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- image -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="2.5" y="2.5" width="11" height="11" rx="2" stroke="currentColor" stroke-width="1.3"/><circle cx="6" cy="6.2" r="1.1" stroke="currentColor" stroke-width="1.2"/><path d="m3 12 3.4-3.2 3 2.6L11.5 8 13 9.4" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" fill="none"/></svg>
+            </span>
+            <span class="label-r">Image Studio</span>
+            <span></span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- key -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="5.5" cy="8" r="2.4" stroke="currentColor" stroke-width="1.3"/><path d="M7.8 7.4 14 7.4M12 7.4V10M10 7.4V9" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </span>
+            <span class="label-r">Vault</span>
+            <span></span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- waveform/triangle -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M2.5 12.5 8 3l5.5 9.5h-11z" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M6 11h4" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </span>
+            <span class="label-r">Memtrace</span>
+            <span class="red-dot" title="Memtrace alert"></span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- phone -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><rect x="4.5" y="1.5" width="7" height="13" rx="1.5" stroke="currentColor" stroke-width="1.3"/><path d="M7 12.5h2" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/></svg>
+            </span>
+            <span class="label-r">Mobile Setup</span>
+            <span></span>
+          </div>
+          <div class="tool">
+            <span class="ico"><!-- credits / coin -->
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="5.5" stroke="currentColor" stroke-width="1.3"/><circle cx="8" cy="8" r="2.2" stroke="currentColor" stroke-width="1.3"/></svg>
+            </span>
+            <span class="label-r">Credits</span>
+            <span class="signin">Sign In</span>
+          </div>
+        </div>
+
+        <div class="group-divider"></div>
+
+        <div class="gc-head">
+          <span class="gc-ico">
+            <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 2v10M5 4v6M8 2.5v9M11 5v4" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/></svg>
+          </span>
+          Global Context
+        </div>
+        <div class="discord">
+          <span style="display:grid;place-items:center;">
+            <svg width="16" height="14" viewBox="0 0 18 14" fill="none" aria-hidden="true">
+              <path d="M14.8 1.4A14 14 0 0 0 11.5.4l-.2.3a11 11 0 0 0-3.6 0L7.5.4a14 14 0 0 0-3.3 1A14.6 14.6 0 0 0 .6 11.2a13.8 13.8 0 0 0 4.2 2.1l.9-1.5c-.7-.2-1.3-.5-1.9-.9l.5-.3a9.6 9.6 0 0 0 8.4 0l.5.3c-.6.4-1.2.7-1.9.9l.9 1.5a13.8 13.8 0 0 0 4.2-2.1c.2-3.7-.7-7-3.6-9.8zM6 9.2c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8zm6 0c-.9 0-1.6-.8-1.6-1.8s.7-1.8 1.6-1.8 1.6.8 1.6 1.8-.7 1.8-1.6 1.8z" fill="currentColor"/>
+            </svg>
+          </span>
+          Discord
+        </div>
+      </div>
+
+      <!-- footer -->
+      <div class="footer">
+        <div class="server">
+          <span class="dots">
+            <span class="d on"></span>
+            <span class="d on"></span>
+            <span class="d"></span>
+          </span>
+          Server online
+          <span class="ver">v2.2039.0</span>
+        </div>
+        <div class="controls">
+          <button class="btn-mini">Start</button>
+          <button class="btn-mini">Stop</button>
+          <button class="btn-mini">Restart</button>
+        </div>
+      </div>
+
+      <div class="collapse-bar" id="collapseBar" title="Collapse sidebar">
+        <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M7.5 3 4.5 6l3 3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+    </aside>
+
+    <!-- placeholder canvas -->
+    <main class="canvas">Orbit · Workspace</main>
+  </div>
+
+<script>
+  // ───────── mock data ─────────
+  const active = [
+    { name: "Orbit",       color: "#3D7BD3", branch: "master", windows: 1, date: "Mar 26, 2026", git: "dirty", agent: "run",  deploy: "ok",   selected: true  },
+    { name: "HereForGood", color: "#C4523C", branch: "master", windows: 1, date: "Mar 18, 2026", git: "dirty", agent: "idle", deploy: "ok"   },
+    { name: "BLC",         color: "#E08A2A", branch: "master", windows: 0, date: "Mar 14, 2026", git: "clean", agent: "idle", deploy: "ok"   },
+    { name: "Image Studio",color: "#7A5BD3", branch: "main",   windows: 1, date: "Mar 20, 2026", git: "dirty", agent: "run",  deploy: "fail" },
+    { name: "sivants-site",color: "#C9A227", branch: "main",   windows: 1, date: "Apr 5, 2026",  git: "clean", agent: "idle", deploy: "ok"   },
+    { name: "Tellsafe",    color: "#2F4A2C", branch: "main",   windows: 1, date: "Feb 17, 2026", git: "dirty", agent: "idle", deploy: "ok"   },
+    { name: "DanceOS",     color: "#1F6B58", branch: "master", windows: 1, date: "Apr 21, 2026", git: "dirty", agent: "run",  deploy: "ok"   }
+  ];
+  const paused = [
+    { name: "Lumenfeed",   color: "#9C6BB8", branch: "master", windows: 0, date: "Jan 12, 2026", git: "clean", agent: "idle", deploy: "none" },
+    { name: "Ledgerly",    color: "#3D8B7B", branch: "main",   windows: 0, date: "Dec 02, 2025", git: "clean", agent: "idle", deploy: "none" },
+    { name: "Halo Notes",  color: "#D27A4F", branch: "master", windows: 0, date: "Nov 24, 2025", git: "dirty", agent: "idle", deploy: "ok"   },
+    { name: "Plotpoint",   color: "#5A7AB8", branch: "main",   windows: 0, date: "Oct 18, 2025", git: "clean", agent: "idle", deploy: "none" },
+    { name: "Quill",       color: "#A65340", branch: "master", windows: 0, date: "Sep 30, 2025", git: "clean", agent: "idle", deploy: "ok"   },
+    { name: "Roomy",       color: "#6F8C3D", branch: "main",   windows: 0, date: "Aug 14, 2025", git: "clean", agent: "idle", deploy: "none" }
+  ];
+
+  // ───────── render ─────────
+  const truncate = (s, n) => s.length > n ? s.slice(0, n - 1) + "…" : s;
+
+  function renderRow(p, opts = {}) {
+    const showBranchPill = (p.branch && p.branch !== "master") || true; // always show, per screenshot
+    // Per spec, branch pill only if non-default. But screenshot always shows it — keep visible.
+    const branch = `<span class="badge">${p.branch}</span>`;
+    const win = p.windows >= 1 ? `<span class="badge win">+${p.windows}</span>` : "";
+    return `
+      <div class="row ${p.selected ? 'selected' : ''} ${opts.paused ? 'paused' : ''}" data-name="${p.name}">
+        <span class="pdot" style="background:${p.color}"></span>
+        <div class="meta">
+          <div class="top">
+            <span class="name" title="${p.name}">${truncate(p.name, 10)}</span>
+            ${branch}
+            ${win}
+          </div>
+          <div class="date">Started ${p.date}</div>
+        </div>
+        <div class="status">
+          <span class="sdot git-${p.git}"   title="git ${p.git}"></span>
+          <span class="sdot agent-${p.agent}" title="agent ${p.agent}"></span>
+          <span class="sdot deploy-${p.deploy}" title="deploy ${p.deploy}"></span>
+        </div>
+      </div>
+    `;
+  }
+
+  document.getElementById("activeList").innerHTML = active.map(p => renderRow(p)).join("");
+  document.getElementById("pausedList").innerHTML = paused.map(p => renderRow(p, { paused: true })).join("");
+
+  // ───────── interactions ─────────
+  // section collapse
+  document.querySelectorAll(".section-head").forEach(h => {
+    h.addEventListener("click", () => h.classList.toggle("open"));
+  });
+
+  // row selection
+  document.querySelectorAll(".row").forEach(r => {
+    r.addEventListener("click", (e) => {
+      // don't select if user clicked a status dot
+      if (e.target.closest(".sdot")) return;
+      document.querySelectorAll(".row.selected").forEach(s => s.classList.remove("selected"));
+      r.classList.add("selected");
+    });
+  });
+
+  // status dot demo
+  document.querySelectorAll(".sdot").forEach(d => {
+    d.addEventListener("click", e => {
+      e.stopPropagation();
+      // visual ping
+      d.animate(
+        [{ transform: "scale(1)" }, { transform: "scale(1.25)" }, { transform: "scale(1)" }],
+        { duration: 240, easing: "ease-out" }
+      );
+    });
+  });
+
+  // collapse sidebar
+  const sb = document.getElementById("sidebar");
+  const toggle = () => sb.classList.toggle("collapsed");
+  document.getElementById("collapseBtn").addEventListener("click", toggle);
+  document.getElementById("collapseBar").addEventListener("click", toggle);
+</script>
+</body>
+</html>

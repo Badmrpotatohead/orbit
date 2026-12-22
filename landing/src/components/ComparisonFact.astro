@@ -1,0 +1,15 @@
+---
+import type { Fact } from '../lib/comparisons';
+interface Props { fact: Fact }
+const { fact } = Astro.props;
+---
+<span>{fact.text}</span>
+<small class="sources">
+  {fact.sources.map((source, index) => <a href={source} rel="noopener" target="_blank">Source{fact.sources.length > 1 ? ` ${index + 1}` : ''}<span class="sr-only">: {new URL(source).hostname}</span></a>)}
+  <span> · checked <time datetime={fact.checked}>{fact.checked}</time></span>
+</small>
+<style>
+  .sources { display: block; margin-top: 7px; font-size: 12px; line-height: 1.5; color: var(--muted); }
+  .sources a { color: var(--amber); margin-right: 4px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+</style>

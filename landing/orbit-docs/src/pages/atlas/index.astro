@@ -1,0 +1,74 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import InteractiveAtlas from '../../components/InteractiveAtlas.astro';
+import '../../styles/glossary-atlas.css';
+import '../../styles/atlas-interactive.css';
+import { atlasCounts, atlasHref, docsHref, glossaryCounts, glossaryHref, pathBlurb, paths } from '../../lib/public-content.js';
+import { ATLAS_ICON_FONT } from '../../lib/atlas-head.js';
+import { absoluteUrl, breadcrumbList, jsonLdHead } from '../../lib/seo.js';
+
+const description = `Guided reading orders through the glossary: ${atlasCounts.published} learning paths, each a short sequence of terms with the reason for the order.`;
+
+const pathList = {
+  '@type': 'ItemList',
+  name: 'Learning Atlas paths',
+  numberOfItems: paths.length,
+  itemListElement: paths.map((path, index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name: path.title,
+    url: absoluteUrl(atlasHref(path.slug)),
+  })),
+};
+const breadcrumbs = breadcrumbList([
+  { name: 'Docs', href: docsHref('') },
+  { name: 'Learning Atlas', href: atlasHref() },
+]);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Learning Atlas',
+    description,
+    tableOfContents: false,
+    head: [ATLAS_ICON_FONT, jsonLdHead(pathList, breadcrumbs)],
+  }}
+>
+  <div class="ga-atlas-text ga-atlas-head" data-atlas-swap="head">
+    <p class="ga-breadcrumb">
+      <strong>{atlasCounts.published}</strong> learning paths ·
+      <strong>{paths.reduce((total, path) => total + path.steps.length, 0)}</strong> ordered steps ·
+      <a href={glossaryHref()}>{glossaryCounts.published} glossary terms</a>. Pick a path on the left, or click any
+      term on the map.
+    </p>
+  </div>
+
+  <InteractiveAtlas />
+  <p class="ga-atlas-invite">This is the Learning Atlas from Orbit. <a href="/#join">Get your invite</a></p>
+
+  <div class="ga-atlas-text" id="atlas-text" data-atlas-swap="text">
+    <p class="ga-lede">
+      A learning path is a short, ordered run through the glossary. Each step says which term comes next and why it
+      comes next, so a topic you have never touched has a starting point rather than an alphabet.
+    </p>
+
+    <ul class="ga-cards">
+      {
+        paths.map((path) => (
+          <li class="ga-card">
+            <h2>
+              <a href={atlasHref(path.slug)}>{path.title}</a>
+            </h2>
+            <p>{pathBlurb(path)}</p>
+            <div class="ga-card-meta">
+              <span class="ga-tag">{path.steps.length} steps</span>
+              {path.tags.map((tag) => (
+                <span class="ga-tag">{tag}</span>
+              ))}
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</StarlightPage>

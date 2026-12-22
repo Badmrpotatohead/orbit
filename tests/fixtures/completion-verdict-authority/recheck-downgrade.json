@@ -1,0 +1,35 @@
+{
+  "fixtureVersion": 1,
+  "capturedAt": "2026-07-13T05:12:00.000Z",
+  "captureSource": "Orbit localhost queue/completions API immutable snapshot",
+  "historicalShape": "/recheck downgrade",
+  "queueRow": {
+    "id": 8964,
+    "project": "orbit",
+    "prompt_number": "5084",
+    "authoritative_prompt_number": "5084",
+    "status": "completed",
+    "verdict_source": null,
+    "terminal_reason": {
+      "state": "SHIPPED",
+      "headline": "Shipped — a512f841",
+      "evidence": {
+        "commit": "a512f841"
+      },
+      "sessionDiagnostics": {
+        "state": "WORK_NOT_COMMITTED",
+        "headline": "Wrote 1 file, never committed",
+        "files": ["context/image-studio-panel-lifecycle-audit.md"]
+      }
+    }
+  },
+  "completionEntries": [
+    {
+      "entryId": "captured:archive:5084",
+      "number": "5084",
+      "queueRowId": 8964,
+      "status": "✅ Shipped",
+      "commit": "a512f841"
+    }
+  ]
+}

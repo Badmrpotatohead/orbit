@@ -1,0 +1,7 @@
+---
+import ComparisonPage from '../../components/ComparisonPage.astro';
+import { products } from '../../lib/comparisons';
+export const prerender = true;
+const product = products.find((item) => item.key === 'claude-squad')!;
+---
+<ComparisonPage product={product} />

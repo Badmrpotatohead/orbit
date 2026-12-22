@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "imageStudioCommit": "ea4465dddd2364ea3006210c228f2dc876e44001",
+  "builtAt": "2026-12-02T02:40:43.039Z",
+  "stagedBytes": 19832185,
+  "archiveBytes": 12271746,
+  "sha256": "4438a3a88a9a5a37a22fadf2aca73b1534be49cac2c6acbd8ca263783060b933",
+  "assetName": "image-studio-ea4465dddd2364ea3006210c228f2dc876e44001.zip",
+  "url": "https://github.com/Badmrpotatohead/sivants-image-studio/releases/download/image-studio-artifacts/image-studio-ea4465dddd2364ea3006210c228f2dc876e44001.zip",
+  "assetSelection": {
+    "method": "runtime-literal-reference-closure-v1+bundled-blender-lite",
+    "referenceRoots": [
+      "<top-level files>",
+      "renderer",
+      "server",
+      "stitch"
+    ],
+    "candidateCount": 6,
+    "selectedCount": 5,
+    "selected": [
+      "assets/blender-lite/hidden-facets-bench.glb",
+      "assets/blender-lite/lighthouse.glb",
+      "assets/blender-lite/noor-point.json",
+      "assets/blender-lite/noor.glb",
+      "assets/images/worlds.json"
+    ]
+  }
+}

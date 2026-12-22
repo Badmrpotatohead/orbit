@@ -1,0 +1,115 @@
+{
+  "v": 1,
+  "t": "2026-01-01T00:00:00Z",
+  "intervalSec": 2,
+  "pid": 42,
+  "exe": "/Applications/PerfWidget.app/Contents/MacOS/PerfWidget",
+  "verdict": {
+    "severity": 2,
+    "title": "Memory pressure",
+    "detail": "Compressed memory is growing",
+    "bottleneck": "memory"
+  },
+  "issues": [
+    {
+      "severity": 2,
+      "resource": "cpu",
+      "title": "Single core saturated",
+      "detail": "Blender render"
+    },
+    {
+      "severity": 1,
+      "resource": "memory",
+      "title": "Memory creep",
+      "detail": "Claude grew"
+    },
+    {
+      "severity": 1,
+      "resource": "disk",
+      "title": "Low space",
+      "detail": "C: is almost full"
+    }
+  ],
+  "cpu": {
+    "pct": 95,
+    "logical": 8,
+    "mhz": 0,
+    "baseMhz": 0,
+    "perfLimitPct": 90,
+    "tempC": null,
+    "processes": 100,
+    "threads": 1000,
+    "thermalLevel": 2,
+    "stallPct": null
+  },
+  "memory": {
+    "totalBytes": 17179869184,
+    "usedBytes": 12884901888,
+    "pct": 75,
+    "commitBytes": 21474836480,
+    "commitLimitBytes": 0,
+    "pagefileTotalBytes": 4294967296,
+    "pagefileUsedBytes": 1073741824,
+    "pagingInBps": 1048576,
+    "pagingOutBps": 524288,
+    "pressure": 1,
+    "compressedBytes": 2147483648,
+    "memStallPct": null,
+    "ioStallPct": null
+  },
+  "gpu": {
+    "name": "Test GPU",
+    "pct": 80,
+    "vramUsedBytes": 3221225472,
+    "vramTotalBytes": 4294967296,
+    "tempC": 75,
+    "powerW": 150,
+    "powerLimitW": 200,
+    "throttle": "thermal"
+  },
+  "disks": [
+    {
+      "name": "C:",
+      "busyPct": 95,
+      "bps": 1048576
+    },
+    {
+      "name": "D:",
+      "busyPct": 1,
+      "bps": 1024
+    }
+  ],
+  "drives": [
+    {
+      "name": "C:",
+      "freeBytes": 5368709120,
+      "totalBytes": 107374182400,
+      "hasPagefile": true
+    }
+  ],
+  "apps": [
+    {
+      "name": "Claude",
+      "processes": 4,
+      "cpuPct": 2,
+      "maxThreadPct": 4,
+      "ramBytes": 8589934592,
+      "commitBytes": 10737418240,
+      "gpuPct": 0,
+      "vramBytes": 0,
+      "ioBps": 200
+    },
+    {
+      "name": "Blender",
+      "processes": 2,
+      "cpuPct": 90,
+      "maxThreadPct": 98,
+      "ramBytes": 1073741824,
+      "commitBytes": 2147483648,
+      "gpuPct": 0,
+      "vramBytes": 0,
+      "ioBps": 1000000
+    }
+  ],
+  "platform": "macos"
+}

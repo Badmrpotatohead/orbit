@@ -1,0 +1,263 @@
+{
+  "_meta": {
+    "description": "Frozen live canary q9591 (#5447). Run succeeded (commit 6c6b841f, four files, agent reported Shipped) but classified inferred Failed: report recovery hit a TEMPLATE LEAK on the clean channel and git-finalize saw only chore commits above HEAD. Extracted, not synthesized.",
+    "source": "~/.orbit/queue.db + session artifacts",
+    "extractedAt": "2026-07-18T13:51:24.963Z"
+  },
+  "queueRow": {
+    "id": 9591,
+    "project": "orbit",
+    "content": "[Orbit] Prompt #5447 — Prompt — orbit_set_project_setting stringifies arrays/numbers, silently disabling Array.isArray-guarded settings\ncomplexity: low\n\n## Context (observed live)\nSetting suppressedNumberRanges via the orbit_set_project_setting MCP tool with a JSON array value stored the STRING \"[[5014,5020],[9000,9999]]\" in config.json — confirmed by reading the file from disk. Every consumer guards with Array.isArray (e.g. _suppressedRangesForProject in src/queue.js, computeRepoSharedPromptNumberFloor in src/prompt-number-repo-floor.js), so a stringified value silently disables suppression with no error — which prolonged a live numbering-contamination incident. Numbers are also stored as strings (\"5437\"), which only works where coerceStoredCounter happens to parse them.\n\n## Task\n- In the set_project_setting tool handler (src/tools.js or wherever the MCP write lands), preserve JSON types end-to-end: if the incoming value is an array/number/boolean/object, write it as that type; if it is a STRING that parses as valid JSON array/object/number, parse it before writing (backcompat for callers that pre-stringify).\n- Add a small allowlist of known typed keys with validation: suppressedNumberRanges must be an array of 2-int arrays; nextPromptNumber must be a positive integer. Reject (with a clear error message) writes that fail validation instead of storing garbage.\n- Audit existing configs on startup: if suppressedNumberRanges is a JSON-parsable string, parse and rewrite it once (self-heal), logging the migration.\n\n## Verification\n- Set suppressedNumberRanges via the tool with an array -> disk shows a real array; Array.isArray passes; suppression takes effect (unit test _suppressedRangesForProject).\n- Set it with a stringified array -> same result (parsed).\n- Set nextPromptNumber 5437 -> disk shows number 5437.\n- A config carrying the legacy stringified value self-heals on startup.\n- Invalid shapes (e.g. \"banana\", [[1]], [1,2]) are rejected with a clear error.\n\n## FAILURE CONDITIONS\n- Any path that still writes a stringified array/number for these keys.\n- Silent acceptance of invalid shapes.\n- No startup self-heal for existing stringified values.\n",
+    "status": "completed",
+    "retries": 0,
+    "created_at": "2026-07-18 05:28:37",
+    "started_at": "2026-07-18 13:27:55",
+    "completed_at": "2026-07-18 13:35:52",
+    "error": null,
+    "metadata": "{\"sourceNode\":\"ChrisPC\",\"complexity\":\"low\",\"original_submitted_number\":null,\"expectedOutcomeSource\":\"explicit\",\"assignedNumber\":\"5447\",\"cleanWorktreeRevision\":{\"revisionId\":\"user_fded208b9855286213a42208\",\"parentRevisionId\":null,\"contentHash\":\"fded208b9855286213a42208ba753e35fe2fa5810a05b3c9892736f1d2cc2a4f\",\"createdAt\":\"2026-07-18 05:28:37\"},\"cleanWorktreeGate\":{\"outcome\":\"READY_SHARED_WORKTREE\",\"explanation\":\"Orbit will preserve unrelated tracked and untracked work and enforce snapshots, ownership, safe staging, and commit validation.\",\"originalRequirementSource\":\"original-user-submission\",\"technicalReason\":null,\"availableActions\":[],\"executionStarted\":false,\"selectedReviewRevision\":null,\"resolutionRecordId\":\"cwrr_b9a5c952accb72455b1eff2b\",\"sourceRevisionId\":\"user_fded208b9855286213a42208\",\"cleanVerifiedAt\":null},\"cleanWorktreeResolutionHistory\":[{\"outcome\":\"READY_SHARED_WORKTREE\",\"resolutionRecordId\":\"cwrr_b9a5c952accb72455b1eff2b\",\"sourceRevisionId\":\"user_fded208b9855286213a42208\",\"selectedReviewRevision\":null,\"recordedAt\":\"2026-07-18T13:27:55.696Z\"}],\"cleanWorktreeTechnicalDetails\":{\"classifierVersion\":\"1.0.0\",\"classification\":\"NO_CLEAN_TREE_REQUIREMENT\",\"diagnosticConfidence\":1,\"provenanceHashes\":[]},\"destructiveCommandGuard\":{\"allowed\":true,\"status\":\"uncovered\",\"health\":\"active\",\"coverage\":\"agent-child-shells-uncovered\",\"warning\":\"Guard binary is healthy, but this runner's internally spawned tool shells do not pass through Orbit's process APIs.\",\"reason\":\"Guard binary is healthy, but this runner's internally spawned tool shells do not pass through Orbit's process APIs.\",\"version\":\"0.6.5\",\"binary\":\"dcg.exe\",\"checkedAt\":\"2026-07-18T13:27:55.736Z\",\"tier\":\"low\",\"runner\":\"codex\",\"sessionId\":\"orbit--q9591\",\"queueRowId\":9591},\"resolvedModel\":\"gpt-5.6-luna\",\"resolvedProvider\":\"openai\",\"resolvedEffort\":\"high\",\"resolvedRunner\":\"codex\",\"modelOverride\":false,\"requiresCleanWorktree\":false,\"cleanWorktreeReason\":null,\"agentPromptComposition\":{\"runner\":\"codex\",\"autoLoadedRulesFile\":\"AGENTS.md\",\"skippedRuleBlocks\":[\"ORBIT.md\",\"AGENTS.md\"],\"blockBytes\":{\"autoLoadedRulesNotice\":123,\"globalContext\":685,\"agentPreamble\":26},\"systemBytes\":963,\"promptBodyBytes\":5019,\"totalBytes\":7179,\"finalPayloadBytes\":7273,\"policyVersion\":1,\"canonicalSource\":\"src/shared-worktree-policy.js\",\"insertionCount\":1,\"effectivePolicyBlockCount\":1,\"deduplicationResult\":\"inserted\",\"insertedBytes\":1195,\"finalPayloadHash\":\"8a9e2adba07a8b1a3c7de2ab619216594ba0ae01576d5b2600a82194c1262bfa\",\"runnerId\":\"codex\",\"lifecycleMode\":\"root-attempt\",\"codexRunAnchorBytes\":94,\"payloadCeilingBytes\":30000},\"spawnModeCapture\":{\"spawnMode\":\"pty\",\"ptyFallbackReason\":null,\"runner\":\"codex\",\"outputFormat\":\"codex-jsonl\"},\"launchPid\":35616,\"launchSessionId\":\"orbit--q9591\",\"launchCwd\":\"C:\\\\Sivants Projects\\\\Orbit\",\"launchRunner\":\"codex\",\"launchAccepted\":true,\"launchAcceptedAt\":\"2026-07-18T13:28:11.100Z\",\"canonicalRunIdentity\":{\"project\":\"orbit\",\"queueRowId\":9591,\"promptNumber\":\"5447\",\"canonicalRef\":\"refs/heads/master\",\"baselineCommit\":\"ddc13d68\",\"sourceNode\":\"ChrisPC\",\"startedAt\":\"2026-07-18 13:27:55\"},\"notes\":\"Session ended unexpectedly - needs re-run\",\"completionNoteSource\":\"agent_report\",\"completionNoteStatus\":\"real\"}",
+    "stderr": null,
+    "model": "gpt-5.6-luna",
+    "coordinator_id": null,
+    "cancelled_by_user": 0,
+    "entry_type": "prompt",
+    "build_type": null,
+    "build_track": null,
+    "build_version": null,
+    "build_number": null,
+    "review_verdict": "manual_security_required",
+    "review_text": "Manual review required because a security flag was detected. Configuration cannot override this prompt.",
+    "review_ack": 0,
+    "review_skipped": 0,
+    "requires_review_ack": 1,
+    "review_reconcile_original": null,
+    "sandbox": 0,
+    "sandbox_session_id": null,
+    "prompt_number": "5447",
+    "preflight_json": "{\"status\":\"unavailable\",\"repoId\":null,\"likelyFiles\":[],\"likelySymbols\":[],\"communities\":[],\"blastRadius\":null,\"impactedFiles\":[],\"risk\":\"unknown\",\"warnings\":[\"Memtrace daemon not reachable.\"],\"summary\":\"\"}",
+    "depends_on": null,
+    "sandbox_diff_stat": null,
+    "updated_at": "2026-07-18 13:42:01.714",
+    "needs_input_question": null,
+    "needs_input_raw": null,
+    "needs_input_answer": null,
+    "resumed_from_id": null,
+    "log_path": "X:\\Profiles\\tester\\.orbit\\logs\\prompts\\prompts\\5447-orbit--q9591.log",
+    "pre_approved": 0,
+    "is_fallback": 0,
+    "fallback_from": null,
+    "terminal_reason": "{\"state\":\"SHIPPED\",\"headline\":\"Manually marked shipped\",\"evidence\":{\"source\":\"manual\",\"manualOverride\":true,\"actor\":\"dashboard-operator\",\"resolvedAt\":\"2026-07-18T13:42:01.710Z\",\"previousState\":\"FAILED\",\"previousReason\":{\"state\":\"FAILED\",\"headline\":\"Failed\",\"evidence\":{\"source\":\"classifier\",\"detail\":{\"writer\":\"server.queueUpdateStatus\",\"status\":\"failed\",\"error\":null,\"stderr\":null}}}}}",
+    "expected_outcome": "commit",
+    "outcome_paths": "[]",
+    "apollo_autopsy": null,
+    "report_seen_at": "2026-07-18T13:42:01.710Z",
+    "reported_commit_hash": null,
+    "report_status": "Shipped",
+    "report_summary": null,
+    "commit_verified_at": null,
+    "commit_verified_hash": null,
+    "quiesced_at": null,
+    "last_reconciled_at": null,
+    "cwd_override": null,
+    "launch_state": "terminal",
+    "claimed_by": "59548:watchdog",
+    "lease_started_at": "2026-07-18 13:27:55.689",
+    "launch_attempt_id": "586ea057-092c-43ac-b498-98ac27af04c7",
+    "source_queue_id": 9591,
+    "expected_worktree": null,
+    "retry_of_queue_id": null,
+    "replaced_by_queue_id": null,
+    "launch_failure_count": 0,
+    "cleared_at": null,
+    "clear_reason": null,
+    "last_stream_activity_at": "2026-07-18T13:35:38.108Z",
+    "push_confirmed_at": null,
+    "push_remote": null,
+    "push_ref": null,
+    "push_error": null,
+    "root_queue_row_id": 9591,
+    "parent_queue_row_id": null,
+    "fallback_attempt": 0,
+    "authoritative_prompt_number": "5447",
+    "initial_head": "ddc13d6892001be6ea8c3171cc73b11e11c340a1",
+    "initial_snapshot_id": "b760db92-7b66-4e95-b130-0cda8170ec8f",
+    "attempt_launch_snapshot_id": "b760db92-7b66-4e95-b130-0cda8170ec8f",
+    "verdict_source_legacy": null,
+    "confirmation_kind": null,
+    "coordinator_answer": null,
+    "coordinator_confirmation_action_id": null,
+    "verdict_source": "manual",
+    "verdict": "shipped",
+    "verdict_evidence": "{\"source\":\"manual\",\"evidence\":{\"writer\":\"manual-resolve-shipped\",\"actor\":\"dashboard-operator\",\"resolvedAt\":\"2026-07-18T13:42:01.710Z\",\"manualOverride\":true}}",
+    "verdict_written_at": "2026-07-18T13:42:01.710Z",
+    "push_result": null,
+    "verdict_rank": 50
+  },
+  "related": {
+    "prompt_commit_ownership": [],
+    "prompt_run_ledger": [
+      {
+        "id": 2599,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "prompt_number": "5447",
+        "run_session_id": null,
+        "spawn_head": "ddc13d68",
+        "completion_head": "50d5707c",
+        "attributed_commit": null,
+        "attribution_source": null,
+        "claimed_files": "[]",
+        "committed_files": "[]",
+        "append_ok": 1,
+        "final_status": "failed",
+        "status_reasons": "{\"reasons\":[\"bookkeeping-commit-excluded\",\"expected-commit-missing\",\"session-failure-signature\",\"CONCURRENT_CHANGE_UNATTRIBUTED\"],\"finalization\":{\"verdict\":\"failed\",\"finalState\":\"CONCURRENT_CHANGE_UNATTRIBUTED\",\"displayStatus\":\"failed\",\"status\":\"failed\",\"terminalReason\":{\"state\":\"CONCURRENT_CHANGE_UNATTRIBUTED\",\"headline\":\"Another change appeared while this task was running. Orbit left it untouched and did not claim it.\",\"evidence\":{\"outcome\":\"CONCURRENT_CHANGE_UNATTRIBUTED\",\"paths\":[\"COMPLETION_LOG.archive.md\",\"COMPLETION_LOG.md\",\"context/audits/audit-input-trim.md\",\"src/config.js\",\"src/queue.js\",\"src/server.js\",\"tests/project-setting-types-5447.test.mjs\"],\"classifications\":[{\"path\":\"COMPLETION_LOG.archive.md\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false},{\"path\":\"COMPLETION_LOG.md\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false},{\"path\":\"context/audits/audit-input-trim.md\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false},{\"path\":\"src/config.js\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false},{\"path\":\"src/queue.js\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false},{\"path\":\"src/server.js\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false},{\"path\":\"tests/project-setting-types-5447.test.mjs\",\"classification\":\"CONCURRENT_CHANGED\",\"owned\":false}]}},\"retryable\":true,\"verifiedOwnedTaskCommit\":null,\"authoritativeQueueRowId\":9591,\"authoritativeModel\":\"gpt-5.6-luna\",\"evidenceSource\":\"result-file\",\"rawEvidence\":{\"resultFilePath\":\"C:\\\\Sivants Projects\\\\Orbit\\\\.orbit\\\\runs\\\\9591.result.json\",\"result\":{\"schemaVersion\":1,\"queueRowId\":9591,\"promptNumber\":\"5447\",\"exitCode\":0,\"signal\":null,\"headBefore\":\"ddc13d68\",\"headAfter\":\"50d5707c\",\"commits\":[{\"hash\":\"28b5270129001533f5f206bdfa056400b9ed9583\",\"message\":\"chore: append input-trim telemetry line [vercel skip]\",\"committedAt\":\"2026-07-18T09:28:34-04:00\"},{\"hash\":\"6c6b841f31caeacab5bd70d1df58a290db69f64c\",\"message\":\"[Orbit] Prompt #5447 — Preserve typed project settings\",\"committedAt\":\"2026-07-18T09:33:42-04:00\"},{\"hash\":\"7403d53a4dda4b840c45973c7689df091c87e545\",\"message\":\"chore: completion log for prompt #projection-reconcile [orbit-auto]\",\"committedAt\":\"2026-07-18T09:34:07-04:00\"},{\"hash\":\"50d5707cff24c9bdca12f4e0de9f2d476a3c8cf4\",\"message\":\"chore: completion log for prompt #projection-reconcile [orbit-auto]\",\"committedAt\":\"2026-07-18T09:35:11-04:00\"}],\"expectsCommit\":true,\"needsInput\":{\"pending\":false,\"question\":null},\"agentSummary\":null,\"completionReport\":null,\"spawnMode\":\"pty\",\"ptyFallbackReason\":null,\"timestamp\":\"2026-07-18T13:35:48.772Z\"},\"reasons\":[\"bookkeeping-commit-excluded\",\"expected-commit-missing\",\"session-failure-signature\",\"CONCURRENT_CHANGE_UNATTRIBUTED\"],\"category\":\"session_failed\",\"exitCode\":0,\"signal\":null},\"persistence\":{\"status\":\"failed\",\"terminal_reason\":\"{\\\"state\\\":\\\"FAILED\\\",\\\"headline\\\":\\\"Failed\\\",\\\"evidence\\\":{\\\"source\\\":\\\"verdict-resolver\\\"}}\",\"report_seen_at\":\"2026-07-18T13:35:48.772Z\",\"report_status\":\"failed\",\"report_summary\":\"Session ended unexpectedly - needs re-run\",\"reported_commit_hash\":null,\"commit_verified_hash\":null},\"note\":\"Failed\",\"originalTerminalReason\":null,\"repaired\":false,\"repairSource\":null,\"canonicalLifecycle\":null,\"normalizedCompletion\":null,\"source\":\"finalize-run-verdict\"}}",
+        "expects_commit": 1,
+        "clean_at_spawn": null,
+        "recorded_at": "2026-07-18T13:35:52.638Z",
+        "root_queue_row_id": 9591,
+        "parent_queue_row_id": null,
+        "fallback_attempt": 0,
+        "authoritative_prompt_number": "5447",
+        "initial_head": "ddc13d6892001be6ea8c3171cc73b11e11c340a1",
+        "initial_snapshot_id": "b760db92-7b66-4e95-b130-0cda8170ec8f",
+        "attempt_launch_snapshot_id": "b760db92-7b66-4e95-b130-0cda8170ec8f"
+      }
+    ],
+    "prompt_state_transitions": [
+      {
+        "id": 12918,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "from_status": null,
+        "to_status": "pending_approval",
+        "reason": "row-created",
+        "transitioned_at": "2026-07-18T05:28:37.119Z",
+        "actor": "ChrisPC",
+        "source": "row-created",
+        "confirmation_action_id": null
+      },
+      {
+        "id": 12951,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "from_status": "pending_approval",
+        "to_status": "pending",
+        "reason": "status-transition",
+        "transitioned_at": "2026-07-18T13:25:22.708Z",
+        "actor": "unattributed-db-writer",
+        "source": "direct-status-write",
+        "confirmation_action_id": null
+      },
+      {
+        "id": 12952,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "from_status": "pending",
+        "to_status": "launching",
+        "reason": "status-transition",
+        "transitioned_at": "2026-07-18T13:27:55.689Z",
+        "actor": "unattributed-db-writer",
+        "source": "direct-status-write",
+        "confirmation_action_id": null
+      },
+      {
+        "id": 12953,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "from_status": "launching",
+        "to_status": "running",
+        "reason": "status-transition",
+        "transitioned_at": "2026-07-18T13:28:11.102Z",
+        "actor": "unattributed-db-writer",
+        "source": "direct-status-write",
+        "confirmation_action_id": null
+      },
+      {
+        "id": 12955,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "from_status": "running",
+        "to_status": "failed",
+        "reason": "{\"state\":\"FAILED\",\"headline\":\"Failed\",\"evidence\":{\"source\":\"classifier\",\"detail\":{\"writer\":\"server.queueUpdateStatus\",\"status\":\"failed\",\"error\":\"Session ended unexpectedly - needs re-run\",\"stderr\":\"Session ended unexpectedly - needs re-run\"}}}",
+        "transitioned_at": "2026-07-18T13:35:52.118Z",
+        "actor": "unattributed-db-writer",
+        "source": "direct-status-write",
+        "confirmation_action_id": null
+      },
+      {
+        "id": 12956,
+        "queue_row_id": 9591,
+        "project": "orbit",
+        "from_status": "failed",
+        "to_status": "completed",
+        "reason": "{\"state\":\"SHIPPED\",\"headline\":\"Manually marked shipped\",\"evidence\":{\"source\":\"manual\",\"manualOverride\":true,\"actor\":\"dashboard-operator\",\"resolvedAt\":\"2026-07-18T13:42:01.710Z\",\"previousState\":\"FAILED\",\"previousReason\":{\"state\":\"FAILED\",\"headline\":\"Failed\",\"evidence\":{\"source\":\"classifier\",\"detail\":{\"writer\":\"server.queueUpdateStatus\",\"status\":\"failed\",\"error\":null,\"stderr\":null}}}}}",
+        "transitioned_at": "2026-07-18T13:42:01.713Z",
+        "actor": "unattributed-db-writer",
+        "source": "direct-status-write",
+        "confirmation_action_id": null
+      }
+    ],
+    "prompt_verdict_history": []
+  },
+  "git": {
+    "note": "Run baseline initial_head..HEAD, newest first. Implementation commit 6c6b841f sits BELOW two orbit-auto chore commits — latest-commit-only matching missed it.",
+    "baseline": "ddc13d6892001be6ea8c3171cc73b11e11c340a1",
+    "window": [
+      {
+        "hash": "50d5707cff24c9bdca12f4e0de9f2d476a3c8cf4",
+        "committedAt": "2026-07-18 09:35:11 -0400",
+        "subject": "chore: completion log for prompt #projection-reconcile [orbit-auto]"
+      },
+      {
+        "hash": "7403d53a4dda4b840c45973c7689df091c87e545",
+        "committedAt": "2026-07-18 09:34:07 -0400",
+        "subject": "chore: completion log for prompt #projection-reconcile [orbit-auto]"
+      },
+      {
+        "hash": "6c6b841f31caeacab5bd70d1df58a290db69f64c",
+        "committedAt": "2026-07-18 09:33:42 -0400",
+        "subject": "[Orbit] Prompt #5447 — Preserve typed project settings"
+      },
+      {
+        "hash": "28b5270129001533f5f206bdfa056400b9ed9583",
+        "committedAt": "2026-07-18 09:28:34 -0400",
+        "subject": "chore: append input-trim telemetry line [vercel skip]"
+      }
+    ],
+    "implCommit": {
+      "hash": "6c6b841f31caeacab5bd70d1df58a290db69f64c",
+      "subject": "[Orbit] Prompt #5447 — Preserve typed project settings",
+      "isChore": false
+    },
+    "choreAbove": [
+      {
+        "hash": "50d5707cff24c9bdca12f4e0de9f2d476a3c8cf4",
+        "subject": "chore: completion log for prompt #projection-reconcile [orbit-auto]"
+      },
+      {
+        "hash": "7403d53a4dda4b840c45973c7689df091c87e545",
+        "subject": "chore: completion log for prompt #projection-reconcile [orbit-auto]"
+      }
+    ]
+  },
+  "agentReport": {
+    "note": "The agent shipped and reported Shipped; the real <completion_report> was in rotated PTY scrollback. Recoverable evidence: the final-screen commit banner + the log entry. The clean channel captured only a TEMPLATE LEAK (COMMIT: 8a4b2c1d placeholder) which the #5440 parser must reject.",
+    "reportedStatus": "Shipped",
+    "reportedCommit": "6c6b841f",
+    "finalScreenEvidence": [
+      "â [master 6c6b841f] [Orbit] Prompt #5447 â Preserve typed project settings",
+      "â¢ Commit succeeded as 6c6b841f, with only the four task files included; the repositoryâs commit hooks also passed server",
+      "1 +## PROMPT #5447 â Preserve typed project settings",
+      "2 +**Status:** â Shipped",
+      "â ## PROMPT #5447 â Preserve typed project settings",
+      "**Status:** â Shipped"
+    ],
+    "templateLeakBlock": "<completion_report>\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\nSTATUS: Shipped\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n(Write exactly one of: Shipped, Partial, or Failed — no brackets, no other text)\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\nSUMMARY: Implement feature X and fix bug Y.\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n(Replace this with a 1-3 sentence summary of what was done, what changed, and what was skipped — no brackets)\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\nFILES: src/components/Button.jsx, src/utils/helpers.js\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n(Replace this with a comma-separated list of files modified — must include actual code files, not just logs; no brackets)\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\nCOMMIT: 8a4b2c1d\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\nNOTES: none\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n(Replace this with caveats, follow-ups, known issues, or \"none\" if there are none; no brackets)\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\nTOKENS: 4521 in / 892 out\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n(Replace this with the input/output tokens from API response metadata, or \"unknown\" if not available; no brackets)\n◦ Starting MCP servers (1/6): codex_apps, memtrace, node_repl, … (1s • esc to interrupt)\n› Run /review on my current changes\n</completion_report>"
+  },
+  "orbitLogTimeline": [
+    "09:34:01 [agent-pty] COMPLETION_LOG.md entry observed for queueRow=9591; allowing 90s for the agent’s completion_report before backstop finalize",
+    "09:35:39 completion signal seen but agent command still alive (parked) — two-signal gate=missing-report",
+    "09:35:47 [codex-report] clean channel unavailable (anchored session jsonl has no complete final message); falling back to PTY scrollback",
+    "09:35:42+09:35:50 [git-finalize] latest commit 50d5707c did not match current prompt #5447 — not counting it",
+    "Result: inferred Failed on a clean run with commit + report + log entry all present."
+  ]
+}

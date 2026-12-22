@@ -1,0 +1,9 @@
+{
+  "schemaVersion": 1,
+  "queueRowId": 10038,
+  "promptNumber": "5751",
+  "project": "orbit",
+  "commits": [],
+  "agentSummary": "No git commit belonging to this prompt was detected; completion rejected.",
+  "completionReport": "<completion_report>\nSTATUS: Partial\nSUMMARY: Added the requested model-rate entries, but could not commit safely.\nFILES: src/model-rates.js, tests/model-rates.test.mjs\nCOMMIT: none\nNOTES: Candidate changes remain in the worktree.\nTOKENS: unknown\n</completion_report>"
+}

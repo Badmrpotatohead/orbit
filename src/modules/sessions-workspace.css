@@ -1,0 +1,454 @@
+/* ════════════════════════════════════════════════════════════════════════════
+   Sessions workspace mode (#7927b)
+   Spec: context/design-references/sessions-workspace/design_handoff_sessions_workspace/README.md
+   The top bar keeps Orbit chrome; the workspace body IS the Apollo session view, so
+   it carries the Apollo token set (scoped to `.apollo-app` in the Apollo window).
+   ════════════════════════════════════════════════════════════════════════════ */
+
+#sessions-mode-panel,
+body > #apollo-as-modal-host,
+body > #apollo-as-handoff-modal-host,
+body:not(:has(> .apollo-app)) > .apollo-row-actions-menu {
+  --surface-container:         var(--theme-color-surface-container);
+  --surface-container-low:     var(--parchment-surface);
+  --surface-container-high:    var(--theme-color-surface-container-high);
+  --surface-container-highest: var(--semantic-surface-container-highest);
+  --on-surface:                var(--theme-color-on-background);
+  --on-surface-variant:        var(--theme-color-on-surface-variant);
+  --on-surface-muted:          var(--semantic-on-surface-muted);
+  --outline:                   var(--theme-color-outline);
+  --outline-variant:           var(--theme-color-outline-variant);
+  --outline-faint:             var(--semantic-outline-faint);
+  --bg:                        var(--theme-color-background);
+  --primary:                   var(--theme-color-primary);
+  --primary-container:         var(--theme-color-primary-container);
+  --tertiary:                  var(--theme-color-tertiary);
+  --error:                     var(--semantic-apollo-error);
+  --error-container:           var(--theme-color-error-container);
+  --glow:                      var(--theme-color-inverse-primary);
+  --apollo-msg-bg:             var(--semantic-apollo-msg-bg);
+  --apollo-sidebar-bg:         var(--semantic-apollo-sidebar-bg);
+  --apollo-sidebar-divider:    var(--theme-color-outline-variant);
+  --font-sans: 'Plus Jakarta Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+  --r-sm: 0.5rem; --r-md: 0.875rem; --r-lg: 1rem; --r-xl: 1.5rem; --r-2xl: 2rem;
+}
+
+/* Accents from the handoff. The Apollo window draws the same cards in its Sessions
+   tab, so they are defined there too. */
+#sessions-mode-panel,
+.apollo-app,
+body > #apollo-as-modal-host,
+body:not(:has(> .apollo-app)) > .apollo-row-actions-menu {
+  --sw-working: #2f8f5b;
+  --sw-needs: #c98a12;
+  --sw-needs-ink: #8a5a00;
+  --sw-active: #e08a3c;
+  --sw-active-ring: rgba(255, 183, 125, .28);
+  --sw-add: #3a8758;
+  --sw-del: #b23a3a;
+}
+
+/* The New chat sheet mounts on <body> in the main window (there is no .apollo-app). */
+body > #apollo-as-modal-host.apollo-as-modal-backdrop,
+body > #apollo-as-handoff-modal-host.apollo-as-modal-backdrop { position: fixed; z-index: 10050; font-family: var(--font-sans); }
+
+/* ── The mode panel: a sibling of Mission Control, like Benchmark ─────────── */
+#sessions-mode-panel {
+  display: none;
+  /* --sidebar-width, not --canvas-margin-left: the latter is resolved once on :root, so it
+     ignores the collapsed 40px rail that body.sidebar-collapsed sets (Ledger and Triage do the same). */
+  margin-left: var(--sidebar-width);
+  margin-right: var(--canvas-margin-right);
+  flex: 1;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  box-sizing: border-box;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  max-height: 100%;
+  background: var(--bg);
+  color: var(--on-surface);
+  font-family: var(--font-sans);
+}
+#sessions-mode-panel.active { display: flex; }
+
+.sessions-ws {
+  display: grid;
+  grid-template-columns: 272px minmax(0, 1fr) 460px;
+  flex: 1 1 auto;
+  min-height: 0;
+  min-width: 0;
+  background: var(--bg);
+}
+.sessions-ws.is-dragging { cursor: col-resize; user-select: none; }
+.sessions-ws.is-dragging iframe, .sessions-ws.is-dragging .xterm { pointer-events: none; }
+
+/* ── Rail ──────────────────────────────────────────────────────────────────── */
+.sessions-ws-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  background: var(--apollo-sidebar-bg, var(--surface-container-low));
+  border-right: 1px solid var(--outline-faint);
+}
+.sessions-ws-rail-top { padding: 12px 12px 8px; }
+.sessions-ws-rail-top .apollo-as-new-chat { width: 100%; }
+.sessions-ws-rail-list { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 4px 8px 12px; }
+.sessions-ws-rail-foot {
+  display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 8px 12px 10px;
+  border-top: 1px solid var(--outline-faint);
+}
+
+.apollo-as-search-row { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.apollo-as-search-row .apollo-as-search { flex: 1 1 auto; min-width: 0; }
+
+/* ── Splits ────────────────────────────────────────────────────────────────── */
+.sessions-ws-split {
+  position: absolute; top: 0; bottom: 0; z-index: 6; width: 7px;
+  cursor: col-resize; touch-action: none; background: transparent;
+}
+.sessions-ws-split-rail { right: -4px; }
+.sessions-ws-split-files { left: -4px; }
+.sessions-ws-split::after {
+  content: ''; position: absolute; top: 0; bottom: 0; left: 3px; width: 1px; background: transparent;
+  transition: background 120ms ease;
+}
+.sessions-ws-split:hover::after, .sessions-ws-split:focus-visible::after, .sessions-ws.is-dragging .sessions-ws-split::after {
+  background: var(--sw-active);
+}
+.sessions-ws-split:focus-visible { outline: none; }
+
+/* ── View options ──────────────────────────────────────────────────────────── */
+.sessions-view-wrap { position: relative; flex: none; }
+.sessions-view-btn {
+  position: relative; display: grid; place-items: center; width: 30px; height: 30px; margin-top: 8px;
+  border: 1px solid transparent; border-radius: 8px; background: var(--surface-container-high);
+  color: var(--on-surface-variant); cursor: pointer;
+}
+.sessions-view-btn .material-symbols-outlined { font-size: 17px; line-height: 1; }
+.sessions-view-btn:hover, .sessions-view-btn.is-open { border-color: var(--outline-variant); color: var(--on-surface); }
+.sessions-view-dot {
+  position: absolute; top: 4px; right: 4px; width: 7px; height: 7px; border-radius: 50%;
+  background: var(--sw-needs); box-shadow: 0 0 0 2px var(--surface-container-high);
+}
+.sessions-view-pop {
+  position: absolute; top: calc(100% + 6px); right: 0; z-index: 90; width: 248px; padding: 10px 12px 12px;
+  background: var(--parchment-surface, var(--bg)); border: 1px solid var(--outline-variant); border-radius: 12px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .28), 0 2px 6px -2px rgba(0, 0, 0, .12);
+  font-family: var(--font-sans);
+}
+.sessions-view-pop-title { margin-bottom: 8px; color: var(--on-surface-muted); font: 600 10px var(--font-mono); letter-spacing: .08em; text-transform: uppercase; }
+.sessions-view-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 7px 0; }
+.sessions-view-row-label { color: var(--on-surface); font-size: 12px; font-weight: 600; }
+.sessions-view-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--surface-container-high); }
+.sessions-view-seg button {
+  min-width: 58px; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent;
+  color: var(--on-surface-variant); font: 600 11px var(--font-sans); cursor: pointer;
+}
+.sessions-view-seg button.is-on { background: var(--bg); color: var(--on-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.sessions-view-reset {
+  margin-top: 6px; padding: 0; border: 0; background: transparent; color: var(--primary);
+  font: 600 11.5px var(--font-sans); cursor: pointer;
+}
+.sessions-view-reset:disabled { color: var(--on-surface-muted); cursor: default; }
+
+/* ── Sections ──────────────────────────────────────────────────────────────── */
+.sessions-list { display: flex; flex-direction: column; gap: 2px; }
+.sessions-section-rows { display: flex; flex-direction: column; gap: 6px; padding: 2px 0 8px; }
+.sessions-list.rows-list .sessions-section-rows { gap: 0; }
+.sessions-state-label {
+  display: flex; align-items: center; gap: 10px; width: 100%; margin: 10px 0 4px; padding: 0 2px;
+  border: 0; background: transparent; cursor: pointer;
+  color: var(--on-surface-muted); font: 600 10px var(--font-mono); letter-spacing: .1em; text-transform: uppercase;
+}
+.sessions-state-label::before, .sessions-state-label::after { content: ''; flex: 1 1 auto; height: 1px; background: var(--outline-faint); }
+.sessions-state-label small { font: inherit; opacity: .75; }
+.sessions-state-section.state-needs .sessions-state-label { color: var(--sw-needs-ink); }
+.sessions-state-section.is-collapsed .sessions-state-label { opacity: .7; }
+
+/* ── Session card (Rows = Cards) ───────────────────────────────────────────── */
+.sessions-card {
+  --sc-project: var(--outline);
+  position: relative; display: flex; align-items: flex-start; gap: 10px; min-width: 0;
+  padding: 11px 12px; border: 1.5px solid var(--outline-faint); border-radius: 12px;
+  background: var(--bg); cursor: pointer; text-align: left;
+  transition: border-color 120ms ease, box-shadow 120ms ease, background 120ms ease;
+}
+.sessions-card:hover { border-color: var(--outline-variant); }
+.sessions-card:focus-visible { outline: 2px solid var(--sw-active); outline-offset: 1px; }
+.sessions-card.is-offline { opacity: .55; cursor: not-allowed; }
+
+.sessions-list.color-project .sessions-card.has-project-color {
+  background: color-mix(in srgb, var(--sc-project) 7%, var(--bg));
+  border-color: color-mix(in srgb, var(--sc-project) 22%, transparent);
+}
+.sessions-list.color-state .sessions-card.state-needs { background: #fff6e2; border-color: #f0d49a; }
+.sessions-list.color-state .sessions-card.state-working { background: #eef7f1; border-color: #c4e2cf; }
+.sessions-list.color-state .sessions-card.state-idle { background: #fff; }
+.sessions-list.color-state .sessions-card.state-ended { background: transparent; border-style: dashed; }
+.sessions-card.is-active,
+.sessions-list .sessions-card.is-active {
+  border-color: var(--sw-active);
+  box-shadow: 0 0 0 3px var(--sw-active-ring);
+}
+
+.sessions-card-avatar {
+  position: relative; flex: none; display: grid; place-items: center; width: 38px; height: 38px;
+  border-radius: 50%; background: var(--surface-container-high);
+}
+.sessions-list.color-project .sessions-card.has-project-color .sessions-card-avatar { box-shadow: 0 0 0 1.5px var(--sc-project); }
+.sessions-card-avatar .apollo-as-provider-icon { width: 22px; height: 22px; }
+.sessions-card-dot {
+  position: absolute; left: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%;
+  border: 2px solid var(--bg); box-sizing: border-box; background: var(--outline);
+}
+.sessions-card-dot.dot-working, .sessions-row-dot.dot-working { background: var(--sw-working); animation: sessions-ws-pulse 1.6s ease-in-out infinite; }
+.sessions-card-dot.dot-needs, .sessions-row-dot.dot-needs { background: #e9b62a; }
+.sessions-card-dot.dot-idle, .sessions-row-dot.dot-idle { background: var(--on-surface-muted); }
+.sessions-card-dot.dot-ended, .sessions-row-dot.dot-ended { background: var(--outline-variant); opacity: .7; }
+@keyframes sessions-ws-pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(47, 143, 91, .45); }
+  50% { box-shadow: 0 0 0 4px rgba(47, 143, 91, 0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sessions-card-dot.dot-working, .sessions-row-dot.dot-working { animation: none; }
+}
+
+.sessions-card-body { display: flex; flex-direction: column; gap: 3px; flex: 1 1 auto; min-width: 0; }
+.sessions-card-line1 { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.sessions-card-title {
+  flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--on-surface); font-size: 13.5px; font-weight: 700; line-height: 18px;
+}
+input.sessions-card-title { border: 1px solid var(--outline-variant); border-radius: 6px; padding: 1px 6px; background: var(--bg); font: 700 13px var(--font-sans); }
+.sessions-card-age { flex: none; color: var(--on-surface-muted); font: 10.5px var(--font-mono); }
+.sessions-card-more {
+  flex: none; width: 22px; height: 20px; padding: 0; border: 0; border-radius: 6px; background: transparent;
+  color: var(--on-surface-variant); font-size: 15px; line-height: 1; cursor: pointer; visibility: hidden;
+}
+.sessions-card:hover .sessions-card-more, .sessions-card.is-active .sessions-card-more, .sessions-card:focus-within .sessions-card-more { visibility: visible; }
+.sessions-card-more:hover { background: var(--surface-container-high); }
+.sessions-card-status {
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  color: var(--on-surface-variant); font-size: 12px; line-height: 16px;
+}
+.sessions-card-status.tone-working { color: var(--sw-working); }
+.sessions-card-status.tone-needs { color: var(--sw-needs-ink); font-weight: 700; }
+.sessions-card-status.tone-ended { color: var(--on-surface-muted); }
+.sessions-list.density-compact .sessions-card-status { display: none; }
+.sessions-list.density-compact .sessions-card { padding: 8px 10px; }
+.sessions-list.density-compact .sessions-card-avatar { width: 30px; height: 30px; }
+.sessions-card-line3 { display: flex; align-items: center; gap: 8px; min-width: 0; }
+.sessions-card-tags { display: flex; align-items: center; gap: 5px; flex: 1 1 auto; min-width: 0; overflow: hidden; }
+.sessions-card-tag {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  padding: 1px 6px; border-radius: 5px; font: 600 9.5px var(--font-mono); letter-spacing: .06em; text-transform: uppercase;
+}
+.sessions-card-project {
+  flex: 0 1 auto;
+  color: color-mix(in srgb, var(--sc-project) 70%, var(--on-surface));
+  background: color-mix(in srgb, var(--sc-project) 14%, transparent);
+}
+.sessions-card-node { flex: 0 1 auto; display: inline-flex; align-items: center; gap: 4px; color: var(--on-surface-variant); background: var(--surface-container-high); }
+.sessions-card-node-dot { flex: none; width: 6px; height: 6px; border-radius: 50%; }
+.sessions-card-delta { flex: none; display: inline-flex; gap: 5px; font: 600 10.5px var(--font-mono); white-space: nowrap; }
+.sessions-card-delta .is-add, .sessions-ws-changes .is-add { color: var(--sw-add); font-weight: 600; }
+.sessions-card-delta .is-del, .sessions-ws-changes .is-del { color: var(--sw-del); font-weight: 600; }
+
+/* ── Rows = List ───────────────────────────────────────────────────────────── */
+.sessions-list-row { position: relative; }
+.sessions-row-dot { flex: none; width: 8px; height: 8px; margin: 0 4px; border-radius: 50%; }
+.sessions-needs-badge {
+  flex: none; padding: 1px 6px; border-radius: 999px; background: #fff0cc; color: var(--sw-needs-ink);
+  font: 700 9.5px var(--font-mono); letter-spacing: .04em; text-transform: uppercase;
+}
+.sessions-list.density-compact .sessions-list-row .apollo-as-row-meta { display: none; }
+
+/* ── Main column: the hosted Apollo session view ───────────────────────────── */
+.sessions-ws-main { position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0; container-type: inline-size; }
+.sessions-ws-session-host { position: relative; display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; min-height: 0; background: var(--bg); }
+.sessions-ws-session-host > .apollo-as-workspace { flex: 1 1 auto; }
+.sessions-ws-empty-main {
+  display: flex; flex: 1 1 auto; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
+  padding: 40px; color: var(--on-surface-variant); text-align: center;
+}
+.sessions-ws-empty-main .material-symbols-outlined { font-size: 34px; color: var(--outline); }
+.sessions-ws-empty-main strong { color: var(--on-surface); font-size: 15px; }
+
+.sessions-ws-head { gap: 10px; min-width: 0; }
+/* The 280px basis is what lets the (wrapping) header drop the actions to a second row
+   when main is near its 480px minimum: mark + Conversation|Terminal + a readable title
+   need about that much. Scoped under the header so it outranks the Apollo header's
+   `> :first-child { flex: 1 }`, whose zero basis let the toggle overflow the buttons. */
+.sessions-ws-head-lead { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.apollo-as-main-header.sessions-ws-head > .sessions-ws-head-lead { flex: 1 1 280px; }
+.sessions-ws-head .apollo-as-header-actions { flex: none; margin-left: auto; }
+.sessions-ws-head-mark { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--surface-container-high); }
+.sessions-ws-head-copy { display: flex; flex-direction: column; min-width: 0; flex: 0 1 auto; }
+.sessions-ws-head-copy strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.sessions-ws-head-copy code { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--on-surface-muted); font: 10px var(--font-mono); }
+.sessions-ws-surface { display: inline-flex; flex: none; padding: 2px; border-radius: 8px; background: var(--surface-container-high); }
+.sessions-ws-surface button {
+  padding: 4px 10px; border: 0; border-radius: 6px; background: transparent; color: var(--on-surface-variant);
+  font: 600 11.5px var(--font-sans); cursor: pointer;
+}
+.sessions-ws-surface button.is-on { background: var(--bg); color: var(--on-surface); box-shadow: 0 1px 2px rgba(0, 0, 0, .12); }
+.sessions-ws-surface button:disabled { opacity: .45; cursor: not-allowed; }
+.sessions-ws-act { display: inline-flex; align-items: center; gap: 5px; }
+.sessions-ws-act .material-symbols-outlined { font-size: 15px; line-height: 1; }
+.sessions-ws-act[hidden] { display: none; }
+/* Below 760px of main, the workspace's own header buttons keep their icon only. */
+.sessions-ws.main-narrow .sessions-ws-act-label { display: none; }
+@container (max-width: 760px) {
+  .sessions-ws-act-label { display: none; }
+}
+
+/* An edit row's "View diff" exists only where there is a Changes pane to open. */
+.apollo-as-tool-diff { display: none; }
+.sessions-ws-session-host .apollo-as-tool-diff {
+  display: inline-flex; flex: none; align-items: center; padding: 1px 7px; border: 1px solid var(--outline-variant);
+  border-radius: 999px; color: var(--primary); font: 600 10.5px var(--font-sans); cursor: pointer;
+}
+.sessions-ws-session-host .apollo-as-tool-diff:hover { background: var(--surface-container-high); }
+
+/* The lease line: only rendered while a second viewer exists. */
+.apollo-as-lease-host:empty { display: none; }
+.apollo-as-lease-line {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; margin: 6px 0 2px; padding: 6px 10px;
+  border-radius: 8px; background: var(--surface-container-high); color: var(--on-surface-variant); font-size: 12px;
+}
+.apollo-as-lease-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--sw-active, #e08a3c); }
+.apollo-as-lease-state { color: var(--on-surface-muted); }
+
+/* ── Changes pane ──────────────────────────────────────────────────────────── */
+.sessions-ws-changes {
+  position: relative; display: flex; flex-direction: column; min-width: 0; min-height: 0;
+  border-left: 1px solid var(--outline-faint); background: var(--surface-container-low, var(--bg));
+}
+.sessions-ws-strip {
+  display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; padding: 12px 0;
+  border: 0; background: transparent; color: var(--on-surface-variant); cursor: pointer;
+}
+.sessions-ws-strip span { writing-mode: vertical-rl; transform: rotate(180deg); font: 600 10.5px var(--font-mono); letter-spacing: .12em; }
+.sessions-ws-strip:hover { background: var(--surface-container-high); color: var(--on-surface); }
+.sessions-ws-changes-head { display: flex; align-items: center; gap: 8px; padding: 10px 10px 6px 14px; min-width: 0; }
+.sessions-ws-changes-title { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 700; }
+.sessions-ws-changes-title b { font: 600 11.5px var(--font-mono); }
+.sessions-ws-changes-actions { display: inline-flex; gap: 2px; flex: none; }
+.sessions-ws-icon-btn {
+  display: grid; place-items: center; width: 26px; height: 26px; padding: 0; border: 0; border-radius: 7px;
+  background: transparent; color: var(--on-surface-variant); cursor: pointer;
+}
+.sessions-ws-icon-btn .material-symbols-outlined { font-size: 17px; line-height: 1; }
+.sessions-ws-icon-btn:hover, .sessions-ws-icon-btn.is-on { background: var(--surface-container-high); color: var(--on-surface); }
+.sessions-ws-base {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 4px; padding: 0 14px 8px;
+  color: var(--on-surface-muted); font-size: 11.5px;
+}
+.sessions-ws-base code { font: 11px var(--font-mono); color: var(--on-surface-variant); }
+.sessions-ws-readonly {
+  margin-left: auto; padding: 1px 6px; border: 1px solid var(--outline-variant); border-radius: 5px;
+  font: 600 9.5px var(--font-mono); letter-spacing: .08em;
+}
+.sessions-ws-changes-body { display: flex; flex: 1 1 auto; flex-direction: column; min-height: 0; border-top: 1px solid var(--outline-faint); }
+.sessions-ws-changes-state {
+  display: flex; flex-direction: column; gap: 6px; padding: 18px 16px; color: var(--on-surface-variant); font-size: 12.5px; line-height: 1.45;
+}
+.sessions-ws-changes-state strong { color: var(--on-surface); font-size: 13px; }
+.sessions-ws-changes-path { overflow-wrap: anywhere; font: 11px var(--font-mono); color: var(--on-surface); }
+.sessions-ws-muted { color: var(--on-surface-muted); font-size: 11.5px; }
+.sessions-ws-file-list { flex: 0 1 auto; max-height: 38%; min-height: 64px; overflow-y: auto; padding: 4px 6px 8px; border-bottom: 1px solid var(--outline-faint); }
+.sessions-ws-file-group {
+  display: flex; align-items: baseline; gap: 6px; padding: 8px 8px 3px;
+  color: var(--on-surface-muted); font: 600 9.5px var(--font-mono); letter-spacing: .08em; text-transform: uppercase;
+}
+.sessions-ws-file {
+  display: grid; grid-template-columns: 16px minmax(0, auto) minmax(0, 1fr) auto; align-items: center; gap: 6px;
+  width: 100%; padding: 4px 8px; border: 0; border-radius: 6px; background: transparent; text-align: left; cursor: pointer;
+  color: var(--on-surface); font-size: 12px;
+}
+.sessions-ws-file:hover { background: var(--surface-container-high); }
+.sessions-ws-file.is-selected { background: color-mix(in srgb, var(--sw-active) 14%, transparent); }
+.sessions-ws-file-status { font: 700 10.5px var(--font-mono); text-align: center; }
+.sessions-ws-file-status.status-modified { color: #a86b00; }
+.sessions-ws-file-status.status-added, .sessions-ws-file-status.status-untracked { color: var(--sw-add); }
+.sessions-ws-file-status.status-deleted { color: var(--sw-del); }
+.sessions-ws-file-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.sessions-ws-file-dir { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--on-surface-muted); font: 11px var(--font-mono); direction: rtl; text-align: left; }
+.sessions-ws-file-counts { display: inline-flex; gap: 5px; font: 10.5px var(--font-mono); white-space: nowrap; }
+.sessions-ws-file-bin { color: var(--on-surface-muted); }
+.sessions-ws-diff { flex: 1 1 auto; min-height: 0; overflow: auto; }
+.sessions-ws-diff-empty { padding: 16px; color: var(--on-surface-muted); font-size: 12px; }
+.sessions-ws-diff-head {
+  position: sticky; top: 0; z-index: 1; display: flex; align-items: center; gap: 8px; padding: 8px 10px;
+  background: var(--surface-container-low, var(--bg)); border-bottom: 1px solid var(--outline-faint);
+}
+.sessions-ws-diff-head code { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 11px var(--font-mono); }
+.sessions-ws-diff-head .apollo-as-button { flex: none; }
+.sessions-ws-diff-body { font: 11.5px/1.5 var(--font-mono); }
+.sessions-ws-diff-hunk { padding: 3px 10px; background: var(--surface-container-high); color: var(--on-surface-muted); white-space: pre; }
+.sessions-ws-diff-gap {
+  padding: 3px 10px; color: var(--on-surface-muted); font: italic 10.5px var(--font-sans); text-align: center;
+  border-top: 1px dashed var(--outline-faint); border-bottom: 1px dashed var(--outline-faint);
+}
+.sessions-ws-dl { display: grid; grid-template-columns: 40px 40px 14px minmax(0, 1fr); }
+.sessions-ws-dl.dl-add { background: color-mix(in srgb, var(--sw-add) 10%, transparent); }
+.sessions-ws-dl.dl-del { background: color-mix(in srgb, var(--sw-del) 8%, transparent); }
+.sessions-ws-ln { padding-right: 6px; color: var(--on-surface-muted); text-align: right; user-select: none; opacity: .8; }
+.sessions-ws-sign { color: var(--on-surface-muted); user-select: none; }
+.sessions-ws-dl.dl-add .sessions-ws-sign { color: var(--sw-add); }
+.sessions-ws-dl.dl-del .sessions-ws-sign { color: var(--sw-del); }
+.sessions-ws-code { white-space: pre-wrap; overflow-wrap: anywhere; padding-right: 10px; color: var(--on-surface); }
+
+/* ── Top bar: More ▾ for mode buttons that do not fit ─────────────────────── */
+.coord-mode-in-more { display: none !important; }
+.coord-mode-more-btn {
+  display: flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  padding: 4px 11px; border: 1px solid transparent; border-radius: 6px; background: transparent;
+  font-size: 11px; line-height: 11px; font-weight: 700; letter-spacing: .01em; white-space: nowrap; cursor: pointer;
+  color: var(--theme-longtail-8b24b4b456);
+}
+.coord-mode-more-btn[hidden] { display: none; }
+.coord-mode-more-btn:hover { background: var(--theme-longtail-1d02bd95d9); }
+.coord-mode-more-btn.has-active {
+  background: var(--accent, var(--theme-longtail-26fb22bc97)); color: var(--parchment-surface);
+  box-shadow: 0 1px 4px var(--theme-longtail-44711c8138);
+}
+.coord-mode-more-menu {
+  position: fixed; z-index: 10030; min-width: 200px; padding: 5px;
+  background: var(--parchment-surface); border: 1px solid var(--theme-color-outline-variant); border-radius: 10px;
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, .3);
+  -webkit-app-region: no-drag;
+}
+.coord-mode-more-menu button {
+  display: flex; align-items: center; gap: 8px; width: 100%; padding: 7px 10px; border: 0; border-radius: 7px;
+  background: transparent; color: var(--theme-color-on-background); font-size: 12px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.coord-mode-more-menu button:hover { background: var(--theme-longtail-1d02bd95d9); }
+.coord-mode-more-menu button.is-active { color: var(--theme-color-primary); }
+
+/* ── Pop out (#8597) ──────────────────────────────────────────────────────── */
+.sessions-ws-rail-head {
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 0 0 8px; min-width: 0;
+}
+.sessions-ws-rail-head strong {
+  font-size: 0.8125rem; font-weight: 700; letter-spacing: .02em; color: var(--on-surface);
+}
+.sessions-ws-popout-btn {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 9px 3px 6px;
+  border: 1px solid var(--outline-variant); border-radius: var(--r-sm);
+  background: transparent; color: var(--on-surface-variant);
+  font: inherit; font-size: 0.75rem; font-weight: 600; cursor: pointer;
+}
+.sessions-ws-popout-btn .material-symbols-outlined { font-size: 1rem; }
+.sessions-ws-popout-btn:hover { background: var(--surface-container-high); color: var(--on-surface); }
+.sessions-ws-popout-btn:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* The popped-out window has no Mission Control margins and no other chrome. */
+body.sessions-popout #sessions-mode-panel { margin-left: 0; margin-right: 0; }

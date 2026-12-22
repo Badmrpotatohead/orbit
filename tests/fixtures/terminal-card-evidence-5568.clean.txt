@@ -1,0 +1,11 @@
+[Orbit] Prompt log truncated: showing first slice and last slice.
+--- BEGIN LOG (first slice) ---
+OpenAI Codex
+gpt-5.6-codex high · workspace
+Tip: use /review to inspect your changes
+› Run /review on my current changes
+╭──────────────────────────────────────────────╮
+You have 42 usage limit remaining
+--- END LOG (last slice) ---
+The protected commit guard rejected the commit; work remains in the worktree.
+› Run /review on my current changes

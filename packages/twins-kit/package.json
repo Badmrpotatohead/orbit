@@ -1,0 +1,8 @@
+{
+  "name": "@orbit/twins-kit",
+  "version": "0.1.0",
+  "type": "module",
+  "main": "./index.mjs",
+  "engines": { "node": ">=24" },
+  "dependencies": { "emulate": "0.15.0", "pg": "^8.16.0" }
+}

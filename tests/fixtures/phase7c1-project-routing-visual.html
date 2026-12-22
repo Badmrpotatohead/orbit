@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Phase 7C1 deterministic visual fixture</title>
+  <style>
+    :root { color-scheme: light; font-family: Geist, Inter, system-ui, sans-serif; background:#E8E0D0; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; display:grid; place-items:center; padding:28px; color:#2A2117; }
+    .shell { width:min(600px,100%); max-height:calc(100vh - 56px); overflow:auto; border:1px solid #C9BB9D; border-radius:18px; background:#F5F0E8; box-shadow:0 18px 52px rgba(60,40,15,.2); }
+    .header { display:flex; align-items:center; gap:10px; padding:16px 20px; border-bottom:1px solid #E2D7BD; background:#EDE5D2; }
+    .dot { width:13px; height:13px; border-radius:50%; background:#2E8FD9; }
+    h1 { margin:0; font-size:16px; }
+    .content { display:flex; flex-direction:column; gap:16px; padding:20px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .label { color:#8A7E66; font-size:10.5px; font-weight:700; letter-spacing:1.2px; text-transform:uppercase; }
+    input { width:100%; min-height:36px; padding:8px 11px; border:1px solid #E2D7BD; border-radius:7px; background:#F0E9D8; color:#4A3F30; }
+    @media(max-width:600px) { body { padding:8px; place-items:end center; } .shell { max-height:calc(100vh - 16px); border-radius:14px 14px 8px 8px; } .content { padding:14px; } }
+  </style>
+</head>
+<body>
+  <main class="shell" id="project-settings-modal-overlay">
+    <div class="header"><span class="dot"></span><h1 class="psm-title" tabindex="-1">Fixture project</h1></div>
+    <div class="content">
+      <div class="field"><span class="label">Path</span><div style="display:flex;gap:8px"><input id="psm-path" value="C:\fixture\project" readonly><span id="psm-path-change-wrap"><button>Change</button></span></div></div>
+      <div id="routing-root"></div>
+      <div class="field"><span class="label">Default execution tier</span><input value="Standard" readonly></div>
+    </div>
+  </main>
+  <script src="../../src/modules/project-routing-ui.js"></script>
+  <script>
+    const SOURCE = '11111111-1111-4111-8111-111111111111';
+    const TARGET = '22222222-2222-4222-8222-222222222222';
+    const TARGET2 = '77777777-7777-4777-8777-777777777777';
+    const PROJECT = 'project_44444444-4444-4444-8444-444444444444';
+    const scenario = new URLSearchParams(location.search).get('scenario') || 'ready';
+    const source = {
+      projectId: PROJECT,
+      registrationId: 'registration_55555555-5555-4555-8555-555555555555',
+      registrationRevision: 1,
+      authorityNodeId: SOURCE,
+      authorityLabel: 'Main computer',
+      platform: 'windows',
+      environment: 'desktop',
+      pathDisplay: 'C:\\fixture\\project',
+      availability: 'available',
+      capabilities: ['project-routing-v1'],
+      routingGeneration: 1,
+      routingState: scenario === 'recovery' ? 'recovery_required' : 'active',
+      routingTransactionId: scenario === 'recovery' ? 'routing:visual-recovery' : null,
+    };
+    const stateFields = scenario === 'offline'
+      ? { online:false }
+      : scenario === 'update'
+        ? { updateRequired:true }
+        : {};
+    const nodes = [
+      { nodeId:'local', stableNodeId:SOURCE, nodeLabel:'Main computer', platform:'win32', environment:'desktop', online:true, capabilities:['project-routing-v1'] },
+      { nodeId:TARGET, nodeLabel:'Development', platform:'linux', environment:'wsl2', distroName:'Ubuntu 22.04', online:true, capabilities:['project-routing-v1'], ...stateFields },
+      { nodeId:TARGET2, nodeLabel:'Development', platform:'linux', environment:'wsl2', distroName:'Ubuntu 24.04', online:true, capabilities:['project-routing-v1'] },
+    ];
+    const target = {
+      projectId:PROJECT,
+      registrationId:'registration_66666666-6666-4666-8666-666666666666',
+      registrationRevision:1,
+      authorityNodeId:TARGET,
+      displayName:'Fixture project',
+      platform:'linux',
+      environment:'wsl2',
+      pathDisplay:'/srv/fixture-project',
+      availability:'available',
+      capabilities:['project-routing-v1'],
+      commandBindingRevision:1,
+      routingGeneration:1,
+      routingState:'standby',
+    };
+    const fetchFixture = async (url) => {
+      const body = url === '/api/nodes'
+        ? { ok:true, nodes, projections:{ projects:[source], tombstones:[] } }
+        : String(url).includes('/project-snapshot')
+          ? { ok:true, registration:target }
+          : url === '/api/project-routing/v1/validate'
+            ? scenario === 'active'
+              ? { status:'failed', code:'routing_active_work', error:{ code:'routing_active_work' }, retryable:true }
+              : { status:'completed', validation:{ sourceValidated:true, targetValidated:true, runningWorkGate:'clear' }, portability:{ portable:2, revalidationRequired:1, incompatible:0, shellApprovalsInvalidated:1 } }
+            : { status:'completed' };
+      const ok = body.status !== 'failed';
+      return { ok, json:async () => structuredClone(body) };
+    };
+    (async () => {
+      const controller = await ProjectRoutingUI.mount({
+        root:document.getElementById('routing-root'),
+        projectId:PROJECT,
+        fetchImpl:fetchFixture,
+        heading:document.querySelector('h1'),
+      });
+      if (['duplicate','confirmation','progress','active'].includes(scenario)) {
+        document.querySelector('[data-action="toggle-picker"]')?.click();
+      }
+      if (['confirmation','progress','active'].includes(scenario)) {
+        await controller.selectNode(TARGET);
+      }
+      if (scenario === 'confirmation') controller.openConfirmation(document.querySelector('[data-action="review"]'));
+      if (scenario === 'progress') {
+        controller.phase = 'committing';
+        ProjectRoutingUI.setMutationLock(PROJECT, true, controller.identity.transactionId);
+        controller.render();
+      }
+      if (scenario === 'success') {
+        controller.source = { ...source, authorityNodeId:TARGET, authorityLabel:'Development', platform:'linux', environment:'wsl2', pathDisplay:'/srv/fixture-project', registrationId:target.registrationId, routingGeneration:2 };
+        controller.phase = 'completed';
+        controller.liveMessage = 'Project execution environment changed.';
+        controller.applyRemotePathPolicy();
+        controller.render();
+      }
+      window.__phase7c1Visual = {
+        scenario,
+        phase:controller.phase,
+        text:document.body.innerText,
+        dialog:!!document.querySelector('[role="dialog"]'),
+        horizontalOverflow:document.documentElement.scrollWidth > document.documentElement.clientWidth,
+        activeElement:document.activeElement?.getAttribute('data-modal-action') || document.activeElement?.tagName,
+        viewport:{ width:innerWidth, height:innerHeight },
+        routingBounds:document.querySelector('#routing-root')?.getBoundingClientRect().toJSON() || null,
+      };
+      document.body.dataset.visual = btoa(encodeURIComponent(JSON.stringify(window.__phase7c1Visual)));
+    })();
+  </script>
+</body>
+</html>

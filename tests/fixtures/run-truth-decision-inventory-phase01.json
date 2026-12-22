@@ -1,0 +1,46 @@
+{
+  "queue.js": {
+    "decisionSites": [
+      "legacy-terminal-verdict-candidates: stored-state exclusion removed; live status/lease exclusions remain",
+      "process-exit verdict settlement: precomputed derived truth decides; unknown defers"
+    ],
+    "diagnosticOrAttributionOnly": [
+      "legacy compatibility repair commit/ref attribution",
+      "post-publish assertion attribution evidence"
+    ]
+  },
+  "server.js": {
+    "decisionSites": ["startup integration recovery dispatch: one derived batch; unknown defers"],
+    "diagnosticOrAttributionOnly": ["operator resources response"]
+  },
+  "mechanical-stall-healer.js": {
+    "decisionSites": [
+      "stranded integration transaction retirement: one derived batch",
+      "abandoned no-work reset: one derived batch; only no-work-product may reset"
+    ],
+    "diagnosticOrAttributionOnly": []
+  },
+  "run-branch-reconciler.js": {
+    "decisionSites": [],
+    "diagnosticOrAttributionOnly": ["stored branch identity maps a branch to a queue row"]
+  },
+  "autonomy-stall-detector.js": {
+    "decisionSites": [
+      "blocked integration alarm: one derived batch",
+      "abandoned no-work alarm: one derived batch"
+    ],
+    "diagnosticOrAttributionOnly": []
+  },
+  "failed-ship-audit.js": {
+    "decisionSites": [],
+    "diagnosticOrAttributionOnly": ["no stored run-integration read; existing Git-derived audit"]
+  },
+  "retry-identity.js": {
+    "decisionSites": ["retry/supersede classification: derived truth replaces open stored transaction probe"],
+    "diagnosticOrAttributionOnly": []
+  },
+  "audit-registration-service.js": {
+    "decisionSites": ["missing-artifact settlement: one owner-row derived batch; unknown defers"],
+    "diagnosticOrAttributionOnly": []
+  }
+}

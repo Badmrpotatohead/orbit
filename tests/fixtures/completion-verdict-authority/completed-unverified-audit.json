@@ -1,0 +1,25 @@
+{
+  "fixtureVersion": 1,
+  "capturedAt": "2026-07-13T05:12:00.000Z",
+  "captureSource": "Orbit localhost queue API immutable snapshot",
+  "historicalShape": "COMPLETED_UNVERIFIED audit row",
+  "queueRow": {
+    "id": 8896,
+    "project": "imagestudio",
+    "prompt_number": "431",
+    "authoritative_prompt_number": "431",
+    "status": "completed",
+    "completed_at": "2026-07-12 05:41:11",
+    "verdict_source": null,
+    "terminal_reason": {
+      "state": "COMPLETED_UNVERIFIED",
+      "headline": "Completed unverified — no artifact expected",
+      "evidence": {
+        "commit": null,
+        "noCommitExpected": true,
+        "verified": false
+      }
+    }
+  },
+  "completionEntries": []
+}

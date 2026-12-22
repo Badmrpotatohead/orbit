@@ -1,0 +1,206 @@
+---
+// Mobile Setup panel (compact). Per README §Panel content #7.
+---
+<span class="sheet-placeholder">
+  <span class="material-symbols-rounded" aria-hidden="true">image</span>
+  Mocked — real screenshots coming
+</span>
+
+<div class="ms-section">
+  <div class="h">Upload Token</div>
+  <div class="ms-active">
+    <span class="material-symbols-rounded" aria-hidden="true">check_circle</span>
+    Token active — your connection is secured.
+  </div>
+  <p class="ms-p">Anyone with the QR code below can connect to Orbit.</p>
+  <div class="ms-token">
+    <span class="key">tok_f9145bc1••••••••</span>
+    <button class="btn-small" type="button">Copy</button>
+    <button class="btn-small" type="button">Regenerate</button>
+  </div>
+</div>
+
+<div class="ms-section ms-center">
+  <div class="h">Scan to Connect</div>
+  <div class="qr" aria-hidden="true">
+    <span class="eye tl"></span>
+    <span class="eye tr"></span>
+    <span class="eye bl"></span>
+  </div>
+  <div class="ms-url">https://620063a76e8c8dd0.orbit.sivants.com/mobile</div>
+  <div class="ms-center-row">
+    <button class="btn-small" type="button">Copy URL</button>
+  </div>
+</div>
+
+<div class="ms-rule"></div>
+
+<div class="ms-section">
+  <div class="h">Install as App</div>
+  <div class="ms-row">
+    <span class="os">iOS</span>
+    <span class="step">Open in Safari → tap Share → Add to Home Screen</span>
+  </div>
+  <div class="ms-row">
+    <span class="os">Android</span>
+    <span class="step">Open in Chrome → tap <code>⋮</code> → Add to Home Screen</span>
+  </div>
+</div>
+
+<div class="ms-section">
+  <div class="h">Upload Photos</div>
+  <div class="ms-row">
+    <span class="os">iOS</span>
+    <span class="step">Tap the Camera tab → pick or shoot a photo → uploads automatically</span>
+  </div>
+  <div class="ms-row">
+    <span class="os">Android</span>
+    <span class="step">Install PWA → open Photos → Share → tap Orbit in the share sheet</span>
+  </div>
+</div>
+
+<div class="ms-section">
+  <div class="h">iOS Shortcut</div>
+  <p class="ms-p ms-p-lg">Add a home screen shortcut that opens Orbit directly.</p>
+  <button class="p-btn solid ms-download" type="button">
+    <span class="material-symbols-rounded">download</span>Download Shortcut
+  </button>
+  <div class="ms-steps">
+    1. Open the file in the Shortcuts app<br/>
+    2. Tap Add Shortcut
+  </div>
+</div>
+
+<style is:global>
+  .ms-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    padding: 14px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .ms-section .h {
+    font-size: 12px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+    text-transform: uppercase;
+    letter-spacing: 0.6px;
+  }
+  .ms-section.ms-center { text-align: center; }
+  .ms-section.ms-center .h { text-align: left; }
+
+  .ms-active {
+    display: flex; align-items: center; gap: 6px;
+    color: var(--green);
+    font-size: 11.5px; font-weight: var(--fw-medium);
+  }
+  .ms-active .material-symbols-rounded { font-size: 14px; }
+
+  .ms-p {
+    margin: 0;
+    font-size: 11.5px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .ms-p.ms-p-lg { font-size: 12px; color: var(--text); }
+
+  .ms-token {
+    display: flex; align-items: center; gap: 6px;
+    flex-wrap: wrap;
+  }
+  .ms-token .key {
+    flex: 1;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    padding: 7px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-hi);
+  }
+
+  .btn-small {
+    height: 28px;
+    padding: 0 10px;
+    background: var(--surface);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    font-size: 11.5px; font-weight: var(--fw-semibold);
+    cursor: pointer;
+  }
+  .btn-small:hover { background: var(--surface-hi); color: var(--text-hi); }
+
+  .qr {
+    width: 160px; height: 160px;
+    margin: 6px auto;
+    background:
+      conic-gradient(from 0deg, var(--text-hi) 0deg 90deg, var(--surface) 90deg 180deg, var(--text-hi) 180deg 270deg, var(--surface) 270deg 360deg);
+    border-radius: 8px;
+    position: relative;
+    background-size: 8px 8px;
+    background-image: radial-gradient(circle, var(--text-hi) 1px, transparent 1px);
+    background-color: var(--surface);
+    background-position: 0 0;
+    border: 4px solid var(--surface);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .qr .eye {
+    position: absolute;
+    width: 32px; height: 32px;
+    background: var(--surface);
+    border: 6px solid var(--text-hi);
+    border-radius: 6px;
+  }
+  .qr .eye.tl { top: 6px; left: 6px; }
+  .qr .eye.tr { top: 6px; right: 6px; }
+  .qr .eye.bl { bottom: 6px; left: 6px; }
+
+  .ms-url {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--muted);
+    word-break: break-all;
+  }
+  .ms-center-row { display: flex; justify-content: center; }
+
+  .ms-rule {
+    height: 1px; background: var(--border);
+    margin: 4px 0;
+  }
+
+  .ms-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px dotted var(--border);
+  }
+  .ms-row:last-child { border-bottom: none; }
+  .ms-row .os {
+    flex-shrink: 0;
+    width: 60px;
+    font-family: var(--font-mono);
+    font-size: 10.5px; font-weight: var(--fw-bold);
+    color: var(--blue);
+    letter-spacing: 0.4px;
+  }
+  .ms-row .step {
+    flex: 1;
+    font-size: 11.5px;
+    color: var(--text);
+    line-height: 1.45;
+  }
+  .ms-row .step code {
+    font-family: var(--font-mono);
+    background: var(--bg-raised);
+    padding: 0 4px; border-radius: 3px;
+    border: 1px solid var(--border);
+    font-size: 10.5px;
+  }
+
+  .ms-download { width: 100%; justify-content: center; }
+
+  .ms-steps {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.55;
+  }
+</style>

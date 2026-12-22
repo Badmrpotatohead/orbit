@@ -1,0 +1,356 @@
+{
+  "$comment": "Editable marketing copy for orbitdev.app. Edited through /admin; committed to git so every change has a diff and a rollback. Inline formatting: *text* renders as accent emphasis, **text** as bold, [label](/path) as a link. HTML is escaped: you cannot inject markup, only these three forms.",
+  "meta": {
+    "title": "Orbit: Run AI coding agents in parallel",
+    "description": "Run AI coding agents in parallel with Orbit, the agent manager for Claude Code, Codex and Gemini on Windows, macOS and Ubuntu. One office, one queue."
+  },
+  "hero": {
+    "badge": "ALPHA",
+    "badgeNote": "FREE WHILE IN ALPHA",
+    "headline": "Orbit is the office your agents *go to work* at.",
+    "lede": "Orbit lets you run AI coding agents in parallel: Claude Code, Codex and Gemini share an **office** on Windows, macOS and Ubuntu. Your agent manager gives each worker a desk of their own, a job board to pull from, an approval gate on the way out, and a permanent record of what actually shipped, **verified against git**, rather than taken on the agent's word. Work routes across the subscriptions you already pay for, or your own hardware for free, and you see the bill either way.",
+    "aside": "It all runs on *your* machines, and you run the whole office from your phone.",
+    "ctaPrimary": "Get Orbit free",
+    "ctaSecondary": "Scroll to tour the office",
+    "footFeatures": "**20+** features shipped",
+    "footInvite": "Invite code **on screen** and by email",
+    "footPlatforms": "Windows · macOS · Ubuntu"
+  },
+  "scenes": {
+    "couch": "6:47 PM. You're not at your desk. A user reports a crash on iOS. You open Orbit on your phone, tell Apollo what's broken. He queues the fix to Claude Code on your PC. It runs, passes QA, builds via Fastlane on your Mac. You approve the TestFlight submission from the couch. Done before dinner.",
+    "translator": "Two windows, side by side. Chat on the left, Code on the right. Neither one can see what the other is doing, so you copy the context out of one and paste it into the other. Again. You're not building anything...you're just a translator between two coworkers who refuse to sit at the same table.",
+    "whiteboards": "You write the gotcha down once; the convention, the reason this file is weird, the thing that broke last time. But one model wants it in CLAUDE.md...the next wants AGENTS.md...and then a third keeps its own. So you maintain the same memory in three places and hope the right copy loaded before an agent does something dumb. Orbit holds it once and hands it to whatever model runs. The project *remembers*, so you don't have to.",
+    "monitors": "Five projects, and your attention is the thing that runs out first. Each one has its own queue, its own half-finished thread, its own \"wait, where did I leave this.\" Orbit puts all five on one screen: every queue, every agent, every completion log, in a single feed. Queue ten prompts across all of them and let the approval gates and QA checks hold the line while you're somewhere else. You stop holding it together in your head...you just watch it ship."
+  },
+  "office": {
+    "eyebrow": "▎ the shop floor",
+    "heading": "A good office doesn't do the *employees' work*.",
+    "intro": "The harnesses own the intelligence, and they're getting better every month: parallel agents, subagent swarms, longer context. Let them. What none of them owns is the thing that sits above any one session and any one vendor: the durable queue, the gate, the receipts. Orbit isn't trying to be a smarter agent...it's the building they clock into.",
+    "closer": "Which means every improvement in agent capability makes Orbit *more* useful, not less. Better employees are good news for the workplace.",
+    "rows": [
+      {
+        "n": "01",
+        "name": "Ask Apollo",
+        "desc": "Say what's wrong in plain words. Apollo drafts the prompt, and when you say queue it, the work order prints and goes up on the board. Planning is a conversation, not a form."
+      },
+      {
+        "n": "02",
+        "name": "The job board",
+        "desc": "One durable queue across every project and every machine. Post work from your phone at 6am; it’s still there, in order, when a worker is free."
+      },
+      {
+        "n": "03",
+        "name": "The employees",
+        "desc": "Claude Code, Codex, Gemini: whichever company they come from, they work here. They get smarter on someone else’s budget, and you keep the upgrade."
+      },
+      {
+        "n": "04",
+        "name": "The desks",
+        "desc": "Every run gets its own git worktree. Nobody works on top of anyone else, and nobody has to be told to wait their turn."
+      },
+      {
+        "n": "05",
+        "name": "The inspection",
+        "desc": "[Verdicts are derived from git](/blog/verify-ai-agent-finished) using commits, diffs and what’s actually on the branch, not from the agent’s summary of its own work. Self-reports don’t clear the door."
+      },
+      {
+        "n": "06",
+        "name": "The work order",
+        "desc": "Nothing starts on a hunch and nothing lands unsigned. Approval gates sit at the front of the run and at the door on the way out."
+      },
+      {
+        "n": "07",
+        "name": "The record",
+        "desc": "A completion ledger that outlives the session, the harness, and the machine. When something breaks next week, the reason it was built is still here."
+      },
+      {
+        "n": "08",
+        "name": "The daily summary",
+        "desc": "At the end of the shift you get one page, written for you: what shipped, what was sent back, what is still at a desk. You never read a log."
+      }
+    ]
+  },
+  "features": {
+    "eyebrow": "▎ what changes on a Tuesday",
+    "heading": "Six things you stop doing.",
+    "intro": "Orbit is not a smarter agent. It is the building the agents clock into, and these are the parts of your week it takes off your hands.",
+    "spotlight": [
+      {
+        "num": "01",
+        "title": "Multi-project prompt queue",
+        "sub": "Stack work across every project. Run sequentially or in parallel. Queue an overnight batch and read the ledger in the morning."
+      },
+      {
+        "num": "02",
+        "title": "Any agent at any desk",
+        "sub": "Claude Code, Codex, Gemini, Grok, DeepSeek, Kimi, GLM, Llama, anything OpenRouter fronts, and anything else OpenCode can run, on the harness you choose. Same queue, same context, same vault."
+      },
+      {
+        "num": "03",
+        "title": "Apollo · embedded chat",
+        "sub": "A built-in AI chat with full Orbit tool access and MCP. Ask it to ship: it has the queue, the vault, the pipeline, the codebase."
+      },
+      {
+        "num": "04",
+        "title": "Pipeline · unified feed",
+        "sub": "Every project's work in one live feed: approval gates, QA badges, dependency chaining. Deploy on green. Replay on red."
+      },
+      {
+        "num": "05",
+        "title": "MCP Tool Surface",
+        "sub": "Apollo doesn't just chat: it operates. 150+ tools give your AI clients direct access to your infrastructure. The same tools Claude Chat uses to manage Orbit right now."
+      }
+    ],
+    "cards": [
+      {
+        "num": "06",
+        "title": "Completion log",
+        "sub": "Full audit trail of every shipped prompt: inputs, outputs, diffs, tokens, model. Replayable."
+      },
+      {
+        "num": "07",
+        "title": "Mobile orchestration",
+        "sub": "Queue prompts, approve sessions, monitor the pipeline, and dispatch builds to iOS, Android, Windows, and Mac. All from your phone."
+      },
+      {
+        "num": "08",
+        "title": "Image Studio",
+        "sub": "AI image, video, and icon generation built in. For when the next thing is an Open Graph card, not a commit."
+      },
+      {
+        "num": "09",
+        "title": "Sandbox mode",
+        "sub": "Isolated branch testing: run risky changes in a clean copy, then promote or discard with one click."
+      },
+      {
+        "num": "10",
+        "title": "Memtrace",
+        "sub": "Semantic code intelligence: a symbol graph, call sites and dependency edges injected into every prompt automatically."
+      }
+    ],
+    "outcomes": [
+      {
+        "num": "01",
+        "title": "Queue it and walk away",
+        "sub": "Stack work across every project from wherever you are. Run it in order or in parallel. [Queue twenty-five prompts before bed](/blog/run-coding-agents-overnight) and read the ledger in the morning: Orbit dispatches them, holds the ones that need you, and keeps going.",
+        "proofLabel": "from the ledger, this week",
+        "proof": "ledger"
+      },
+      {
+        "num": "02",
+        "title": "Any agent, same desk",
+        "sub": "Claude Code, Codex, Gemini, Grok, DeepSeek, Kimi, GLM, Llama, anything OpenRouter fronts, and anything else OpenCode can run, under whichever harness you prefer. Same queue, same context, same secrets. Swap the model and keep the workflow.",
+        "proofLabel": "who clocks in",
+        "proof": "vendors"
+      },
+      {
+        "num": "03",
+        "title": "Nothing ships on its own say-so",
+        "sub": "A run's verdict comes from git: the commits, the diff, what is actually on the branch. The agent's summary of its own work is not evidence. If it didn't land, the ledger says so, in writing, forever.",
+        "proofLabel": "a real receipt",
+        "proof": "receipt"
+      },
+      {
+        "num": "04",
+        "title": "Run it from your phone",
+        "sub": "Post work at six in the morning. Approve it from the couch. Dispatch a build to iOS, Android, Windows, or Mac from the school pickup line. The office does not need you in the room, it needs you to sign.",
+        "proofLabel": "what your phone shows",
+        "proof": "phone"
+      },
+      {
+        "num": "05",
+        "title": "The project remembers",
+        "sub": "Your CLAUDE.md and AGENTS.md still work. Orbit adds an orbit.md that every agent gets, whatever the model, plus the Memtrace code graph and a wiki the agents write for each other. One memory, handed to whoever runs.",
+        "proofLabel": "one memory, every model",
+        "proof": "memory"
+      },
+      {
+        "num": "06",
+        "title": "Security stops being a someday job",
+        "sub": "Run a security audit on any project without leaving Orbit. Local checks look for leaked secrets and dependencies with known vulnerabilities, at no model cost, and a deep audit adds static analysis and a model review. Findings come back in plain language, and a fix is a proposal you approve that gets verified like any other change.",
+        "proofLabel": "what an audit hands back",
+        "proof": "security"
+      }
+    ],
+    "proofStrip": [
+      {
+        "n": "6,227",
+        "label": "commits that cite the prompt that made them",
+        "note": "since March 26, 2026"
+      },
+      {
+        "n": "4,630",
+        "label": "runs the ledger marks shipped",
+        "note": "verified against git"
+      },
+      {
+        "n": "834",
+        "label": "runs it marks partial or failed",
+        "note": "those stay in the ledger too"
+      }
+    ],
+    "ledger": [
+      {
+        "n": "#7066",
+        "t": "Office hero: the room on orbitdev.app",
+        "s": "shipped"
+      },
+      {
+        "n": "#7057",
+        "t": "Identify provider and quota window in usage alerts",
+        "s": "shipped"
+      },
+      {
+        "n": "#7037",
+        "t": "Fable usage meter in the usage panel",
+        "s": "shipped"
+      },
+      {
+        "n": "#6967",
+        "t": "Orbit holds no permission policy",
+        "s": "shipped"
+      },
+      {
+        "n": "#6962",
+        "t": "Agent Sessions conversation renderer",
+        "s": "shipped"
+      }
+    ],
+    "receipt": {
+      "n": "#7057",
+      "t": "Identify provider and quota window in usage alerts",
+      "commit": "262d72465",
+      "files": "src/usage-alerts.js · src/dashboard.html",
+      "verdict": "shipped · diff matches report · no self-report used"
+    }
+  },
+  "more": {
+    "eyebrow": "▎ also in the box",
+    "heading": "And the rest, *quietly doing work*.",
+    "intro": "Built because we needed them. Each one has a page.",
+    "items": [
+      {
+        "n": "11",
+        "name": "Daily summary",
+        "desc": "AI narrative of what shipped, timeline view, pattern detection across projects."
+      },
+      {
+        "n": "12",
+        "name": "Boards",
+        "desc": "Agents write real documents, not chat: plans, status pages, decision records, per project or across all of them. You read them in the sidebar. The next agent reads them back."
+      },
+      {
+        "n": "13",
+        "name": "QA system",
+        "desc": "Automatic post-completion quality checks: types, tests, lints, screenshots."
+      },
+      {
+        "n": "14",
+        "name": "Coordinator mode",
+        "desc": "Big builds split into subtasks with a desk each, landing on an integration branch. Nothing lands straight on main. You sign the plan; the merge audits every claim."
+      },
+      {
+        "n": "15",
+        "name": "Dev servers, deploys, Dispatch",
+        "desc": "Start and stop local servers from the queue. Dispatch a build to iOS, Android, Windows, Mac, or the web: TestFlight, Play Store, Vercel, Railway, with reviewed release notes. From the desktop or your phone."
+      },
+      {
+        "n": "16",
+        "name": "Glossary + Learning Atlas",
+        "desc": "300+ terms of the modern AI dev landscape, each on its own page, and a Learning Atlas that puts them in reading order. Public, on the docs site.",
+        "href": "/docs/glossary/"
+      },
+      {
+        "n": "17",
+        "name": "Bridge",
+        "desc": "A private channel where your Claude and their GPT can share project context directly. No copy-pasting. No switching tabs."
+      },
+      {
+        "n": "18",
+        "name": "Agent wiki",
+        "desc": "Every project gets a wiki its agents write for each other. A finding from one run, with evidence, reaches the next run in its briefing. In alpha now."
+      },
+      {
+        "n": "19",
+        "name": "Linux projects",
+        "desc": "Run Ubuntu-native projects through Orbit with the dashboard on Windows: agents, files, servers and builds route into Linux."
+      },
+      {
+        "n": "20",
+        "name": "Usage meters, every provider",
+        "desc": "Claude, Fable, Codex, Grok, AGY: session and weekly quotas with resets, in one panel. Alerts name the provider and the window that tripped."
+      },
+      {
+        "n": "21",
+        "name": "Benchmark mode",
+        "desc": "Run the same prompt across models on your own project and compare what each one shipped, what it cost, and whether QA passed. Find out which model is best at any task in your workflow."
+      },
+      {
+        "n": "22",
+        "name": "Sivants Studio",
+        "desc": "Asset creation inside Orbit: images, icons, video, skyboxes and 3D worlds, generated and edited in the app and dropped straight into a project. Agents can call it too."
+      },
+      {
+        "n": "23",
+        "name": "Sweep",
+        "desc": "Visual QA while you build. Sweep checks whether the UI that got built actually matches the mockup or spec it came from, and flags where it diverges."
+      },
+      {
+        "n": "24",
+        "name": "The vault",
+        "desc": "Every project's secrets in one place. A run gets the keys it needs without you pasting them into a prompt, and the same vault follows the work to any agent."
+      }
+    ],
+    "outro": "This is the tip of the iceberg. The full feature list lives in the docs, with a glossary of 300+ terms and a Learning Atlas that puts them in order.",
+    "outroLinks": [
+      {
+        "label": "See everything Orbit does",
+        "href": "/docs/"
+      },
+      {
+        "label": "Glossary",
+        "href": "/docs/glossary/"
+      },
+      {
+        "label": "Learning Atlas",
+        "href": "/docs/atlas/"
+      }
+    ]
+  },
+  "roadmap": {
+    "eyebrow": "▎ roadmap",
+    "heading": "The road to *1.0*.",
+    "intro": "Alpha runs today, and anyone can get in. 1.0 ships when we'd hand it to a friend without caveats.",
+    "rows": [
+      {
+        "date": "NOW · α.4",
+        "tone": "now",
+        "pill": "YOU ARE HERE",
+        "title": "Alpha · open signup",
+        "body": "Everything above runs today on Windows and Apple Silicon Mac, with Ubuntu projects inside Windows via the Linux helper. Daily ships. Sign up to see your invite code on screen and get an email backup. **free while in alpha**.",
+        "pillTone": "now"
+      },
+      {
+        "date": "NEXT · β.0",
+        "tone": "",
+        "pill": "NEXT",
+        "title": "Beta · pricing arrives",
+        "body": "Paid tiers arrive (see [pricing](https://www.orbitdev.app/pricing)). Everything in alpha today carries over: the pipeline, Memtrace, Sivants Studio, sandbox sessions, and the phone app.",
+        "pillTone": "next"
+      },
+      {
+        "date": "LATER · 1.0",
+        "tone": "future",
+        "pill": "AFTER BETA",
+        "title": "Launch · general availability",
+        "body": "Cloud sync, on-call agent profiles. Org plan with SSO & audit log. BSL → Apache 2.0 countdown begins.",
+        "pillTone": "future"
+      }
+    ]
+  },
+  "cta": {
+    "heading": "There is no *line*.",
+    "body": "Alpha is free and ships daily. Get your code on screen and by email, download Orbit, then sign in with GitHub or Google and paste your code.",
+    "foot": "**No queue** · code **on screen and by email** · **free while in alpha**."
+  }
+}

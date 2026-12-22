@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#F5F0E8" />
+    <link rel="manifest" href="/mobile/manifest.json" />
+    <title>Orbit</title>
+    <script type="module" crossorigin src="/mobile/assets/index-D2iq9F3F.js"></script>
+    <link rel="stylesheet" crossorigin href="/mobile/assets/index-B9wecmFZ.css">
+  </head>
+  <body class="bg-orbit-bg text-orbit-text">
+    <div id="root"></div>
+    <script>
+      (function installOrbitStartupRecovery() {
+        var root = document.getElementById('root');
+        if (!root) return;
+        var recovered = false;
+        function showRecovery(reason) {
+          if (recovered || root.getAttribute('data-orbit-startup-recovery')) return;
+          if (root.childElementCount > 0 && !root.getAttribute('data-orbit-startup-recovery')) return;
+          recovered = true;
+          root.setAttribute('data-orbit-startup-recovery', reason || 'startup-failed');
+          root.innerHTML = ''
+            + '<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100%;padding:24px;text-align:center;font-family:-apple-system,BlinkMacSystemFont,\'Segoe UI\',sans-serif;background:#F5F0E8;color:#2A2117;">'
+            + '<h1 style="font-size:22px;margin:0 0 8px;">Orbit could not start</h1>'
+            + '<p style="font-size:14px;color:#6B6258;margin:0 0 20px;max-width:28rem;">The last install may still be serving a broken bundle. Reload, or reset the app cache to recover.</p>'
+            + '<div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;">'
+            + '<button type="button" id="orbit-startup-reload" style="min-height:44px;padding:0 16px;border:0;border-radius:10px;background:#0EA5E9;color:#fff;font-weight:600;">Reload</button>'
+            + '<button type="button" id="orbit-startup-reset" style="min-height:44px;padding:0 16px;border:1px solid #C9BEB3;border-radius:10px;background:#fff;color:#2A2117;font-weight:600;">Reset app cache</button>'
+            + '</div></div>';
+          var reload = document.getElementById('orbit-startup-reload');
+          var reset = document.getElementById('orbit-startup-reset');
+          if (reload) reload.onclick = function () { location.reload(); };
+          if (reset) reset.onclick = function () {
+            var done = Promise.resolve();
+            if (navigator.serviceWorker && navigator.serviceWorker.getRegistrations) {
+              done = navigator.serviceWorker.getRegistrations().then(function (regs) {
+                return Promise.all(regs.map(function (reg) { return reg.unregister(); }));
+              });
+            }
+            done.then(function () {
+              if (!window.caches || !caches.keys) return;
+              return caches.keys().then(function (keys) {
+                return Promise.all(keys.filter(function (key) {
+                  return String(key).indexOf('orbit-mobile-') === 0;
+                }).map(function (key) { return caches.delete(key); }));
+              });
+            }).finally(function () { location.reload(); });
+          };
+        }
+        window.addEventListener('error', function (event) {
+          var message = String((event && event.message) || '');
+          if (/require is not defined|module is not defined|process is not defined|__dirname is not defined/i.test(message)) {
+            showRecovery('node-global');
+          }
+        });
+        window.addEventListener('unhandledrejection', function (event) {
+          var reason = event && event.reason;
+          var message = String((reason && reason.message) || reason || '');
+          if (/require is not defined|module is not defined|process is not defined|__dirname is not defined/i.test(message)) {
+            showRecovery('node-global');
+          }
+        });
+        window.setTimeout(function () {
+          if (root.childElementCount === 0) showRecovery('empty-root');
+        }, 8000);
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,110 @@
+name: macOS native checks
+
+# Why this exists as its own workflow rather than a job in ci.yml.
+#
+# Both ci.yml jobs run on ubuntu-latest, and the tests that exercise the
+# isolated build's native dependency path open with
+#   if (process.platform !== 'win32' && process.platform !== 'darwin') return t.skip(...)
+# so on Linux they skip and the job reports green. Two macOS-only defects
+# shipped behind that blind spot and only surfaced when a mac Dispatch build
+# failed: node-pty's upstream darwin prebuild ships spawn-helper at 0644
+# (posix_spawnp then fails), and /var vs /private/var made a path inside the
+# verified artifact set compare as outside it.
+#
+# It cannot run on every push. GitHub-hosted macOS minutes bill at a multiple
+# of Linux, this repo is private, and it takes ~128 pushes on a busy day —
+# ci.yml already carries the scar of a schedule that burned ~1,800 Actions
+# minutes/month for zero signal. So this fires only when the native dependency
+# path itself changes, plus weekly and on demand. package.json and
+# package-lock.json remain in the path list because the spawn-helper defect
+# arrived from upstream npm, not from anything written here. A cheap Linux
+# classifier keeps release-version-only edits to those files from starting the
+# much more expensive macOS job.
+
+on:
+  # MANUAL ONLY (operator decision 2026-09-13). Automatic push, pull_request and
+  # schedule runs were billing ~$3/day once the account's 2,000 free monthly Actions
+  # minutes ran out, for checks that already run locally before every push.
+  # Run this from the Actions tab (Run workflow) when you want it.
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: mac-native-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    name: Classify native dependency changes
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      run_native: ${{ steps.classify.outputs.run_native }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+
+      - name: Decide whether macOS coverage is needed
+        id: classify
+        shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+          HEAD_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+
+          if [ "$EVENT_NAME" = "schedule" ] || [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            run_native=true
+          elif [ -z "$BASE_SHA" ] || [[ "$BASE_SHA" =~ ^0+$ ]]; then
+            # New branches have no usable before-SHA. Run conservatively.
+            run_native=true
+          elif ! git cat-file -e "$BASE_SHA^{commit}" 2>/dev/null; then
+            # The credential is deliberately gone before candidate code runs.
+            # If the shallow checkout lacks its base, spend the macOS minutes
+            # instead of fetching with a token candidate code could recover.
+            run_native=true
+          else
+            run_native=$(node scripts/ci/classify-native-dependency-change.mjs "$BASE_SHA" "$HEAD_SHA")
+          fi
+
+          echo "run_native=$run_native" >> "$GITHUB_OUTPUT"
+          echo "Run macOS native checks: $run_native"
+
+  native-dependency-bootstrap:
+    name: node-pty and native bootstrap (macOS)
+    needs: changes
+    if: needs.changes.outputs.run_native == 'true'
+    runs-on: macos-latest
+    timeout-minutes: 30
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      # Install scripts must run. The fixture worktree loads better-sqlite3 and
+      # keytar under Electron's ABI, and those only exist because postinstall
+      # rebuilds the declared native modules. node-pty is the exception the
+      # tests rely on: they copy it with build/ excluded so resolution falls
+      # through to prebuilds/, which is the shape an isolated --ignore-scripts
+      # build has and where both defects lived.
+      #
+      # No libsecret step here — that is a Linux-only keytar dependency; macOS
+      # keytar links against the system Keychain.
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Native dependency bootstrap and worktree verifier
+        run: node --test tests/native-dependency-bootstrap-5513.test.mjs

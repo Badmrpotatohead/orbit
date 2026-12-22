@@ -1,0 +1,205 @@
+/* ============================================
+   Orbit Design Tokens
+   Source: design_handoff_orbit_website/README.md §Design tokens
+   ============================================ */
+
+:root {
+  /* ── Typography ─────────────────────────────────────────────── */
+  --font-sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Geist Mono', ui-monospace, 'JetBrains Mono', monospace;
+
+  /* Weights (per README §Type) */
+  --fw-regular: 400;
+  --fw-medium:  500;
+  --fw-semibold: 600;
+  --fw-bold:    700;
+
+  /* Type rhythm — marketing page */
+  --fs-hero:        56px;
+  --fs-h2:          32px;
+  --fs-h3:          17px;
+  --fs-card-title:  14.5px;
+  --fs-body:        15px;
+  --fs-body-sm:     14.5px;
+  --fs-eyebrow:     11px;
+  --fs-mono-caption:11px;
+  --fs-mono-cap-sm: 10.5px;
+
+  --lh-hero:   1.02;
+  --lh-h2:     1.1;
+  --lh-body:   1.6;
+  --lh-body-tight: 1.55;
+
+  --ls-hero:    -1.6px;
+  --ls-h2:      -0.6px;
+  --ls-h3:      -0.3px;
+  --ls-eyebrow:  1.4px;
+  --ls-mono:     0.3px;
+  --ls-mono-hi:  0.4px;
+
+  /* ── Colors ─────────────────────────────────────────────────── */
+  --bg:         #F5F0E8;
+  --bg-deep:    #EFE6CF;
+  --bg-raised:  #EDE5D2;
+  --surface:    #FFFFFF;
+  --surface-hi: #FBF6EA;
+  --surface-lo: #F0E9D8;
+  --border:     #E2D7BD;
+  --border-hi:  #C9BB9D;
+  --text-hi:    #2A2117;
+  --text:       #4A3F30;
+  --muted:      #6B5E48;
+  --dim:        #8A7E66;
+
+  --amber:      #7B4F1E;
+  --amber-hi:   #9C6428;
+  --amber-dim:  rgba(123, 79, 30, 0.10);
+  --amber-soft: rgba(123, 79, 30, 0.05);
+  --amber-line: rgba(123, 79, 30, 0.25);
+  --amber-deep: #5A3914;
+
+  --green:      #3A8758;
+  --green-dim:  rgba(58, 135, 88, 0.12);
+  --green-line: rgba(58, 135, 88, 0.30);
+  --apollo-green: #22c55e;
+  --on-green:     #ffffff;
+
+  --blue:       #2E5DA8;
+  --blue-dim:   rgba(46, 93, 168, 0.10);
+  --blue-line:  rgba(46, 93, 168, 0.30);
+
+  --red:        #B23A3A;
+  --red-dim:    rgba(178, 58, 58, 0.10);
+  --red-line:   rgba(178, 58, 58, 0.30);
+
+  --yellow:     #B58A2E;
+  --yellow-dim: rgba(181, 138, 46, 0.12);
+
+  --purple:     #7C4A8E;
+  --purple-dim: rgba(124, 74, 142, 0.10);
+  --purple-line:rgba(124, 74, 142, 0.30);
+
+  --orange:     #A65A2C;
+  --orange-dim: rgba(166, 90, 44, 0.10);
+
+  --discord:    #5865F2;
+  --discord-dim:rgba(88, 101, 242, 0.10);
+
+  --ink:        #1A1611;
+
+  /* On-amber text (used on filled amber buttons / active pills) */
+  --on-amber:   #fff8e8;
+
+  /* macOS-style traffic light dots (window chrome decoration) */
+  --tl-red:     #E27671;
+  --tl-amber:   #E2B259;
+  --tl-green:   #74C66A;
+
+  /* Terminal palette (Memtrace daemon output) — readable on --ink bg */
+  --term-text:  #d6c9ae;
+  --term-err:   #E27671;
+  --term-ok:    #74C66A;
+  --term-info:  #d89548;
+
+  /* Image Studio preview canvas accent (dark green render placeholder) */
+  --canvas-from: #0d2818;
+  --canvas-to:   #1d4d2f;
+  --canvas-fg:   #6bd189;
+
+  /* ── Shape — Radii ─────────────────────────────────────────── */
+  --radius-chip:    4px;
+  --radius-input:   6px;
+  --radius-input-lg:8px;
+  --radius-card:    10px;
+  --radius-card-lg: 12px;
+  --radius-modal:   14px;
+  --radius-pill:    999px;
+
+  /* ── Shape — Shadows ───────────────────────────────────────── */
+  --shadow-card:
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 4px 12px rgba(60, 40, 15, 0.08),
+    0 0 0 1px rgba(60, 40, 15, 0.04);
+
+  --shadow-card-lg:
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 8px 20px rgba(60, 40, 15, 0.10),
+    0 0 0 1px rgba(60, 40, 15, 0.04);
+
+  --shadow-window:
+    0 1px 0 rgba(255, 255, 255, 0.6),
+    0 24px 60px rgba(40, 25, 8, 0.18),
+    0 0 0 1px rgba(40, 25, 8, 0.08);
+
+  --shadow-button-primary:
+    0 8px 24px rgba(123, 79, 30, 0.28),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+
+  --shadow-sheet:
+    24px 0 60px rgba(20, 17, 12, 0.20);
+
+  /* ── Motion ─────────────────────────────────────────────────── */
+  --ease-snap:  cubic-bezier(.4, 0, .2, 1);
+  --ease-swift: cubic-bezier(.2, .7, .3, 1);
+
+  --dur-snap:  120ms;  /* button hover */
+  --dur-quick: 140ms;  /* color */
+  --dur-swift: 180ms;  /* state */
+  --dur-slow:  280ms;  /* sheet slide */
+
+  --dur-pulse: 1.6s;   /* pulse loop */
+
+  /* ── Breakpoints (unitless — matches the px value in @media queries) ── */
+  --bp-md: 1024; /* @media (max-width: 1024px) */
+
+  /* ── Spacing (named values referenced across the site) ─────── */
+  --sb-w:   192px; /* left sidebar width */
+  --rail-w: 268px; /* right rail width */
+  --tb-h:   42px;  /* window titlebar height */
+  --pt-h:   34px;  /* phase tracker strip height (above window) */
+
+  /* Z-index ladder */
+  --z-breadcrumb: 5;
+  --z-overlay:    90;
+  --z-sheet:      100;
+  --z-phase:      120;
+}
+
+/* ── Global reset + base typography ──────────────────────────── */
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background:
+    radial-gradient(ellipse 900px 500px at 50% -100px, var(--amber-soft), transparent 70%),
+    var(--bg);
+  color: var(--text-hi);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body-tight);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  min-height: 100vh;
+}
+
+::selection {
+  background: var(--amber-dim);
+  color: var(--amber-deep);
+}
+
+body.sheet-open { overflow: hidden; }
+
+.material-symbols-rounded {
+  font-variation-settings: 'FILL' 0, 'wght' 450, 'GRAD' 0, 'opsz' 24;
+  user-select: none;
+  /* If the icon font is slow or blocked, clip the ligature name instead of printing it. */
+  width: 1em;
+  overflow: hidden;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}

@@ -1,0 +1,22 @@
+{
+  "frontend": {
+    "patterns": ["src/dashboard.html"],
+    "scripts": ["qa-cli-scroll", "qa-syntax-check", "qa-broken-refs", "qa-ctrl-a", "qa-sidebar-error-dot-refresh", "qa-sidebar-red-dot-clear"]
+  },
+  "server": {
+    "patterns": ["src/server.js", "src/tools.js"],
+    "scripts": ["qa-mcp-tools", "qa-server-health"]
+  },
+  "queue": {
+    "patterns": ["src/queue.js", "src/queue-runner.js"],
+    "scripts": ["qa-queue-health", "qa-queue-id", "qa-sidebar-error-dot-refresh", "qa-sidebar-red-dot-clear", "qa-coordinator-worktree-isolation"]
+  },
+  "coordinator": {
+    "patterns": ["src/coordinator-cwd.js", "src/routes/coordinator.js", "src/coordinator/OrbitNativeCoordinator.js"],
+    "scripts": ["qa-coordinator-worktree-isolation"]
+  },
+  "benchmark": {
+    "patterns": ["src/benchmark-egress.js", "src/benchmark-executor.js", "src/benchmark-verify.js", "src/benchmark-static.js", "src/benchmark-results.js", "src/benchmark-store.js", "src/benchmark-apply.js", "src/benchmark-schema.js", "src/routes/benchmark.js"],
+    "scripts": ["qa-benchmark-api-3862"]
+  }
+}

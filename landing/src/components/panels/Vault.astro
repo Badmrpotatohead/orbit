@@ -1,0 +1,254 @@
+---
+// Vault panel (medium). Per README §Panel content #4.
+const scopes = [
+  { name: 'All scopes', n: 61, active: true },
+  { name: 'Global',     n: 53 },
+  { name: 'BLC',        n: 3 },
+  { name: 'DanceOS',    n: 1 },
+  { name: 'Orbit',      n: 3 },
+  { name: 'Tellsafe',   n: 1 },
+];
+
+const secrets = [
+  { name: 'stripe', added: 'MAR 27', used: '12D AGO' },
+  { name: 'openai', added: 'MAR 28', used: '7M AGO'  },
+  { name: 'github', added: 'APR 4',  used: '29D AGO' },
+  { name: 'fal.ai', added: 'APR 4',  used: '5H AGO'  },
+];
+---
+<span class="sheet-placeholder">
+  <span class="material-symbols-rounded" aria-hidden="true">image</span>
+  Mocked — real screenshots coming
+</span>
+
+<div class="vault-head">
+  <h3 class="vault-title">Vault</h3>
+  <p class="vault-sub">
+    Your saved API keys and secrets, kept safe on this computer.
+    <a href="#">How does my vault stay safe?</a>
+  </p>
+</div>
+
+<div class="p-tab-row">
+  <div class="p-tab active">
+    <span class="material-symbols-rounded" aria-hidden="true">vpn_key</span>
+    Secrets
+    <span class="b">61</span>
+  </div>
+  <div class="p-tab">
+    <span class="material-symbols-rounded" aria-hidden="true">history</span>
+    Backups
+  </div>
+</div>
+
+<div class="vault-row">
+  <div class="p-search">
+    <span class="material-symbols-rounded" aria-hidden="true">search</span>
+    Search 61 secrets…
+  </div>
+  <button class="p-btn solid" type="button">
+    <span class="material-symbols-rounded">add</span>Add
+  </button>
+</div>
+
+<div class="p-pill-row">
+  {scopes.map((s) => (
+    <span class={`p-pill ${s.active ? 'active' : ''}`}>
+      {s.name} <span class="n">{s.n}</span>
+    </span>
+  ))}
+</div>
+
+<div class="vault-section-h">
+  <span class="material-symbols-rounded" aria-hidden="true">expand_more</span>
+  <span class="lab"><span class="dot" aria-hidden="true"></span>Global</span>
+  <span class="ct">53 KEYS</span>
+</div>
+
+{secrets.map((s) => (
+  <div class="vault-secret">
+    <div class="top">
+      <span class="nm">{s.name}</span>
+      <span class="scope">Global</span>
+    </div>
+    <div class="mask">••••••••••••••••</div>
+    <div class="foot">
+      <span>ADDED {s.added}</span>
+      <span class="sep">·</span>
+      <span>USED {s.used}</span>
+      <div class="acts">
+        <button type="button" aria-label="Reveal"><span class="material-symbols-rounded">visibility</span></button>
+        <button type="button" aria-label="Copy"><span class="material-symbols-rounded">content_copy</span></button>
+        <button type="button" aria-label="Edit"><span class="material-symbols-rounded">edit</span></button>
+        <button type="button" class="del" aria-label="Delete"><span class="material-symbols-rounded">delete</span></button>
+      </div>
+    </div>
+  </div>
+))}
+
+<style is:global>
+  .vault-head { display: flex; flex-direction: column; gap: 4px; }
+  .vault-title {
+    margin: 0;
+    font-size: 22px; font-weight: var(--fw-bold);
+    letter-spacing: -0.4px;
+    color: var(--text-hi);
+  }
+  .vault-sub {
+    margin: 0;
+    font-size: 12px;
+    color: var(--muted);
+    line-height: 1.5;
+  }
+  .vault-sub a { color: var(--amber-hi); font-weight: var(--fw-medium); text-decoration: none; }
+
+  .p-tab-row {
+    display: inline-flex;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input-lg);
+    padding: 2px;
+    align-self: flex-start;
+  }
+  .p-tab {
+    padding: 5px 12px;
+    border-radius: var(--radius-input);
+    font-size: 12px; font-weight: var(--fw-semibold);
+    color: var(--muted);
+    display: inline-flex; align-items: center; gap: 5px;
+  }
+  .p-tab.active { background: var(--bg-raised); color: var(--text-hi); }
+  .p-tab .material-symbols-rounded { font-size: 13px; }
+  .p-tab .b {
+    background: var(--bg-raised);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    padding: 1px 5px;
+    border-radius: var(--radius-pill);
+  }
+  .p-tab.active .b { background: var(--amber-dim); color: var(--amber); }
+
+  .vault-row {
+    display: flex; gap: 8px; align-items: stretch;
+  }
+  .p-search {
+    display: flex; align-items: center; gap: 8px;
+    flex: 1;
+    padding: 8px 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    font-size: 12px; color: var(--muted);
+  }
+  .p-search .material-symbols-rounded { font-size: 14px; }
+
+  .p-pill-row { display: flex; flex-wrap: wrap; gap: 5px; }
+  .p-pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 3px 9px;
+    border-radius: var(--radius-pill);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text);
+    font-weight: var(--fw-medium);
+  }
+  .p-pill.active {
+    background: var(--amber-dim);
+    color: var(--amber);
+    border-color: var(--amber-line);
+    font-weight: var(--fw-semibold);
+  }
+  .p-pill .n {
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    background: var(--bg-raised);
+    padding: 1px 5px;
+    border-radius: 3px;
+  }
+  .p-pill.active .n { background: var(--amber); color: var(--on-amber); }
+
+  .vault-section-h {
+    display: flex; align-items: center; gap: 8px;
+    padding: 8px 0 6px;
+    border-bottom: 1px solid var(--border);
+  }
+  .vault-section-h .material-symbols-rounded { font-size: 14px; color: var(--muted); }
+  .vault-section-h .lab {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+  }
+  .vault-section-h .lab .dot {
+    width: 6px; height: 6px; border-radius: var(--radius-pill);
+    background: var(--text-hi);
+  }
+  .vault-section-h .ct {
+    margin-left: auto;
+    font-family: var(--font-mono);
+    font-size: 10px; font-weight: var(--fw-bold);
+    color: var(--muted);
+    letter-spacing: 0.4px;
+  }
+
+  .vault-secret {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input-lg);
+    padding: 10px 12px;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .vault-secret .top { display: flex; align-items: center; gap: 8px; }
+  .vault-secret .nm {
+    font-family: var(--font-mono);
+    font-size: 12px; font-weight: var(--fw-bold);
+    color: var(--text-hi);
+  }
+  .vault-secret .scope {
+    margin-left: auto;
+    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--bg-raised);
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 9.5px; font-weight: var(--fw-bold);
+    padding: 2px 8px;
+    border-radius: var(--radius-pill);
+    letter-spacing: 0.4px; text-transform: uppercase;
+  }
+  .vault-secret .scope::before {
+    content: ""; width: 5px; height: 5px; border-radius: var(--radius-pill);
+    background: var(--muted);
+  }
+  .vault-secret .mask {
+    background: var(--bg);
+    border-radius: 5px;
+    padding: 6px 10px;
+    font-family: var(--font-mono);
+    font-size: 11px; color: var(--dim);
+    letter-spacing: 1px;
+  }
+  .vault-secret .foot {
+    display: flex; align-items: center; gap: 9px;
+    font-family: var(--font-mono);
+    font-size: 9.5px; color: var(--muted);
+  }
+  .vault-secret .foot .sep { color: var(--dim); }
+  .vault-secret .foot .acts {
+    margin-left: auto;
+    display: inline-flex; gap: 3px;
+  }
+  .vault-secret .foot .acts button {
+    width: 22px; height: 22px; padding: 0;
+    background: var(--bg-raised);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-chip);
+    display: grid; place-items: center;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .vault-secret .foot .acts button:hover { color: var(--text-hi); background: var(--surface-hi); }
+  .vault-secret .foot .acts button.del { color: var(--red); }
+  .vault-secret .foot .acts button .material-symbols-rounded { font-size: 11px; }
+</style>

@@ -1,0 +1,723 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>3D Tic-Tac-Toe</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --p1-color: #3b82f6;
+      --p2-color: #ef4444;
+      --bg: #f8fafc;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 28px 16px 40px;
+      color: #1e293b;
+    }
+
+    h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 10px;
+    }
+
+    #turn-indicator {
+      font-size: 1.05rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      min-height: 1.4em;
+    }
+
+    #new-game-btn {
+      margin-bottom: 10px;
+      padding: 7px 22px;
+      font-family: inherit;
+      font-size: 0.875rem;
+      font-weight: 600;
+      background: #1e293b;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    #new-game-btn:hover { background: #334155; }
+
+    #hint-bar {
+      font-size: 0.78rem;
+      color: #64748b;
+      margin-bottom: 24px;
+      text-align: center;
+      max-width: 520px;
+      line-height: 1.4;
+    }
+
+    #boards-container {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .board-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .board-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: #94a3b8;
+      margin-bottom: 5px;
+    }
+
+    /* Layer 3 — top/closest, biggest, strongest shadow */
+    .board-wrap.layer3 .board {
+      --cs: 58px;
+      --fs: 1.55rem;
+      background: #d6dde9;
+      border-color: #8898b4;
+      box-shadow: 0 7px 20px rgba(0,0,0,0.20), 0 2px 6px rgba(0,0,0,0.10);
+    }
+
+    /* Layer 2 */
+    .board-wrap.layer2 .board {
+      --cs: 53px;
+      --fs: 1.4rem;
+      background: #e6ecf5;
+      border-color: #a8b8cc;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.13), 0 1px 4px rgba(0,0,0,0.07);
+    }
+
+    /* Layer 1 */
+    .board-wrap.layer1 .board {
+      --cs: 49px;
+      --fs: 1.3rem;
+      background: #eef2f9;
+      border-color: #bcc8d8;
+    }
+
+    /* Layer 0 — bottom/furthest, smallest, no shadow */
+    .board-wrap.layer0 .board {
+      --cs: 45px;
+      --fs: 1.15rem;
+      background: #f4f7fc;
+      border-color: #ccd4e0;
+    }
+
+    .board {
+      display: grid;
+      grid-template-columns: repeat(4, var(--cs));
+      grid-template-rows: repeat(4, var(--cs));
+      border: 2px solid var(--border-color, #b8c4d4);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+
+    .cell {
+      width: var(--cs);
+      height: var(--cs);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: var(--fs);
+      font-weight: 700;
+      cursor: pointer;
+      border: 1px solid rgba(0,0,0,0.07);
+      user-select: none;
+      transition: background 0.1s;
+    }
+
+    .cell:hover:not(.filled) {
+      background: rgba(148, 163, 184, 0.22);
+    }
+
+    .cell.p1 { color: var(--p1-color); }
+    .cell.p2 { color: var(--p2-color); }
+
+    .cell.winning {
+      animation: pulse-win 2s ease-in-out forwards;
+    }
+
+    @keyframes pulse-win {
+      0%   { opacity: 1; }
+      20%  { opacity: 0.35; }
+      40%  { opacity: 1; }
+      60%  { opacity: 0.35; }
+      80%  { opacity: 1; }
+      100% { opacity: 1; }
+    }
+
+    .cell.shake {
+      animation: shake 0.28s ease-in-out;
+    }
+
+    @keyframes shake {
+      0%,100% { transform: translateX(0); }
+      25%     { transform: translateX(-4px); }
+      75%     { transform: translateX(4px); }
+    }
+
+    #status-bar {
+      font-size: 0.82rem;
+      color: #64748b;
+      margin-bottom: 8px;
+    }
+
+    #outcome-banner {
+      font-size: 1.25rem;
+      font-weight: 700;
+      min-height: 1.6em;
+      display: flex;
+      align-items: center;
+    }
+
+    @media (max-width: 560px) {
+      .board-wrap.layer3 .board { --cs: 46px; --fs: 1.25rem; }
+      .board-wrap.layer2 .board { --cs: 42px; --fs: 1.1rem; }
+      .board-wrap.layer1 .board { --cs: 38px; --fs: 1.0rem; }
+      .board-wrap.layer0 .board { --cs: 35px; --fs: 0.9rem; }
+    }
+
+    /* Settings modal styles */
+    .qset-radio { padding:6px 14px;border-radius:20px;border:1px solid rgba(255,255,255,0.2);background:transparent;color:rgba(255,255,255,0.6);cursor:pointer;font-size:0.82rem;transition:all 0.15s }
+    .qset-radio.active { background:#8d4b00;border-color:#8d4b00;color:#fff }
+    .qset-toggle { position:relative;display:inline-block;width:42px;height:24px;flex-shrink:0 }
+    .qset-toggle input { opacity:0;width:0;height:0 }
+    .qset-slider { position:absolute;inset:0;background:rgba(255,255,255,0.15);border-radius:24px;transition:.3s;cursor:pointer }
+    .qset-slider:before { content:'';position:absolute;width:18px;height:18px;left:3px;bottom:3px;background:#fff;border-radius:50%;transition:.3s }
+    .qset-toggle input:checked+.qset-slider { background:#8d4b00 }
+    .qset-toggle input:checked+.qset-slider:before { transform:translateX(18px) }
+  </style>
+</head>
+<body>
+  <h1>3D Tic-Tac-Toe</h1>
+  <div id="turn-indicator"></div>
+  <div id="qubic-timer" style="display:none;font-size:0.95rem;font-weight:700;margin-bottom:4px"></div>
+  <button id="new-game-btn" onclick="newGame()">New Game</button>
+  <div id="hint-bar">Get 4 in a row — across one board, straight up through all four, or diagonally through the cube.</div>
+
+  <div id="boards-container">
+    <div class="board-wrap layer3">
+      <div class="board-label">Top (Layer 4)</div>
+      <div class="board" id="board-3"></div>
+    </div>
+    <div class="board-wrap layer2">
+      <div class="board-label">Layer 3</div>
+      <div class="board" id="board-2"></div>
+    </div>
+    <div class="board-wrap layer1">
+      <div class="board-label">Layer 2</div>
+      <div class="board" id="board-1"></div>
+    </div>
+    <div class="board-wrap layer0">
+      <div class="board-label">Bottom (Layer 1)</div>
+      <div class="board" id="board-0"></div>
+    </div>
+  </div>
+
+  <div id="status-bar">Moves: 0 of 64</div>
+  <div id="outcome-banner"></div>
+
+  <script>
+    // ── Winning lines for 4×4×4 (76 total) ─────────────────────────────────────
+    // Position: [board 0-3, row 0-3, col 0-3]
+    // board=0 is bottom layer, board=3 is top layer.
+    // Need 4-in-a-row along any of 13 axis directions.
+    const WINNING_LINES = (() => {
+      const lines = [];
+
+      // 1. Rows within each layer (col varies, board & row fixed): 4×4 = 16
+      for (let b = 0; b < 4; b++)
+        for (let r = 0; r < 4; r++)
+          lines.push([[b,r,0],[b,r,1],[b,r,2],[b,r,3]]);
+
+      // 2. Columns within each layer (row varies, board & col fixed): 4×4 = 16
+      for (let b = 0; b < 4; b++)
+        for (let c = 0; c < 4; c++)
+          lines.push([[b,0,c],[b,1,c],[b,2,c],[b,3,c]]);
+
+      // 3. Face diagonals within each layer (both row & col vary): 4×2 = 8
+      for (let b = 0; b < 4; b++) {
+        lines.push([[b,0,0],[b,1,1],[b,2,2],[b,3,3]]); // forward
+        lines.push([[b,0,3],[b,1,2],[b,2,1],[b,3,0]]); // backward
+      }
+
+      // 4. Vertical pillars (board varies, row & col fixed): 4×4 = 16
+      for (let r = 0; r < 4; r++)
+        for (let c = 0; c < 4; c++)
+          lines.push([[0,r,c],[1,r,c],[2,r,c],[3,r,c]]);
+
+      // 5. Board-col face diagonals (board & col vary, row fixed): 4×2 = 8
+      for (let r = 0; r < 4; r++) {
+        lines.push([[0,r,0],[1,r,1],[2,r,2],[3,r,3]]); // forward
+        lines.push([[0,r,3],[1,r,2],[2,r,1],[3,r,0]]); // backward
+      }
+
+      // 6. Board-row face diagonals (board & row vary, col fixed): 4×2 = 8
+      for (let c = 0; c < 4; c++) {
+        lines.push([[0,0,c],[1,1,c],[2,2,c],[3,3,c]]); // forward
+        lines.push([[0,3,c],[1,2,c],[2,1,c],[3,0,c]]); // backward
+      }
+
+      // 7. Space diagonals (all three coords vary): 4
+      lines.push([[0,0,0],[1,1,1],[2,2,2],[3,3,3]]);
+      lines.push([[0,0,3],[1,1,2],[2,2,1],[3,3,0]]);
+      lines.push([[0,3,0],[1,2,1],[2,1,2],[3,0,3]]);
+      lines.push([[0,3,3],[1,2,2],[2,1,1],[3,0,0]]);
+
+      // Sanity check (dev): 16+16+8+16+8+8+4 = 76
+      console.assert(lines.length === 76, `Expected 76 lines, got ${lines.length}`);
+      return lines;
+    })();
+
+    // ── Settings ──────────────────────────────────────────────────────────────────
+    const QUBIC_SETTINGS_KEY = 'qubic_settings';
+    const QUBIC_SETTINGS_DEFAULTS = { difficulty: 'normal', aiFirst: false, misere: false, timer: 'off' };
+
+    function qLoadSettings() {
+      try { return { ...QUBIC_SETTINGS_DEFAULTS, ...JSON.parse(localStorage.getItem(QUBIC_SETTINGS_KEY) || '{}') }; }
+      catch { return { ...QUBIC_SETTINGS_DEFAULTS }; }
+    }
+    function qSaveSettings(s) { localStorage.setItem(QUBIC_SETTINGS_KEY, JSON.stringify(s)); }
+    function qSetDifficulty(val) { const s = qLoadSettings(); s.difficulty = val; qSaveSettings(s); _qRefreshSettingsUI(); }
+    function qSetAiFirst(val) { const s = qLoadSettings(); s.aiFirst = val; qSaveSettings(s); }
+    function qSetMisere(val) { const s = qLoadSettings(); s.misere = val; qSaveSettings(s); }
+    function qSetTimer(val) { const s = qLoadSettings(); s.timer = val; qSaveSettings(s); _qRefreshSettingsUI(); }
+    function qResetSettings() { localStorage.removeItem(QUBIC_SETTINGS_KEY); _qRefreshSettingsUI(); }
+    function openQubicSettings() { _qRefreshSettingsUI(); document.getElementById('qubic-settings-modal').style.display = 'flex'; }
+    function closeQubicSettings() { document.getElementById('qubic-settings-modal').style.display = 'none'; }
+    function _qRefreshSettingsUI() {
+      const s = qLoadSettings();
+      document.querySelectorAll('.qset-radio').forEach(btn => {
+        const g = btn.dataset.group, v = btn.dataset.val;
+        btn.classList.toggle('active', (g === 'difficulty' && s.difficulty === v) || (g === 'timer' && s.timer === v));
+      });
+      const aiFirstEl = document.getElementById('qset-ai-first');
+      const misereEl  = document.getElementById('qset-misere');
+      if (aiFirstEl) aiFirstEl.checked = s.aiFirst;
+      if (misereEl)  misereEl.checked  = s.misere;
+    }
+
+    // ── Module-level game vars ─────────────────────────────────────────────────────
+    let _misereMode   = false;
+    let _aiPlayer     = 'P2'; // 'P1' or 'P2' — whichever player the AI controls
+    let _timerSeconds = 0;
+    let _timerInterval = null;
+    let _timerLeft    = 0;
+
+    // ── Core game state ────────────────────────────────────────────────────────────
+    function newBoard() {
+      return Array.from({length:4}, () =>
+        Array.from({length:4}, () => Array(4).fill(null))
+      );
+    }
+
+    const state = {
+      board: newBoard(),
+      currentPlayer: 'P1',
+      winner: null,
+      winningLine: null,
+      moveCount: 0
+    };
+
+    // ── Win detection (supports misère inversion) ──────────────────────────────────
+    function checkWinner() {
+      for (const line of WINNING_LINES) {
+        const [a,b,c,d] = line;
+        const va = state.board[a[0]][a[1]][a[2]];
+        const vb = state.board[b[0]][b[1]][b[2]];
+        const vc = state.board[c[0]][c[1]][c[2]];
+        const vd = state.board[d[0]][d[1]][d[2]];
+        if (va && va === vb && vb === vc && vc === vd) {
+          if (_misereMode) {
+            // The player who completes 4-in-a-row LOSES — the other player wins
+            return { winner: va === 'P1' ? 'P2' : 'P1', line };
+          }
+          return { winner: va, line };
+        }
+      }
+      if (state.moveCount === 64) return { winner: 'DRAW', line: null };
+      return null;
+    }
+
+    function makeMove(board, row, col) {
+      if (state.winner) return false;
+      if (state.board[board][row][col] !== null) return false;
+      state.board[board][row][col] = state.currentPlayer;
+      state.moveCount++;
+      const r = checkWinner();
+      if (r) {
+        state.winner = r.winner;
+        state.winningLine = r.line;
+        _stopTimer();
+        render();
+        _onGameEnd();
+      } else {
+        state.currentPlayer = state.currentPlayer === 'P1' ? 'P2' : 'P1';
+        render();
+        _startTurn();
+      }
+      try { parent.postMessage({ type: 'qubic-move', moveCount: state.moveCount }, '*'); } catch {}
+      return true;
+    }
+
+    function isWinningCell(b, r, c) {
+      if (!state.winningLine) return false;
+      return state.winningLine.some(([wb, wr, wc]) => wb === b && wr === r && wc === c);
+    }
+
+    function render() {
+      const aiTurn = _isAiTurn();
+      for (let b = 0; b < 4; b++) {
+        const boardEl = document.getElementById(`board-${b}`);
+        boardEl.innerHTML = '';
+        for (let r = 0; r < 4; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cell = document.createElement('div');
+            cell.className = 'cell';
+            const val = state.board[b][r][c];
+
+            if (val) {
+              cell.textContent = val === 'P1' ? 'X' : 'O';
+              cell.classList.add('filled', val === 'P1' ? 'p1' : 'p2');
+
+              if (isWinningCell(b, r, c)) {
+                cell.classList.add('winning');
+                cell.style.color      = val === 'P1' ? 'var(--p1-color)' : 'var(--p2-color)';
+                cell.style.background = val === 'P1' ? 'rgba(59,130,246,0.18)' : 'rgba(239,68,68,0.18)';
+              }
+
+              cell.addEventListener('click', () => {
+                cell.classList.remove('shake');
+                void cell.offsetWidth;
+                cell.classList.add('shake');
+              });
+            } else if (!aiTurn && !state.winner) {
+              const cb = b, cr = r, cc = c;
+              cell.addEventListener('click', () => {
+                if (!state.winner && !_isAiTurn()) makeMove(cb, cr, cc);
+              });
+            }
+
+            boardEl.appendChild(cell);
+          }
+        }
+      }
+
+      const turnEl = document.getElementById('turn-indicator');
+      if (!state.winner) {
+        if (aiTurn) {
+          turnEl.innerHTML = `<span style="color:#94a3b8">AI is thinking…</span>`;
+        } else {
+          const mark  = state.currentPlayer === 'P1' ? 'X' : 'O';
+          const color = state.currentPlayer === 'P1' ? 'var(--p1-color)' : 'var(--p2-color)';
+          turnEl.innerHTML = `Your turn: <span style="color:${color}">${mark}</span>`;
+        }
+      } else {
+        turnEl.textContent = '';
+      }
+
+      document.getElementById('status-bar').textContent = `Moves: ${state.moveCount} of 64`;
+
+      const banner = document.getElementById('outcome-banner');
+      if (state.winner === 'DRAW') {
+        banner.textContent = "It's a draw!";
+        banner.style.color = '#64748b';
+      } else if (state.winner) {
+        const isHumanWinner = state.winner !== _aiPlayer;
+        const mark  = state.winner === 'P1' ? 'X' : 'O';
+        const color = state.winner === 'P1' ? 'var(--p1-color)' : 'var(--p2-color)';
+        const label = isHumanWinner ? 'You win! 🎉' : 'AI wins!';
+        banner.innerHTML = `<span style="color:${color}">${label}</span>`;
+        if (_misereMode) {
+          banner.innerHTML += `<span style="font-size:0.75rem;color:#94a3b8;margin-left:8px">(Misère)</span>`;
+        }
+      } else {
+        banner.textContent = '';
+      }
+    }
+
+    // ── AI logic ───────────────────────────────────────────────────────────────────
+    function _isAiTurn() {
+      return !!_aiPlayer && state.currentPlayer === _aiPlayer && !state.winner;
+    }
+
+    function _getEmptyCells() {
+      const cells = [];
+      for (let b = 0; b < 4; b++)
+        for (let r = 0; r < 4; r++)
+          for (let c = 0; c < 4; c++)
+            if (!state.board[b][r][c]) cells.push([b, r, c]);
+      return cells;
+    }
+
+    function _findWinMove(player) {
+      for (const line of WINNING_LINES) {
+        let playerCount = 0, emptyCell = null, emptyCount = 0;
+        for (const [b,r,c] of line) {
+          const v = state.board[b][r][c];
+          if (v === player) playerCount++;
+          else if (!v) { emptyCount++; emptyCell = [b,r,c]; }
+          else { playerCount = -99; break; } // opponent blocks this line
+        }
+        if (playerCount === 3 && emptyCount === 1) return emptyCell;
+      }
+      return null;
+    }
+
+    // Returns true if placing player at (b,r,c) would complete a 4-in-a-row
+    function _wouldComplete(b, r, c, player) {
+      if (state.board[b][r][c] !== null) return false;
+      state.board[b][r][c] = player;
+      const completes = WINNING_LINES.some(line =>
+        line.every(([lb,lr,lc]) => state.board[lb][lr][lc] === player)
+      );
+      state.board[b][r][c] = null;
+      return completes;
+    }
+
+    function _doAiMove() {
+      if (!_isAiTurn()) return;
+      const difficulty = qLoadSettings().difficulty;
+      const empty = _getEmptyCells();
+      if (!empty.length) return;
+
+      const opponent = _aiPlayer === 'P1' ? 'P2' : 'P1';
+      let move;
+
+      if (difficulty === 'easy') {
+        move = empty[Math.floor(Math.random() * empty.length)];
+      } else if (difficulty === 'normal') {
+        if (_misereMode) {
+          // Avoid completing lines for self
+          const safe = empty.filter(([b,r,c]) => !_wouldComplete(b, r, c, _aiPlayer));
+          move = safe.length ? safe[Math.floor(Math.random() * safe.length)] : empty[Math.floor(Math.random() * empty.length)];
+        } else {
+          const win = _findWinMove(_aiPlayer);
+          move = win || empty[Math.floor(Math.random() * empty.length)];
+        }
+      } else { // hard
+        if (_misereMode) {
+          // Avoid completing lines for self; pick safe cells only
+          const safe = empty.filter(([b,r,c]) => !_wouldComplete(b, r, c, _aiPlayer));
+          move = safe.length ? safe[Math.floor(Math.random() * safe.length)] : empty[Math.floor(Math.random() * empty.length)];
+        } else {
+          const win   = _findWinMove(_aiPlayer);
+          const block = _findWinMove(opponent);
+          move = win || block || empty[Math.floor(Math.random() * empty.length)];
+        }
+      }
+
+      if (move) makeMove(move[0], move[1], move[2]);
+    }
+
+    // ── Timer ──────────────────────────────────────────────────────────────────────
+    function _startTurn() {
+      _stopTimer();
+      if (_isAiTurn()) {
+        setTimeout(_doAiMove, 400 + Math.floor(Math.random() * 300));
+        return;
+      }
+      if (_timerSeconds > 0 && !state.winner) {
+        _timerLeft = _timerSeconds;
+        _renderTimerEl();
+        _timerInterval = setInterval(() => {
+          _timerLeft--;
+          _renderTimerEl();
+          if (_timerLeft <= 0) {
+            _stopTimer();
+            const empty = _getEmptyCells();
+            if (empty.length && !state.winner) {
+              const m = empty[Math.floor(Math.random() * empty.length)];
+              makeMove(m[0], m[1], m[2]);
+            }
+          }
+        }, 1000);
+      }
+    }
+
+    function _stopTimer() {
+      if (_timerInterval) { clearInterval(_timerInterval); _timerInterval = null; }
+      _timerLeft = 0;
+      _renderTimerEl();
+    }
+
+    function _renderTimerEl() {
+      const el = document.getElementById('qubic-timer');
+      if (!el) return;
+      if (_timerSeconds > 0 && _timerLeft > 0 && !state.winner) {
+        el.textContent = `${_timerLeft}s`;
+        el.style.display = 'block';
+        el.style.color = _timerLeft <= 5 ? '#ef4444' : '#64748b';
+        el.style.fontWeight = _timerLeft <= 5 ? '800' : '700';
+      } else {
+        el.style.display = 'none';
+      }
+    }
+
+    // ── Game end + post-first-game popup ───────────────────────────────────────────
+    function _onGameEnd() {
+      const onboardingPath = new URLSearchParams(location.search).get('onboardingPath');
+      const popupSeen = localStorage.getItem('qubic_first_game_popup_seen') === 'true';
+      if (onboardingPath === 'power_user' && !popupSeen) {
+        localStorage.setItem('qubic_first_game_popup_seen', 'true');
+        setTimeout(_showFirstGamePopup, 800);
+      }
+    }
+
+    function _showFirstGamePopup() {
+      const existing = document.getElementById('qubic-first-game-popup');
+      if (existing) existing.remove();
+      const popup = document.createElement('div');
+      popup.id = 'qubic-first-game-popup';
+      popup.style.cssText = 'position:fixed;bottom:20px;right:20px;z-index:99998;max-width:320px;background:#1a1a1a;border:1px solid rgba(255,255,255,0.15);border-radius:14px;padding:18px;font-family:sans-serif;color:#f0f0f0;box-shadow:0 8px 32px rgba(0,0,0,0.6)';
+      popup.innerHTML = `
+        <button onclick="this.closest('#qubic-first-game-popup').remove()"
+          style="position:absolute;top:10px;right:12px;background:none;border:none;color:rgba(255,255,255,0.4);cursor:pointer;font-size:1rem">✕</button>
+        <div style="font-size:0.9rem;font-weight:700;margin-bottom:8px">Want to make Qubic yours?</div>
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.6);line-height:1.5;margin-bottom:14px">
+          You can customize icons with Apollo, and Qubic has difficulty levels, timer modes, and a misère variant.
+          Click ⚙️ in the corner to set up your game, or customize icons below.
+        </div>
+        <button onclick="openCustomizeWithApollo();this.closest('#qubic-first-game-popup').remove()"
+          style="width:100%;padding:9px;border-radius:8px;border:none;background:#8d4b00;color:#fff;cursor:pointer;font-size:0.82rem;font-weight:700">
+          Customize with Apollo
+        </button>
+      `;
+      document.body.appendChild(popup);
+      setTimeout(() => { if (popup.parentNode) popup.remove(); }, 15000);
+    }
+
+    // ── New game ───────────────────────────────────────────────────────────────────
+    function newGame() {
+      _stopTimer();
+      const s = qLoadSettings();
+      _misereMode   = s.misere;
+      _timerSeconds = s.timer === 'off' ? 0 : parseInt(s.timer, 10);
+      _aiPlayer     = 'P2';
+
+      state.board = newBoard();
+      state.currentPlayer = 'P1';
+      state.winner = null;
+      state.winningLine = null;
+      state.moveCount = 0;
+      render();
+      _startTurn();
+    }
+
+    newGame();
+
+    // ── Customize with Apollo affordance ───────────────────────────────────────────
+    function openCustomizeWithApollo() {
+      const prompt = `Help me customize Qubic's icons via Image Studio. After icons are done, also offer to walk me through Qubic's game settings (difficulty, AI-starts-first, misère mode, move timer).`;
+      try { parent.postMessage({ type: 'orbit:apollo-open', prompt }, '*'); } catch {}
+      try { if (window.opener) window.opener.postMessage({ type: 'orbit:apollo-open', prompt }, '*'); } catch {}
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const btn = document.getElementById('customize-apollo-btn');
+      if (btn && localStorage.getItem('qubic_icons_customized') === 'true') {
+        btn.textContent = '← Re-customize with Apollo';
+      }
+    });
+  </script>
+
+  <!-- Settings button (top-left) -->
+  <button id="qubic-settings-btn"
+    style="position:fixed;top:12px;left:12px;z-index:9999;
+           background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.15);
+           color:rgba(255,255,255,0.7);font-size:1rem;width:32px;height:32px;
+           border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;
+           backdrop-filter:blur(8px);transition:all 0.2s"
+    onmouseenter="this.style.background='rgba(0,0,0,0.65)'"
+    onmouseleave="this.style.background='rgba(0,0,0,0.45)'"
+    onclick="openQubicSettings()">
+    ⚙️
+  </button>
+
+  <!-- Settings modal -->
+  <div id="qubic-settings-modal" style="display:none;position:fixed;inset:0;z-index:99999;
+       background:rgba(0,0,0,0.7);backdrop-filter:blur(8px);align-items:center;justify-content:center">
+    <div style="background:#1a1a1a;border:1px solid rgba(255,255,255,0.12);border-radius:16px;
+         padding:28px;max-width:360px;width:calc(100% - 48px);font-family:sans-serif;color:#f0f0f0">
+
+      <h2 style="margin:0 0 20px;font-size:1.1rem;font-weight:700">Game Settings</h2>
+
+      <!-- Difficulty -->
+      <div style="margin-bottom:18px">
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:8px">Difficulty</div>
+        <div style="display:flex;gap:8px">
+          <button class="qset-radio" data-group="difficulty" data-val="easy" onclick="qSetDifficulty('easy')">Easy</button>
+          <button class="qset-radio" data-group="difficulty" data-val="normal" onclick="qSetDifficulty('normal')">Normal</button>
+          <button class="qset-radio" data-group="difficulty" data-val="hard" onclick="qSetDifficulty('hard')">Hard</button>
+        </div>
+      </div>
+
+      <!-- Turn order -->
+      <div style="margin-bottom:18px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08)">
+        <div style="font-size:0.9rem;font-weight:700">You go first as X</div>
+        <div style="font-size:0.74rem;color:rgba(255,255,255,0.45);margin-top:4px">Apollo is always O.</div>
+      </div>
+
+      <!-- Misère mode -->
+      <div style="margin-bottom:18px;display:flex;justify-content:space-between;align-items:center">
+        <div>
+          <div style="font-size:0.9rem">Misère mode</div>
+          <div style="font-size:0.74rem;color:rgba(255,255,255,0.4)">First to make 4 in a row LOSES</div>
+        </div>
+        <label class="qset-toggle">
+          <input type="checkbox" id="qset-misere" onchange="qSetMisere(this.checked)">
+          <span class="qset-slider"></span>
+        </label>
+      </div>
+
+      <!-- Move timer -->
+      <div style="margin-bottom:24px">
+        <div style="font-size:0.8rem;color:rgba(255,255,255,0.5);margin-bottom:8px">Move timer</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button class="qset-radio" data-group="timer" data-val="off" onclick="qSetTimer('off')">Off</button>
+          <button class="qset-radio" data-group="timer" data-val="60" onclick="qSetTimer('60')">60s</button>
+          <button class="qset-radio" data-group="timer" data-val="30" onclick="qSetTimer('30')">30s</button>
+          <button class="qset-radio" data-group="timer" data-val="15" onclick="qSetTimer('15')">15s</button>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div style="display:flex;gap:10px">
+        <button onclick="qResetSettings()" style="flex:1;padding:9px;border-radius:8px;border:1px solid rgba(255,255,255,0.15);background:transparent;color:rgba(255,255,255,0.6);cursor:pointer;font-size:0.82rem">Reset to Defaults</button>
+        <button onclick="closeQubicSettings()" style="flex:1;padding:9px;border-radius:8px;border:none;background:#8d4b00;color:#fff;cursor:pointer;font-size:0.82rem;font-weight:700">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <button id="customize-apollo-btn"
+    style="position:fixed;top:12px;right:12px;z-index:9999;
+           background:rgba(0,0,0,0.45);border:1px solid rgba(255,255,255,0.15);
+           color:rgba(255,255,255,0.7);font-size:0.75rem;padding:5px 10px;
+           border-radius:20px;cursor:pointer;font-family:sans-serif;
+           backdrop-filter:blur(8px);transition:all 0.2s"
+    onmouseenter="this.style.color='#fff';this.style.background='rgba(0,0,0,0.65)'"
+    onmouseleave="this.style.color='rgba(255,255,255,0.7)';this.style.background='rgba(0,0,0,0.45)'"
+    onclick="openCustomizeWithApollo()">
+    ← Customize with Apollo
+  </button>
+</body>
+</html>

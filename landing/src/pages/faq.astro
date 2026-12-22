@@ -1,0 +1,192 @@
+---
+// FAQ. Answers are sourced, not invented: pricing from /pricing and the pricing
+// doc, requirements and key handling from docs/start/install and docs/start/plans,
+// the agent roster from site.json's features.outcomes, and the worktree and
+// git-verdict claims from the office copy. The origin answer and its exhibit are
+// the founder's first Orbit prompt (the Relay v0.1 spec, 26 Mar 2026), quoted
+// from the original. Anything not backed by one of those does not belong on
+// this page.
+import Base from '../layouts/Base.astro';
+import { faqPage, jsonLd } from '../lib/structured-data';
+
+export const prerender = true;
+
+const faqs = [
+  { q: 'How is Orbit licensed?', a: 'Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only).' },
+  {
+    q: 'What is Orbit?',
+    a: 'A desktop app that gives coding agents somewhere to work. You post work to one durable queue, every run gets its own copy of the code, an inspector checks the result against git, and a permanent ledger records what shipped. The agents are the ones you already use — Orbit is the office around them.',
+  },
+  {
+    q: 'Is Orbit only for running agents?',
+    a: 'No. It covers the loop around the work as well. Sivants Studio makes the assets — images, icons, video, skyboxes, 3D worlds. Sweep checks that the interface you built matches the mockup it came from. The agents do the coding. The daily summary and the completion ledger keep the history. Dispatch builds and releases to TestFlight, the Play Store, Vercel or Railway and reports the deployment status back. Git integration holds the branches, the worktrees and the verdicts together. Security mode scans the project, lays out what it finds, and puts an approved fix through the same verification as any other change.',
+  },
+  {
+    q: 'How is this different from running agents in terminal tabs myself?',
+    a: 'Tabs do not survive a reboot, do not hold a queue, and cannot tell you what happened while you were away. Orbit keeps one queue across every project and every machine, gives each run a private copy of the code so nobody works on top of anyone else, and reads its verdicts out of git rather than from the agent. You can queue work before bed and read a ledger in the morning.',
+  },
+  {
+    q: 'Which agents can I use?',
+    a: 'Claude Code, Codex, Gemini, Grok, DeepSeek, Kimi, GLM, Llama, anything OpenRouter fronts, and anything else OpenCode can run, under whichever harness you prefer. They share the same queue, the same context and the same vault, so swapping the model does not change the workflow.',
+  },
+  {
+    q: 'Can I use my Claude or ChatGPT subscription instead of buying API tokens?',
+    a: 'Yes, and that is the default. Every model tier ships set to subscription mode, so Orbit drives the agent through the login its CLI already has, and the work counts against that plan rather than billing per token. Bringing your own provider key works too — Anthropic, OpenAI or Google — and the cost display disappears when you do, because what the agent spends is then between you and that provider. Sivants Credits are there if you would rather manage neither, with the per-message cost shown before you send.',
+  },
+  {
+    q: 'What do I need to run it?',
+    a: 'Windows, macOS, or Ubuntu (Linux). The desktop app installs on Windows 10 or later and on Apple Silicon Macs; Ubuntu 22.04 and 24.04 projects run through the Orbit Linux helper, with the window on Windows. You also need a coding agent on your PATH — Claude Code, Codex CLI or Antigravity — which Orbit can detect and configure during onboarding. A provider key is optional.',
+  },
+  {
+    q: 'Do agents trip over each other in the same repository?',
+    a: 'No. Every run gets its own git worktree, so two agents working the same repository never share a working copy and never have to be told to wait their turn. Memtrace ships with Orbit and indexes the code underneath all of it: ask it what a change would break before anyone makes it, and it flags the case where two agents are heading for the same symbol. Nothing reaches your main branch without clearing the gate.',
+  },
+  {
+    q: 'How do I know what actually shipped?',
+    a: 'Verdicts are derived from git: the commit on the branch, the diff, the tests. The agent’s own summary of its work is not on the list, because a self-report is not evidence. What cleared goes into a completion ledger that outlives the session, the harness and the machine, so next week you can still find out why something was built.',
+  },
+  {
+    q: 'Can I really run it from my phone?',
+    a: 'Yes. Post work, read the pipeline, approve a run and talk to Apollo from the phone app. The installer sets up a tunnel and a wake receiver so your phone can reach the desktop without you leaving anything open.',
+  },
+  {
+    q: 'What does it cost?',
+    a: 'Orbit is free while it’s in alpha, and anyone can sign up: your invite code is emailed right away. Pricing lands at beta. After alpha, new users get their first 14 days free.',
+  },
+  {
+    q: 'Where does my code go?',
+    a: 'Orbit runs on your own machine and your repositories stay there. Secrets live in a vault, so a run gets the keys it needs without you pasting them into a prompt. Whatever a prompt sends to a model goes to that provider on the terms of the key it used, and nowhere else.',
+  },
+  {
+    q: 'How did Orbit start?',
+    a: 'As a side tool budgeted at two to three hours. The first prompt, written at 1:19 in the morning on 26 March 2026, was a spec for something called Relay: a small local Node process that watched two files, the orchestration notes and the completion log, and rewrote a one-page status file, so a chat window could see what Claude Code was doing without a person copying summaries back and forth between them. It was read-only, made no API calls, and was meant to fit in one or two files. The completion log it watched is still at the centre of Orbit as the ledger. Everything else grew around the problem Relay was written for: the person should not have to be the glue between their agents.',
+    exhibit: {
+      label: 'The first prompt, 26 Mar 2026, 1:19 AM (excerpt)',
+      text: `Relay — Spec v0.1
+
+What it is: A lightweight local tool that gives Claude chat read-only
+visibility into an active Claude Code session, eliminating the manual
+relay step for solo founders using both tools together.
+
+Core problem: Claude chat (orchestrator) and Claude Code (executor) run
+in separate contexts with no shared state. The human copies prompts from
+chat → Code and summaries from Code → chat. Relay automates the
+visibility half.
+
+V1 scope:
+* File watcher on ORCHESTRATOR.md + COMPLETION_LOG.md
+* RELAY_STATUS.md generation
+* CLI: relay start, relay status, relay watch
+* No API calls, no external services — pure local file I/O
+
+Stack: Node.js, chokidar (file watching), commander (CLI). Single file
+or two files max. Runs as a background process.
+
+Fast build — maybe 2-3 hours.`,
+    },
+  },
+];
+---
+<Base
+  chrome="none"
+  title="FAQ | Orbit"
+  description="Common questions about Orbit: which agents it runs, what it costs, what you need, and how it decides what actually shipped."
+  canonical="https://www.orbitdev.app/faq"
+>
+  <script slot="head" type="application/ld+json" set:html={jsonLd(faqPage(faqs))} />
+  <section class="faq-page" aria-labelledby="faq-title">
+    <div class="faq-head">
+      <div class="eyebrow">▎ faq</div>
+      <h1 id="faq-title">Questions people actually ask.</h1>
+      <p>If yours is not here, the <a href="/docs/start/what-is-orbit/">docs</a> go deeper, and the <a href="/docs/glossary/">glossary</a> defines every term on this site.</p>
+    </div>
+
+    <ul class="faq-list">
+      {faqs.map((item) => (
+        <li>
+          <details>
+            <summary><span>{item.q}</span><span class="mark" aria-hidden="true"></span></summary>
+            <p>{item.a}</p>
+            {item.exhibit && (
+              <figure class="exhibit">
+                <figcaption>{item.exhibit.label}</figcaption>
+                <pre>{item.exhibit.text}</pre>
+              </figure>
+            )}
+          </details>
+        </li>
+      ))}
+    </ul>
+
+    <p class="faq-foot">Still deciding? <a href="/#join">Get your invite →</a></p>
+  </section>
+
+  <style>
+    .faq-page {
+      max-width: 760px; margin: 0 auto;
+      padding: 96px 24px 110px;
+      font-family: var(--font-sans); color: var(--text);
+    }
+    .faq-head .eyebrow {
+      color: var(--amber);
+      font-family: var(--font-mono); font-size: var(--fs-eyebrow); font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+    .faq-head h1 {
+      margin: 0;
+      font-size: clamp(32px, 5vw, 44px); font-weight: var(--fw-bold);
+      letter-spacing: -1.1px; line-height: 1.05; color: var(--text-hi);
+      text-wrap: balance;
+    }
+    .faq-head p { margin: 16px 0 0; font-size: 15.5px; line-height: 1.6; max-width: 56ch; }
+    .faq-head a, .faq-foot a { color: var(--amber); font-weight: var(--fw-semibold); text-decoration: none; }
+    .faq-head a:hover, .faq-foot a:hover { text-decoration: underline; }
+
+    .faq-list { list-style: none; margin: 40px 0 0; padding: 0; border-top: 1px solid var(--border); }
+    .faq-list li { border-bottom: 1px solid var(--border); }
+    .faq-list summary {
+      display: flex; align-items: flex-start; gap: 16px; justify-content: space-between;
+      padding: 18px 4px; cursor: pointer; list-style: none;
+      font-size: 16px; font-weight: var(--fw-semibold); color: var(--text-hi);
+      transition: color var(--dur-quick) var(--ease-snap);
+    }
+    .faq-list summary::-webkit-details-marker { display: none; }
+    .faq-list summary:hover { color: var(--amber); }
+    /* the marker is drawn rather than typed so it can rotate into a minus */
+    .mark { position: relative; flex: 0 0 14px; height: 14px; margin-top: 3px; }
+    .mark::before, .mark::after {
+      content: ''; position: absolute; left: 0; top: 6px; width: 14px; height: 2px;
+      border-radius: 1px; background: var(--amber);
+      transition: transform var(--dur-quick) var(--ease-snap);
+    }
+    .mark::after { transform: rotate(90deg); }
+    details[open] .mark::after { transform: rotate(0deg); }
+    .faq-list p {
+      margin: 0; padding: 0 44px 22px 4px;
+      font-size: 15px; line-height: 1.65; color: var(--text); max-width: 68ch;
+    }
+    .exhibit { margin: -4px 44px 24px 4px; }
+    .exhibit figcaption {
+      color: var(--amber);
+      font-family: var(--font-mono); font-size: var(--fs-eyebrow); font-weight: var(--fw-bold);
+      letter-spacing: var(--ls-eyebrow); text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+    .exhibit pre {
+      margin: 0; padding: 16px 18px;
+      border: 1px solid var(--border); border-radius: 10px;
+      font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; color: var(--text);
+      white-space: pre-wrap; overflow-wrap: anywhere;
+    }
+    .faq-foot { margin: 38px 0 0; font-size: 15px; }
+
+    @media (max-width: 640px) {
+      .faq-page { padding: 72px 18px 84px; }
+      .faq-list summary { font-size: 15px; padding: 16px 2px; }
+      .faq-list p { padding: 0 28px 20px 2px; font-size: 14.5px; }
+      .exhibit { margin: -4px 0 20px 2px; }
+      .exhibit pre { font-size: 11.5px; padding: 12px 14px; }
+    }
+  </style>
+</Base>

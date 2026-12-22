@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Orbit · Glossary v2 — learning + contributor + mobile</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@20..48,400..700,0..1,-50..200" />
+<style>
+  :root {
+    --sans: 'Geist', ui-sans-serif, system-ui, sans-serif;
+    --mono: 'Geist Mono', ui-monospace, 'JetBrains Mono', monospace;
+  }
+  html, body {
+    margin: 0; padding: 0;
+    background: #ECE3CF;
+    font-family: var(--sans);
+    color: #2A2117;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    height: 100%;
+  }
+  body { overflow: hidden; }
+  #root { width: 100vw; height: 100vh; }
+
+  .dc-card {
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.6),
+      0 8px 24px rgba(60,40,15,0.10),
+      0 0 0 1px rgba(60,40,15,0.06) !important;
+    border-radius: 12px;
+  }
+  .dc-card { background: #ECE3CF !important; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+<script src="glossary-data.js"></script>
+<script type="text/babel" src="ios-frame.jsx"></script>
+<script type="text/babel" src="glossary-options.jsx"></script>
+<script type="text/babel" src="glossary-extras.jsx"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel">
+  const ContextHeader = () => (
+    <div style={{
+      position: "fixed", top: 0, left: 0, right: 0, zIndex: 50,
+      padding: "10px 22px",
+      background: "rgba(245,240,232,0.88)",
+      backdropFilter: "blur(14px)",
+      borderBottom: "1px solid rgba(60,40,15,0.10)",
+      display: "flex", alignItems: "center", gap: 14,
+      fontFamily: "var(--sans)",
+    }}>
+      <div style={{
+        width: 26, height: 26, borderRadius: 7,
+        background: "#EDE5D2",
+        display: "grid", placeItems: "center",
+        boxShadow: "inset 0 0 0 1px rgba(60,40,15,0.10), 0 1px 2px rgba(60,40,15,0.10)",
+        overflow: "hidden",
+      }}>
+        <img src="orbit-rocket.png" alt="Orbit" style={{ width: 20, height: 20, display: "block" }} />
+      </div>
+      <div style={{ display: "flex", flexDirection: "column", gap: 1 }}>
+        <span style={{ color: "#2A2117", fontSize: 12, fontWeight: 600, letterSpacing: -0.1 }}>Orbit · Glossary v2</span>
+        <span style={{ color: "#8A7E66", fontSize: 10.5, fontFamily: "var(--mono)" }}>reading list · learning atlas · contributor · mobile</span>
+      </div>
+      <span style={{ flex: 1 }} />
+      <span style={{
+        color: "#7B4F1E", fontSize: 10.5, fontFamily: "var(--mono)",
+        background: "rgba(123,79,30,0.10)", border: "1px solid rgba(123,79,30,0.20)",
+        padding: "3px 9px", borderRadius: 999, letterSpacing: 0.3, fontWeight: 600,
+      }}>HI-FI · v2</span>
+      <span style={{ color: "#B5A788", fontSize: 10.5, fontFamily: "var(--mono)" }}>
+        drag · zoom · click any artboard to focus
+      </span>
+    </div>
+  );
+
+  const App = () => (
+    <>
+      <ContextHeader />
+      <div style={{ paddingTop: 50, height: "100%", boxSizing: "border-box" }}>
+        <DesignCanvas storageKey="orbit-glossary-v2">
+
+          <DCSection
+            id="primary"
+            title="Reading list · primary"
+            subtitle="the polished default — adds Map view toggle and Suggest CTA in the filter bar, otherwise the same A you liked">
+            <DCArtboard id="a-index" label="Index" width={920} height={880}>
+              <GlossaryOptionA />
+            </DCArtboard>
+            <DCArtboard id="a-detail" label="Detail · Aider" width={920} height={880}>
+              <GlossaryOptionA detail />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="learning"
+            title="Learning atlas · alternate"
+            subtitle="C developed into a learning tool. Free explore by default; curated paths step you through related terms with a 'why this matters here' callout per stop. Same modal — flipped from List ↔ Map at any time.">
+            <DCArtboard id="learn-free" label="Free explore · path picker visible" width={1120} height={780}>
+              <GlossaryLearning mode="free" />
+            </DCArtboard>
+            <DCArtboard id="learn-path" label="In a path · step 3 of 6" width={1120} height={780}>
+              <GlossaryLearning mode="path" pathId="start-here" stepIdx={2} />
+            </DCArtboard>
+            <DCArtboard id="learn-end" label="In a path · final step" width={1120} height={780}>
+              <GlossaryLearning mode="path" pathId="start-here" stepIdx={5} />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="contributor"
+            title="Contributor flow · suggest a term"
+            subtitle="lightweight form. You curate submissions on your end — the right rail spells out the deal so contributors know what to expect.">
+            <DCArtboard id="suggest-empty" label="Empty form" width={680} height={780}>
+              <GlossarySuggest state="empty" />
+            </DCArtboard>
+            <DCArtboard id="suggest-filled" label="Filled form" width={680} height={780}>
+              <GlossarySuggest state="filled" />
+            </DCArtboard>
+            <DCArtboard id="suggest-done" label="Submitted" width={680} height={780}>
+              <GlossarySuggest state="submitted" />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection
+            id="mobile"
+            title="Mobile · A on iOS"
+            subtitle="single-column term cards, sticky filter pills, floating action button for Suggest. Detail is full-screen with a sticky prev/next bar.">
+            <DCArtboard id="m-a-index" label="Mobile · Index" width={460} height={920}>
+              <MobileGlossaryA_Index />
+            </DCArtboard>
+            <DCArtboard id="m-a-detail" label="Mobile · Detail" width={460} height={920}>
+              <MobileGlossaryA_Detail />
+            </DCArtboard>
+            <DCArtboard id="m-c" label="Mobile · Atlas (alternate view)" width={460} height={920}>
+              <MobileGlossaryC />
+            </DCArtboard>
+          </DCSection>
+
+          <DCSection id="notes" title="Design notes">
+            <DCPostIt id="n1" width={240} height={170}>
+              <strong>List ↔ Map is one toggle</strong> in the filter bar.
+              Same data, two ways of looking. No new pages, no separate URLs.
+            </DCPostIt>
+            <DCPostIt id="n2" width={240} height={170}>
+              <strong>Paths are the educational hook.</strong> Free explore is
+              an index; a path is a 5-minute walkthrough with a "why this
+              matters" callout per stop.
+            </DCPostIt>
+            <DCPostIt id="n3" width={240} height={170}>
+              <strong>Difficulty pills</strong> (foundational/intermediate/advanced)
+              let learners self-pace. Foundational terms anchor the Start Here path.
+            </DCPostIt>
+            <DCPostIt id="n4" width={240} height={170}>
+              <strong>Suggest flow is calm.</strong> Right rail tells contributors
+              exactly what happens after submit — review cadence, credit, when it ships.
+            </DCPostIt>
+            <DCPostIt id="n5" width={240} height={170}>
+              <strong>Mobile keeps the toggle.</strong> Cards on mobile match the
+              right-rail cards in Orbit's main app — same visual rhythm.
+            </DCPostIt>
+            <DCPostIt id="n6" width={240} height={170}>
+              <strong>4 starter paths</strong> seed the experience. As more terms
+              are added, you curate new paths from the data — same shape, no engineering.
+            </DCPostIt>
+          </DCSection>
+
+        </DesignCanvas>
+      </div>
+    </>
+  );
+
+  ReactDOM.createRoot(document.getElementById("root")).render(<App />);
+</script>
+</body>
+</html>

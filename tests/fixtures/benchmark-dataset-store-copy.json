@@ -1,0 +1,634 @@
+[
+  {
+    "task": "sa_store_copy",
+    "id": "adult_beginners_portland",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#2A2A2A\",\"heroHeadline\":\"Dance classes for people who've never danced\",\"heroSubheadline\":\"Drop in to contemporary and floor-work classes, no experience needed.\",\"aboutCopy\":\"I started Open Floor Movement because I wanted a room where adults could try dance without feeling behind. Our classes are drop-in, so you can come when it suits you. Bring a friend, or come alone and leave with a little more ease in your body.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 628,
+      "output": 156,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1668,
+    "usd": 0.0001408,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "adult_beginners_portland",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#C2643A\",\"heroHeadline\":\"Dance classes for people who've never danced\",\"heroSubheadline\":\"Drop-in contemporary and floor-work classes, no experience needed, with class cards and monthly memberships.\",\"aboutCopy\":\"I started Open Floor Movement because I wanted a room where nobody needs to know how to dance to walk through the door. Classes are drop-in, so you can come once to see if you like it or come every week. Everything here is built for beginners, and you will leave a little sweatier and a lot less self-conscious.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 628,
+      "output": 654,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 3505,
+    "usd": 0.0003898,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "ballet_vermont",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#2E6B4F\",\"heroHeadline\":\"Everything your dancer needs, all in one place\",\"heroSubheadline\":\"Leotards, tights, ballet shoes, and Nutcracker tickets, ready for pickup at our front desk.\",\"aboutCopy\":\"We run Green Mountain Ballet School for dancers and their families, and we know how quickly the season sneaks up on you. Stop by the front desk before each session to pick up leotards, tights, and shoes that fit. Our annual Nutcracker tickets are available here too, so you can sort it all out in one visit.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 628,
+      "output": 197,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2170,
+    "usd": 0.00016130000000000002,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "ballet_vermont",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#7A3E5C\",\"heroHeadline\":\"Leotards, tights, and shoes for every dancer\",\"heroSubheadline\":\"Pick up your dancewear and Nutcracker tickets at the front desk before each season.\",\"aboutCopy\":\"I started Green Mountain Ballet School to give local dancers a place to train and grow. Our front desk is where families pick up leotards, tights, ballet shoes, and Nutcracker tickets before each season. Stop by anytime, and we will help you find the right fit.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 628,
+      "output": 631,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 3666,
+    "usd": 0.00037830000000000003,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "competition_dallas",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#C8102E\",\"heroHeadline\":\"Four studios. 600 dancers. One standard\",\"heroSubheadline\":\"Team jackets, spirit wear, convention packages, and competition photos, all in one place.\",\"aboutCopy\":\"We run four competition dance studios serving more than 600 dancers, and we know how much goes into every season. This store is where you can order team jackets, spirit wear, convention registration, competition fees, and photo packages without the paperwork piling up. Pick what you need and we will get it to the right studio.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 632,
+      "output": 178,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2032,
+    "usd": 0.00015219999999999999,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "competition_dallas",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#C8102E\",\"heroHeadline\":\"Four studios. 600 dancers. One standard\",\"heroSubheadline\":\"Team jackets, spirit wear, and competition gear for dancers who show up to win.\",\"aboutCopy\":\"We run four competition dance studios across Texas, and we've spent years getting the details right for our dancers and families. Everything you need for competition season is here, from team jackets and spirit wear to convention registration and photo packages. Order what you need and we'll get it to you before the first routine.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 632,
+      "output": 173,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1883,
+    "usd": 0.00014969999999999998,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "edge_very_long",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#8B2E23\",\"heroHeadline\":\"Dance shoes, leotards, and recital tickets for Prairie Wind families\",\"heroSubheadline\":\"Everything your dancer needs, picked up at the front desk during class, since 1998.\",\"aboutCopy\":\"I started Prairie Wind in 1998 in the back half of a feed store with eleven students and one boombox. Today we have three studios and about 340 dancers, from age 3 to 74. Every shoe, bun kit, and T-shirt you buy here helps keep the doors open, and our scholarship fund has covered tuition for 61 kids so far.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 1195,
+      "output": 209,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1805,
+    "usd": 0.000224,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [
+        "headline_max8words"
+      ],
+      "score": 0
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "edge_very_long",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#8B2E26\",\"heroHeadline\":\"Everything your dancer needs, from Prairie Wind\",\"heroSubheadline\":\"Shoes in every size, recital tickets, and gear from our studio family.\",\"aboutCopy\":\"I started Prairie Wind in 1998 in the back half of a feed store on Main Street, with eleven students and one boombox. Twenty-seven years later we have three studios and about 340 students, and our scholarship fund has covered tuition for 61 kids whose families couldn't otherwise afford it. We are still a small-town studio, and we want this store to feel like the rest of it.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 1195,
+      "output": 939,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 4638,
+    "usd": 0.000589,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "edge_very_short",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#E4572E\",\"heroHeadline\":\"Dance classes where kids move and grow\",\"heroSubheadline\":\"Friendly, age-appropriate dance classes for kids, taught by people who love working with children.\",\"aboutCopy\":\"I started Move because I wanted kids to have a place to dance without pressure, just joy and movement. Our classes are built around music, play, and learning new steps at each child's own pace. I hope your child leaves every class smiling and a little more confident.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 580,
+      "output": 160,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2015,
+    "usd": 0.000138,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "edge_very_short",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#2A9D8F\",\"heroHeadline\":\"Dance classes for kids who love to move\",\"heroSubheadline\":\"Friendly, age-based classes where children build rhythm, confidence, and joy in every session.\",\"aboutCopy\":\"I teach kids' dance because I think every child should feel free to move and proud of what their body can do. Classes are small enough for real attention, structured enough to build skills, and playful enough that nobody feels graded. Whether your child is three or thirteen, there's a place for them on the floor.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 580,
+      "output": 655,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 4183,
+    "usd": 0.0003855,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "french_montreal",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#C2703D\",\"heroHeadline\":\"Des cours de danse pour les enfants et ados de Montréal\",\"heroSubheadline\":\"Billets, tenues, cartes de cours et ateliers d'été, tout au même endroit.\",\"aboutCopy\":\"Chez Étincelle, nous enseignons la danse aux enfants et aux adolescents depuis nos studios de Montréal. Nous voulons que chaque élève se sente à l'aise, qu'il progresse à son rythme et qu'il ait hâte à son prochain cours. Vous trouverez ici nos billets pour le spectacle de fin d'année, les vêtements de danse, les cartes de cours et nos ateliers d'été.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 632,
+      "output": 244,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1795,
+    "usd": 0.00018519999999999998,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [
+        "headline_max8words"
+      ],
+      "score": 0
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "french_montreal",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#A8552F\",\"heroHeadline\":\"Danser, grandir et briller ensemble à Montréal\",\"heroSubheadline\":\"Cours, vêtements, billets de spectacle et ateliers d'été pour enfants et adolescents.\",\"aboutCopy\":\"Nous sommes une académie de danse au cœur de Montréal, et nous accueillons les enfants et les adolescents qui veulent apprendre, bouger et se découvrir. Chaque année, nos élèves présentent leur travail lors du spectacle de fin d'année, et nous voyons leur confiance grandir sur scène. Vous trouverez ici les billets, les vêtements de danse, les cartes de cours et nos ateliers d'été.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 632,
+      "output": 908,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 4268,
+    "usd": 0.0005172,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "hiphop_atlanta",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#FF3B30\",\"heroHeadline\":\"Hip Hop, Breaking, and House in Atlanta\",\"heroSubheadline\":\"Drop-in classes, crew gear, and tickets for ages 8 and up.\",\"aboutCopy\":\"We are a dance collective in Atlanta teaching hip hop, breaking, and house to kids and adults aged 8 and up. Come take a drop-in class, grab a hoodie or tee for your crew, or get tickets to our spring showcase. Everyone is welcome on the floor, no matter where you started.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 636,
+      "output": 190,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2969,
+    "usd": 0.0001586,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "hiphop_atlanta",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#FF2D55\",\"heroHeadline\":\"Hip hop, breaking, and house in Atlanta\",\"heroSubheadline\":\"Hoodies, team tees, drop-in passes, and spring showcase tickets for ages 8 and up.\",\"aboutCopy\":\"We're Block Party Dance Collective, a crew teaching hip hop, breaking, and house in Atlanta. Our classes are open to dancers ages 8 and up, whether it's your first day in a studio or your fifth year on the floor. Grab a crew hoodie, drop into a class, and come see what we've been working on at the spring showcase.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 636,
+      "output": 767,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 5517,
+    "usd": 0.0004471,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "japanese_tokyo",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#D4577A\",\"heroHeadline\":\"子どもたちの踊る時間を、もっと身近に\",\"heroSubheadline\":\"バレエとジャズダンスのレッスン回数券と発表会チケットをお届けします。\",\"aboutCopy\":\"さくらダンススタジオでは、子どもたちが体を動かす楽しさを感じられるバレエとジャズダンスのレッスンを行っています。通いやすいように回数券もご用意しました。スタジオオリジナルのTシャツとトートバッグも、レッスンの日の持ち物にぜひどうぞ。\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 641,
+      "output": 206,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1900,
+    "usd": 0.00016710000000000002,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "japanese_tokyo",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#E87A9B\",\"heroHeadline\":\"子どものためのバレエとジャズダンススタジオ\",\"heroSubheadline\":\"レッスン回数券、発表会チケット、スタジオオリジナルグッズをご用意しています。\",\"aboutCopy\":\"さくらダンススタジオは、子どもたちが体を動かす楽しさを感じられる場所をめざしています。バレエとジャズダンスのレッスンを中心に、一人ひとりのペースに合わせて指導しています。レッスン回数券や発表会のチケット、スタジオオリジナルのTシャツとトートバッグもぜひご覧ください。\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 641,
+      "output": 224,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1960,
+    "usd": 0.00017610000000000002,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "kathak_newjersey",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#B5562B\",\"heroHeadline\":\"Kathak and Bharatanatyam classes in Edison\",\"heroSubheadline\":\"Classes for ages 5 and up, plus ghungroo, practice saris, and showcase tickets.\",\"aboutCopy\":\"I teach Kathak and Bharatanatyam to students from age five and up at Nritya Kala Academy in Edison, NJ. Our classes are built around clear technique, patient correction, and a lot of joy in the footwork. Browse our class bundles, pick up your ghungroo and practice saris, and come see our students perform at the yearly showcase.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 643,
+      "output": 209,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2993,
+    "usd": 0.0001688,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "kathak_newjersey",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#B5562B\",\"heroHeadline\":\"Kathak and Bharatanatyam classes in Edison\",\"heroSubheadline\":\"Classes for ages 5 and up, plus ghungroo, practice saris, and showcase tickets.\",\"aboutCopy\":\"We teach Kathak and Bharatanatyam to students from age five and up, at a pace that suits beginners and returning dancers alike. Each year we close the season with a showcase in Edison, NJ, where students perform for family and friends. Everything you need for class, from ghungroo anklet bells to practice saris, is available right here in the shop.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 643,
+      "output": 851,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 5044,
+    "usd": 0.0004898,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "latin_miami",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#C2552B\",\"heroHeadline\":\"Learn to dance salsa, bachata, and ballroom\",\"heroSubheadline\":\"Group classes, private lessons, and social nights for adults, whether you have never danced before or not.\",\"aboutCopy\":\"I started Salsa Con Sabor because I wanted a friendly room where adults could learn to move to music without feeling out of place. Our classes are built for beginners, so you can start with the basics and build confidence at your own pace. Grab a class pack, book a private lesson, or come out for a social night and dance with us.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 631,
+      "output": 190,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2207,
+    "usd": 0.0001581,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [
+        "subheadline_max15words"
+      ],
+      "score": 0
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "latin_miami",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#C2552B\",\"heroHeadline\":\"Learn salsa, bachata, and ballroom with us\",\"heroSubheadline\":\"Group classes, private lessons, social nights, and shoes for adult beginners ready to dance.\",\"aboutCopy\":\"We teach salsa, bachata, and ballroom to adults who are starting from zero, and we know that first night can feel nerve-wracking. Our classes are patient, friendly, and built around getting you dancing with confidence. Pick a class pack, book a few private lessons, or come out to a social night and practice with the room.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 631,
+      "output": 192,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2115,
+    "usd": 0.0001591,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "spanish_flamenco",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#C0392B\",\"heroHeadline\":\"Zapatos, faldas y ritmo de flamenco en Sevilla\",\"heroSubheadline\":\"Calzado, trajes y clases para bailar flamenco, más entradas para nuestros tablaos mensuales.\",\"aboutCopy\":\"Somos Estudio Duende Flamenco, y llevamos años vistiendo y enseñando a bailadores de todos los niveles. Aquí encontrarás zapatos de baile, faldas de volantes, castañuelas y paquetes de clases. Cada mes organizamos un tablao en Sevilla, así que ven a vernos bailar.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 631,
+      "output": 223,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2127,
+    "usd": 0.0001746,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "spanish_flamenco",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#B01E23\",\"heroHeadline\":\"Flamenco shoes, skirts, and classes from Sevilla\",\"heroSubheadline\":\"Shoes, skirts, castanets, classes, and tickets for our monthly tablaos in Sevilla.\",\"aboutCopy\":\"We are Estudio Duende Flamenco, and we make it easier to dance flamenco with shoes, skirts, and castanets that fit well and hold up to real floor work. We also run classes and monthly tablaos here in Sevilla, so you can learn, practice, and then perform or watch. Come try on a pair of shoes and see how it feels to move with a little duende.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 631,
+      "output": 787,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 5041,
+    "usd": 0.00045660000000000004,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [
+        "about_first_person"
+      ],
+      "score": 0
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "tap_banned_words_in_input",
+    "config": "haiku-low",
+    "text": "{\"accentColor\":\"#B5562E\",\"heroHeadline\":\"Tap shoes and tap lessons from two sisters\",\"heroSubheadline\":\"Shoes, extra taps, and recital tickets for dancers of every age and level.\",\"aboutCopy\":\"We are two sisters who grew up with tap running through our house, and we still love the sound of a good shuffle on a wooden floor. We sell the shoes, extra taps, and recital tickets our students need, and we want anyone who loves rhythm to feel at home here.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 648,
+      "output": 170,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 1879,
+    "usd": 0.0001498,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  },
+  {
+    "task": "sa_store_copy",
+    "id": "tap_banned_words_in_input",
+    "config": "haiku-med",
+    "text": "{\"accentColor\":\"#B5651D\",\"heroHeadline\":\"Tap shoes and rhythm from two sisters\",\"heroSubheadline\":\"Shoes, extra taps, and recital tickets for dancers of every age and level.\",\"aboutCopy\":\"We are two sisters who grew up tapping on kitchen floors, and we still love the sound a good rhythm makes. Our studio is tap only, so every class and every product is built around that one thing. Stop by, pick out your first pair of shoes, and we will help you find a sound you are proud of.\"}",
+    "stop": "end_turn",
+    "usage": {
+      "input": 648,
+      "output": 178,
+      "cacheRead": 0,
+      "cacheWrite": 0
+    },
+    "ms": 2029,
+    "usd": 0.0001538,
+    "grade": {
+      "ok": true,
+      "empty": false,
+      "refusal": false,
+      "truncated": false,
+      "parsed": true,
+      "valid": true,
+      "schemaErrors": [],
+      "ruleFails": [],
+      "score": 1
+    }
+  }
+]

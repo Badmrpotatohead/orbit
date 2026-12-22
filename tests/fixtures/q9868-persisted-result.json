@@ -1,0 +1,7 @@
+{
+  "queueRowId": 9868,
+  "promptNumber": "5631",
+  "exitCode": 0,
+  "spawnMode": "pty",
+  "completionReport": "<completion_report>\nSTATUS: Shipped\nSUMMARY: Added baseline-relative hunk attribution, frozen evidence snapshots, shared-index recovery, contender checks, evidence metrics, and user-safe guard messaging.\nFILES: context/audits/audit-hunk-ownership-gap-5631.md, src/hunk-attribution.js, src/protected-pre-commit.js, src/protected-run-launch.js, src/protected-run.js, src/queue-finalization.js, src/routes/agent.js, src/routes/daily-summary.js, src/server.js, src/staged-patch.js, src/watcher.js, tests/fixtures/hunk-attribution-5631.json, tests/hunk-attribution-5631.test.mjs, tests/protected-commit-guard-5349.test.mjs\nCOMMIT: 453f32c1\nNOTES: Dedicated replay/shared-tree tests and 28 compatibility checks passed. The broader release gate exposed an unrelated verdict-finalization timeout after commit and push verification.\nTOKENS: unknown\n</completion_report>"
+}

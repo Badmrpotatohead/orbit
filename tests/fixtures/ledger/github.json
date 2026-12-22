@@ -1,0 +1,18 @@
+{
+  "provenance": {
+    "source": "https://docs.github.com/en/rest/billing/usage",
+    "description": "Recorded public GitHub organization usage response example. Not a captured customer billing account. Personal/org currency envelopes and legacy/auth variants below are explicit offline contract fixtures.",
+    "legacySource": "https://github.blog/changelog/2025-09-26-product-specific-billing-apis-are-closing-down/"
+  },
+  "recordedReport": {"usageItems":[{"date":"2023-08-01","product":"Actions","sku":"Actions Linux","quantity":100,"unitType":"minutes","pricePerUnit":0.008,"grossAmount":0.8,"discountAmount":0,"netAmount":0.8,"organizationName":"GitHub","repositoryName":"github/example"}]},
+  "personal": {"account":{"login":"fixture-user","type":"User"},"report":{"currency":"USD","usageItems":[
+    {"date":"2026-01-02","product":"Actions","sku":"Actions Linux","quantity":100,"unitType":"minutes","pricePerUnit":"0.008","grossAmount":"0.80","discountAmount":"0.20","netAmount":"0.60","repositoryName":"fixture-user/alpha"},
+    {"date":"2026-01-03","product":"Packages","sku":"Packages bandwidth","quantity":2,"unitType":"GB","pricePerUnit":"0.50","grossAmount":"1.00","discountAmount":"0.25","netAmount":"0.75","repositoryName":"beta"}
+  ]}},
+  "organization": {"account":{"login":"fixture-org","type":"Organization"},"report":{"currency":"EUR","usageItems":[
+    {"date":"2026-01-02","product":"Actions","sku":"Actions Linux","quantity":100,"unitType":"minutes","pricePerUnit":"0.008","grossAmount":"0.80","discountAmount":"0.10","netAmount":"0.70","repositoryName":"fixture-org/alpha"},
+    {"date":"2026-01-03","product":"Packages","sku":"Packages bandwidth","quantity":2,"unitType":"GB","pricePerUnit":"0.50","grossAmount":"1.00","discountAmount":"0.40","netAmount":"0.60","repositoryName":"fixture-org/beta"}
+  ]}},
+  "legacy": {"reportStatus":404,"actions":{"total_minutes_used":2100,"total_paid_minutes_used":100,"included_minutes":2000,"minutes_used_breakdown":{"UBUNTU":2100}},"packages":{"total_gigabytes_bandwidth_used":2,"total_paid_gigabytes_bandwidth":1,"included_gigabytes_bandwidth":1},"shared-storage":{"estimated_paid_storage_for_month":2,"estimated_storage_for_month":3,"days_left_in_billing_cycle":0}},
+  "unauthorized": {"status":403,"body":{"message":"Resource not accessible by personal access token"}}
+}

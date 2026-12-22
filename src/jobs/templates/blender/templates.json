@@ -1,0 +1,91 @@
+[
+  {
+    "id": "blender.render_frame@1",
+    "script": "render_frame.py",
+    "files": [
+      "render_frame.py",
+      "scene_guard.py"
+    ],
+    "maxRuntimeSec": 1800
+  },
+  {
+    "id": "blender.render_animation@1",
+    "script": "render_animation.py",
+    "files": [
+      "render_animation.py",
+      "scene_guard.py",
+      "template_common.py"
+    ],
+    "maxRuntimeSec": 3600
+  },
+  {
+    "id": "blender.export_glb@1",
+    "script": "export_glb.py",
+    "files": [
+      "export_glb.py",
+      "scene_guard.py",
+      "template_common.py"
+    ],
+    "maxRuntimeSec": 600
+  },
+  {
+    "id": "blender.export_model@1",
+    "script": "export_model.py",
+    "files": [
+      "export_model.py",
+      "export_glb.py",
+      "scene_guard.py",
+      "template_common.py"
+    ],
+    "maxRuntimeSec": 600
+  },
+  {
+    "id": "blender.turntable@1",
+    "script": "turntable.py",
+    "files": [
+      "turntable.py",
+      "scene_guard.py",
+      "template_common.py"
+    ],
+    "maxRuntimeSec": 3600
+  },
+  {
+    "id": "blender.bake@1",
+    "script": "bake.py",
+    "files": [
+      "bake.py",
+      "scene_guard.py",
+      "template_common.py"
+    ],
+    "maxRuntimeSec": 3600
+  },
+  {
+    "id": "blender.scene_check@1",
+    "script": "scene_check.py",
+    "files": [
+      "scene_check.py",
+      "template_common.py",
+      "scene_guard.py"
+    ],
+    "maxRuntimeSec": 300
+  },
+  {
+    "id": "blender.contact_sheet@1",
+    "script": "contact_sheet.py",
+    "files": [
+      "contact_sheet.py",
+      "template_common.py",
+      "scene_guard.py"
+    ],
+    "maxRuntimeSec": 1800
+  },
+  {
+    "id": "orbit.isolation_probe@1",
+    "script": "isolation_probe.py",
+    "files": [
+      "isolation_probe.py"
+    ],
+    "selftestOnly": true,
+    "maxRuntimeSec": 300
+  }
+]

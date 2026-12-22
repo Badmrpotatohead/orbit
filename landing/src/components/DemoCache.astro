@@ -1,0 +1,22 @@
+---
+const base = String(import.meta.env.PUBLIC_DEMO_URL ?? '').trim();
+---
+<span hidden data-demo-cache-base={base}></span>
+<script>
+  import { warmCache } from '../lib/demo-cache';
+  const raw = document.querySelector<HTMLElement>('[data-demo-cache-base]')?.dataset.demoCacheBase;
+  if (raw && /^https?:\/\//i.test(raw)) {
+    const base = raw.replace(/[?#].*$/, '').replace(/\/?$/, '/');
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('a[href]')].filter((link) => new URL(link.href).pathname === '/demo');
+    if (location.pathname === '/' || links.length) {
+      const warm = () => warmCache(base);
+      links.forEach((link) => { link.addEventListener('pointerenter', warm, { once: true }); link.addEventListener('focus', warm, { once: true }); });
+      const idle = () => {
+        if ('requestIdleCallback' in window) window.requestIdleCallback(warm);
+        else setTimeout(warm, 0);
+      };
+      if (document.readyState === 'complete') idle();
+      else addEventListener('load', idle, { once: true });
+    }
+  }
+</script>

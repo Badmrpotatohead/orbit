@@ -1,0 +1,4022 @@
+{
+  "_buildReport": {
+    "omittedPaths": [
+      {
+        "pathId": "video-model-landscape",
+        "title": "Video generation provider landscape",
+        "visibility": {
+          "classification": "stale/risky-needs-review",
+          "includeInPublicExport": false,
+          "publicSafe": false,
+          "reason": "One or more steps need editorial freshness review before publishing."
+        }
+      },
+      {
+        "pathId": "design-tools-old-and-new",
+        "title": "Design Tools Old and New",
+        "visibility": {
+          "classification": "stale/risky-needs-review",
+          "includeInPublicExport": false,
+          "publicSafe": false,
+          "reason": "One or more steps need editorial freshness review before publishing."
+        }
+      }
+    ]
+  },
+  "buildNotes": [
+    "Generated from the Atlas draft and public glossary export.",
+    "Editorial path order is preserved from the draft source.",
+    "Internal-only glossary references are omitted instead of linked.",
+    "Every source path is either exported or listed in heldPaths; sourcePathCount === pathCount + heldPathCount."
+  ],
+  "contentWarnings": [
+    {
+      "message": "1 private or review-blocked step(s) were omitted from the public Atlas export.",
+      "pathId": "orbit-agent-tool-loop",
+      "type": "omitted-private-steps"
+    },
+    {
+      "message": "1 private or review-blocked step(s) were omitted from the public Atlas export.",
+      "pathId": "video-model-landscape",
+      "type": "omitted-private-steps"
+    },
+    {
+      "message": "2 private or review-blocked step(s) were omitted from the public Atlas export.",
+      "pathId": "design-tools-old-and-new",
+      "type": "omitted-private-steps"
+    }
+  ],
+  "generatedAt": null,
+  "heldPathCount": 2,
+  "heldPaths": [
+    {
+      "classification": "stale/risky-needs-review",
+      "id": "video-model-landscape",
+      "reason": "One or more steps need editorial freshness review before publishing.",
+      "title": "Video generation provider landscape"
+    },
+    {
+      "classification": "stale/risky-needs-review",
+      "id": "design-tools-old-and-new",
+      "reason": "One or more steps need editorial freshness review before publishing.",
+      "title": "Design Tools Old and New"
+    }
+  ],
+  "pathCount": 28,
+  "paths": [
+    {
+      "category": "Git fundamentals",
+      "color": "#7C4A8E",
+      "description": "",
+      "id": "git-first-sync",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "git-first-sync",
+      "sourceOrder": 1,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Repository",
+            "slug": "repository",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "repository",
+          "term": "Repository",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start here because every later Git action needs a project history to act on. The learner needs to know what is being tracked before deciding what should change."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Working directory",
+            "slug": "working-directory",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "working-directory",
+          "term": "Working directory",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "This is where the learner's unsaved edits first appear, so it connects the abstract repository to the files they can see and change."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Staging area",
+            "slug": "staging-area",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "staging-area",
+          "term": "Staging area",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "After edits exist, staging teaches the learner how to choose which pieces belong in the next saved unit instead of committing everything blindly."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Commit",
+            "slug": "commit",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "commit",
+          "term": "Commit",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Once changes are staged, committing turns a loose set of edits into a named checkpoint that other Git operations can move, share, or undo."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Remote",
+            "slug": "remote",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "remote",
+          "term": "Remote",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "A local checkpoint is not yet collaboration-ready; introducing the remote explains where the shared copy of the work will live."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Push",
+            "slug": "push",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "push",
+          "term": "Push",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Push is the handoff from private progress to shared history, making it the natural endpoint for a first successful Git loop."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Git fundamentals"
+      ],
+      "title": "First local-to-remote Git sync",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Git fundamentals",
+      "color": "#3A8758",
+      "description": "",
+      "id": "branch-to-review",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "branch-to-review",
+      "sourceOrder": 2,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Branch",
+            "slug": "branch",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "branch",
+          "term": "Branch",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "The journey starts with isolation, because reviewable work needs a separate line of development before it can be compared safely."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Merge",
+            "slug": "merge",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "merge",
+          "term": "Merge",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "After branch work exists, merge explains the eventual goal: integrating that isolated work back into the main code path."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Conflict",
+            "slug": "conflict",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "conflict",
+          "term": "Conflict",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Conflict belongs here because it is the practical obstacle learners hit when two branches cannot be combined automatically."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Pull request",
+            "slug": "pull-request",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "pull-request",
+          "term": "Pull request",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Once the learner understands branch integration, a pull request frames that integration as a visible review and discussion process."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "GitHub",
+            "slug": "github",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "github",
+          "term": "GitHub",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GitHub gives the review workflow a concrete home, showing where branches, pull requests, comments, and checks usually meet."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Git fundamentals",
+        "Version control and collaboration"
+      ],
+      "title": "Branch work into review",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "AI providers and models",
+      "color": "#2E5DA8",
+      "description": "",
+      "id": "ai-provider-model-choice",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "ai-provider-model-choice",
+      "sourceOrder": 3,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Chat model",
+            "slug": "chat-model",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "chat-model",
+          "term": "Chat model",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start with the familiar quick-response mode so the learner can recognize when an answer prioritizes speed over extended deliberation."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Reasoning model",
+            "slug": "reasoning-model",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "reasoning-model",
+          "term": "Reasoning model",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Reasoning models introduce the contrasting behavior of spending more internal work on a hard answer before replying."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Reasoning effort",
+            "slug": "reasoning-effort",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "reasoning-effort",
+          "term": "Reasoning effort",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Effort makes that tradeoff a setting the learner can choose instead of treating it as a fixed property of the model."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Token",
+            "slug": "token",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "token",
+          "term": "Token",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Tokens explain the unit consumed by both the answer and the model's hidden thinking work."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Token budget",
+            "slug": "token-budget",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "token-budget",
+          "term": "Token budget",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "A budget closes the path by showing how a team constrains the cost and duration of more careful reasoning."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "AI providers and models"
+      ],
+      "title": "Thinking effort: quick answers or careful ones",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "AI providers and models",
+      "color": "#B58A2E",
+      "description": "",
+      "id": "claude-capability-ladder",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "claude-capability-ladder",
+      "sourceOrder": 4,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Anthropic",
+            "slug": "anthropic",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "anthropic",
+          "term": "Anthropic",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start with Anthropic so the learner can place the Claude family with its provider before comparing capability tiers."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "OpenAI",
+            "slug": "openai",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "openai",
+          "term": "OpenAI",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "OpenAI adds the second provider, making clear that the ladder compares equivalent roles across two model families."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Claude (model family)",
+            "slug": "claude-model-family",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "claude-model-family",
+          "term": "Claude (model family)",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Claude groups Anthropic's tiers under one family before the individual capability steps begin."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "GPT (model family)",
+            "slug": "gpt-model-family",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "gpt-model-family",
+          "term": "GPT (model family)",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GPT provides the parallel OpenAI family so the learner can follow its tiers on the same capability ladder."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Haiku",
+            "slug": "haiku",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "haiku",
+          "term": "Haiku",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Haiku starts the capability sequence as the lightweight Claude tier for routine work."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Luna",
+            "slug": "luna",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "luna",
+          "term": "Luna",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Luna shares the lightweight rung, showing the comparable GPT tier alongside Haiku."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Sonnet",
+            "slug": "sonnet",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "sonnet",
+          "term": "Sonnet",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Sonnet raises the ladder to a more capable Claude tier for work that needs a stronger balance of speed and depth."
+        },
+        {
+          "order": 8,
+          "resolution": {
+            "resolvedTerm": "Sol",
+            "slug": "sol",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "sol",
+          "term": "Sol",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Sol is the corresponding GPT step, keeping the comparison focused on capability rather than provider preference."
+        },
+        {
+          "order": 9,
+          "resolution": {
+            "resolvedTerm": "Opus",
+            "slug": "opus",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "opus",
+          "term": "Opus",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Opus introduces the next higher Claude tier for difficult work that needs deeper reasoning."
+        },
+        {
+          "order": 10,
+          "resolution": {
+            "resolvedTerm": "Astra",
+            "slug": "astra",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "astra",
+          "term": "Astra",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Astra supplies the matching higher GPT tier before the ladder reaches its highest Claude tier."
+        },
+        {
+          "order": 11,
+          "resolution": {
+            "resolvedTerm": "Fable",
+            "slug": "fable",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "fable",
+          "term": "Fable",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Fable completes the capability ladder as the highest Claude tier in this comparison."
+        },
+        {
+          "order": 12,
+          "resolution": {
+            "resolvedTerm": "Claude Code",
+            "slug": "claude-code",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "claude-code",
+          "term": "Claude Code",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Claude Code shows how a Claude model becomes a coding agent that can work with project files and tools."
+        },
+        {
+          "order": 13,
+          "resolution": {
+            "resolvedTerm": "Codex CLI",
+            "slug": "codex-cli",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "codex-cli",
+          "term": "Codex CLI",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Codex CLI completes the path with the corresponding terminal coding-agent experience for GPT models."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "AI providers and models",
+        "AI agents and harnesses"
+      ],
+      "title": "One model ladder: Claude and GPT",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "AI providers and models",
+      "color": "#B23A3A",
+      "description": "",
+      "id": "retrieval-memory-stack",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "retrieval-memory-stack",
+      "sourceOrder": 5,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Embedding",
+            "slug": "embedding",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "embedding",
+          "term": "Embedding",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Embeddings come first because retrieval systems need a way to turn meaning into searchable vectors before they can recall anything useful."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "RAG",
+            "slug": "rag",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "rag",
+          "term": "RAG",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "RAG uses those vectors to bring outside knowledge into a model session, making it the first complete pattern after embeddings."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Pinecone",
+            "slug": "pinecone",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "pinecone",
+          "term": "Pinecone",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Pinecone gives the abstract retrieval pattern an external managed database where those vectors can actually live."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Chroma",
+            "slug": "chroma",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "chroma",
+          "term": "Chroma",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Chroma adds a local or developer-friendly alternative, helping learners compare managed retrieval with lighter-weight setups."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Context window",
+            "slug": "context-window",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "context-window",
+          "term": "Context window",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Context window matters after retrieval because it explains the hard limit that retrieved material still has to fit inside."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Token",
+            "slug": "token",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "token",
+          "term": "Token",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Tokens are the unit that makes the context limit measurable, so they close the loop from search result to model input budget."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "AI providers and models",
+        "Hosting",
+        "infrastructure",
+        "databases"
+      ],
+      "title": "Retrieval memory for long-context work",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Orbit-internal concepts",
+      "color": "#7B4F1E",
+      "description": "",
+      "id": "orbit-agent-tool-loop",
+      "publicSafety": {
+        "hasPrivateOmissions": true,
+        "omittedStepCount": 1
+      },
+      "slug": "orbit-agent-tool-loop",
+      "sourceOrder": 6,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Apollo",
+            "slug": "apollo",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "apollo",
+          "term": "Apollo",
+          "visibility": {
+            "classification": "public-safe Orbit product education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "Orbit product education phrased for public documentation."
+          },
+          "why": "Apollo starts the path because it is Orbit's concrete bridge between user intent, project context, and executable agent work."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "MCP (Model Context Protocol)",
+            "slug": "mcp-model-context-protocol",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "mcp-model-context-protocol",
+          "term": "MCP (Model Context Protocol)",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "MCP shows the protocol boundary where Orbit-connected services become callable tools for an agent."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Tool use",
+            "slug": "tool-use",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "tool-use",
+          "term": "Tool use",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Tool use is the visible behavior MCP enables, turning the agent from a text generator into a system that can inspect and act."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Function calling",
+            "slug": "function-calling",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "function-calling",
+          "term": "Function calling",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Function calling explains the structured request shape behind many tool interactions, so learners can distinguish protocol from invocation."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Agentic loop",
+            "slug": "agentic-loop",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "agentic-loop",
+          "term": "Agentic loop",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "After individual calls, the agentic loop shows how observation, decision, action, and revision repeat during real work."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Token budget",
+            "slug": "token-budget",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "token-budget",
+          "term": "Token budget",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Token budget closes the path by showing the resource pressure that can end or distort long-running agent work."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Orbit-internal concepts",
+        "AI agents and harnesses",
+        "Concepts and methodology"
+      ],
+      "title": "How Orbit agents use tools",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe Orbit product education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Public product path with internal-only steps omitted from the website export."
+      }
+    },
+    {
+      "category": "AI agents and harnesses",
+      "color": "#A65A2C",
+      "description": "",
+      "id": "coding-harness-landscape",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "coding-harness-landscape",
+      "sourceOrder": 7,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Codex CLI",
+            "slug": "codex-cli",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "codex-cli",
+          "term": "Codex CLI",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start with a terminal-native harness because it highlights direct project editing and command execution as the core workflow."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Claude Code",
+            "slug": "claude-code",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "claude-code",
+          "term": "Claude Code",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Claude Code provides a nearby comparison point, helping learners separate the coding-agent pattern from one provider's model choices."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Aider",
+            "slug": "aider",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "aider",
+          "term": "Aider",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Aider belongs next because it shows a Git-centered approach where the harness is tightly connected to patch review and commits."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Cline",
+            "slug": "cline",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "cline",
+          "term": "Cline",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Cline moves the same agent pattern into the editor, so learners see how tool access changes when work happens inside an IDE."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Cursor",
+            "slug": "cursor",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "cursor",
+          "term": "Cursor",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Cursor broadens the view from one agent extension to an AI-first editor where chat, edits, and codebase search are integrated."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Windsurf",
+            "slug": "windsurf",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "windsurf",
+          "term": "Windsurf",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Windsurf is useful here because it sits close to Cursor while emphasizing more autonomous flow and project-level awareness."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Devin",
+            "slug": "devin",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "devin",
+          "term": "Devin",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Devin is the endpoint because it represents the more autonomous software-engineer-agent ambition beyond editor assistance."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "AI agents and harnesses"
+      ],
+      "title": "Coding harness landscape",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "AI agents and harnesses",
+      "color": "#2E8A8A",
+      "description": "",
+      "id": "vibe-to-ui-deploy",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "vibe-to-ui-deploy",
+      "sourceOrder": 8,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Bolt",
+            "slug": "bolt",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "bolt",
+          "term": "Bolt",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Bolt starts the path as a prompt-to-app surface where learners can see an idea become runnable UI quickly."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Lovable",
+            "slug": "lovable",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "lovable",
+          "term": "Lovable",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Lovable follows because it occupies the same generation space while pushing the learner to compare productized app-building workflows."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "v0",
+            "slug": "v0",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "v0",
+          "term": "v0",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "v0 narrows the journey toward UI generation, making component structure and frontend polish the next focus."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "shadcn/ui",
+            "slug": "shadcn-ui",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "shadcn-ui",
+          "term": "shadcn/ui",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "shadcn/ui matters after v0 because generated interfaces often rely on reusable component systems rather than one-off markup."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Tailwind CSS",
+            "slug": "tailwind-css",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "tailwind-css",
+          "term": "Tailwind CSS",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Tailwind explains the styling layer those component systems commonly use, so the learner can reason about generated visual changes."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Next.js",
+            "slug": "next-js",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "next-js",
+          "term": "Next.js",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Next.js turns the generated UI into an application framework with routing, rendering, and deployment conventions."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Vercel",
+            "slug": "vercel",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "vercel",
+          "term": "Vercel",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Vercel closes the loop by showing where a Next.js-based generated app can be previewed and shipped."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "AI agents and harnesses",
+        "Browsers",
+        "runtimes",
+        "frameworks",
+        "Build/deploy tooling"
+      ],
+      "title": "From app prompt to hosted UI",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Local models and inference",
+      "color": "#7C4A8E",
+      "description": "",
+      "id": "running-your-first-local-model",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "running-your-first-local-model",
+      "sourceOrder": 9,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Ollama",
+            "slug": "ollama",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "ollama",
+          "term": "Ollama",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Ollama is the easiest entry point — run it once and you have a local model responding to prompts without understanding the engine beneath."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "llama.cpp",
+            "slug": "llama-cpp",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "llama-cpp",
+          "term": "llama.cpp",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "llama.cpp explains the engine Ollama is built on, revealing why local inference works on ordinary laptop hardware."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "GGUF",
+            "slug": "gguf",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "gguf",
+          "term": "GGUF",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GGUF is the file format you'll download — knowing it helps you choose the right quantization level for your machine."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Quantization",
+            "slug": "quantization",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "quantization",
+          "term": "Quantization",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Quantization explains why a 70B model can fit on a laptop. It's the most important concept for anyone choosing between local model variants."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "vLLM",
+            "slug": "vllm",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "vllm",
+          "term": "vLLM",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "vLLM is the production step up — once local testing works, vLLM shows how to serve the same model to multiple users efficiently."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Hugging Face",
+            "slug": "hugging-face",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "hugging-face",
+          "term": "Hugging Face",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Hugging Face is where you find model files, compare variants, and read community benchmarks before committing to a local deployment."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Local models and inference",
+        "Hosting",
+        "infrastructure",
+        "databases"
+      ],
+      "title": "Running Your First Local Model",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Build/deploy tooling",
+      "color": "#2E5DA8",
+      "description": "",
+      "id": "mobile-release-tracks",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "mobile-release-tracks",
+      "sourceOrder": 10,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Capacitor",
+            "slug": "capacitor",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "capacitor",
+          "term": "Capacitor",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Capacitor starts the path because it explains how a web app can become an installable mobile app shell."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "WKWebView",
+            "slug": "wkwebview",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "wkwebview",
+          "term": "WKWebView",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "WKWebView matters next because it is the iOS runtime surface that hybrid apps ultimately depend on."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "React Native",
+            "slug": "react-native",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "react-native",
+          "term": "React Native",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "React Native provides the nearby alternative, helping learners compare hybrid web shells with native-rendered app frameworks."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Expo",
+            "slug": "expo",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "expo",
+          "term": "Expo",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Expo belongs after React Native because it shows the managed workflow that simplifies builds and device testing."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Fastlane",
+            "slug": "fastlane",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "fastlane",
+          "term": "Fastlane",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Fastlane enters once there is a mobile app to ship, automating the signing and store-release chores that otherwise slow teams down."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "TestFlight",
+            "slug": "testflight",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "testflight",
+          "term": "TestFlight",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "TestFlight is the iOS beta lane, so it shows how a build reaches real testers before public release."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Play Store internal testing",
+            "slug": "play-store-internal-testing",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "play-store-internal-testing",
+          "term": "Play Store internal testing",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "The Android internal track completes the comparison by showing the parallel fast-feedback path for Google Play."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Build/deploy tooling",
+        "Browsers",
+        "runtimes",
+        "frameworks"
+      ],
+      "title": "Mobile app release tracks",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Browsers",
+      "color": "#B58A2E",
+      "description": "",
+      "id": "frontend-edge-deploy",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "frontend-edge-deploy",
+      "sourceOrder": 11,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "React",
+            "slug": "react",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "react",
+          "term": "React",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "React is the component foundation, so the learner starts with the UI model that many modern frontend stacks share."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Next.js",
+            "slug": "next-js",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "next-js",
+          "term": "Next.js",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Next.js adds routing, rendering, and production conventions on top of React, turning components into a deployable app."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Vercel",
+            "slug": "vercel",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "vercel",
+          "term": "Vercel",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Vercel is introduced after Next.js because it is the most direct deployment target for that framework's conventions."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Netlify",
+            "slug": "netlify",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "netlify",
+          "term": "Netlify",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Netlify gives the learner a second hosting model to compare, especially around static builds and serverless functions."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Cloudflare Pages",
+            "slug": "cloudflare-pages",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "cloudflare-pages",
+          "term": "Cloudflare Pages",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Cloudflare Pages expands the comparison to edge-network deployment and tight integration with Cloudflare's platform."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "DNS",
+            "slug": "dns",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "dns",
+          "term": "DNS",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "DNS belongs last because deployment is not truly reachable until a domain points users to the hosted application."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Browsers",
+        "runtimes",
+        "frameworks",
+        "Build/deploy tooling",
+        "Misc tech terms"
+      ],
+      "title": "Frontend framework to edge hosting",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Operating systems and shells",
+      "color": "#B23A3A",
+      "description": "",
+      "id": "container-backend-deploy",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "container-backend-deploy",
+      "sourceOrder": 12,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Linux",
+            "slug": "linux",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "linux",
+          "term": "Linux",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Linux starts the path because most containerized backend workloads ultimately run on Linux-based environments."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Docker",
+            "slug": "docker",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "docker",
+          "term": "Docker",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Docker gives the learner the packaging abstraction that makes those Linux workloads portable across machines and hosts."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Dockerfile",
+            "slug": "dockerfile",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "dockerfile",
+          "term": "Dockerfile",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "The Dockerfile is the recipe for the image, so it appears before multi-service orchestration or cloud deployment."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Docker Compose",
+            "slug": "docker-compose",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "docker-compose",
+          "term": "Docker Compose",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Compose matters after a single image because real local backends often need an app plus databases or supporting services."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Kubernetes",
+            "slug": "kubernetes",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "kubernetes",
+          "term": "Kubernetes",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Kubernetes shows the scaled orchestration version of the same container idea when one machine is no longer enough."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Railway",
+            "slug": "railway",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "railway",
+          "term": "Railway",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Railway brings the path back to a simpler hosted backend option for teams that want deployment without managing Kubernetes directly."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Render",
+            "slug": "render",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "render",
+          "term": "Render",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Render closes the comparison with another managed platform that can host backend services and databases with less infrastructure overhead."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Operating systems and shells",
+        "Build/deploy tooling",
+        "Hosting",
+        "infrastructure",
+        "databases"
+      ],
+      "title": "Containers to backend deployment",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Image",
+      "color": "#7B4F1E",
+      "description": "",
+      "id": "visual-generation-pipeline",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "visual-generation-pipeline",
+      "sourceOrder": 13,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "DALL-E",
+            "slug": "dall-e",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "dall-e",
+          "term": "DALL-E",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "DALL-E starts the path as a recognizable hosted image model, giving learners a concrete product before the underlying technique."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "FLUX",
+            "slug": "flux",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "flux",
+          "term": "FLUX",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "FLUX follows because it introduces a strong modern image model outside the OpenAI-centered mental model."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Stable Diffusion",
+            "slug": "stable-diffusion",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "stable-diffusion",
+          "term": "Stable Diffusion",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Stable Diffusion matters next because it anchors the open and highly customizable image-generation ecosystem."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "ComfyUI",
+            "slug": "comfyui",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "comfyui",
+          "term": "ComfyUI",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "ComfyUI turns Stable Diffusion from a model name into a workflow builder where generation steps can be inspected and rewired."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Diffusion model",
+            "slug": "diffusion-model",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "diffusion-model",
+          "term": "Diffusion model",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "After seeing tools, the learner is ready for the shared generative technique that explains why these systems are related."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Latent space",
+            "slug": "latent-space",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "latent-space",
+          "term": "Latent space",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Latent space belongs here because it explains where diffusion tools manipulate compressed visual meaning rather than raw pixels."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "GAN",
+            "slug": "gan",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "gan",
+          "term": "GAN",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GAN closes the path as a contrast point, helping learners distinguish older adversarial generation from the diffusion approach."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Image",
+        "video",
+        "audio AI",
+        "AI providers and models"
+      ],
+      "title": "Image generation concepts and tools",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Design and creative tools",
+      "color": "#2E8A8A",
+      "description": "",
+      "id": "design-to-web-prototype",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "design-to-web-prototype",
+      "sourceOrder": 15,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Figma",
+            "slug": "figma",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "figma",
+          "term": "Figma",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Figma starts the path because most collaborative product design begins with shared screens, components, and visual decisions."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Spline",
+            "slug": "spline",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "spline",
+          "term": "Spline",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Spline adds 3D and interactive visual work, expanding the learner's idea of what can move from design into a web experience."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Framer",
+            "slug": "framer",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "framer",
+          "term": "Framer",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Framer matters after Spline because it turns design assets and interactions into a publishable prototype surface."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Webflow",
+            "slug": "webflow",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "webflow",
+          "term": "Webflow",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Webflow shifts the journey from prototype feel toward production-like visual site building without hand coding every page."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Bubble",
+            "slug": "bubble",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "bubble",
+          "term": "Bubble",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Bubble comes next because it adds application logic and data workflows beyond Webflow's site-first strengths."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Retool",
+            "slug": "retool",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "retool",
+          "term": "Retool",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Retool closes the path by showing a more operations-focused low-code endpoint for internal tools rather than public marketing pages."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Design and creative tools",
+        "No-code / low-code platforms"
+      ],
+      "title": "Design canvas to web prototype",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "No-code / low-code platforms",
+      "color": "#3A8758",
+      "description": "",
+      "id": "operations-automation-stack",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "operations-automation-stack",
+      "sourceOrder": 16,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Retool",
+            "slug": "retool",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "retool",
+          "term": "Retool",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Retool starts the path because internal operations often need a usable interface before the workflow automation is refined."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Make (Integromat)",
+            "slug": "make-integromat",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "make-integromat",
+          "term": "Make (Integromat)",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Make belongs next because it connects tools and data sources behind the interface without requiring custom glue code."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Zapier",
+            "slug": "zapier",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "zapier",
+          "term": "Zapier",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Zapier gives the learner a simpler automation comparison point, especially for common SaaS-to-SaaS workflows."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Airtable",
+            "slug": "airtable",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "airtable",
+          "term": "Airtable",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Airtable matters after automation because many no-code workflows need a flexible database-like source of truth."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Notion",
+            "slug": "notion",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "notion",
+          "term": "Notion",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Notion adds the documentation and knowledge-work layer teams often use alongside operational data."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Coda",
+            "slug": "coda",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "coda",
+          "term": "Coda",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Coda closes the path as another doc-app hybrid where tables, workflows, and team process can live together."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "No-code / low-code platforms"
+      ],
+      "title": "Automating internal operations",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "No-code / low-code platforms",
+      "color": "#2E5DA8",
+      "description": "",
+      "id": "mobile-nocode-database",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "mobile-nocode-database",
+      "sourceOrder": 18,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Glide",
+            "slug": "glide",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "glide",
+          "term": "Glide",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Glide starts the path because it makes the spreadsheet-to-app idea easy to see before introducing more custom builders."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Adalo",
+            "slug": "adalo",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "adalo",
+          "term": "Adalo",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Adalo follows because it gives a more app-builder-oriented comparison for mobile interfaces."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "FlutterFlow",
+            "slug": "flutterflow",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "flutterflow",
+          "term": "FlutterFlow",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "FlutterFlow matters next because it moves the learner closer to generated app code and production mobile patterns."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Firebase",
+            "slug": "firebase",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "firebase",
+          "term": "Firebase",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Firebase is the first backend layer because many no-code mobile tools need authentication, realtime data, and storage quickly."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Supabase",
+            "slug": "supabase",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "supabase",
+          "term": "Supabase",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Supabase gives the learner a Postgres-centered alternative to Firebase once data modeling and SQL compatibility matter more."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Convex",
+            "slug": "convex",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "convex",
+          "term": "Convex",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Convex adds a reactive backend option, helping learners compare database platforms by application behavior rather than branding."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "PocketBase",
+            "slug": "pocketbase",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "pocketbase",
+          "term": "PocketBase",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "PocketBase closes the path with a small self-contained backend option for simpler apps or prototypes."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "No-code / low-code platforms",
+        "Hosting",
+        "infrastructure",
+        "databases",
+        "Browsers",
+        "runtimes",
+        "frameworks"
+      ],
+      "title": "No-code app frontends and hosted data",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Notebook environments",
+      "color": "#B58A2E",
+      "description": "",
+      "id": "notebook-to-model-hub",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "notebook-to-model-hub",
+      "sourceOrder": 19,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Jupyter",
+            "slug": "jupyter",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "jupyter",
+          "term": "Jupyter",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Jupyter starts the path because notebooks are the common workspace for exploratory code, data checks, and model experiments."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Google Colab",
+            "slug": "google-colab",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "google-colab",
+          "term": "Google Colab",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Colab follows because it gives the same notebook pattern hosted compute and easy sharing."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Hugging Face",
+            "slug": "hugging-face",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "hugging-face",
+          "term": "Hugging Face",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Hugging Face belongs after hosted notebooks because learners often move from experiments to finding or publishing model assets there."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "GGUF",
+            "slug": "gguf",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "gguf",
+          "term": "GGUF",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GGUF matters once a model asset is selected, especially if the learner wants a local runnable artifact rather than only a hosted demo."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "LM Studio",
+            "slug": "lm-studio",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "lm-studio",
+          "term": "LM Studio",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "LM Studio closes the path by giving the downloaded model file a desktop environment for testing and serving locally."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Notebook environments",
+        "Hosting",
+        "infrastructure",
+        "databases",
+        "Local models and inference"
+      ],
+      "title": "Notebook experiments to model assets",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Notebook environments",
+      "color": "#B23A3A",
+      "description": "",
+      "id": "notebook-publishing-flow",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "notebook-publishing-flow",
+      "sourceOrder": 20,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Jupyter",
+            "slug": "jupyter",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "jupyter",
+          "term": "Jupyter",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Jupyter is the baseline because it combines code, output, and explanation in one artifact."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Marimo",
+            "slug": "marimo",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "marimo",
+          "term": "Marimo",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Marimo follows because it reframes notebooks as reactive applications, which changes how results update and can be shared."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Observable",
+            "slug": "observable",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "observable",
+          "term": "Observable",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Observable belongs next because it shows a web-native notebook model aimed at interactive visualization and publishing."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Markdown",
+            "slug": "markdown",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "markdown",
+          "term": "Markdown",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Markdown matters once results need to leave the notebook and become readable documentation."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "MDX",
+            "slug": "mdx",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "mdx",
+          "term": "MDX",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "MDX extends Markdown with interactive components, making it the natural bridge from static explanation to live web documentation."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "React",
+            "slug": "react",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "react",
+          "term": "React",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "React closes the path because MDX interactivity usually lands in a component-based frontend environment."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Notebook environments",
+        "Misc tech terms",
+        "Browsers",
+        "runtimes",
+        "frameworks"
+      ],
+      "title": "Notebook results into shareable docs",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Version control and collaboration",
+      "color": "#7B4F1E",
+      "description": "",
+      "id": "collaboration-planning-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "collaboration-planning-lane",
+      "sourceOrder": 21,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "GitLab",
+            "slug": "gitlab",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "gitlab",
+          "term": "GitLab",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GitLab starts the path as a repository and DevOps platform where code, review, and delivery can live together."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Bitbucket",
+            "slug": "bitbucket",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "bitbucket",
+          "term": "Bitbucket",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Bitbucket follows to show another repository host, especially one learners may encounter in Atlassian-heavy teams."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Jira",
+            "slug": "jira",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "jira",
+          "term": "Jira",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Jira belongs after Bitbucket because it is where those teams often track the work connected to code changes."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Linear",
+            "slug": "linear",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "linear",
+          "term": "Linear",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Linear gives a modern planning comparison point, helping learners separate issue tracking needs from one vendor ecosystem."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Asana",
+            "slug": "asana",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "asana",
+          "term": "Asana",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Asana broadens the path from engineering tickets to cross-functional project coordination."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Trello",
+            "slug": "trello",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "trello",
+          "term": "Trello",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Trello closes the planning portion with a lightweight board metaphor that learners can contrast with structured issue trackers."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Slack",
+            "slug": "slack",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "slack",
+          "term": "Slack",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Slack is the endpoint because planning and code-review activity usually needs a notification and discussion channel."
+        },
+        {
+          "order": 8,
+          "resolution": {
+            "resolvedTerm": "Discord",
+            "slug": "discord",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "discord",
+          "term": "Discord",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Discord has become the async community layer for many developer teams and open source projects — knowing it alongside Slack completes the collaboration picture."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Version control and collaboration"
+      ],
+      "title": "Planning and collaboration tools around code",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Orbit-internal concepts",
+      "color": "#A65A2C",
+      "description": "",
+      "id": "qa-signal-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "qa-signal-lane",
+      "sourceOrder": 22,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "QA Intelligence",
+            "slug": "qa-intelligence",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "qa-intelligence",
+          "term": "QA Intelligence",
+          "visibility": {
+            "classification": "public-safe Orbit product education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "Orbit product education phrased for public documentation."
+          },
+          "why": "QA Intelligence starts the path because Orbit needs to surface quality risk before a shipped prompt becomes a user-facing problem."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Universal QA",
+            "slug": "universal-qa",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "universal-qa",
+          "term": "Universal QA",
+          "visibility": {
+            "classification": "public-safe Orbit product education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "Orbit product education phrased for public documentation."
+          },
+          "why": "Universal QA follows because it turns that risk awareness into reusable checks across projects instead of one-off manual judgment."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Static analysis",
+            "slug": "static-analysis",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "static-analysis",
+          "term": "Static analysis",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Static analysis is the first general technique underneath those checks, catching problems before the code runs."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Linting",
+            "slug": "linting",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "linting",
+          "term": "Linting",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Linting is the first concrete static check, focused on style, suspicious patterns, and maintainability issues."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Type-checking",
+            "slug": "type-checking",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "type-checking",
+          "term": "Type-checking",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Type-checking belongs after linting because it validates deeper contracts between values, functions, and modules."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "CI/CD",
+            "slug": "ci-cd",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "ci-cd",
+          "term": "CI/CD",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "CI/CD is where those checks become repeatable gates instead of optional local habits."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "GitHub Actions",
+            "slug": "github-actions",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "github-actions",
+          "term": "GitHub Actions",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "GitHub Actions makes CI/CD concrete by showing one common place teams automate checks on commits and pull requests."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Orbit-internal concepts",
+        "Concepts and methodology",
+        "Build/deploy tooling"
+      ],
+      "title": "Automated quality signals before shipping",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe Orbit product education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Operating systems and shells",
+      "color": "#2E8A8A",
+      "description": "",
+      "id": "windows-linux-shell-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "windows-linux-shell-lane",
+      "sourceOrder": 23,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Windows",
+            "slug": "windows",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "windows",
+          "term": "Windows",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Windows starts the path because many learners begin with its filesystem, terminal defaults, and path conventions."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "PowerShell",
+            "slug": "powershell",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "powershell",
+          "term": "PowerShell",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "PowerShell is the native automation layer the learner meets first when running commands seriously on Windows."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Bash",
+            "slug": "bash",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "bash",
+          "term": "Bash",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Bash enters as the contrasting Unix shell, making command syntax and scripting assumptions visible."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "WSL",
+            "slug": "wsl",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "wsl",
+          "term": "WSL",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "WSL matters after Bash because it explains how Linux shell workflows can run inside a Windows development setup."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Linux",
+            "slug": "linux",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "linux",
+          "term": "Linux",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Linux gives WSL its operating-system context and prepares the learner for servers, containers, and common deployment environments."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "macOS",
+            "slug": "macos",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "macos",
+          "term": "macOS",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "macOS broadens the Unix-like development picture and explains why many shell conventions transfer across developer machines."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Zsh",
+            "slug": "zsh",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "zsh",
+          "term": "Zsh",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Zsh closes the path because it is the default interactive shell many macOS users encounter after learning the Bash baseline."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Operating systems and shells"
+      ],
+      "title": "Moving between Windows and Unix shells",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Misc tech terms",
+      "color": "#7C4A8E",
+      "description": "",
+      "id": "api-auth-traffic-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "api-auth-traffic-lane",
+      "sourceOrder": 24,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "API",
+            "slug": "api",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "api",
+          "term": "API",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "API starts the path because the learner first needs to identify the boundary where one program asks another for data or action."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "REST",
+            "slug": "rest",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "rest",
+          "term": "REST",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "REST gives that boundary a common design style, making endpoints, resources, and verbs easier to reason about."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "HTTP/HTTPS",
+            "slug": "http-https",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "http-https",
+          "term": "HTTP/HTTPS",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "HTTP/HTTPS belongs next because REST traffic needs a transport layer with methods, headers, status codes, and security expectations."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "CORS",
+            "slug": "cors",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "cors",
+          "term": "CORS",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "CORS matters once browser-based requests enter the picture, because it explains why a correct API can still be blocked by policy."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "OAuth",
+            "slug": "oauth",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "oauth",
+          "term": "OAuth",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "OAuth is introduced after traffic mechanics because many APIs need delegated access rather than simple anonymous calls."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "JWT",
+            "slug": "jwt",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "jwt",
+          "term": "JWT",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "JWT follows OAuth because tokens are a common way delegated identity and authorization claims move through API systems."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Session",
+            "slug": "session",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "session",
+          "term": "Session",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Session closes the path by contrasting token-based calls with server-tracked login state that shapes real user authentication flows."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Misc tech terms",
+        "Concepts and methodology"
+      ],
+      "title": "API traffic and authentication basics",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Misc tech terms",
+      "color": "#B23A3A",
+      "description": "",
+      "id": "secret-to-least-privilege",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "secret-to-least-privilege",
+      "sourceOrder": 25,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Secret",
+            "slug": "secret",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "secret",
+          "term": "Secret",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Begin with the broad idea of a secret so the learner can recognize many sensitive values before focusing on one credential format."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "API key",
+            "slug": "api-key",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "api-key",
+          "term": "API key",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "An API key makes the abstract risk concrete: it shows how a secret authenticates a machine-to-machine request and can carry real cost or access."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Environment variable",
+            "slug": "environment-variable",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "environment-variable",
+          "term": "Environment variable",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Environment variables introduce a practical way to deliver configuration at runtime without copying credentials into tracked source files."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": ".gitignore",
+            "slug": "gitignore",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "gitignore",
+          "term": ".gitignore",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "The ignore file establishes a repository boundary before the learner sees the harder lesson that prevention only works before a secret is committed."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Git history",
+            "slug": "git-history",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "git-history",
+          "term": "Git history",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Git history exposes why deletion is not erasure, making the persistence of an accidental commit visible before incident response begins."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Revoke",
+            "slug": "revoke",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "revoke",
+          "term": "Revoke",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Revocation comes first in response because an exposed credential must be made unusable before cleanup and replacement can be trusted."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "Rotation",
+            "slug": "rotation",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "rotation",
+          "term": "Rotation",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Rotation follows revocation by showing how to restore the access that is still needed with a fresh value and a controlled cutover."
+        },
+        {
+          "order": 8,
+          "resolution": {
+            "resolvedTerm": "Vault",
+            "slug": "vault",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "vault",
+          "term": "Vault",
+          "visibility": {
+            "classification": "public-safe Orbit product education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "Orbit product education phrased for public documentation."
+          },
+          "why": "Once the replacement exists, a Vault gives it a deliberate home instead of moving the same secret back into source files or chat."
+        },
+        {
+          "order": 9,
+          "resolution": {
+            "resolvedTerm": "Least privilege",
+            "slug": "least-privilege",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "least-privilege",
+          "term": "Least privilege",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Least privilege closes the loop by reducing what the next credential can reach, limiting the blast radius when prevention or handling fails."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Misc tech terms",
+        "Concepts and methodology",
+        "Git fundamentals"
+      ],
+      "title": "From secret to least privilege",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "AI agents and harnesses",
+      "color": "#3A8758",
+      "description": "",
+      "id": "prompting-detailed-vs-loose",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "prompting-detailed-vs-loose",
+      "sourceOrder": 26,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Prompt",
+            "slug": "prompt",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "prompt",
+          "term": "Prompt",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start with the prompt itself, because the real question isn't short versus detailed. It's how much of the answer you already have, and that decides how much you need to write."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Spec",
+            "slug": "spec",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "spec",
+          "term": "Spec",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "When you have no idea yet, talk it out like you would with a coworker. That conversation is how the plan gets made, and the spec is what it leaves behind for a fresh agent to build."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Agentic loop",
+            "slug": "agentic-loop",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "agentic-loop",
+          "term": "Agentic loop",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "When you know the goal but not the details, say the goal and let the agent loop. The model is often smarter than you at the details, and piling on rules can make its work worse."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Critic agent",
+            "slug": "critic-agent",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "critic-agent",
+          "term": "Critic agent",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "A loop needs someone to judge each round. A second agent as critic, checking against a clear goal, usually beats a page of instructions."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Tool loop exhaustion",
+            "slug": "tool-loop-exhaustion",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "tool-loop-exhaustion",
+          "term": "Tool loop exhaustion",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "This is the catch with loops. With a fuzzy goal, the agent can wander down a rabbit hole, repeating work that never gets closer to done."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Token budget",
+            "slug": "token-budget",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "token-budget",
+          "term": "Token budget",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Rabbit holes cost real money, because every lap burns tokens. A clear goal and a way to check are what keep the budget from draining."
+        },
+        {
+          "order": 7,
+          "resolution": {
+            "resolvedTerm": "FAILURE CONDITIONS",
+            "slug": "failure-conditions",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "failure-conditions",
+          "term": "FAILURE CONDITIONS",
+          "visibility": {
+            "classification": "public-safe Orbit product education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "Orbit product education phrased for public documentation."
+          },
+          "why": "When you already know the exact fix, spell it out: the context, the task, how to check it, and what not to do. A loose prompt here just makes the agent guess, and it might take a shortcut, like deleting a failing test instead of fixing the bug."
+        },
+        {
+          "order": 8,
+          "resolution": {
+            "resolvedTerm": "Definition of done",
+            "slug": "definition-of-done",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "definition-of-done",
+          "term": "Definition of done",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Whichever way you prompt, decide what done means and give the agent a way to check its work: a test, a critic, or a screenshot. That's what keeps it out of the rabbit hole."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "AI agents and harnesses",
+        "Concepts and methodology",
+        "Orbit-internal concepts"
+      ],
+      "title": "The right way to write a prompt: talk, loop, or spell it out",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe Orbit product education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Hosting",
+      "color": "#2E8A8A",
+      "description": "",
+      "id": "traffic-scaling-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "traffic-scaling-lane",
+      "sourceOrder": 27,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Cache",
+            "slug": "cache",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "cache",
+          "term": "Cache",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start by reusing safe copies of repeated reads to reduce work as visitors increase."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Rate limit",
+            "slug": "rate-limit",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "rate-limit",
+          "term": "Rate limit",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Next protect the app by limiting how many requests each caller may send."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Load balancer",
+            "slug": "load-balancer",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "load-balancer",
+          "term": "Load balancer",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "When several app copies are needed, distribute incoming requests among healthy copies."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Reverse proxy",
+            "slug": "reverse-proxy",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "reverse-proxy",
+          "term": "Reverse proxy",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Then learn how a public entry point forwards requests to the right app server."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "API gateway",
+            "slug": "api-gateway",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "api-gateway",
+          "term": "API gateway",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Finally bring several APIs behind one entry point with shared access and traffic policies."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Hosting",
+        "infrastructure",
+        "databases",
+        "Concepts and methodology"
+      ],
+      "title": "When your app gets popular",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Concepts and methodology",
+      "color": "#B23A3A",
+      "description": "",
+      "id": "failure-retry-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "failure-retry-lane",
+      "sourceOrder": 28,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Timeout",
+            "slug": "timeout",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "timeout",
+          "term": "Timeout",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "First bound how long checkout waits while remembering that a timed-out payment may still finish."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Retry",
+            "slug": "retry",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "retry",
+          "term": "Retry",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Then distinguish temporary failures worth another attempt from errors needing correction."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Exponential backoff",
+            "slug": "exponential-backoff",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "exponential-backoff",
+          "term": "Exponential backoff",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Space repeated attempts farther apart so a struggling service has time to recover."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Circuit breaker",
+            "slug": "circuit-breaker",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "circuit-breaker",
+          "term": "Circuit breaker",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Pause calls to a repeatedly failing dependency before its delays spread through the app."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Idempotency",
+            "slug": "idempotency",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "idempotency",
+          "term": "Idempotency",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Make repeated payment requests produce one result with no double charge before enabling retries."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Webhook",
+            "slug": "webhook",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "webhook",
+          "term": "Webhook",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Close with payment notifications, where duplicate delivery makes the same protections necessary."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Concepts and methodology"
+      ],
+      "title": "When a call fails: timeouts, retries and doing it once",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Hosting",
+      "color": "#3A8758",
+      "description": "",
+      "id": "async-queue-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "async-queue-lane",
+      "sourceOrder": 29,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Background job",
+            "slug": "background-job",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "background-job",
+          "term": "Background job",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Start with a signup email that can finish after the account has been created."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Message queue",
+            "slug": "message-queue",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "message-queue",
+          "term": "Message queue",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Put that work in a queue so workers can pick it up as capacity becomes available."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Pub/Sub",
+            "slug": "pub-sub",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "pub-sub",
+          "term": "Pub/Sub",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Next let multiple independent subscribers react to the same announcement."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Event-driven architecture",
+            "slug": "event-driven-architecture",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "event-driven-architecture",
+          "term": "Event-driven architecture",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Connect these reactions into an app design while accounting for delays and repeated delivery."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Webhook",
+            "slug": "webhook",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "webhook",
+          "term": "Webhook",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Finish by receiving events from external services through verified HTTP notifications."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Hosting",
+        "infrastructure",
+        "databases",
+        "Concepts and methodology"
+      ],
+      "title": "Do it later: queues and events",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    },
+    {
+      "category": "Concepts and methodology",
+      "color": "#7C4A8E",
+      "description": "",
+      "id": "services-split-lane",
+      "publicSafety": {
+        "hasPrivateOmissions": false,
+        "omittedStepCount": 0
+      },
+      "slug": "services-split-lane",
+      "sourceOrder": 30,
+      "steps": [
+        {
+          "order": 1,
+          "resolution": {
+            "resolvedTerm": "Monolith",
+            "slug": "monolith",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "monolith",
+          "term": "Monolith",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Begin with one deployable app to understand the simplest ownership and release boundary."
+        },
+        {
+          "order": 2,
+          "resolution": {
+            "resolvedTerm": "Microservices",
+            "slug": "microservices",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "microservices",
+          "term": "Microservices",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Split only when independently owned or scaled services justify the added coordination work."
+        },
+        {
+          "order": 3,
+          "resolution": {
+            "resolvedTerm": "Service discovery",
+            "slug": "service-discovery",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "service-discovery",
+          "term": "Service discovery",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Separately running services need a way to find each other when their addresses change."
+        },
+        {
+          "order": 4,
+          "resolution": {
+            "resolvedTerm": "Kubernetes",
+            "slug": "kubernetes",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "kubernetes",
+          "term": "Kubernetes",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Then explore a platform for managing containerized services, without treating it as a requirement for every app."
+        },
+        {
+          "order": 5,
+          "resolution": {
+            "resolvedTerm": "Distributed transaction",
+            "slug": "distributed-transaction",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "distributed-transaction",
+          "term": "Distributed transaction",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Examine why a checkout spanning separate data owners makes all-or-nothing updates difficult."
+        },
+        {
+          "order": 6,
+          "resolution": {
+            "resolvedTerm": "Saga pattern",
+            "slug": "saga-pattern",
+            "status": "resolved"
+          },
+          "resolvedGlossarySlug": "saga-pattern",
+          "term": "Saga pattern",
+          "visibility": {
+            "classification": "public-safe software and AI education",
+            "includeInPublicExport": true,
+            "publicSafe": true,
+            "reason": "General software or AI education term."
+          },
+          "why": "Finish with local steps and compensating actions for workflows that cannot share one atomic transaction."
+        }
+      ],
+      "summary": "",
+      "tags": [
+        "Concepts and methodology",
+        "Build/deploy tooling",
+        "Hosting",
+        "infrastructure",
+        "databases"
+      ],
+      "title": "One app or many services?",
+      "unresolvedReferences": [],
+      "visibility": {
+        "classification": "public-safe software and AI education",
+        "includeInPublicExport": true,
+        "publicSafe": true,
+        "reason": "Path is safe for public website education."
+      }
+    }
+  ],
+  "schemaVersion": 2,
+  "sourcePath": "context/atlas-paths-draft.md",
+  "sourcePathCount": 30,
+  "unresolvedReferences": []
+}

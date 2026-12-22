@@ -1,0 +1,28 @@
+{
+  "comment": "Injected into <head> of src/dashboard.html, in this order, before any dashboard script. Served under /demo-runtime/. Slots are fixed; see demo/README.md for file ownership.",
+  "scripts": [
+    "shim.js",
+    "assets.js",
+    "fixtures/index.js",
+    "fixtures/queue.js",
+    "fixtures/workspaces.js",
+    "fixtures/apollo.js",
+    "features/native-approval.js",
+    "features/security.js",
+    "features/benchmark.js",
+    "features/memtrace.js",
+    "features/coordinator.js",
+    "features/sweep.js",
+    "features/image-studio.js",
+    "features/mobile-setup.js",
+    "features/first-run.js",
+    "features/sessions.js",
+    "features/deploy-dispatch.js",
+    "features/reach.js",
+    "cli/transcripts.js",
+    "cli-replay.js",
+    "scenario.js",
+    "demo-chrome.js",
+    "tour.js"
+  ]
+}

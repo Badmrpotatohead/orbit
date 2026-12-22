@@ -1,0 +1,40 @@
+* text=auto
+*.js text eol=lf
+security-tools/** text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+scripts/wsl-node/** text eol=lf
+scripts/wsl-gate-b3/** text eol=lf
+
+# Git hooks are /bin/sh scripts run by the Mac and Linux nodes too. A CRLF
+# checkout makes the shebang fail with "bad interpreter", which is an obscure
+# way to silently lose every guard in this directory.
+.githooks/** text eol=lf
+
+# Completion logs - normalize to LF to prevent CRLF dirty-tree issues.
+# merge=union: append-only logs auto-combine both sides on concurrent multi-node
+# pushes instead of conflicting, so a divergence can't jam the auto-rebase.
+COMPLETION_LOG.md text eol=lf merge=union
+COMPLETION_LOG.archive.md text eol=lf merge=union
+
+# Root ORBIT.md is live internal orchestration memory — never ship it in a public
+# export. The template at defaults/project/ORBIT.md.template is the seed that ships.
+/ORBIT.md export-ignore
+context/audits/audit-input-trim.md text eol=lf merge=union
+
+# Vendored Image Studio front-end (scripts/vendor-image-studio.mjs): served byte for byte, so it must never be line-ending
+# normalised. The *.js / *.html / *.md rules above would otherwise rewrite it; the last matching pattern wins.
+demo/vendor/** -text
+demo/vendor/**/*.woff2 binary
+
+# Pinned security skill content is hashed byte for byte on every platform.
+src/security/vendor/security-audit/** -text
+
+# Preserve the verbatim upstream license in Windows exports.
+/LICENSE -text
+# Terminal recordings preserve the PTY's carriage returns.
+src/fixtures/agy-usage-capture*.txt whitespace=cr-at-eol
+
+# Preserve the upstream Mermaid browser bundle byte for byte.
+vendor/mermaid.min.js -text -whitespace

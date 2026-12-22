@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Orbit — Starting</title>
+  <style>
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/plus-jakarta-sans-400-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/plus-jakarta-sans-400-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/plus-jakarta-sans-500-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/plus-jakarta-sans-500-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/plus-jakarta-sans-400-italic-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'Plus Jakarta Sans';
+      font-style: italic;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/plus-jakarta-sans-400-italic-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/jetbrains-mono-400-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url('fonts/jetbrains-mono-400-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/jetbrains-mono-500-latin.woff2') format('woff2');
+      unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+    }
+    @font-face {
+      font-family: 'JetBrains Mono';
+      font-style: normal;
+      font-weight: 500;
+      font-display: swap;
+      src: url('fonts/jetbrains-mono-500-latin-ext.woff2') format('woff2');
+      unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+    }
+
+    :root{ color-scheme:light dark; --cream:#fbf9f4; --ink:#554336; --amber:#8d4b00; --brown:#82542c; --status:rgba(85,67,54,.56); --failure-surface:#fffdf8; --failure-border:rgba(141,75,0,.24); --failure-code:#3d2500; --failure-muted:#806b5b; --failure-danger:#b42318; }
+    @media (prefers-color-scheme:dark){
+      :root{ --cream:#171411; --ink:#eadfd2; --amber:#e9a75f; --brown:#d89a58; --status:rgba(234,223,210,.62); --failure-surface:#211d19; --failure-border:rgba(233,167,95,.32); --failure-code:#ffe2bd; --failure-muted:#bba995; --failure-danger:#ff8c82; }
+    }
+    *{ box-sizing:border-box; margin:0; padding:0; }
+    html,body{ margin:0; height:100%; background:var(--cream); overflow:hidden; }
+    body{
+      font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;
+      color:var(--ink);
+      -webkit-font-smoothing:antialiased;
+      -webkit-app-region:drag;
+      user-select:none;
+    }
+
+    /* Editorial split splash */
+    .splash{ position:fixed; inset:0; z-index:100; display:grid; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr); place-items:center; padding:clamp(12px,3vmin,48px); background:var(--cream); animation:splash-fade-in 300ms ease both; }
+    .splash.is-hidden{ display:none; }
+    /* Keep the complete plate visible and the two columns together on wide monitors. */
+    .stage{ position:relative; width:100%; max-width:min(1800px,max(720px,180vh)); height:100%; max-height:1200px; display:grid; grid-template-columns:minmax(0,3fr) minmax(0,2fr); }
+    .art{ position:relative; display:grid; place-items:center; min-width:0; min-height:0; }
+    .art img{ width:100%; height:100%; min-width:0; min-height:0; object-fit:contain; object-position:center; opacity:0; transition:opacity .8s ease; }
+    .art img.show{ opacity:1; }
+    .col{ position:relative; display:flex; flex-direction:column; min-width:0; min-height:0; gap:clamp(16px,3vh,32px); padding:clamp(18px,4vmin,48px); }
+    .wordmark{ display:flex; align-items:center; gap:11px; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:clamp(12px,1vw,15px); font-weight:500; letter-spacing:.34em; text-transform:uppercase; color:var(--amber); }
+    .mark{ width:9px; height:9px; border-radius:50%; border:1.6px solid var(--amber); flex:0 0 auto; }
+    .quotewrap{ flex:1; min-height:0; display:flex; flex-direction:column; justify-content:center; }
+    .kicker{ width:38px; height:2px; background:var(--amber); margin-bottom:24px; }
+    .quote{ margin:0; font-size:clamp(18px,min(1.7vw,3vh),28px); line-height:1.54; letter-spacing:.002em; color:var(--ink); max-width:20em; text-wrap:pretty; opacity:0; transform:translateY(6px); transition:opacity .7s ease, transform .7s ease; }
+    .quote.show{ opacity:1; transform:none; }
+    .quote-title{ margin:0 0 22px; font-size:clamp(30px,min(3.2vw,5.2vh),54px); line-height:1.2; font-weight:600; letter-spacing:-.025em; color:var(--failure-code); text-wrap:balance; }
+    .quote-detail{ margin:0; font-style:normal; font-weight:400; }
+    .status{ display:flex; align-items:center; gap:12px; min-width:0; max-width:100%; flex-shrink:0; font-family:'JetBrains Mono',ui-monospace,monospace; font-size:clamp(12px,min(1vw,2vh),16px); font-weight:500; line-height:1.5; letter-spacing:.05em; color:var(--status); opacity:0; transition:opacity .7s ease; }
+    .status.show{ opacity:1; }
+    .status.is-soft-warning{
+      align-self:flex-start;
+      color:#8d4b00;
+      background:rgba(245,158,11,.12);
+      border:1px solid rgba(141,75,0,.24);
+      border-radius:8px;
+      padding:9px 12px;
+      letter-spacing:.02em;
+    }
+    #statusText{ min-width:0; overflow-wrap:anywhere; transition:opacity 350ms ease; }
+    #statusText.is-fading{ opacity:0; }
+    .dot{ width:9px; height:9px; border-radius:50%; background:var(--amber); flex:0 0 auto; animation:pulse 1.9s ease-in-out infinite; }
+    @keyframes pulse{ 0%,100%{opacity:.3;transform:scale(.82)} 50%{opacity:1;transform:scale(1)} }
+    @keyframes splash-fade-in{ from{ opacity:0; } to{ opacity:1; } }
+
+    @media (max-aspect-ratio:1/1){
+      .stage{ max-width:720px; grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(0,1fr) auto; }
+      .col{ gap:14px; padding:18px clamp(8px,3vw,24px) 8px; }
+      .quotewrap{ flex:0 0 auto; }
+      .kicker{ display:none; }
+      .quote{ font-size:clamp(16px,2.8vw,22px); max-width:24em; }
+      .quote-title{ font-size:clamp(26px,4.8vw,36px); margin-bottom:12px; }
+    }
+    @media (max-height:600px) and (min-aspect-ratio:1/1){
+      .col{ gap:12px; padding:16px; }
+      .kicker{ display:none; }
+      .quote{ font-size:clamp(16px,3vh,20px); }
+      .quote-title{ font-size:clamp(24px,5vh,32px); margin-bottom:12px; }
+    }
+    @media (max-height:400px){
+      .col{ gap:8px; padding:8px; }
+      .wordmark{ font-size:10px; }
+      .quote{ font-size:14px; line-height:1.4; }
+      .quote-title{ font-size:clamp(20px,6vh,24px); line-height:1.15; margin-bottom:10px; }
+      .status{ font-size:12px; }
+    }
+    @media (prefers-reduced-motion:reduce){ .splash{ animation:none; } .art img,.quote,.status{ transition:none; } .dot{ animation:none; opacity:.8; } }
+
+    /* Error / sandbox / cancel panel — hidden until startup fails */
+    #startup-container{
+      display:none;
+      position:fixed;
+      inset:0;
+      z-index:101;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      background:var(--cream);
+      font-family:'Plus Jakarta Sans',-apple-system,BlinkMacSystemFont,sans-serif;
+      padding:24px;
+    }
+    body.is-startup-error #startup-container{ display:flex; }
+    .startup-failure-card{
+      width:min(620px,100%);
+      padding:clamp(24px,5vw,38px);
+      border:1px solid var(--failure-border);
+      border-radius:16px;
+      background:var(--failure-surface);
+      box-shadow:0 24px 80px rgba(61,37,0,.14);
+      text-align:left;
+      -webkit-app-region:no-drag;
+    }
+    .failure-eyebrow{ margin-bottom:10px; font:500 10px 'JetBrains Mono',ui-monospace,monospace; color:var(--amber); letter-spacing:.18em; text-transform:uppercase; }
+    #startup-container .errdot{
+      width:10px; height:10px;
+      background:var(--amber); border-radius:50%;
+      margin:0 0 18px;
+      animation:pulse 1.5s ease-in-out infinite;
+    }
+    #startup-container .errdot.error{ background:#dc2626; animation:none; }
+    #startup-container h1{
+      font-size:clamp(22px,4vw,30px); line-height:1.2; font-weight:700;
+      color:var(--failure-code); letter-spacing:-.01em;
+    }
+    #startup-container p{
+      font-size:12px; color:var(--failure-muted); margin-top:7px;
+      letter-spacing:0.03em;
+    }
+    #status-text{ min-height:16px; opacity:1; transition:opacity 350ms ease; }
+    #status-text.is-fading{ opacity:0; }
+    #sandbox-badge{
+      display:none;
+      font-size:9px; font-weight:800;
+      background:#f59e0b; color:#78350f;
+      padding:2px 7px; border-radius:10px;
+      letter-spacing:0.04em;
+      margin:10px auto 0;
+      width:fit-content;
+    }
+    #error-msg{
+      display:none;
+      font-size:13px; color:var(--failure-muted);
+      margin-top:14px; max-width:60ch;
+      line-height:1.55;
+    }
+    #failure-identity{ display:none; margin-top:18px; grid-template-columns:max-content minmax(0,1fr); gap:8px 12px; font:500 12px/1.45 'JetBrains Mono',ui-monospace,monospace; }
+    #failure-identity dt{ color:var(--failure-muted); }
+    #failure-identity dd{ min-width:0; color:var(--failure-code); overflow-wrap:anywhere; user-select:text; }
+    #failure-module{ color:var(--failure-danger); }
+    #failure-stderr{ display:none; max-height:150px; overflow:auto; margin-top:16px; padding:12px 14px; border-radius:9px; background:rgba(128,107,91,.09); color:var(--ink); font:11px/1.55 'JetBrains Mono',ui-monospace,monospace; white-space:pre-wrap; overflow-wrap:anywhere; user-select:text; }
+    .failure-actions{ display:flex; align-items:center; flex-wrap:wrap; gap:10px; margin-top:20px; }
+    #copy-diagnostics-btn{
+      padding:9px 14px; border:1px solid var(--amber); border-radius:8px;
+      background:var(--amber); color:var(--cream); cursor:pointer;
+      font:700 12px 'Plus Jakarta Sans',system-ui,sans-serif;
+    }
+    #copy-diagnostics-btn:focus-visible,#cancel-btn:focus-visible{ outline:3px solid color-mix(in srgb,var(--amber) 45%,transparent); outline-offset:2px; }
+    #copy-status{ min-height:16px; color:var(--failure-muted); font-size:11px; }
+    @media (prefers-color-scheme:dark){
+      .startup-failure-card{ box-shadow:0 24px 80px rgba(0,0,0,.42); }
+    }
+    #cancel-btn{
+      display:none;
+      margin-top:0;
+      padding:7px 20px;
+      font-size:12px; font-weight:700;
+      background:rgba(141,75,0,0.1); color:var(--amber);
+      border:none; border-radius:8px;
+      cursor:pointer;
+      -webkit-app-region:no-drag;
+      transition:background 0.15s;
+    }
+    #cancel-btn:hover{ background:rgba(141,75,0,0.2); }
+
+  </style>
+</head>
+<body>
+  <!-- Editorial splash — shown immediately, dismissed on error or navigation -->
+  <div class="splash" id="loading-splash" aria-hidden="true">
+    <div class="stage">
+      <div class="art"><img id="art" alt="" aria-hidden="true"></div>
+      <div class="col">
+        <div class="wordmark"><span class="mark"></span>Orbit</div>
+        <div class="quotewrap"><div class="kicker"></div><div class="quote show" id="quote"><h1 class="quote-title">Benchmark Mode</h1><p class="quote-detail">Run the same task across models in Benchmark Mode. Compare results, cost, and time before choosing one.</p></div></div>
+        <div class="status show" id="splash-status"><span class="dot"></span><span id="statusText">opening dashboard</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Error / sandbox / cancel panel (kept for the failure state) -->
+  <div class="container" id="startup-container">
+    <div class="startup-failure-card" role="alert" aria-live="assertive">
+      <div class="errdot" id="dot"></div>
+      <div class="failure-eyebrow">Launch diagnostics</div>
+      <h1>Orbit couldn’t start</h1>
+      <p id="status-text">opening your workspace</p>
+      <div id="sandbox-badge">⚠️ SANDBOX</div>
+      <dl id="failure-identity">
+        <dt>Error</dt><dd id="failure-class">Server process error</dd>
+        <dt>Module</dt><dd id="failure-module">Unknown</dd>
+        <dt>Exit</dt><dd id="failure-exit">code=null signal=null</dd>
+      </dl>
+      <div id="error-msg"></div>
+      <pre id="failure-stderr"></pre>
+      <div class="failure-actions">
+        <button type="button" id="copy-diagnostics-btn">Copy diagnostics</button>
+        <button id="cancel-btn" onclick="cancelStartup()">Cancel</button>
+        <span id="copy-status" role="status"></span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Pick and render startup splash immediately (no server needed — file:// relative paths).
+    // pickOnce() — one random plate per launch, never repeating the previous launch's plate.
+    (function pickOnce() {
+      var PLATES = [
+        {
+          "img": "../assets/images/startup/orbit-orrery.webp",
+          "status": "opening your workspace",
+          "title": "Benchmark Mode",
+          "detail": "Run the same task across models in Benchmark Mode. Compare results, cost, and time before choosing one."
+        },
+        {
+          "img": "../assets/images/startup/orbit-atlas.webp",
+          "status": "opening your workspace",
+          "title": "Security Mode",
+          "detail": "Run a project audit in Security Mode, then open Findings to review the results by severity."
+        },
+        {
+          "img": "../assets/images/startup/orbit-constellation.webp",
+          "status": "opening your workspace",
+          "title": "Ledger",
+          "detail": "Open Ledger’s Fleet statement to compare recorded project spending. Use Vendor view to inspect costs by provider."
+        },
+        {
+          "img": "../assets/images/startup/orbit-horizon.webp",
+          "status": "opening your workspace",
+          "title": "Bridge",
+          "detail": "Review a drafted Bridge reply in the Outbox, then choose Approve & send when you’re ready to deliver it."
+        },
+        {
+          "img": "../assets/images/startup/orbit-discovery.webp",
+          "status": "opening your workspace",
+          "title": "Dispatch",
+          "detail": "Review your build targets in Dispatch. Write and approve the release notes before publishing a build."
+        },
+        {
+          "img": "../assets/images/startup/orbit-shared-sky.webp",
+          "status": "opening your workspace",
+          "title": "Apollo Live",
+          "detail": "Set a meeting goal in Apollo Live to guide its private suggestions. Proposed work goes through Review and approval."
+        },
+        {
+          "img": "../assets/images/startup/orbit-navigator.webp",
+          "status": "opening your workspace",
+          "title": "Apply a winner",
+          "detail": "Use Apply Winner on an agentic benchmark result to bring its changes into your project. Review the diff before committing."
+        },
+        {
+          "img": "../assets/images/startup/orbit-spectrum.webp",
+          "status": "opening your workspace",
+          "title": "Allocate shared costs",
+          "detail": "Open Unallocated & rules in Ledger to assign shared costs to projects and create rules for future entries."
+        },
+        {
+          "img": "../assets/images/startup/orbit-workshop.webp",
+          "status": "opening your workspace",
+          "title": "Sandbox Sessions",
+          "detail": "Try prompts in a Sandbox Session. Review the combined changes, then Promote when you’re ready to merge them into your project."
+        },
+        {
+          "img": "../assets/images/startup/orbit-armillary.webp",
+          "status": "opening your workspace",
+          "title": "Vault",
+          "detail": "Save a service key in Vault, then select its Vault reference when connecting a Ledger billing source."
+        },
+        {
+          "img": "../assets/images/startup/orbit-library.webp",
+          "status": "opening your workspace",
+          "title": "Pause suggestions",
+          "detail": "Use Pause suggestions in Apollo Live to focus on the meeting. Choose Resume suggestions when you want help again."
+        },
+        {
+          "img": "../assets/images/startup/orbit-paths.webp",
+          "status": "opening your workspace",
+          "title": "Security trends",
+          "detail": "Open Trends in Security Mode to see how unresolved findings change across scans."
+        }
+      ];
+      var last = null;
+      try { last = localStorage.getItem('last_splash_id'); } catch(e) {}
+      var candidates = PLATES.length > 1 ? PLATES.filter(function(i) { return i.img !== last; }) : PLATES;
+      var selection = candidates[Math.floor(Math.random() * candidates.length)] || PLATES[0];
+      try { localStorage.setItem('last_splash_id', selection.img); } catch(e) {}
+
+      var art = document.getElementById('art');
+      var quote = document.getElementById('quote');
+      var status = document.getElementById('statusText');
+      var statusRow = document.getElementById('splash-status');
+
+      if (art) {
+        function revealArt() { art.classList.add('show'); }
+        art.addEventListener('load', revealArt, { once: true });
+        art.src = selection.img;
+        if (art.complete && art.naturalWidth > 0) revealArt();
+      }
+      if (quote) {
+        quote.innerHTML = '';
+        var title = document.createElement('h1');
+        title.className = 'quote-title';
+        title.textContent = selection.title;
+        var detail = document.createElement('p');
+        detail.className = 'quote-detail';
+        detail.textContent = selection.detail;
+        quote.append(title, detail);
+        requestAnimationFrame(function() { quote.classList.add('show'); });
+      }
+      if (status) status.textContent = selection.status;
+      if (statusRow) requestAnimationFrame(function() { statusRow.classList.add('show'); });
+
+    })();
+  </script>
+
+  <script type="module">
+    import { getStartupScreenState } from './startup-grace.js';
+
+    const orbit = window.orbit;
+    if (orbit) {
+
+    const dot = document.getElementById('dot');
+    const statusText = document.getElementById('status-text');
+    const splashStatusText = document.getElementById('statusText');
+    const sandboxBadge = document.getElementById('sandbox-badge');
+    const errorMsg = document.getElementById('error-msg');
+    const failureIdentity = document.getElementById('failure-identity');
+    const failureClass = document.getElementById('failure-class');
+    const failureModule = document.getElementById('failure-module');
+    const failureExit = document.getElementById('failure-exit');
+    const failureStderr = document.getElementById('failure-stderr');
+    const copyDiagnosticsBtn = document.getElementById('copy-diagnostics-btn');
+    const copyStatus = document.getElementById('copy-status');
+    const cancelBtn = document.getElementById('cancel-btn');
+    const container = document.getElementById('startup-container');
+    const loadingSplash = document.getElementById('loading-splash');
+
+    // Feature tips stay readable while real startup events update the status line.
+    const STARTUP_PHASE = {
+      GRACE: 'grace',
+      ONLINE: 'online',
+      FAILED: 'failed',
+    };
+    const STATE_TRANSITION = {
+      grace: {
+        online: STARTUP_PHASE.ONLINE,
+        failed: STARTUP_PHASE.FAILED,
+      },
+      online: {},
+      failed: {},
+    };
+    const SOFT_GRACE_MESSAGE = 'Orbit is taking longer than usual to open. Startup is still in progress.';
+
+    let _isSandbox = false;
+    let _graceInfo = { appReadyAt: Date.now(), graceMs: 90_000 };
+    let _startupServerState = null;
+    // #7218 — the sidecar's own startup lifecycle snapshot, refreshed while the
+    // splash is up. Null means the sidecar is not reporting a booting startup.
+    let _startupLifecycle = null;
+    let _startupLifecycleTimer = null;
+    let _startupStallShown = false;
+    let _startupFailed = false;
+    let _startupNavigating = false;
+    let _startupGraceTimer = null;
+    let _startupPhase = STARTUP_PHASE.GRACE;
+    let _startupGraceExpired = false;
+    let _cancelAutoExitTimer = null;
+
+    function setStatusText(text, immediate = false) {
+      if (immediate) {
+        statusText.classList.remove('is-fading');
+        statusText.textContent = text;
+        if (splashStatusText) {
+          splashStatusText.classList.remove('is-fading');
+          splashStatusText.textContent = text;
+        }
+        return;
+      }
+      statusText.classList.add('is-fading');
+      if (splashStatusText) splashStatusText.classList.add('is-fading');
+      setTimeout(() => {
+        if (_startupFailed || _startupNavigating) return;
+        statusText.textContent = text;
+        statusText.classList.remove('is-fading');
+        if (splashStatusText) {
+          splashStatusText.textContent = text;
+          splashStatusText.classList.remove('is-fading');
+        }
+      }, 350);
+    }
+
+    if (window.orbit?.onStartupStatus) {
+      window.orbit.onStartupStatus(function(text) {
+        if (typeof text === 'string' && text.trim()) setStatusText(text.trim(), false);
+      });
+    }
+
+    function stopStartupAnimation() {
+      stopStartupLifecyclePolling();
+      document.body.classList.add('progress-stopped');
+    }
+
+    function clearStartupGraceTimer() {
+      if (!_startupGraceTimer) return;
+      clearTimeout(_startupGraceTimer);
+      _startupGraceTimer = null;
+    }
+
+    function clearSoftGraceState() {
+      _startupGraceExpired = false;
+      const statusRow = document.getElementById('splash-status');
+      if (statusRow) statusRow.classList.remove('is-soft-warning');
+    }
+
+    function renderSoftGraceState() {
+      if (_startupFailed || _startupNavigating || _startupPhase !== STARTUP_PHASE.GRACE) return;
+      _startupGraceExpired = true;
+      const statusRow = document.getElementById('splash-status');
+      if (statusRow) statusRow.classList.add('is-soft-warning');
+      setStatusText(SOFT_GRACE_MESSAGE, false);
+    }
+
+    function applyStartupTransition(nextPhase) {
+      if (_startupPhase === STARTUP_PHASE.ONLINE || _startupPhase === STARTUP_PHASE.FAILED) return;
+      const mappedPhase = STATE_TRANSITION[_startupPhase]?.[nextPhase] || nextPhase;
+      if (mappedPhase === STARTUP_PHASE.ONLINE) {
+        _startupPhase = STARTUP_PHASE.ONLINE;
+        clearStartupGraceTimer();
+        clearSoftGraceState();
+        return;
+      }
+      if (mappedPhase === STARTUP_PHASE.FAILED) {
+        _startupPhase = STARTUP_PHASE.FAILED;
+        clearStartupGraceTimer();
+        clearSoftGraceState();
+      }
+    }
+
+    function beginLaunchTransition() {
+      if (_startupFailed || _startupNavigating) return;
+      applyStartupTransition(STARTUP_PHASE.ONLINE);
+      _startupNavigating = true;
+      stopStartupAnimation();
+      setStatusText('launching...', true);
+      if (document.activeElement && typeof document.activeElement.blur === 'function') {
+        document.activeElement.blur();
+      }
+      container.setAttribute('aria-hidden', 'true');
+      container.inert = true;
+      document.body.classList.add('is-launching');
+      // Signal to dashboard.html that the splash was already shown here
+      window.name = 'orbit-splash-shown';
+    }
+
+    function cancelStartup() {
+      if (_isSandbox && orbit.sandbox?.cancelStartup) {
+        orbit.sandbox.cancelStartup();
+      } else if (_isSandbox && orbit.sandbox?.exit) {
+        orbit.sandbox.exit();
+      }
+    }
+
+    window.cancelStartup = cancelStartup;
+
+    function getFailureMessage() {
+      return _isSandbox
+        ? 'Sandbox server did not start in time. It may be a port conflict. Press Ctrl+R to retry.'
+        : 'Server did not respond. Check that no other process is using Orbit’s configured port. Press Ctrl+R to retry.';
+    }
+
+    function scheduleSandboxExit() {
+      if (!_isSandbox || _cancelAutoExitTimer) return;
+      _cancelAutoExitTimer = setTimeout(() => cancelStartup(), 5000);
+    }
+
+    function showError(value) {
+      const failure = value && typeof value === 'object' ? value : { message: String(value || getFailureMessage()) };
+      if (!_startupFailed) applyStartupTransition(STARTUP_PHASE.FAILED);
+      _startupFailed = true;
+      _startupNavigating = false;
+      stopStartupAnimation();
+      clearStartupGraceTimer();
+      document.body.classList.remove('is-launching');
+      document.body.classList.add('is-startup-error');
+      container.removeAttribute('aria-hidden');
+      container.inert = false;
+      dot.classList.add('error');
+      dot.style.background = '#ef4444';
+      setStatusText('startup failed', true);
+      failureClass.textContent = failure.errorClass || failure.cause || 'Server process error';
+      failureModule.textContent = failure.offendingModule || 'Not identified';
+      failureExit.textContent = `code=${failure.exitCode ?? 'null'} signal=${failure.signal ?? 'null'}`;
+      failureIdentity.style.display = 'grid';
+      errorMsg.textContent = failure.message || getFailureMessage();
+      errorMsg.style.display = '';
+      failureStderr.textContent = failure.stderrPreview || '';
+      failureStderr.style.display = failure.stderrPreview ? '' : 'none';
+      copyDiagnosticsBtn.style.display = '';
+      cancelBtn.style.display = _isSandbox ? '' : 'none';
+      // Hide splash and show container so error message is visible
+      if (loadingSplash) loadingSplash.classList.add('is-hidden');
+      if (container) container.style.display = 'flex';
+      scheduleSandboxExit();
+    }
+
+    async function copyStartupDiagnostics() {
+      copyDiagnosticsBtn.disabled = true;
+      copyStatus.textContent = 'Copying…';
+      try {
+        const result = await orbit.startup?.copyDiagnostics?.();
+        copyStatus.textContent = result?.ok ? 'Diagnostics copied.' : 'Could not copy diagnostics.';
+      } catch {
+        copyStatus.textContent = 'Could not copy diagnostics.';
+      } finally {
+        copyDiagnosticsBtn.disabled = false;
+      }
+    }
+
+    copyDiagnosticsBtn.addEventListener('click', () => { void copyStartupDiagnostics(); });
+
+    function showStartupRetry(msg) {
+      if (_startupFailed) return;
+      _startupNavigating = false;
+      document.body.classList.remove('is-launching', 'is-startup-error', 'progress-stopped');
+      container.style.display = '';
+      container.removeAttribute('aria-hidden');
+      container.inert = false;
+      if (loadingSplash) {
+        loadingSplash.classList.remove('is-hidden');
+        loadingSplash.setAttribute('aria-hidden', 'false');
+      }
+      dot.classList.remove('error');
+      dot.style.background = '';
+      errorMsg.style.display = 'none';
+      if (!_isSandbox) cancelBtn.style.display = 'none';
+      setStatusText(msg || 'Still starting — retrying…', true);
+    }
+
+    function renderGraceState() {
+      if (_startupFailed || _startupNavigating) return;
+      const screenState = getStartupScreenState({
+        appReadyAt: _graceInfo.appReadyAt,
+        serverState: _startupServerState,
+        startup: _startupLifecycle,
+      });
+      dot.classList.remove('error');
+      dot.style.background = screenState.dotColor;
+      errorMsg.style.display = 'none';
+    }
+
+    // Poll the sidecar's startup lifecycle so the splash names the outstanding
+    // phase instead of counting elapsed time on its own.
+    async function refreshStartupLifecycle() {
+      if (_startupFailed || _startupNavigating) return;
+      try {
+        const info = await orbit.startup?.getGraceInfo?.();
+        _startupLifecycle = info?.startupLifecycle || null;
+        if (info?.serverState) _startupServerState = info.serverState;
+        if (info?.failure) showError(info.failure);
+      } catch {
+        _startupLifecycle = null;
+      }
+      reevaluateStartupState();
+    }
+
+    function stopStartupLifecyclePolling() {
+      if (!_startupLifecycleTimer) return;
+      clearInterval(_startupLifecycleTimer);
+      _startupLifecycleTimer = null;
+    }
+
+    function reevaluateStartupState() {
+      if (_startupFailed) return;
+      const screenState = getStartupScreenState({
+        appReadyAt: _graceInfo.appReadyAt,
+        serverState: _startupServerState,
+        startup: _startupLifecycle,
+        now: Date.now(),
+      });
+      if (screenState.phase === 'stalled') {
+        renderGraceState();
+        if (!_startupStallShown) {
+          _startupStallShown = true;
+          const statusRow = document.getElementById('splash-status');
+          if (statusRow) statusRow.classList.add('is-soft-warning');
+        }
+        setStatusText(screenState.failureMessage || 'Startup stalled', true);
+        return;
+      }
+      if (screenState.phase === 'booting') {
+        _startupStallShown = false;
+        renderGraceState();
+        return;
+      }
+      if (screenState.phase === 'online') {
+        applyStartupTransition(STARTUP_PHASE.ONLINE);
+        return;
+      }
+      if (screenState.phase === 'failed') {
+        applyStartupTransition(STARTUP_PHASE.FAILED);
+        showError(getFailureMessage());
+        return;
+      }
+      renderGraceState();
+    }
+
+    async function init() {
+      try {
+        _isSandbox = orbit.sandbox ? await orbit.sandbox.isSandbox() : false;
+      } catch {
+        _isSandbox = false;
+      }
+
+      if (_isSandbox) {
+        sandboxBadge.style.display = '';
+        cancelBtn.style.display = '';
+      }
+
+      try {
+        const graceInfo = await orbit.startup?.getGraceInfo?.();
+        if (graceInfo?.appReadyAt != null) {
+          _graceInfo = {
+            appReadyAt: graceInfo.appReadyAt,
+            graceMs: graceInfo.graceMs || _graceInfo.graceMs,
+          };
+        }
+        if (graceInfo?.serverState) _startupServerState = graceInfo.serverState;
+        if (graceInfo?.failure) showError(graceInfo.failure);
+      } catch {
+        // Fall back to the renderer clock if the IPC call is unavailable.
+      }
+
+      const remaining = Math.max(0, (_graceInfo.appReadyAt + _graceInfo.graceMs) - Date.now());
+      _startupGraceTimer = setTimeout(() => {
+        _startupGraceTimer = null;
+        const screenState = getStartupScreenState({
+          appReadyAt: _graceInfo.appReadyAt,
+          serverState: _startupServerState,
+          now: Date.now(),
+        });
+        if (screenState.phase === 'online') {
+          applyStartupTransition(STARTUP_PHASE.ONLINE);
+          return;
+        }
+        if (screenState.phase === 'failed') {
+          applyStartupTransition(STARTUP_PHASE.FAILED);
+          showError(getFailureMessage());
+          return;
+        }
+        renderGraceState();
+        renderSoftGraceState();
+      }, remaining);
+
+      renderGraceState();
+
+      if (orbit.onStartupNavigating) {
+        orbit.onStartupNavigating(() => beginLaunchTransition());
+      }
+
+      if (orbit.onStartupNavigationRetrying) {
+        orbit.onStartupNavigationRetrying((msg) => showStartupRetry(msg));
+      }
+
+      if (orbit.onStartupNavigationFailed) {
+        orbit.onStartupNavigationFailed((msg) => {
+          const navigationFadeStarted = _startupNavigating;
+          showError(msg || getFailureMessage());
+          if (!navigationFadeStarted) {
+            document.body.classList.remove('is-launching');
+          }
+        });
+      }
+
+      orbit.onServerStateChanged((_event, newState) => {
+        _startupServerState = newState;
+        if (newState === 'online') {
+          _startupLifecycle = null;
+          stopStartupLifecyclePolling();
+          applyStartupTransition(STARTUP_PHASE.ONLINE);
+          return;
+        }
+        reevaluateStartupState();
+      });
+
+      _startupLifecycleTimer = setInterval(refreshStartupLifecycle, 3000);
+      void refreshStartupLifecycle();
+      reevaluateStartupState();
+    }
+
+      init();
+    }
+  </script>
+</body>
+</html>

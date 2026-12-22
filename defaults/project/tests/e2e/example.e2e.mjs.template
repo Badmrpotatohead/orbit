@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+
+import { startHarness } from '../../tools/twins-kit/index.mjs';
+
+test('replace this with a user-visible flow', { skip: 'Adapt this starter to the project API and fixtures.' }, async (t) => {
+  const harness = await startHarness({
+    schema: new URL('./schema/schema.sql', import.meta.url),
+    env: { ALLOW_TEST_AUTH: 'true' },
+  });
+  t.after(() => harness.stop());
+
+  const response = await harness.get(null, '/api/health');
+
+  assert.equal(response.status, 200);
+});
