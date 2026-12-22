@@ -39,7 +39,7 @@ This is a big part of why there's a vault built into Orbit, the massive AI orche
 If you wanna go deeper, the Learning Atlas path for this one walks through the rest of the words in order (environment variable, Git history, revoke, rotation, vault, and least privilege, which is the idea of giving every tool only the access it actually needs), along with the full video. It's free and you don't need Orbit for any of it:
 [the Learning Atlas path](/docs/atlas/secret-to-least-privilege/)
 
-And if you're curious about Orbit itself, it's a desktop app for Windows and macOS, and it can run your Ubuntu projects too, free for everyone who joins during the alpha... you can grab an invite here:
-[grab an invite](/#join)
+And if you're curious about Orbit itself, it's a desktop app for Windows and macOS, and it can run your Ubuntu projects too, free for everyone who joins during the alpha... you can grab it here:
+[download Orbit](/install)
 
 Always happy to hear what people think.

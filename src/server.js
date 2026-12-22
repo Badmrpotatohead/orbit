@@ -16239,6 +16239,7 @@ export async function createApp(config, {
     const result = startReleaseBuild({
       project: validation.project,
       projectRoot: validation.projectRoot,
+      projectConfig: config.projects?.[validation.project] || null,
       target: validation.target,
       uploadIntent: validation.uploadIntent,
       config: privateSnapshot ? privateBuildConfig(validation.releaseConfig) : validation.releaseConfig,

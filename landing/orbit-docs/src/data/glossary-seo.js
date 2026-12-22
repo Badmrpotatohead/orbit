@@ -164,7 +164,7 @@ export const relations = {
   'shadcn-ui':
     'Because shadcn/ui components are copied into your repository, Orbit’s agents can edit them like any other source, and Sweep can check the rendered screen against a mockup. See /docs/reference/sweep/ for details.',
   'mit-license':
-    'Orbit itself is not MIT-licensed: it is distributed under the Business Source License 1.1, which converts to Apache 2.0 after four years. See /docs/start/what-is-orbit/ for details.',
+    'Orbit itself is not MIT-licensed: it is open source under the GNU Affero General Public License version 3 only (AGPL-3.0-only). See /docs/start/what-is-orbit/ for details.',
   gpl: 'Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only). See /docs/start/what-is-orbit/ for details.',
   greenfield:
     'Orbit treats a brand-new repository like any other: register the folder as a project and queue prompts against it. See /docs/start/first-run/ for details.',

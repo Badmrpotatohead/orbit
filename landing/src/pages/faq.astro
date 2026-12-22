@@ -12,7 +12,7 @@ import { faqPage, jsonLd } from '../lib/structured-data';
 export const prerender = true;
 
 const faqs = [
-  { q: 'How is Orbit licensed?', a: 'Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only).' },
+  { q: 'Is Orbit open source?', a: 'Yes. Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only), and the source is at github.com/Badmrpotatohead/orbit. You can read it, change it and build it yourself. If you share a modified version, or run one as a service for other people, you have to offer them its source under the same license.' },
   {
     q: 'What is Orbit?',
     a: 'A desktop app that gives coding agents somewhere to work. You post work to one durable queue, every run gets its own copy of the code, an inspector checks the result against git, and a permanent ledger records what shipped. The agents are the ones you already use — Orbit is the office around them.',
@@ -51,7 +51,7 @@ const faqs = [
   },
   {
     q: 'What does it cost?',
-    a: 'Orbit is free while it’s in alpha, and anyone can sign up: your invite code is emailed right away. Pricing lands at beta. After alpha, new users get their first 14 days free.',
+    a: 'The app is free and open source, and everything is free while Orbit is in alpha. There is no invite and no waitlist. At beta, a Pro plan pays for the services Sivants hosts, such as the relay and AI checks on our account. After alpha, new users get their first 14 days free.',
   },
   {
     q: 'Where does my code go?',
@@ -118,7 +118,7 @@ Fast build — maybe 2-3 hours.`,
       ))}
     </ul>
 
-    <p class="faq-foot">Still deciding? <a href="/#join">Get your invite →</a></p>
+    <p class="faq-foot">Still deciding? <a href="/install">Download Orbit →</a></p>
   </section>
 
   <style>

@@ -38,6 +38,6 @@ Every prompt gets logged with its commit and the model that ran it, so there's a
 
 If you wanna go deeper, the rest of the Git words like staging area and remote are in [the free Learning Atlas](/docs/atlas/git-first-sync/) on the Orbit site, along with the full video, and you don't need Orbit to use any of it.
 
-And if you're curious about Orbit itself, it's a desktop app for Windows and macOS, in Alpha and free right now, and you can grab an invite here: [Get the free Orbit Alpha at orbitdev.app](/#join)
+And if you're curious about Orbit itself, it's a desktop app for Windows and macOS, in Alpha and free right now, and you can grab it here: [Get the free Orbit Alpha at orbitdev.app](/install)
 
 Would love to hear what you think, good or bad.

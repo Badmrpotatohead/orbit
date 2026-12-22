@@ -5,7 +5,7 @@ description: Reference for first-launch onboarding, the guided Apollo arc, agent
 
 ## First-launch onboarding
 
-The first-launch overlay. A brand-styled Welcome → sign-in (GitHub/Google OAuth) → Lift-off flow. During the alpha, the sign-in step gates on an invite code — the GitHub/Google buttons stay disabled until a valid code is entered, and sign-in is rejected if it's invalid — plus a milestone state machine (`qubicBuilt`, `readyForIcons`, `completedOnboarding`) that reveals features progressively.
+The first-launch overlay. A brand-styled Welcome → sign-in (GitHub/Google OAuth) → Lift-off flow. No invite code is needed. A milestone state machine (`qubicBuilt`, `readyForIcons`, `completedOnboarding`) reveals features progressively.
 
 **MCP tool:** `orbit_set_onboarding_milestone`.
 **Deep dive:** `context/archive/onboarding-template.md`.

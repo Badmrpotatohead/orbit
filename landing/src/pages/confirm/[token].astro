@@ -8,8 +8,8 @@ const token = Astro.params.token ?? '';
 ---
 <Base
   chrome="none"
-  title="Get your Orbit invite"
-  description="Confirm your email and your Orbit invite code is sent right away."
+  title="Get the Orbit download link"
+  description="Confirm your email and the Orbit download link is sent right away."
   canonical={`/confirm/${token}`}
 >
   <section class="waitlist-page">
@@ -18,16 +18,16 @@ const token = Astro.params.token ?? '';
 
       <div id="state-confirm">
         <h1>There's no line any more.</h1>
-        <p class="confirm-sub">Confirm your email and your invite code is sent straight to your inbox.</p>
+        <p class="confirm-sub">You can download Orbit now, or confirm your email and we will send you the link.</p>
         <button type="button" id="confirm-btn" class="btn-confirm">
-          Send my invite →
+          Email me the link →
         </button>
         <p id="confirm-error" class="confirm-error" hidden></p>
       </div>
 
       <div id="state-success" hidden>
         <h1>Check your inbox.</h1>
-        <p class="confirm-sub">Your invite code is on its way. Download Orbit, sign in with GitHub or Google, and paste the code when asked.</p>
+        <p class="confirm-sub">The download link is on its way. Install Orbit, then sign in with GitHub or Google.</p>
         <a href="/install" class="btn-confirm">Download Orbit →</a>
       </div>
 
@@ -39,8 +39,8 @@ const token = Astro.params.token ?? '';
 
       <div id="state-invalid" hidden>
         <h1>Link not found.</h1>
-        <p class="confirm-sub">This link is invalid or has expired. Enter your email on the homepage and your code is sent right away.</p>
-        <a href="/#join" class="btn-confirm">Get your invite →</a>
+        <p class="confirm-sub">This link is invalid or has expired. You do not need it: Orbit is open to everyone.</p>
+        <a href="/install" class="btn-confirm">Download Orbit →</a>
       </div>
     </div>
   </section>
@@ -155,7 +155,7 @@ const token = Astro.params.token ?? '';
         errEl.hidden = false;
       }
       btn.disabled = false;
-      btn.textContent = 'Send my invite →';
+      btn.textContent = 'Email me the link →';
     } catch (error) {
       window.posthog?.captureException(error, { source: 'confirmation_page' });
       if (errEl) {
@@ -163,7 +163,7 @@ const token = Astro.params.token ?? '';
         errEl.hidden = false;
       }
       btn.disabled = false;
-      btn.textContent = 'Send my invite →';
+      btn.textContent = 'Email me the link →';
     }
   });
 </script>

@@ -15,12 +15,12 @@
 - **Phone app** — post work, read the pipeline, approve a run and talk to Apollo (Orbit's co-pilot) from iOS or Android.
 - **Beyond coding** — Sivants Studio makes images, icons, video and 3D assets; Sweep checks a built interface against its mockup; Dispatch builds and releases to TestFlight, the Play Store, Vercel or Railway; Security mode scans a project and runs approved fixes through the same verification.
 
-Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only).
+Orbit is licensed under the GNU Affero General Public License version 3 only (AGPL-3.0-only). The source is at https://github.com/Badmrpotatohead/orbit.
 
 ## Pricing
 
-- Orbit is in alpha and is free while it's in alpha (not free forever). Anyone can sign up; the invite code is emailed right away.
-- Paid tiers arrive at beta.
+- The Orbit app is free and open source. No invite is needed: download it from the install page.
+- Orbit is in alpha, and its hosted services are free during alpha. A paid plan for them arrives at beta.
 - After alpha, new users get their first 14 days free.
 
 ## Requirements and privacy

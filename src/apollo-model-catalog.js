@@ -5,8 +5,10 @@ import { getCuratedModelCandidatesForProvider } from './config.js';
 export const ANTHROPIC_MODELS = [
   { id: 'claude-fable-5-2', displayName: 'Claude Fable 5.2' },
   { id: 'claude-fable-5', displayName: 'Claude Fable 5' },
+  { id: 'claude-opus-5-6', displayName: 'Claude Opus 5.6' },
   { id: 'claude-opus-5-5', displayName: 'Claude Opus 5.5' },
   { id: 'claude-opus-5', displayName: 'Claude Opus 5' },
+  { id: 'claude-sonnet-5-6', displayName: 'Claude Sonnet 5.6' },
   { id: 'claude-sonnet-5-5', displayName: 'Claude Sonnet 5.5' },
   { id: 'claude-sonnet-5', displayName: 'Claude Sonnet 5' },
   { id: 'claude-haiku-5-5', displayName: 'Claude Haiku 5.5' },

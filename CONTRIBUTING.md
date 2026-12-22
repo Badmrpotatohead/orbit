@@ -6,7 +6,7 @@ Thank you for your interest in contributing to Orbit. This document covers how t
 
 ## Reporting Bugs
 
-Open an issue on [GitHub Issues](https://github.com/Badmrpotatohead/code-orbit/issues). Please include:
+Open an issue on [GitHub Issues](https://github.com/Badmrpotatohead/orbit/issues). Please include:
 
 - What you expected to happen
 - What actually happened
@@ -18,7 +18,7 @@ Open an issue on [GitHub Issues](https://github.com/Badmrpotatohead/code-orbit/i
 
 ## Suggesting Features
 
-Open an issue with the `feature` label on [GitHub Issues](https://github.com/Badmrpotatohead/code-orbit/issues), or start a thread in [GitHub Discussions](https://github.com/Badmrpotatohead/code-orbit/discussions). Describe the problem you're trying to solve, not just the solution you have in mind.
+Open an issue with the `feature` label on [GitHub Issues](https://github.com/Badmrpotatohead/orbit/issues). Describe the problem you're trying to solve, not just the solution you have in mind.
 
 **Changes that require a discussion first (open an issue before writing code):**
 - Scope changes or significant alterations to existing behavior

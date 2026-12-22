@@ -45,7 +45,7 @@ test('built page submits hidden attribution fields and download events for Windo
     } });
     const expected = { utm_source: 'x', utm_medium: 'article', utm_campaign: 'test', utm_content: null };
     for (const [key, value] of Object.entries(expected)) assert.equal(root.querySelector(`input[name="${key}"]`).value, value || '');
-    root.querySelector('[data-invite-email]').value = 'delivered+orbit8417a@resend.dev';
+    root.querySelector('[data-email-input]').value = 'delivered+orbit8417a@resend.dev';
     root.querySelector('form').dispatchEvent(new window.Event('submit', { cancelable: true }));
     await new Promise((resolve) => setImmediate(resolve));
     assert.deepEqual(JSON.parse(requests[0][1].body), { email: 'delivered+orbit8417a@resend.dev', ...expected });
@@ -65,15 +65,15 @@ test('built start has centralized copy, canonical, sitemap, safe links, and no f
   const html = readFileSync('landing/dist/client/start/index.html', 'utf8');
   const dom = new JSDOM(html);
   const { document } = dom.window;
-  assert.equal(document.querySelector('link[rel="canonical"]').href, 'https://orbitdev.app/start');
+  assert.equal(document.querySelector('link[rel="canonical"]').href, 'https://www.orbitdev.app/start');
   assert.equal(document.querySelector('meta[name="robots"][content*="noindex"]'), null);
   document.querySelectorAll('script, style').forEach((node) => node.remove());
   const visibleCopy = document.body.textContent;
   assert.doesNotMatch(visibleCopy, /[\u2013\u2014]|\btrial\b|orbit\.sivants\.com/i);
   assert.ok(visibleCopy.includes(startCopy.headline));
   for (const text of [...startCopy.bullets, ...startCopy.lessons.map((lesson) => lesson.label)]) assert.ok(visibleCopy.includes(text));
-  for (const link of document.querySelectorAll('a')) assert.match(link.href, /^https:\/\/(orbitdev\.app\/|github\.com\/Badmrpotatohead\/orbit-releases\/)/);
-  assert.match(readFileSync('landing/dist/client/sitemap-0.xml', 'utf8'), /<loc>https:\/\/orbitdev\.app\/start<\/loc>/);
+  for (const link of document.querySelectorAll('a')) assert.match(link.href, /^https:\/\/(www\.orbitdev\.app\/|github\.com\/Badmrpotatohead\/orbit(-releases\/|$))/);
+  assert.match(readFileSync('landing/dist/client/sitemap-0.xml', 'utf8'), /<loc>https:\/\/www\.orbitdev\.app\/start<\/loc>/);
   assert.ok(!html.includes('OfficeHero'));
   const component = readFileSync('landing/src/components/SignupDownload.astro', 'utf8');
   assert.ok(component.includes(':global(html[data-orbit-platform="mobile"]) .downloads { display: none; }'));

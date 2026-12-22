@@ -7,7 +7,7 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-r
   chrome="none"
   siteNavigation={false}
   title="Install Orbit | Windows and Apple Silicon Mac"
-  description="Get your invite code and download Orbit for Windows or Apple Silicon Mac. Run Ubuntu projects inside Windows through the Linux helper."
+  description="Download Orbit, free and open source, for Windows or Apple Silicon Mac. Run Ubuntu projects inside Windows through the Linux helper."
   canonical="/install"
 >
   <section class="install-page" aria-labelledby="install-title">
@@ -16,17 +16,18 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-r
     </a>
     <div class="install-card">
       <div class="icon-mark" aria-hidden="true"><span class="material-symbols-rounded">download</span></div>
-      <p class="eyebrow">Free while in alpha</p>
+      <p class="eyebrow">Free and open source</p>
       <h1 id="install-title">Install Orbit.</h1>
-      <p class="subhead">Your code is on screen after signup. We email a backup copy too. Already have a code? Download below.</p>
+      <p class="subhead">Download it, install it, open it. No invite and no waitlist.</p>
       <SignupDownload source="install_page" />
       <ol class="install-steps">
         <li><strong>Download Orbit.</strong> Run the installer for your computer.</li>
-        <li><strong>Sign in with GitHub or Google.</strong> Paste your invite code.</li>
+        <li><strong>Sign in with GitHub or Google.</strong> That is your Orbit account.</li>
         <li><strong>Meet Apollo.</strong> Apollo walks you through your first project.</li>
       </ol>
       <p class="note requirements"><strong>System requirements:</strong> Windows 10+ with Ubuntu running inside Windows via WSL and the Linux helper, or an Apple Silicon Mac (M1 or later).</p>
       <p class="note">Setup guides: <a href="https://www.orbitdev.app/windows" data-preserve-utm>Windows</a> · <a href="https://www.orbitdev.app/mac" data-preserve-utm>Apple Silicon Mac</a>. Ubuntu is set up inside Windows by the Linux helper.</p>
+      <p class="note">Prefer to build it yourself? <a href="https://github.com/Badmrpotatohead/orbit/blob/master/SETUP.md">Work from source</a>.</p>
     </div>
     <a class="back-link" href="https://www.orbitdev.app/"><span class="material-symbols-rounded" aria-hidden="true">arrow_back</span>back</a>
     <footer class="page-foot" aria-label="Legal links">
@@ -200,6 +201,7 @@ Astro.response.headers.set('Cache-Control', 'public, s-maxage=120, stale-while-r
       gap: 10px;
     }
   }
+  .install-card :global(.signup-download) { margin-top: 24px; }
   .install-steps { align-self: stretch; text-align: left; margin: 28px 0 0; padding-left: 24px; color: var(--text); font-size: 14px; line-height: 1.6; }
   .install-steps li { padding-left: 6px; margin: 10px 0; }
   .install-steps li::marker { color: var(--page-amber); font-weight: 800; }

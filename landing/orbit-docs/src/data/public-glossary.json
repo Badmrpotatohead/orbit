@@ -17204,7 +17204,7 @@
       ],
       "fullEntry": {
         "orbitRelation": "Orbit launches a registered coding harness for a queued prompt and displays its live session and transcript. See /docs/reference/agent-sessions/ for details.",
-        "whatItIs": "Settings → Execution Tiers (also called \"Coding Agent\" in some surfaces) lets you register agent binaries — the path to your `claude`, `gemini`, or `codex` executables. You then map each complexity tier to a specific agent + model. Without at least one registered agent, no prompts can run. The Coding Agent settings include a Power Up UI helping users connect Claude Max/Pro subscriptions or API key configurations."
+        "whatItIs": "Settings → AI & Models → Agent Harnesses shows installed coding agents, authentication status, permissions, and execution boundaries. Configure model routing separately in Settings → AI & Models → Model Tiers & Agents. The Power Up screen explains the available ways to connect an agent."
       },
       "goingDeeper": [],
       "relatedTerms": [

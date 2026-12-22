@@ -71,6 +71,7 @@
         "artifact:image-studio:consume": "node scripts/consume-image-studio-artifact.mjs",
         "verify:image-studio-artifact": "node scripts/verify-image-studio-build-input.mjs",
         "test:image-studio-artifact": "node --test tests/image-studio-artifact.test.mjs",
+        "oss:publish": "node scripts/oss-publish.mjs",
         "build:css": "tailwindcss -i ./src/dashboard.tailwind.css -o ./src/dashboard.generated.css --minify",
         "watch:css": "tailwindcss -i ./src/dashboard.tailwind.css -o ./src/dashboard.generated.css --watch",
         "orbit": "node scripts/run-electron-node-script.mjs src/index.js",

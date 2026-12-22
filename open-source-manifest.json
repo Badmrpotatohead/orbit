@@ -1,6 +1,6 @@
 {
-  "fileCount": 6455,
-  "totalBytes": 243804869,
+  "fileCount": 6458,
+  "totalBytes": 243814172,
   "largest20": [
     {
       "path": "assets/design/design_handoff_glossary/Glossary (standalone).html",
@@ -32,7 +32,7 @@
     },
     {
       "path": "src/server.js",
-      "bytes": 3995723
+      "bytes": 3995791
     },
     {
       "path": "assets/images/hereforit-pass4-v2.png",
@@ -542,7 +542,7 @@
     },
     {
       "path": "CONTRIBUTING.md",
-      "bytes": 5050
+      "bytes": 4938
     },
     {
       "path": "defaults/alpha-tester-guide.md",
@@ -2126,7 +2126,7 @@
     },
     {
       "path": "landing/orbit-docs/src/content/docs/reference/landing.md",
-      "bytes": 383
+      "bytes": 406
     },
     {
       "path": "landing/orbit-docs/src/content/docs/reference/linux-projects.md",
@@ -2150,7 +2150,7 @@
     },
     {
       "path": "landing/orbit-docs/src/content/docs/reference/onboarding.md",
-      "bytes": 2940
+      "bytes": 2778
     },
     {
       "path": "landing/orbit-docs/src/content/docs/reference/orbit-chat.md",
@@ -2226,7 +2226,7 @@
     },
     {
       "path": "landing/orbit-docs/src/content/docs/start/first-run.md",
-      "bytes": 2436
+      "bytes": 2256
     },
     {
       "path": "landing/orbit-docs/src/content/docs/start/install.md",
@@ -2290,7 +2290,7 @@
     },
     {
       "path": "landing/orbit-docs/src/data/glossary-seo.js",
-      "bytes": 66933
+      "bytes": 66923
     },
     {
       "path": "landing/orbit-docs/src/data/public-atlas-paths.json",
@@ -2298,7 +2298,7 @@
     },
     {
       "path": "landing/orbit-docs/src/data/public-glossary.json",
-      "bytes": 792452
+      "bytes": 792325
     },
     {
       "path": "landing/orbit-docs/src/lib/atlas-head.js",
@@ -2538,7 +2538,7 @@
     },
     {
       "path": "landing/public/llms.txt",
-      "bytes": 6726
+      "bytes": 6828
     },
     {
       "path": "landing/public/models/bin/bin.glb",
@@ -2790,7 +2790,7 @@
     },
     {
       "path": "landing/scripts/verify-public-content.mjs",
-      "bytes": 2179
+      "bytes": 2184
     },
     {
       "path": "landing/scripts/verify-sitemaps.mjs",
@@ -2802,7 +2802,7 @@
     },
     {
       "path": "landing/src/components/Breadcrumb.astro",
-      "bytes": 1139
+      "bytes": 1127
     },
     {
       "path": "landing/src/components/ComparisonFact.astro",
@@ -2810,7 +2810,7 @@
     },
     {
       "path": "landing/src/components/ComparisonPage.astro",
-      "bytes": 3443
+      "bytes": 3444
     },
     {
       "path": "landing/src/components/ComparisonTable.astro",
@@ -2830,7 +2830,7 @@
     },
     {
       "path": "landing/src/components/Footer.astro",
-      "bytes": 2002
+      "bytes": 2112
     },
     {
       "path": "landing/src/components/LiveDemo.astro",
@@ -2878,7 +2878,7 @@
     },
     {
       "path": "landing/src/components/PlatformPage.astro",
-      "bytes": 3321
+      "bytes": 3366
     },
     {
       "path": "landing/src/components/posthog.astro",
@@ -2894,7 +2894,7 @@
     },
     {
       "path": "landing/src/components/SignupDownload.astro",
-      "bytes": 5697
+      "bytes": 6035
     },
     {
       "path": "landing/src/components/WindowChrome.astro",
@@ -2910,7 +2910,7 @@
     },
     {
       "path": "landing/src/content/blog/agent-pushed-api-key-to-github.md",
-      "bytes": 5638
+      "bytes": 5633
     },
     {
       "path": "landing/src/content/blog/ai-agent-says-done-did-it-break-something.mdx",
@@ -2922,7 +2922,7 @@
     },
     {
       "path": "landing/src/content/blog/best-parallel-ai-coding-agent-tools-2026.mdx",
-      "bytes": 18680
+      "bytes": 18685
     },
     {
       "path": "landing/src/content/blog/control-coding-agents-from-phone.md",
@@ -2930,7 +2930,7 @@
     },
     {
       "path": "landing/src/content/blog/git-explained-by-a-musician.md",
-      "bytes": 6003
+      "bytes": 5998
     },
     {
       "path": "landing/src/content/blog/git-worktrees-ai-coding-agents.md",
@@ -2958,7 +2958,7 @@
     },
     {
       "path": "landing/src/content/blog/pick-a-coding-harness-not-just-a-model.mdx",
-      "bytes": 7402
+      "bytes": 7395
     },
     {
       "path": "landing/src/content/blog/run-ai-coding-agents-multiple-computers.md",
@@ -2986,7 +2986,7 @@
     },
     {
       "path": "landing/src/content/blog/write-a-prompt.md",
-      "bytes": 7573
+      "bytes": 7568
     },
     {
       "path": "landing/src/content/config.ts",
@@ -3002,11 +3002,11 @@
     },
     {
       "path": "landing/src/content/site.json",
-      "bytes": 17954
+      "bytes": 17881
     },
     {
       "path": "landing/src/content/start-copy.mjs",
-      "bytes": 3255
+      "bytes": 3043
     },
     {
       "path": "landing/src/data/learn-videos.json",
@@ -3018,7 +3018,7 @@
     },
     {
       "path": "landing/src/layouts/Base.astro",
-      "bytes": 12173
+      "bytes": 12243
     },
     {
       "path": "landing/src/layouts/BlogPost.astro",
@@ -3030,7 +3030,7 @@
     },
     {
       "path": "landing/src/lib/comparisons.ts",
-      "bytes": 13163
+      "bytes": 13307
     },
     {
       "path": "landing/src/lib/content-dates.mjs",
@@ -3062,7 +3062,7 @@
     },
     {
       "path": "landing/src/lib/platforms.ts",
-      "bytes": 5272
+      "bytes": 5208
     },
     {
       "path": "landing/src/lib/posthog-server.ts",
@@ -3078,7 +3078,7 @@
     },
     {
       "path": "landing/src/lib/signup-download.mjs",
-      "bytes": 5518
+      "bytes": 4667
     },
     {
       "path": "landing/src/lib/sitemap-dates.mjs",
@@ -3090,7 +3090,7 @@
     },
     {
       "path": "landing/src/lib/structured-data.ts",
-      "bytes": 2147
+      "bytes": 2316
     },
     {
       "path": "landing/src/lib/validate-copy.ts",
@@ -3126,15 +3126,15 @@
     },
     {
       "path": "landing/src/pages/compare.astro",
-      "bytes": 3515
+      "bytes": 3516
     },
     {
       "path": "landing/src/pages/confirm/[token].astro",
-      "bytes": 5055
+      "bytes": 5035
     },
     {
       "path": "landing/src/pages/demo.astro",
-      "bytes": 2577
+      "bytes": 2607
     },
     {
       "path": "landing/src/pages/demo/full.astro",
@@ -3142,7 +3142,7 @@
     },
     {
       "path": "landing/src/pages/faq.astro",
-      "bytes": 11599
+      "bytes": 11940
     },
     {
       "path": "landing/src/pages/features.astro",
@@ -3150,11 +3150,11 @@
     },
     {
       "path": "landing/src/pages/index.astro",
-      "bytes": 76644
+      "bytes": 76636
     },
     {
       "path": "landing/src/pages/install.astro",
-      "bytes": 6373
+      "bytes": 6550
     },
     {
       "path": "landing/src/pages/learn/[slug].astro",
@@ -3182,11 +3182,11 @@
     },
     {
       "path": "landing/src/pages/pricing.astro",
-      "bytes": 4048
+      "bytes": 4311
     },
     {
       "path": "landing/src/pages/privacy.astro",
-      "bytes": 5895
+      "bytes": 5925
     },
     {
       "path": "landing/src/pages/r/[code].astro",
@@ -3194,7 +3194,7 @@
     },
     {
       "path": "landing/src/pages/start.astro",
-      "bytes": 3515
+      "bytes": 3522
     },
     {
       "path": "landing/src/pages/subscription/cancelled.astro",
@@ -3206,7 +3206,7 @@
     },
     {
       "path": "landing/src/pages/terms.astro",
-      "bytes": 4944
+      "bytes": 5388
     },
     {
       "path": "landing/src/pages/topup/cancelled.astro",
@@ -3226,7 +3226,7 @@
     },
     {
       "path": "landing/src/pages/waitlist/[code].astro",
-      "bytes": 234
+      "bytes": 197
     },
     {
       "path": "landing/src/pages/windows.astro",
@@ -3670,7 +3670,7 @@
     },
     {
       "path": "package.json",
-      "bytes": 25414
+      "bytes": 25470
     },
     {
       "path": "packages/cli/bin/orbit.js",
@@ -3910,7 +3910,7 @@
     },
     {
       "path": "README.md",
-      "bytes": 10824
+      "bytes": 5165
     },
     {
       "path": "release-provenance.json",
@@ -4651,6 +4651,10 @@
     {
       "path": "scripts/orbit-agent-host.mjs",
       "bytes": 2867
+    },
+    {
+      "path": "scripts/oss-publish.mjs",
+      "bytes": 5983
     },
     {
       "path": "scripts/patch-pipeline-reconcile.cjs",
@@ -6582,7 +6586,7 @@
     },
     {
       "path": "src/apollo-model-catalog.js",
-      "bytes": 5425
+      "bytes": 5551
     },
     {
       "path": "src/apollo-onboarding-parser.test.js",
@@ -7398,7 +7402,7 @@
     },
     {
       "path": "src/benchmark-effort-registry.js",
-      "bytes": 16903
+      "bytes": 17261
     },
     {
       "path": "src/benchmark-egress.js",
@@ -7542,7 +7546,7 @@
     },
     {
       "path": "src/benchmark-runresult.test.js",
-      "bytes": 22767
+      "bytes": 22824
     },
     {
       "path": "src/benchmark-schema.js",
@@ -8510,7 +8514,7 @@
     },
     {
       "path": "src/data/model-prices.json",
-      "bytes": 31662
+      "bytes": 32837
     },
     {
       "path": "src/data/opencode-go-limits.json",
@@ -10146,7 +10150,7 @@
     },
     {
       "path": "src/model-prices.js",
-      "bytes": 31285
+      "bytes": 31329
     },
     {
       "path": "src/model-prices.test.js",
@@ -10158,11 +10162,11 @@
     },
     {
       "path": "src/model-rates.js",
-      "bytes": 23886
+      "bytes": 24307
     },
     {
       "path": "src/model-registry.js",
-      "bytes": 19211
+      "bytes": 19653
     },
     {
       "path": "src/model-routing-truth.js",
@@ -13018,7 +13022,7 @@
     },
     {
       "path": "src/server.js",
-      "bytes": 3995723
+      "bytes": 3995791
     },
     {
       "path": "src/server.test.js",
@@ -15747,6 +15751,10 @@
     {
       "path": "tests/classify-sql-risk.test.mjs",
       "bytes": 3978
+    },
+    {
+      "path": "tests/claude-56-pricing.test.mjs",
+      "bytes": 842
     },
     {
       "path": "tests/claude-auth-loss-budget-7936.test.mjs",
@@ -19054,11 +19062,11 @@
     },
     {
       "path": "tests/landing-signup-download-8416.test.mjs",
-      "bytes": 7824
+      "bytes": 7640
     },
     {
       "path": "tests/landing-start-8417a.test.mjs",
-      "bytes": 5957
+      "bytes": 5974
     },
     {
       "path": "tests/launch-async-boundaries-8170.test.mjs",
@@ -20579,6 +20587,10 @@
     {
       "path": "tests/orphaned-queue-cancel-route-6045.test.mjs",
       "bytes": 6056
+    },
+    {
+      "path": "tests/oss-publish.test.mjs",
+      "bytes": 4172
     },
     {
       "path": "tests/owned-process-termination-7507.test.mjs",
@@ -23222,7 +23234,7 @@
     },
     {
       "path": "tests/remote-build-routing-5388.test.mjs",
-      "bytes": 13543
+      "bytes": 14513
     },
     {
       "path": "tests/remote-builds-cap.test.mjs",

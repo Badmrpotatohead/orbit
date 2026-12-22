@@ -12,14 +12,11 @@ export function detectPlatform(navigator) {
 export function initSignupDownload(root, { window, navigator, fetch }) {
   const platform = detectPlatform(navigator);
   window.document.documentElement.dataset.orbitPlatform = platform;
-  const form = root.querySelector('[data-invite-form]');
-  const email = root.querySelector('[data-invite-email]');
-  const button = root.querySelector('[data-invite-submit]');
+  const form = root.querySelector('[data-email-form]');
+  const email = root.querySelector('[data-email-input]');
+  const button = root.querySelector('[data-email-submit]');
   const label = root.querySelector('[data-submit-label]');
-  const message = root.querySelector('[data-invite-message]');
-  const result = root.querySelector('[data-invite-result]');
-  const code = root.querySelector('[data-invite-code]');
-  const copy = root.querySelector('[data-invite-copy]');
+  const message = root.querySelector('[data-email-message]');
   const downloads = root.querySelector('[data-downloads]');
   const setMessage = (text, state = '') => {
     message.textContent = text;
@@ -53,19 +50,10 @@ export function initSignupDownload(root, { window, navigator, fetch }) {
     }));
   });
 
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(code.textContent);
-      copy.textContent = copyText.copied;
-    } catch {
-      copy.textContent = copyText.copyFallback;
-      const selection = window.getSelection();
-      const range = window.document.createRange();
-      range.selectNodeContents(code);
-      selection?.removeAllRanges();
-      selection?.addRange(range);
-    }
-  });
+  root.querySelector('[data-source-link]')?.addEventListener('click', () => window.posthog?.capture('source_viewed', {
+    source: root.dataset.downloadSource,
+    ...attribution,
+  }));
 
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
@@ -90,23 +78,13 @@ export function initSignupDownload(root, { window, navigator, fetch }) {
         } else setMessage(copyText.sendError, 'error');
         return;
       }
+      // Event name kept from the invite era so signup history stays one series.
       window.posthog?.capture('invite_requested', {
         outcome: payload.alreadyActive ? 'already_active' : payload.resent ? 'resent' : 'sent',
-        source: root.dataset.downloadSource || 'homepage_invite',
+        source: root.dataset.downloadSource || 'homepage',
         ...attribution,
       });
-      // The invite service owns code issuance and the backup email. Never mint a
-      // local code or put a code into a public installer URL or analytics event.
-      const inviteCode = payload.inviteCode;
-      if (typeof inviteCode === 'string' && inviteCode.trim()) {
-        code.textContent = inviteCode;
-        result.hidden = false;
-        setMessage(copyText.ready, 'success');
-      } else if (payload.alreadyActive) {
-        setMessage(copyText.active, 'success');
-      } else {
-        setMessage(copyText.requested, 'success');
-      }
+      setMessage(payload.alreadyActive ? copyText.active : copyText.requested, 'success');
       downloads.dataset.signupComplete = 'true';
       if (platform === 'mobile') {
         setMessage(payload.alreadyActive
@@ -116,7 +94,7 @@ export function initSignupDownload(root, { window, navigator, fetch }) {
       form.hidden = true;
       message.focus();
     } catch (error) {
-      window.posthog?.captureException(error, { source: 'homepage_invite' });
+      window.posthog?.captureException(error, { source: 'homepage' });
       setMessage(copyText.networkError, 'error');
     } finally {
       button.disabled = false;

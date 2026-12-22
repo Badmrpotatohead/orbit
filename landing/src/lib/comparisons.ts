@@ -35,10 +35,10 @@ export const products: Product[] = [
       review: fact('Approval gates and Git-derived verdicts recorded in a permanent completion ledger.', orbitSource),
       machines: fact('One queue and completion record across machines.', orbitSource),
       phone: fact('iOS and Android: post work, read the pipeline, approve runs and talk to Apollo.', orbitSource),
-      price: fact('Free during alpha. Paid tiers arrive at beta; agent subscriptions or provider usage are separate.', orbitSource),
-      license: fact('GNU AGPL-3.0-only.', orbitSource),
+      price: fact('Free, open-source app. Hosted services are free during alpha, with a paid plan at beta; agent subscriptions or provider usage are separate.', orbitSource),
+      license: fact('Open source: GNU AGPL-3.0-only.', orbitSource),
     },
-    pick: fact('Choose Orbit for a durable queue across projects and machines, approval gates and a lasting Git-checked record of what landed.', orbitSource),
+    pick: fact('Choose Orbit for an open-source desktop app with a durable queue across projects and machines, approval gates and a lasting Git-checked record of what landed.', orbitSource),
     ahead: fact('Orbit brings the queue, gates and permanent completion ledger into one workflow.', orbitSource),
   },
   {
@@ -149,7 +149,7 @@ export const orbit = products[0];
 export const competitors = products.slice(1);
 export const question = 'Which is better: Orbit, T3 Code, AgentsRoom, Claude Squad, Conductor, Superset or Vibe Kanban?';
 export const answer = 'Choose around the work you need to manage. Orbit suits a durable queue across projects and machines, approval gates and a Git-checked completion ledger. For the other tools, compare their published strengths below: licensing, terminal or GUI workflow, cloud collaboration, remote hosts and review tools can matter more than the number of agents running at once.';
-export const orbitDifference = 'Orbit combines a durable queue across projects and machines, private Git worktrees, approval gates and a permanent completion ledger checked against Git. It is free during alpha and licensed under AGPL-3.0-only. Its desktop app runs on Windows 10+ and Apple Silicon Macs; Ubuntu projects use the Orbit Linux helper with the window on Windows.';
+export const orbitDifference = 'Orbit combines a durable queue across projects and machines, private Git worktrees, approval gates and a permanent completion ledger checked against Git. It is open source under AGPL-3.0-only, so you can read, change and build it yourself, and it is free during alpha. Its desktop app runs on Windows 10+ and Apple Silicon Macs; Ubuntu projects use the Orbit Linux helper with the window on Windows.';
 
 export function pairFaqs(product: Product) {
   return [

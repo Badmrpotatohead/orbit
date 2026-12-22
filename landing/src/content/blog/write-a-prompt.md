@@ -80,6 +80,6 @@ If you want to go deeper, I put the whole thing in the free [Learning Atlas](/do
 
 That "how do you know it's done" part is a big piece of why I built Orbit (in Alpha now for free!). A prompt like #8072 waits in a queue until I approve it, with an optional auto-review first, and while an agent's working I can watch its CLI session live and send it a message if it's heading down a rabbit hole. Once it ships, it gets logged with its commit and the model that ran it, and Orbit checks the commit diff for ghost ships (the agent says it did something and the commit doesn't back that up) and for changes to files that had nothing to do with the task. And when I put exact test commands in a prompt's verification section, Orbit runs them itself in an isolated worktree, keeps the evidence, and flags it if a required check got skipped.
 
-Orbit is a desktop app for Windows and macOS, in Alpha and free right now, and you can grab an invite [here](/#join).
+Orbit is a desktop app for Windows and macOS, in Alpha and free right now, and you can grab it [here](/install).
 
 And I'd love to hear how you prompt... are you a "give it a goal" person, or do your prompts have failure conditions too?

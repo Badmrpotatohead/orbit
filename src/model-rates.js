@@ -43,6 +43,7 @@ export const MODEL_RATES = {
   'claude-sonnet-5':           { input: 2.00,  output: 10.00, cachedInput: 0.20, cacheWriteInput: 2.50, cacheWrite1hInput: 4.00 },
   // Claude Sonnet 5.5 official API rates: $2 input / $10 output / $0.10 cache
   // read per 1M tokens, $2.50 for 5-minute writes, and $4 for 1-hour writes.
+  'claude-sonnet-5-6': { input: 2, output: 10, cachedInput: 0.1, cacheWriteInput: 2.5, cacheWrite1hInput: 4, batch: { input: 1.0, output: 5.0, cachedInput: 0.05, cacheWriteInput: 1.25, cacheWrite1hInput: 2.0 } },
   'claude-sonnet-5-5':         { input: 2.00,  output: 10.00, cachedInput: 0.10, cacheWriteInput: 2.50, cacheWrite1hInput: 4.00 },
   // Claude Haiku 5.5 official API rates: $0.10/$0.50 for prompts up to 100K
   // tokens, then $0.50/$2.50 above 100K. Cache writes are $0.125/$0.625 for
@@ -69,6 +70,7 @@ export const MODEL_RATES = {
   'claude-opus-4-7':           { input: 5.00,  output: 25.00, cachedInput: 0.50, cacheWriteInput: 6.25, cacheWrite1hInput: 10.00 },
   // Claude Opus 5.5: $4 input / $20 output, with $0.20 cache reads.
   // Source: https://platform.claude.com/docs/en/about-claude/pricing
+  'claude-opus-5-6': { input: 4, output: 20, cachedInput: 0.2, cacheWriteInput: 5, cacheWrite1hInput: 8, batch: { input: 2.0, output: 10.0, cachedInput: 0.1, cacheWriteInput: 2.5, cacheWrite1hInput: 4.0 } },
   'claude-opus-5-5':           { input: 4.00,  output: 20.00, cachedInput: 0.20, cacheWriteInput: 5.00, cacheWrite1hInput: 8.00 },
   // Opus 5 remains priced for historical rows and compatibility.
   'claude-opus-5':             { input: 5.00,  output: 25.00, cachedInput: 0.50, cacheWriteInput: 6.25, cacheWrite1hInput: 10.00 },

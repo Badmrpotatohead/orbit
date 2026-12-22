@@ -1,35 +1,32 @@
 ---
 import { loadInstallers, RELEASES_PAGE } from '../lib/installers.mjs';
-import { signupCopy as copy } from '../content/start-copy.mjs';
+import { signupCopy as copy, sourceUrl } from '../content/start-copy.mjs';
 import { detectPlatform } from '../lib/signup-download.mjs';
-const { source = 'homepage_invite' } = Astro.props;
+const { source = 'homepage' } = Astro.props;
 const installers = await loadInstallers();
 ---
 <script is:inline set:html={`document.documentElement.dataset.orbitPlatform = (${detectPlatform.toString()})(navigator);`} />
 <div class="signup-download" data-signup-download data-version={installers.version} data-download-source={source}>
   <p class="mobile-intro">{copy.mobileIntro}</p>
-  <form class="waitlist-form" data-invite-form onsubmit="event.preventDefault();">
-    <label>
-      <span>{copy.email}</span>
-      <input type="email" name="email" autocomplete="email" placeholder={copy.placeholder} data-invite-email required />
-    </label>
-    <button type="submit" data-invite-submit><span data-submit-label>{copy.submit}</span></button>
-  </form>
-  <p class="message" data-invite-message role="status" aria-live="polite" tabindex="-1" hidden></p>
-  <div class="code-result" data-invite-result hidden>
-    <span>{copy.inviteCode}</span>
-    <div class="code-row"><code data-invite-code></code><button type="button" data-invite-copy>{copy.copy}</button></div>
-    <small>{copy.saveCode}</small>
-  </div>
   <div class="downloads" data-downloads>
     <a class="download-primary windows" href={installers.windows} data-install-win data-download-platform="windows" data-preserve-utm>{copy.windows}</a>
     <a class="download-primary mac" href={installers.mac} data-install-mac data-download-platform="mac" data-preserve-utm>{copy.mac}</a>
+    <a class="download-source" href={sourceUrl} data-source-link>{copy.source}</a>
     <p class="other-platforms">{copy.other}
       <a class="mac-alternative" href={installers.mac} data-download-platform="mac" data-preserve-utm>{copy.macAlternative}</a>
       <a class="windows-alternative" href={installers.windows} data-download-platform="windows" data-preserve-utm>{copy.windowsAlternative}</a>
     </p>
     <p class="release-note"><a href={RELEASES_PAGE} data-preserve-utm>{copy.releases}</a>{installers.version ? `${copy.versionPrefix}${installers.version}` : ''}</p>
   </div>
+  <form class="email-form" data-email-form onsubmit="event.preventDefault();">
+    <p class="email-intro">{copy.emailIntro}</p>
+    <label>
+      <span>{copy.email}</span>
+      <input type="email" name="email" autocomplete="email" placeholder={copy.placeholder} data-email-input required />
+    </label>
+    <button type="submit" data-email-submit><span data-submit-label>{copy.submit}</span></button>
+  </form>
+  <p class="message" data-email-message role="status" aria-live="polite" tabindex="-1" hidden></p>
   <p class="mobile-note">{copy.mobileNote}</p>
   <noscript><p>{copy.noScript} <a href="https://www.orbitdev.app/install" data-preserve-utm>{copy.installLink}</a> {copy.onComputer}</p></noscript>
 </div>
@@ -42,20 +39,22 @@ const installers = await loadInstallers();
 <style>
   .signup-download { width: 100%; max-width: 540px; text-align: left; color: var(--text-hi); }
   [hidden] { display: none !important; }
-  .waitlist-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 18px 0; }
+  .email-form { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; margin: 18px 0; padding-top: 14px; border-top: 1px solid var(--border-hi); }
   label { flex: 1 1 180px; min-width: 0; font-size: 12px; font-weight: var(--fw-semibold); }
   label span { display: block; margin-bottom: 6px; }
   input { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 12px; border: 1px solid var(--border-hi); border-radius: var(--radius-card); background: var(--surface); color: var(--text-hi); font: inherit; font-size: 15px; }
   button, .download-primary { min-height: 46px; padding: 12px 18px; border: 1px solid var(--amber); border-radius: var(--radius-card); background: var(--amber); color: var(--on-amber); font: inherit; font-weight: var(--fw-semibold); cursor: pointer; }
   button:disabled { opacity: .65; cursor: wait; }
   a:focus-visible, button:focus-visible, input:focus-visible { outline: 2px solid var(--amber-hi); outline-offset: 3px; }
+  .email-intro { flex: 1 0 100%; margin: 0; font-size: 13px; line-height: 1.5; color: var(--text); }
+  .email-form button { height: 46px; padding-block: 0; background: transparent; color: var(--amber); }
+  .download-source { box-sizing: border-box; display: flex; justify-content: center; align-items: center; width: 100%; min-height: 44px; margin-top: 10px; padding: 10px 18px; border: 1px solid var(--border-hi); border-radius: var(--radius-card); color: inherit; font-weight: var(--fw-semibold); font-size: 15px; text-decoration: none; }
+  .download-source:hover { border-color: var(--amber); }
+  :global(html[data-orbit-platform="mobile"]) .email-intro { display: none; }
+  :global(html[data-orbit-platform="mobile"]) .email-form { padding-top: 0; border-top: 0; }
+  :global(html[data-orbit-platform="mobile"]) .email-form button { background: var(--amber); color: var(--on-amber); }
   .message { font-size: 14px; line-height: 1.55; }
   .message[data-state="error"] { color: var(--red); }
-  .code-result { margin: 18px 0; padding: 16px; border: 1px solid var(--green-line); border-radius: var(--radius-card); background: var(--green-dim); }
-  .code-result > span { font-size: 12px; font-weight: var(--fw-semibold); }
-  .code-row { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 8px 0; }
-  code { font: 600 22px var(--font-mono); overflow-wrap: anywhere; user-select: all; }
-  small { display: block; line-height: 1.5; color: var(--text); }
   .download-primary { box-sizing: border-box; display: flex; justify-content: center; align-items: center; width: 100%; text-decoration: none; font-size: 17px; }
   .other-platforms, .release-note { margin: 10px 0 0; color: var(--muted); font-size: 12px; line-height: 1.5; text-align: center; }
   a { color: var(--amber); text-underline-offset: 3px; }
@@ -70,6 +69,6 @@ const installers = await loadInstallers();
   @media (max-width: 640px) {
     :global(html:not([data-orbit-platform])) .downloads { display: none; }
     :global(html:not([data-orbit-platform])) .mobile-intro, :global(html:not([data-orbit-platform])) .mobile-note { display: block; }
-    .waitlist-form button { width: 100%; }
+    .email-form button { width: 100%; }
   }
 </style>

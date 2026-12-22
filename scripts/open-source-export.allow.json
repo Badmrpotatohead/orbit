@@ -132,7 +132,7 @@
     "file": "src/benchmark-runresult.test.js",
     "rule": "private-key",
     "hashes": [
-      "68821aacf22b2e47996d2f20373487c4cd05ee85becbeaa214d4b3bf91300e12"
+      "c4878757a8249c0e0d25619d6ebfcfcda32eb37fd45a79f48f0447c03a4d6f3e"
     ],
     "reason": "PEM marker in synthetic scanner or redaction input."
   },

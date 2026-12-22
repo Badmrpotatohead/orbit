@@ -79,7 +79,7 @@ const features10 = site.more.items;
             </div>
             {/* the plain-language definition stays in the page for search and screen readers; the room is the pitch */}
             <div class="hero-details sr-only">
-              <p>Orbit is a free desktop app during alpha for developers who use AI coding agents like Claude Code and Codex. Sign up to get your invite code and download Orbit here. We email a backup copy too.</p>
+              <p>Orbit is a free, open-source desktop app for developers who use AI coding agents like Claude Code and Codex. The source is on GitHub under AGPL-3.0. Download it here for Windows or Apple Silicon Mac.</p>
               <p set:html={rich(site.hero.lede)}></p>
               <p><em set:html={rich(site.hero.aside)}></em></p>
               <p set:html={rich(site.hero.footFeatures)}></p>
@@ -307,7 +307,7 @@ const features10 = site.more.items;
                 <h2 set:html={rich(site.cta.heading)}></h2>
                 <p>{site.cta.body}</p>
 
-                <a class="btn-primary" href="https://www.orbitdev.app/#join" data-preserve-utm>Get Orbit free →</a>
+                <a class="btn-primary final-cta-button" href="https://www.orbitdev.app/install" data-preserve-utm>Get Orbit free →</a>
                 <div class="waitlist-foot">
                   <span set:html={rich(site.cta.foot)}></span>
                 </div>
@@ -321,16 +321,16 @@ const features10 = site.more.items;
 
                 <div class="qw-ladder">
                   <div class="qw-node alpha">
-                    <span class="pos">1 <small>get your code here</small></span>
-                    <span class="desc">Your code appears <b>on screen</b>, and we email you a backup copy</span>
-                  </div>
-                  <div class="qw-node future">
-                    <span class="pos">2 <small>download Orbit</small></span>
+                    <span class="pos">1 <small>download Orbit</small></span>
                     <span class="desc"><a href="https://www.orbitdev.app/install" data-preserve-utm>orbitdev.app/install</a> · Windows 10+ with Ubuntu inside Windows, or Apple Silicon Mac</span>
                   </div>
+                  <div class="qw-node future">
+                    <span class="pos">2 <small>install and sign in</small></span>
+                    <span class="desc">GitHub or Google. No code needed.</span>
+                  </div>
                   <div class="qw-node you">
-                    <span class="pos">3 <small>sign in, paste the code</small></span>
-                    <span class="desc">GitHub or Google. Apollo walks you through your first project.</span>
+                    <span class="pos">3 <small>pick a project</small></span>
+                    <span class="desc">Apollo walks you through your first one.</span>
                   </div>
                 </div>
               </div>
@@ -1230,6 +1230,7 @@ const features10 = site.more.items;
     color: rgba(255, 248, 232, 0.72);
   }
 
+  .final-cta-button { margin-top: 18px; }
   .waitlist-foot {
     margin-top: 12px;
     font-family: var(--font-mono); font-size: 11px;
@@ -1397,9 +1398,9 @@ const features10 = site.more.items;
   }
   .hero-signup { box-sizing: border-box; width: min(440px, 100%); margin: 18px 0 14px; padding: 14px 16px 12px; color: #2A2117; border-radius: var(--radius-card-lg); background: #FBF6EA; text-shadow: none; scroll-margin-top: 90px; }
   .hero-signup :global(.signup-download) { max-width: none; color: #2A2117; }
-  .hero-signup :global(.waitlist-form) { margin: 0 0 10px; }
-  .hero-signup :global(.waitlist-form label) { flex: 1 1 200px; }
-  .hero-signup :global(.waitlist-form label span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .hero-signup :global(.email-form) { margin: 12px 0 4px; }
+  .hero-signup :global(.email-form label) { flex: 1 1 200px; }
+  .hero-signup :global(.email-form label span) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
   .hero-signup :global(.signup-download p), .hero-signup :global(.signup-download small), .hero-signup :global(.signup-download span) { text-shadow: none; }
   .hero-signup :global(.other-platforms), .hero-signup :global(.release-note) { margin-top: 6px; color: #6B5D4C; }
   .hero-signup :global(.download-primary) { min-height: 42px; font-size: 15px; }
@@ -1439,8 +1440,8 @@ const features10 = site.more.items;
     .final-cta-inner { grid-template-columns: 1fr; gap: 24px; }
     .queue-widget    { min-width: 0; }
     /* flex rows whose items refuse to shrink push the page sideways at 320px */
-    .waitlist-form { flex-wrap: wrap; }
-    .waitlist-form > * { min-width: 0; }
+    .email-form { flex-wrap: wrap; }
+    .email-form > * { min-width: 0; }
     .qw-share-row { flex-wrap: wrap; }
     .qw-share-row > * { min-width: 0; }
     .timeline-row    { grid-template-columns: 80px 1fr; }

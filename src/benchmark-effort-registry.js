@@ -103,6 +103,14 @@ const capabilities = {
       notes: 'Effort is output_config.effort. Thinking is on by default and can be explicitly disabled with thinking.type=disabled; disable is recorded separately and is not a canonical tier in this mapping.',
     },
   ),
+  'anthropic:claude-sonnet-5-6': anthropic(
+    ['low', 'medium', 'high', 'xhigh', 'max'],
+    { notes: 'Adaptive thinking is always on. Effort uses output_config.effort.' },
+  ),
+  'anthropic:claude-opus-5-6': anthropic(
+    ['low', 'medium', 'high', 'xhigh', 'max'],
+    { notes: 'Adaptive thinking is always on. Effort uses output_config.effort.' },
+  ),
   'anthropic:claude-sonnet-5-5': anthropic(
     ['low', 'medium', 'high', 'xhigh', 'max'],
     {

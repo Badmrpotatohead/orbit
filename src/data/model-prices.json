@@ -481,6 +481,23 @@
     "cache_read_input_token_cost": 0.0000005,
     "output_cost_per_token": 0.00003
   },
+  "claude-opus-5-6": {
+    "provider": "anthropic",
+    "input_cost_per_token": 4e-06,
+    "cache_read_input_token_cost": 2.0000000000000002e-07,
+    "cache_write_input_token_cost": 5e-06,
+    "cache_write_1h_input_token_cost": 8e-06,
+    "output_cost_per_token": 2e-05,
+  "pricing_tiers": {
+      "batch": {
+        "input_cost_per_token": 2e-06,
+        "cache_read_input_token_cost": 1.0000000000000001e-07,
+        "cache_write_input_token_cost": 2.5e-06,
+        "cache_write_1h_input_token_cost": 4e-06,
+        "output_cost_per_token": 1e-05
+      }
+    }
+  },
   "claude-opus-5-5": {
     "provider": "anthropic",
     "input_cost_per_token": 0.000004,
@@ -488,6 +505,23 @@
     "cache_write_input_token_cost": 0.000005,
     "cache_write_1h_input_token_cost": 0.000008,
     "output_cost_per_token": 0.00002
+  },
+  "claude-sonnet-5-6": {
+    "provider": "anthropic",
+    "input_cost_per_token": 2e-06,
+    "cache_read_input_token_cost": 1.0000000000000001e-07,
+    "cache_write_input_token_cost": 2.5e-06,
+    "cache_write_1h_input_token_cost": 4e-06,
+    "output_cost_per_token": 1e-05,
+  "pricing_tiers": {
+      "batch": {
+        "input_cost_per_token": 1e-06,
+        "cache_read_input_token_cost": 5.0000000000000004e-08,
+        "cache_write_input_token_cost": 1.25e-06,
+        "cache_write_1h_input_token_cost": 2e-06,
+        "output_cost_per_token": 5e-06
+      }
+    }
   },
   "claude-sonnet-5-5": {
     "provider": "anthropic",

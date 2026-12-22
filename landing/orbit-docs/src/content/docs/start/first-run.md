@@ -7,7 +7,7 @@ The first time Orbit opens with no configuration, it runs a brand-styled onboard
 
 ## The welcome flow
 
-The flow moves through a Welcome screen, a sign-in step (GitHub or Google OAuth), and a "Lift-off" hand-off into the dashboard. If you are joining through the alpha, the sign-in step gates on an invite code: the GitHub and Google buttons stay disabled until you enter one, and sign-in is rejected if the code turns out to be invalid. The Alpha Tester Guide is available any time from **Settings → About**.
+The flow moves through a Welcome screen, a sign-in step (GitHub or Google OAuth), and a "Lift-off" hand-off into the dashboard. No invite code is needed. The Alpha Tester Guide is available any time from **Settings → About**.
 
 Behind the scenes a small milestone state machine tracks where you are — whether you have built your first themed project, whether your icons are ready, and whether you have completed onboarding — and uses those flags to decide which parts of the interface to surface.
 

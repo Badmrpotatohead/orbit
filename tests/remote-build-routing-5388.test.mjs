@@ -164,6 +164,30 @@ test('build:send routes accepted and log streaming to the stable requester id', 
   });
 });
 
+test('release-intent builds pass the current project config to startReleaseBuild', async () => {
+  const projectConfig = {
+    path: '/orbit',
+    settings: { worktree: { workspace: '/orbit', scheme: 'Orbit' } },
+    mobile: { apple_app_id: 'com.example.orbit' },
+  };
+  const harness = loadBuildSendResponder({
+    loadConfig: () => ({ projects: { orbit: projectConfig } }),
+  });
+  await harness._handleRelayBuildSend({
+    requestId: 'build-request-project-config',
+    sourceNodeId: 'requester-node-id',
+    project: 'orbit',
+    target: 'mac',
+    platform: 'mac',
+    releaseTag: 'v2.0.0',
+    releaseIntent: { id: 'intent-project-config', project: 'orbit', tag: 'v2.0.0', target: 'mac', platform: 'mac', assignedNodeId: 'mac-node-id' },
+    intendedAuthority: 'mac-node-id',
+    commandCapabilities: ['typed-command-spec-v1', 'typed-command-result-v1'],
+  });
+
+  assert.strictEqual(harness.startOptions.projectConfig, projectConfig);
+});
+
 test('relay-dispatched tag builds leave version stamping to the published tag', async () => {
   const scratchRoot = resolve('.orbit', 'tmp', `relay-version-6610-${process.pid}`);
   const primaryRoot = join(scratchRoot, 'primary');

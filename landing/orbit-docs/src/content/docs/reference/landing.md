@@ -1,8 +1,8 @@
 ---
-title: Landing & Waitlist
-description: Reference for the orbitdev.app landing site and waitlist.
+title: Landing & Downloads
+description: Reference for the orbitdev.app landing site, downloads and email signup.
 ---
 
-## Orbit landing waitlist
+## Orbit landing site
 
-The orbitdev.app landing site (backed by sivants-api). A waitlist form posting to sivants-api with `?ref=` attribution, a live position and referral widget after joining, `/r/:code` referral redirects, and shareable `/waitlist/:code` position pages.
+The orbitdev.app landing site (backed by sivants-api). The download buttons read the newest public release. An optional email form asks sivants-api to send the download link. There is no invite or waitlist; old `/waitlist/:code` links redirect to the download.

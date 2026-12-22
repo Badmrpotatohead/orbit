@@ -4,7 +4,7 @@ export const platforms = {
     title: 'Run Claude Code, Codex and Gemini agents in parallel on Windows',
     answer: 'Orbit is a desktop agent manager for Windows 10 or later. Run Claude Code, Codex and Gemini through one durable queue, give each run a private git worktree, and track what shipped with git-checked verdicts and a permanent completion ledger.',
     works: 'The Orbit window runs on Windows, with project files and coding agents on your machine. Queue work across projects, review approvals and keep the results after a session ends. For Ubuntu projects, the Orbit Linux helper runs the work inside Ubuntu while the window stays on Windows.',
-    steps: ['Download the Windows installer from /install and run it.', 'Launch Orbit and sign in with Google or GitHub; have your alpha invite code ready.', 'Choose your project folders and connect a coding agent during onboarding. Install or sign in to the CLI if prompted.'],
+    steps: ['Download the Windows installer from /install and run it.', 'Launch Orbit and sign in with Google or GitHub.', 'Choose your project folders and connect a coding agent during onboarding. Install or sign in to the CLI if prompted.'],
     docs: [{ href: '/docs/atlas/windows-linux-shell-lane/', label: 'Windows and Linux shell guide' }],
     faqs: [
       { q: 'Which Windows versions does Orbit support?', a: 'The Orbit desktop app supports Windows 10 or later.' },
@@ -17,7 +17,7 @@ export const platforms = {
     title: 'Manage parallel AI coding agents on your Apple Silicon Mac',
     answer: 'Orbit runs on Apple Silicon Macs (M1 or later). Bring Claude Code, Codex and Gemini into one queue across your Mac and Windows machines, with private git worktrees, git-checked verdicts and a permanent record of what shipped.',
     works: 'A Mac can run Orbit on its own or join a Windows PC on the same account as a multi-node peer. Keep a durable queue across projects and machines, review approvals and inspect completion evidence. The Mac desktop download is built for Apple Silicon.',
-    steps: ['Download the Apple Silicon Mac disk image from /install.', 'Open the disk image and drag Orbit into Applications.', 'Launch Orbit, sign in with Google or GitHub using your alpha invite code, and choose your projects. Connect a coding agent during onboarding.'],
+    steps: ['Download the Apple Silicon Mac disk image from /install.', 'Open the disk image and drag Orbit into Applications.', 'Launch Orbit, sign in with Google or GitHub, and choose your projects. Connect a coding agent during onboarding.'],
     docs: [{ href: '/docs/how-to/multi-node-setup/', label: 'Set up a Mac and Windows queue' }],
     faqs: [
       { q: 'Does Orbit support Intel Macs?', a: 'The current Mac download is built for Apple Silicon (M1 or later). Intel Macs are not listed as supported on the install page.' },

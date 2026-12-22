@@ -79,6 +79,7 @@ export const API_USAGE_PRICING_AUDIT_MODELS = Object.freeze([
   'claude-opus-4-8',
   'claude-fable-5-1',
   'claude-fable-5',
+  'claude-opus-5-6',
   'claude-opus-5-5',
   'claude-haiku-5-5',
   'claude-opus-5',
@@ -282,6 +283,7 @@ export const CATALOG_DERIVED_OVERRIDE_KEYS = Object.freeze([
   // Claude Sonnet 5.5's published $2.50 / 1M cache-write rate has no field in
   // this input/output/cachedInput schema. Preserve it as a documented
   // limitation rather than flattening it into the cache-read rate below.
+  'claude-sonnet-5-6',
   'claude-sonnet-5-5',
   'claude-fable-5-2',
   'gpt-5.5',

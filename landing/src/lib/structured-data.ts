@@ -25,12 +25,14 @@ export function softwareApplication(description: string) {
     applicationCategory: 'DeveloperApplication',
     operatingSystem: 'Windows, macOS, Linux (Ubuntu)',
     downloadUrl: `${SITE}/install`,
-    // Mirrors /pricing: Orbit is free while it's in alpha (not free forever).
+    license: 'https://www.gnu.org/licenses/agpl-3.0.html',
+    sameAs: 'https://github.com/Badmrpotatohead/orbit',
+    // Mirrors /pricing: Orbit is free while it's in alpha; paid hosted services follow.
     offers: {
       '@type': 'Offer',
       price: '0',
       priceCurrency: 'USD',
-      description: 'Free while Orbit is in alpha.',
+      description: 'Free and open source. Hosted services are free while Orbit is in alpha.',
     },
     publisher: { '@id': ORGANIZATION['@id'] },
   };

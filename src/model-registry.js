@@ -50,8 +50,10 @@ export const MODEL_REGISTRY = Object.freeze({
     // in current model pickers or curated tiers.
     entry('claude-fable-5-1', { aliases: ['claude-fable-5.1'] }),
     entry('claude-fable-5', { selectable: true, curated: true, frontier: true, benchmarkVision: true }),
+    entry('claude-opus-5-6', { selectable: true, curated: true, frontier: true, benchmarkVision: true, inputModalities: ['text', 'image'], outputModalities: ['text'], contextWindowTokens: 1_000_000, maxOutputTokens: 128_000 }),
     entry('claude-opus-5-5', { selectable: true, curated: true, frontier: true, benchmarkVision: true }),
     entry('claude-opus-5', { selectable: true, curated: true, frontier: true, benchmarkVision: true }),
+    entry('claude-sonnet-5-6', { selectable: true, curated: true, benchmarkVision: true, inputModalities: ['text', 'image'], outputModalities: ['text'], contextWindowTokens: 1_000_000, maxOutputTokens: 128_000 }),
     entry('claude-sonnet-5-5', { selectable: true, curated: true, benchmarkVision: true }),
     entry('claude-sonnet-5', { selectable: true, curated: true, benchmarkVision: true }),
     entry('claude-haiku-5-5', {

@@ -5,15 +5,15 @@
     "description": "Run AI coding agents in parallel with Orbit, the agent manager for Claude Code, Codex and Gemini on Windows, macOS and Ubuntu. One office, one queue."
   },
   "hero": {
-    "badge": "ALPHA",
-    "badgeNote": "FREE WHILE IN ALPHA",
+    "badge": "FREE AND OPEN SOURCE",
+    "badgeNote": "ALPHA",
     "headline": "Orbit is the office your agents *go to work* at.",
     "lede": "Orbit lets you run AI coding agents in parallel: Claude Code, Codex and Gemini share an **office** on Windows, macOS and Ubuntu. Your agent manager gives each worker a desk of their own, a job board to pull from, an approval gate on the way out, and a permanent record of what actually shipped, **verified against git**, rather than taken on the agent's word. Work routes across the subscriptions you already pay for, or your own hardware for free, and you see the bill either way.",
     "aside": "It all runs on *your* machines, and you run the whole office from your phone.",
     "ctaPrimary": "Get Orbit free",
     "ctaSecondary": "Scroll to tour the office",
     "footFeatures": "**20+** features shipped",
-    "footInvite": "Invite code **on screen** and by email",
+    "footInvite": "Open source under **AGPL-3.0**",
     "footPlatforms": "Windows · macOS · Ubuntu"
   },
   "scenes": {
@@ -326,8 +326,8 @@
         "date": "NOW · α.4",
         "tone": "now",
         "pill": "YOU ARE HERE",
-        "title": "Alpha · open signup",
-        "body": "Everything above runs today on Windows and Apple Silicon Mac, with Ubuntu projects inside Windows via the Linux helper. Daily ships. Sign up to see your invite code on screen and get an email backup. **free while in alpha**.",
+        "title": "Alpha · open source",
+        "body": "Everything above runs today on Windows and Apple Silicon Mac, with Ubuntu projects inside Windows via the Linux helper. Daily ships. The source is [on GitHub](https://github.com/Badmrpotatohead/orbit) under AGPL-3.0. **Free while in alpha**.",
         "pillTone": "now"
       },
       {
@@ -343,14 +343,14 @@
         "tone": "future",
         "pill": "AFTER BETA",
         "title": "Launch · general availability",
-        "body": "Cloud sync, on-call agent profiles. Org plan with SSO & audit log. BSL → Apache 2.0 countdown begins.",
+        "body": "Cloud sync, on-call agent profiles. Org plan with SSO & audit log.",
         "pillTone": "future"
       }
     ]
   },
   "cta": {
     "heading": "There is no *line*.",
-    "body": "Alpha is free and ships daily. Get your code on screen and by email, download Orbit, then sign in with GitHub or Google and paste your code.",
-    "foot": "**No queue** · code **on screen and by email** · **free while in alpha**."
+    "body": "Orbit is free, open source and ships daily. Download it, sign in with GitHub or Google, and pick a project.",
+    "foot": "**No waitlist** · **open source** · **free while in alpha**."
   }
 }

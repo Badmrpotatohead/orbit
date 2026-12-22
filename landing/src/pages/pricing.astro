@@ -5,11 +5,11 @@
 import Base from '../layouts/Base.astro';
 import { jsonLd, softwareApplication } from '../lib/structured-data';
 export const prerender = true;
-const pricingDescription = "Orbit is free while it's in alpha. After alpha, the core stays free; Pro is $9.99/month with a 14-day free trial, 2,000 Studio credits every month (unused credits reset; credits you buy never expire). Trials include 500.";
+const pricingDescription = "The Orbit app is free and open source under AGPL-3.0. Hosted services are free during alpha. After that, Pro is $9.99/month with a 14-day free trial, 2,000 Studio credits every month (unused credits reset; credits you buy never expire). Trials include 500.";
 ---
 <Base
   chrome="none"
-  band={{ image: '/images/stations/gate.webp', eyebrow: '▎ pricing', title: 'Free, with a Pro plan.', lede: 'Orbit is <strong>free while it\'s in alpha</strong>. After that, the core stays free and Pro adds AI checks on Sivants’s account, unlimited machines, the relay and the tunnel. <a href="/#join">Get started →</a>' }}
+  band={{ image: '/images/stations/gate.webp', eyebrow: '▎ pricing', title: 'Free, with a Pro plan.', lede: 'The app is <strong>free and open source</strong>. Pro pays for the services Sivants hosts, and those are free during alpha. <a href="/install">Download →</a>' }}
   title="Pricing | Orbit"
   description={pricingDescription}
 >
@@ -21,6 +21,7 @@ const pricingDescription = "Orbit is free while it's in alpha. After alpha, the 
         <h2>Free</h2>
         <p class="price">$0</p>
         <ul>
+          <li>The whole app, with its source <a href="https://github.com/Badmrpotatohead/orbit">on GitHub</a> under AGPL-3.0.</li>
           <li>The queue, approvals, git-checked verdicts, completion log, vault, Boards, Ledger, Security, Benchmark and the MCP tools any agent can call.</li>
           <li>One machine (one node).</li>
           <li>Independent AI checks (prompt review, presence check, semantic diff, security scan, benchmark review) run free on <strong>your own provider key</strong>. Add a key in Settings and they run on your account, never Sivants's.</li>
@@ -31,6 +32,7 @@ const pricingDescription = "Orbit is free while it's in alpha. After alpha, the 
         <h2>Pro</h2>
         <p class="price">$9.99/month</p>
         <ul>
+          <li>For the services Sivants hosts and pays to run.</li>
           <li>The same AI checks run on Sivants's account, no key needed.</li>
           <li>Unlimited machines, the Sivants relay (queue from your phone, run on your PC or Mac) and your own tunnel.</li>
           <li>2,000 Studio credits every month (unused credits reset; credits you buy never expire).</li>
@@ -43,7 +45,7 @@ const pricingDescription = "Orbit is free while it's in alpha. After alpha, the 
     <ul class="notes">
       <li>Your coding-agent subscriptions and API usage stay with the providers you choose.</li>
       <li>Orbit never runs your work on its own model.</li>
-      <li>During alpha everything is free, and every alpha account gets a fresh 14-day trial on the day alpha ends.</li>
+      <li>Hosted services are free during alpha, and every alpha account gets a fresh 14-day trial on the day alpha ends.</li>
     </ul>
   </div>
 
@@ -63,6 +65,7 @@ const pricingDescription = "Orbit is free while it's in alpha. After alpha, the 
     .plan h2 { margin: 0; font-size: 22px; font-weight: var(--fw-bold); color: var(--text-hi); }
     .plan .price { margin: 6px 0 18px; font-family: var(--font-mono); color: var(--amber); font-size: 14px; }
     .plan ul { margin: 0; padding-left: 18px; font-size: 15px; line-height: 1.55; color: var(--text); }
+    .plan a, .notes a { color: var(--amber); text-underline-offset: 3px; }
     .plan li + li { margin-top: 10px; }
     .plan strong { color: var(--text-hi); font-weight: var(--fw-semibold); }
     .notes { margin: 32px 0 0; padding: 0; list-style: none; font-size: 15px; line-height: 1.6; color: var(--text); }

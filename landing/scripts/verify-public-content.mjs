@@ -5,7 +5,7 @@ const page = (route) => read(`../dist/client/${route ? route + '/' : ''}index.ht
 const nodes = (html) => [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>(.*?)<\/script>/gs)]
   .flatMap((match) => { const data = JSON.parse(match[1]); return data['@graph'] ?? [data]; });
 const home = page('');
-assert.match(home, /<h1[^>]*>[\s\S]*?<\/h1>\s*<p[^>]*>Orbit is a free desktop app during alpha/);
+assert.match(home, /<h1[^>]*>[\s\S]*?<\/h1>[\s\S]*?<p[^>]*>Orbit is a free, open-source desktop app/);
 assert.match(home, /class="wn-version"[^>]*>v\d/);
 assert.match(home, /class="wn-date"[^>]*datetime="\d{4}-\d{2}-\d{2}"/);
 for (const route of ['pricing', 'compare', 'faq', 'features']) {
