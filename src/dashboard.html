@@ -17753,14 +17753,14 @@ function updateSidebarTrialBanner() {
   if (trial.active) {
     el.style.display = 'block';
     el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px;border-radius:8px;background:var(--theme-longtail-848bc12b60)">
-      <span style="font-size:11px;color:var(--theme-longtail-f606d82f58);font-weight:600">&#10024; Trial &mdash; ${trial.days_remaining}d left</span>
-      <button onclick="toggleSidebarDrawer('sivants')" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--theme-longtail-7be2af6cc6);background:transparent;color:var(--theme-longtail-061191b28a);cursor:pointer;white-space:nowrap">Subscribe</button>
+      <span style="font-size:11px;color:var(--theme-color-on-surface-variant);font-weight:600">&#10024; Trial &mdash; ${trial.days_remaining}d left</span>
+      <button onclick="openSettings('billing')" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--theme-color-primary);background:transparent;color:var(--theme-color-primary);cursor:pointer;white-space:nowrap">Subscribe</button>
     </div>`;
   } else if (trial.expired) {
     el.style.display = 'block';
-    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px;border-radius:8px;background:var(--theme-longtail-ab0340b300)">
-      <span style="font-size:11px;color:var(--theme-longtail-dc380dd31e);font-weight:600">&#9888; Trial ended</span>
-      <button onclick="toggleSidebarDrawer('sivants')" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--theme-longtail-393cdf0239);background:transparent;color:var(--theme-longtail-51b40419f4);cursor:pointer;white-space:nowrap">Subscribe</button>
+    el.innerHTML = `<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;padding:5px 10px;border-radius:8px;background:var(--theme-color-surface-container-high)">
+      <span style="font-size:11px;color:var(--theme-color-on-surface-variant);font-weight:600">Free plan</span>
+      <button onclick="openSettings('billing')" style="font-size:10px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--theme-color-outline-variant);background:transparent;color:var(--theme-color-on-surface-variant);cursor:pointer;white-space:nowrap">What's included</button>
     </div>`;
   } else {
     el.style.display = 'none';
@@ -17775,11 +17775,11 @@ function updateTrialBanner() {
   if (!trial || isOrbitProAccount()) { pill.style.display = 'none'; return; }
   if (trial.active) {
     const days = trial.days_remaining ?? 0;
-    pill.style.cssText = 'display:inline-flex;-webkit-app-region:no-drag;font-size:9px;font-weight:800;letter-spacing:0.04em;padding:2px 8px;border-radius:10px;align-items:center;gap:4px;background:rgba(161,98,7,0.12);border:1px solid rgba(161,98,7,0.25);color:rgba(120,53,15,0.85)';
-    pill.innerHTML = `Trial: ${days}d left \u00b7 <button onclick="billingManagePortal()" style="background:transparent;border:none;padding:0;font-size:9px;font-weight:700;cursor:pointer;color:inherit;text-decoration:underline;-webkit-app-region:no-drag">Billing</button>`;
+    pill.style.cssText = 'display:inline-flex;-webkit-app-region:no-drag;font-size:9px;font-weight:800;letter-spacing:0.04em;padding:2px 8px;border-radius:10px;align-items:center;gap:4px;background:var(--theme-color-surface-container-high);border:1px solid var(--theme-color-primary);color:var(--theme-color-primary)';
+    pill.innerHTML = `Trial: ${days}d left \u00b7 <button onclick="openSettings('billing')" style="background:transparent;border:none;padding:0;font-size:9px;font-weight:700;cursor:pointer;color:inherit;text-decoration:underline;-webkit-app-region:no-drag">Billing</button>`;
   } else if (trial.expired) {
-    pill.style.cssText = 'display:inline-flex;-webkit-app-region:no-drag;font-size:9px;font-weight:800;letter-spacing:0.04em;padding:2px 8px;border-radius:10px;align-items:center;gap:4px;background:rgba(180,83,9,0.15);border:1px solid rgba(180,83,9,0.3);color:rgba(120,53,15,0.9)';
-    pill.innerHTML = `Trial expired \u00b7 <button onclick="billingManagePortal()" style="background:transparent;border:none;padding:0;font-size:9px;font-weight:700;cursor:pointer;color:inherit;text-decoration:underline;-webkit-app-region:no-drag">Subscribe</button>`;
+    pill.style.cssText = 'display:inline-flex;-webkit-app-region:no-drag;font-size:9px;font-weight:800;letter-spacing:0.04em;padding:2px 8px;border-radius:10px;align-items:center;gap:4px;background:var(--theme-color-surface-container-high);border:1px solid var(--theme-color-outline-variant);color:var(--theme-color-on-surface-variant)';
+    pill.innerHTML = `Free plan \u00b7 <button onclick="openSettings('billing')" style="background:transparent;border:none;padding:0;font-size:9px;font-weight:700;cursor:pointer;color:inherit;text-decoration:underline;-webkit-app-region:no-drag">See plans</button>`;
   } else {
     pill.style.display = 'none';
   }
@@ -17799,7 +17799,7 @@ function updateBottomTrialIndicator() {
     const days = trial.days_remaining ?? 0;
     el.innerHTML = `<span style="font-size:10px;font-weight:700;color:var(--color-text-muted);letter-spacing:0.04em">✦ TRIAL · ${days}d left</span>`;
   } else if (trial.expired) {
-    el.innerHTML = `<span style="font-size:10px;font-weight:700;color:var(--color-red);letter-spacing:0.04em">⚠ TRIAL ENDED</span>`;
+    el.innerHTML = `<span style="font-size:10px;font-weight:700;color:var(--theme-color-on-surface-variant);letter-spacing:0.04em">FREE PLAN</span>`;
   } else {
     el.style.display = 'none';
   }
@@ -18021,7 +18021,7 @@ async function billingPanelInit() {
 
 function _billingRender(c, account, creditState = {}, purchaseAccess) {
   // Settings v2 primitives only — no Tailwind utility classes (#4061).
-  const _btnPrimary = 'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--color-amber-line);background:var(--color-amber);color:#fff;font-size:12px;font-weight:800;cursor:pointer';
+  const _btnPrimary = 'display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;border:1px solid var(--color-amber-line);background:var(--color-amber);color:var(--theme-color-on-primary);font-size:12px;font-weight:800;cursor:pointer';
   const _btnSecondary = 'display:inline-flex;align-items:center;gap:6px;padding:7px 13px;border-radius:999px;border:1px solid var(--color-border);background:var(--color-surface);color:var(--color-text);font-size:12px;font-weight:800;cursor:pointer';
   const errSlot = '<div id="billing-sub-error" class="sr-helper" role="alert" style="display:none;margin:8px 2px 0;color:var(--color-red);font-weight:700"></div>';
 
@@ -18045,10 +18045,16 @@ function _billingRender(c, account, creditState = {}, purchaseAccess) {
   const isTrialActive = trial?.active && !isPro && !hasCompGrant;
   const isTrialExpired = trial?.expired && !isPro && !hasCompGrant;
 
+  // #8749 — when checkout is unavailable (purchases paused, or access could not be
+  // checked) the trial and free rows keep saying what works free, drop the
+  // Subscribe button and show the reason underneath.
+  const purchaseBlocked = !isPro && !hasCompGrant && !isOrbitAlphaAccount(account) ? (purchaseAccess?.message || '') : '';
+  const subscribeBtn = (style) => purchaseBlocked ? '' : `<button id="billing-subscribe-btn" type="button" onclick="billingSubscribe()" style="${style}">Subscribe — $9.99/mo</button>`;
+
   // ── Subscription section (single v2 row, state-dependent) ─────────
   let subRow = '';
-  if (purchaseAccess?.message && !isPro && !hasCompGrant && !isOrbitAlphaAccount(account)) {
-    subRow = _st2Row('Orbit Pro', purchaseAccess.message, '', { icon: 'info' });
+  if (purchaseBlocked && isGrace) {
+    subRow = _st2Row('Orbit Pro', purchaseBlocked, '', { icon: 'info' });
   } else if (isGrace) {
     const days = fa.days_remaining ?? 0;
     subRow = _st2Row('Subscription ended', `${days} day${days === 1 ? '' : 's'} of AI check access remaining`, `<button id="billing-resubscribe-btn" type="button" onclick="billingSubscribe()" style="${_btnPrimary}">Resubscribe</button>`, { icon: 'warning' });
@@ -18060,11 +18066,11 @@ function _billingRender(c, account, creditState = {}, purchaseAccess) {
     subRow = _st2Row('Alpha \u2014 free while Orbit is in alpha', 'No subscription or trial needed during alpha.', '', { icon: 'check_circle' });
   } else if (isTrialActive) {
     const trialDays = trial.days_remaining ?? 0;
-    subRow = _st2Row(`Free trial — ${trialDays} day${trialDays === 1 ? '' : 's'} remaining`, "Full Pro access during your trial. After it ends, you'll be billed $9.99/mo. Cancel anytime.", `<button id="billing-manage-btn" type="button" onclick="billingManagePortal()" style="${_btnSecondary}">Manage Billing</button>`, { icon: 'schedule' });
+    subRow = _st2Row(`Free trial — ${trialDays} day${trialDays === 1 ? '' : 's'} remaining`, "Full Pro access during your trial. No card needed and nothing is charged when it ends. You move to the free plan unless you subscribe.", subscribeBtn(_btnSecondary), { icon: 'schedule', meta: purchaseBlocked });
   } else if (isTrialExpired) {
-    subRow = _st2Row('Your free trial has ended', 'Subscribe to restore Pro features — AI checks on Sivants’s account with no key needed, unlimited nodes, the Sivants relay and the tunnel.', `<button id="billing-subscribe-btn" type="button" onclick="billingSubscribe()" style="${_btnPrimary}">Subscribe — $9.99/mo</button>`, { icon: 'warning' });
+    subRow = _st2Row("You're on the free plan", "Your trial has ended. Everything on this machine still works with your own agent logins. Add your own AI key to keep independent checks, or subscribe for checks on Sivants's account, more machines, the relay and the tunnel.", `<button id="billing-add-key-btn" type="button" onclick="openSettings('vault')" style="${_btnSecondary}">Add your own key</button>${subscribeBtn(_btnPrimary)}`, { icon: 'check_circle', meta: purchaseBlocked });
   } else {
-    subRow = _st2Row('Free tier — 1 node, no relay, no tunnel', '14 days free, then $9.99/mo · Cancel anytime. Pro adds AI checks on Sivants’s account with no key needed, unlimited nodes, the Sivants relay and the tunnel.', `<button id="billing-subscribe-btn" type="button" onclick="billingSubscribe()" style="${_btnPrimary}">Start Free Trial</button>`, { icon: 'rocket_launch' });
+    subRow = _st2Row("You're on the free plan", "Everything on this machine works with your own agent logins, and independent checks run on your own AI key. Pro adds checks on Sivants's account with no key needed, more machines, the relay and the tunnel.", subscribeBtn(_btnPrimary), { icon: 'check_circle', meta: purchaseBlocked });
   }
 
   // ── Credits section ───────────────────────────────────────────────
@@ -18145,11 +18151,14 @@ async function permitHostedFeature(feature) {
 }
 
 async function billingSubscribe() {
-  if (!await permitHostedFeature('pro')) return;
+  // #8749 — busy before the access check, which can take seconds: a second click
+  // would otherwise open checkout twice, and a failed check would show nothing.
   const btn = document.getElementById('billing-subscribe-btn') || document.getElementById('billing-resubscribe-btn');
+  if (btn?.disabled) return;
   const restore = _billingBusy(btn);
   _billingClearError();
   try {
+    if (!await permitHostedFeature('pro')) { if (restore) restore(); return; }
     const result = await window.orbit?.credits.subscribe();
     if (result?.ok && result.url) {
       window.orbit?.credits.openCheckout(result.url);
@@ -95294,9 +95303,10 @@ async function openPipelinePanel() {
 
 async function openSettings(sectionId) {
   const id = String(sectionId || '');
-  const parentTab = id === 'sivants' ? 'account' : id;
-  if (id === 'sivants') {
-    try { _accountSettingsSubTab = 'sivants'; } catch { /* account settings not loaded yet */ }
+  const isAccountSection = id === 'sivants' || id === 'billing';
+  const parentTab = isAccountSection ? 'account' : id;
+  if (isAccountSection) {
+    try { _accountSettingsSubTab = id; } catch { /* account settings not loaded yet */ }
   }
   if (parentTab === 'model-tiers-agents' && typeof openSettingsToModelTiers === 'function') {
     openSettingsToModelTiers();

@@ -1317,8 +1317,8 @@ _Built end to end on both layers (decompose, gated phased subtasks, integration 
 - **UI location:** Sidebar footer trial banner; pricing and onboarding surfaces
 - **MCP tool:** none
 - **Status:** Shipped (#8229)
-- **Summary:** 14-day full-Pro trial that bypasses free-tier limits with welcome copy and a persistent countdown banner; expiry enforces limits and the UI explains which subscription-backed features are unavailable. Alpha accounts do not see trial surfaces (alpha access is described as free while Orbit is in alpha); trial messaging is for post-alpha users.
-- **Condensed:** 14-day full-Pro trial for post-alpha users that bypasses free-tier limits with a persistent countdown; expiry enforces limits and explains what's unavailable.
+- **Summary:** 14-day full-Pro trial that bypasses free-tier limits with welcome copy and a persistent countdown banner. No card is needed and nothing is charged when it ends: the account moves to the free plan unless the user subscribes ($9.99/month), and the UI says what still works free, how to add an AI key for independent checks, and what Pro adds. Alpha accounts do not see trial surfaces (alpha access is described as free while Orbit is in alpha); trial messaging is for post-alpha users.
+- **Condensed:** 14-day full-Pro trial for post-alpha users that bypasses free-tier limits with a persistent countdown. No card, no automatic charge: it ends on the free plan, and the UI says what still works free.
 - **Deep dive:** spec needed
 
 ---

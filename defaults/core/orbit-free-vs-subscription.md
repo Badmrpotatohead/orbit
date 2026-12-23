@@ -1,5 +1,5 @@
 # Orbit — Free vs. Subscription, Explained Honestly
-_Updated: 2026-07-04_
+_Updated: 2026-12-22_
 
 Orbit has two ways to run it, and we'd rather tell you exactly where the line is than have you discover it by hitting a wall. The short version: **everything that runs on your machine is free. Everything that runs on ours is paid.** That's the whole rule. There are no feature flags, no crippled free mode, no "upgrade to unlock" buttons bolted onto things your computer could do by itself.
 
@@ -18,7 +18,7 @@ If you install Orbit and plug in your own credentials — a Claude Code login, y
 - The **prompt queue** and full pipeline: draft, approve, execute, review, ship
 - The **dashboard** — live status, completion logs, errors, dependency chains
 - **Multi-project management** with per-project context, conventions, and handoffs
-- The complete **MCP tool surface** — for clients that connect locally or through your own network setup (Claude Code, Claude Desktop, config-file clients, the API). Important caveat: connecting **Claude.ai or ChatGPT** to your Orbit requires an internet-reachable route to your machine — that's the managed tunnel, which is a subscription service (included free for your first two weeks). After the trial, hosted-AI access to your MCP tools requires either subscribing or self-hosting your own tunnel. The tools themselves are never gated; the road to them from a hosted AI is.
+- The complete **MCP tool surface** — for clients that connect locally or through your own network setup (Claude Code, Claude Desktop, config-file clients, the API). Important caveat: connecting **Claude.ai or ChatGPT** to your Orbit requires an internet-reachable route to your machine — that's the managed tunnel, which is a subscription service (included in the 14-day Pro trial). After the trial, hosted-AI access to your MCP tools requires either subscribing or self-hosting your own tunnel. The tools themselves are never gated; the road to them from a hosted AI is.
 - The **automated review pipeline** (routed through whichever models your keys can reach)
 - **Git worktree management**, spawn locking, server management, the file browser, the vault
 - **Local agent orchestration** for Claude Code, Codex CLI, and any CLI agent that reads files
@@ -31,12 +31,14 @@ This is not a demo. It's the same engine subscribers run. If your workflow is "m
 
 ---
 
-## The Subscription ($14.99/month, solo)
+## The Subscription ($9.99/month, solo)
+
+**How the trial works.** Alpha accounts are free now, with no trial running. After alpha, each account gets 14 days of Pro. No card is needed and nothing is charged when it ends: you move to the free plan unless you subscribe.
 
 The subscription isn't a feature unlock — it's a set of **services, networks, and licenses** that structurally can't run on your machine alone:
 
 **Infrastructure we run for you**
-- **Managed tunnel + Wake Receiver** — secure remote access to your Orbit from anywhere, without configuring your own tunnel, domain, or secrets. (Every new install gets the managed tunnel free for the first two weeks, so you can feel what remote access is like before deciding.)
+- **Managed tunnel + Wake Receiver** — secure remote access to your Orbit from anywhere, without configuring your own tunnel, domain, or secrets. (The 14-day Pro trial includes the managed tunnel, so you can try remote access before deciding.)
 - **Multi-node relay** — coordinate Orbit instances across machines (e.g., Windows PC + Mac) through our relay
 - **Managed AI proxy** — background features (reviews, onboarding assistant, low-tier routing) work out of the box with zero provider accounts on your end
 - **Mac build runner** — Fastlane-driven iOS builds without owning the pipeline
@@ -75,7 +77,7 @@ One honest technical footnote for the self-hosters: getting Claude.ai or ChatGPT
 
 ## Why give the core away?
 
-Because our whole growth strategy depends on it, and we'd rather say that plainly. The theory: power users adopt Orbit on the free tier, push it hard, and become its loudest advocates — to the much larger group of developers who don't want to manage API keys and tunnels, they just want the thing to *work*. Those people subscribe, because $14.99 for "it just works, from anywhere" is a good trade. And both groups bring Orbit to work, where the pain of coordinating AI-driven development across a team is bigger than any solo workflow — which is where Team and Enterprise tiers come in. Free users aren't a cost center in this model; they're the top of the funnel and the proof the tool is real. If the free tier makes you productive and you never pay us a dollar, the deal still worked.
+Because our whole growth strategy depends on it, and we'd rather say that plainly. The theory: power users adopt Orbit on the free tier, push it hard, and become its loudest advocates — to the much larger group of developers who don't want to manage API keys and tunnels, they just want the thing to *work*. Those people subscribe, because $9.99 for "it just works, from anywhere" is a good trade. And both groups bring Orbit to work, where the pain of coordinating AI-driven development across a team is bigger than any solo workflow — which is where Team and Enterprise tiers come in. Free users aren't a cost center in this model; they're the top of the funnel and the proof the tool is real. If the free tier makes you productive and you never pay us a dollar, the deal still worked.
 
 ---
 
@@ -85,11 +87,11 @@ Because our whole growth strategy depends on it, and we'd rather say that plainl
 |---|---|---|
 | Prompt queue, pipeline, dashboard | ✅ | ✅ |
 | MCP tools — local clients (Claude Code, Desktop, API) | ✅ | ✅ |
-| MCP tools — from Claude.ai / ChatGPT | 2-week trial, then self-host tunnel | ✅ Managed tunnel |
+| MCP tools — from Claude.ai / ChatGPT | 14-day trial, then self-host tunnel | ✅ Managed tunnel |
 | Review pipeline, worktrees | ✅ | ✅ |
 | Multi-project, context, handoffs | ✅ | ✅ |
 | AI provider access | Your keys | Your keys or managed proxy |
-| Remote / mobile access | 2-week trial, then DIY only | ✅ Managed tunnel + wake |
+| Remote / mobile access | 14-day trial, then DIY only | ✅ Managed tunnel + wake |
 | Multi-node relay | ❌ | ✅ |
 | Bridge (cross-user sessions) | ❌ | ✅ |
 | Local benchmark runs (your keys) | ✅ | ✅ |

@@ -20,7 +20,7 @@ function extractFunction(source, name) {
   throw new Error(`${name} unterminated`);
 }
 
-const FUNCTIONS = ['_billingRender', '_billingShowError', '_billingClearError', '_billingBusy', 'billingSubscribe', 'billingManagePortal'];
+const FUNCTIONS = ['_billingRender', '_billingShowError', '_billingClearError', '_billingBusy', 'permitHostedFeature', 'billingSubscribe', 'billingManagePortal'];
 
 // Renders the real _billingRender markup and the real handlers against a DOM, with the
 // row helpers reduced to plain markup so only the billing logic is under test.
@@ -59,10 +59,10 @@ const failing = {
 
 const STATES = [
   { name: 'lifetime Pro', account: { loggedIn: true, tier: 'pro' }, btn: 'billing-manage-btn', label: 'Manage Subscription', run: 'billingManagePortal', error: 'Portal is down' },
-  { name: 'active trial', account: { loggedIn: true, tier: 'free', trial: { active: true, days_remaining: 5 } }, btn: 'billing-manage-btn', label: 'Manage Billing', run: 'billingManagePortal', error: 'Portal is down' },
+  { name: 'active trial', account: { loggedIn: true, tier: 'free', trial: { active: true, days_remaining: 5 } }, btn: 'billing-subscribe-btn', label: 'Subscribe — $9.99/mo', run: 'billingSubscribe', error: 'Checkout is down' },
   { name: 'grace', account: { loggedIn: true, tier: 'free', apollo_access: { reason: 'grace', days_remaining: 3 } }, btn: 'billing-resubscribe-btn', label: 'Resubscribe', run: 'billingSubscribe', error: 'Checkout is down' },
   { name: 'trial expired', account: { loggedIn: true, tier: 'free', trial: { expired: true } }, btn: 'billing-subscribe-btn', label: 'Subscribe — $9.99/mo', run: 'billingSubscribe', error: 'Checkout is down' },
-  { name: 'free tier', account: { loggedIn: true, tier: 'free' }, btn: 'billing-subscribe-btn', label: 'Start Free Trial', run: 'billingSubscribe', error: 'Checkout is down' },
+  { name: 'free tier', account: { loggedIn: true, tier: 'free' }, btn: 'billing-subscribe-btn', label: 'Subscribe — $9.99/mo', run: 'billingSubscribe', error: 'Checkout is down' },
 ];
 
 for (const state of STATES) {

@@ -1,6 +1,6 @@
 {
-  "fileCount": 6458,
-  "totalBytes": 243814172,
+  "fileCount": 6459,
+  "totalBytes": 243830679,
   "largest20": [
     {
       "path": "assets/design/design_handoff_glossary/Glossary (standalone).html",
@@ -8,7 +8,7 @@
     },
     {
       "path": "src/dashboard.html",
-      "bytes": 5594752
+      "bytes": 5595668
     },
     {
       "path": "assets/design/design_handoff_glossary/orbit-rocket.png",
@@ -32,7 +32,7 @@
     },
     {
       "path": "src/server.js",
-      "bytes": 3995791
+      "bytes": 3996028
     },
     {
       "path": "assets/images/hereforit-pass4-v2.png",
@@ -590,7 +590,7 @@
     },
     {
       "path": "defaults/core/orbit-free-vs-subscription.md",
-      "bytes": 9009
+      "bytes": 9193
     },
     {
       "path": "defaults/core/orbit-prompt-review-guide.md",
@@ -598,7 +598,7 @@
     },
     {
       "path": "defaults/core/orbit-reference.md",
-      "bytes": 153661
+      "bytes": 153840
     },
     {
       "path": "defaults/core/orbit-writing-style.md",
@@ -2238,7 +2238,7 @@
     },
     {
       "path": "landing/orbit-docs/src/content/docs/start/plans.md",
-      "bytes": 2542
+      "bytes": 2735
     },
     {
       "path": "landing/orbit-docs/src/content/docs/start/what-is-orbit.md",
@@ -2298,7 +2298,7 @@
     },
     {
       "path": "landing/orbit-docs/src/data/public-glossary.json",
-      "bytes": 792325
+      "bytes": 792404
     },
     {
       "path": "landing/orbit-docs/src/lib/atlas-head.js",
@@ -8506,7 +8506,7 @@
     },
     {
       "path": "src/dashboard.html",
-      "bytes": 5594752
+      "bytes": 5595668
     },
     {
       "path": "src/dashboard.tailwind.css",
@@ -9034,7 +9034,7 @@
     },
     {
       "path": "src/glossary/data/glossary.json",
-      "bytes": 599388
+      "bytes": 599467
     },
     {
       "path": "src/glossary/exclusions.js",
@@ -10350,7 +10350,7 @@
     },
     {
       "path": "src/modules/first-run-setup.js",
-      "bytes": 33795
+      "bytes": 34500
     },
     {
       "path": "src/modules/floating-windows.js",
@@ -10370,7 +10370,7 @@
     },
     {
       "path": "src/modules/glossary-runtime.js",
-      "bytes": 515974
+      "bytes": 516053
     },
     {
       "path": "src/modules/glossary-ui.js",
@@ -13022,7 +13022,7 @@
     },
     {
       "path": "src/server.js",
-      "bytes": 3995791
+      "bytes": 3996028
     },
     {
       "path": "src/server.test.js",
@@ -15398,7 +15398,7 @@
     },
     {
       "path": "tests/billing-error-visible-8602.test.mjs",
-      "bytes": 6174
+      "bytes": 6213
     },
     {
       "path": "tests/blast-radius-overlap.test.mjs",
@@ -18235,6 +18235,10 @@
     {
       "path": "tests/forwarded-relay-identity-7520.test.mjs",
       "bytes": 7041
+    },
+    {
+      "path": "tests/free-path-8749.test.mjs",
+      "bytes": 13817
     },
     {
       "path": "tests/freeze-capture-7856.test.mjs",

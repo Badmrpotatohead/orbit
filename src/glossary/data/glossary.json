@@ -10314,7 +10314,7 @@
           "Sivants Credits",
           "BYOK"
         ],
-        "whatItIs": "Orbit Pro adds AI checks that run on Sivants's account, so no key is needed, plus unlimited nodes, the Sivants relay and the tunnel. It starts with a 14-day free trial and then costs $9.99/month. Without Pro, Orbit still runs with your own agents and API keys.",
+        "whatItIs": "Orbit Pro adds AI checks that run on Sivants's account, so no key is needed, plus unlimited nodes, the Sivants relay and the tunnel. It costs $9.99/month. The 14-day trial needs no card, and nothing is charged when it ends: you move to the free plan unless you subscribe. Without Pro, Orbit still runs with your own agents and API keys.",
         "whenToUse": "You subscribe when you want AI checks without managing a key, or more than one node on the Sivants relay and tunnel."
       },
       "metadata": {
@@ -10322,7 +10322,7 @@
         "lastUpdated": null,
         "submittedBy": "sivants"
       },
-      "shortDef": "The recurring Pro subscription: AI checks on Sivants's account with no key needed, unlimited nodes, the Sivants relay and the tunnel. $9.99/month after a 14-day free trial.",
+      "shortDef": "The optional Pro subscription, $9.99/month: AI checks on Sivants's account with no key needed, unlimited nodes, the Sivants relay and the tunnel. Orbit still works without it.",
       "slug": "sivants-subscription",
       "sourceLine": 11210,
       "synonyms": [],

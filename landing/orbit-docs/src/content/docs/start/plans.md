@@ -1,17 +1,32 @@
 ---
 title: Plans & Free Trial
-description: How Orbit is priced — the free trial, what Sivants Credits cover, and how bring-your-own-key fits in.
+description: What you can do in Orbit for free, what happens after the 14-day trial, what Pro adds, and how credits and your own keys fit in.
 ---
 
-Orbit has a free local layer, a time-limited full-Pro trial, and subscription-backed features.
+## Using Orbit for free
 
-Local Orbit operations and bring-your-own-key usage are not gated by Sivants billing. You can keep using local project workflows, your Vault, your own provider keys, and other free/local operations without drawing down Sivants Credits. Features backed by Sivants infrastructure or Sivants-covered AI spend follow the current plan limits.
+Orbit is free on one machine. You keep using it without a subscription:
 
-## The free trial
+- The queue, approvals, worktrees, git checks, completion log, Vault and local MCP tools all work.
+- Your coding agents run on your own Claude, Codex or Gemini login.
+- Independent AI checks run free on your own Anthropic, OpenAI, Google or DeepSeek key. Add the key in the [Vault](/docs/concepts/vault/).
+- Without a key, those checks are skipped. Your work still queues, runs and completes.
 
-New installs get a 14-day full-Pro trial. During the trial, Orbit bypasses the free-tier limits and shows welcome copy plus a persistent countdown banner in the sidebar footer.
+Pro is optional. It costs $9.99 a month and adds AI checks on Sivants's account with no key needed, more than one machine, the Sivants relay and a managed tunnel for remote access.
 
-When the trial expires, Orbit enforces the current plan limits and explains in the UI which subscription-backed features are unavailable. The subscription-backed surfaces called out in the product registry include Apollo's Sivants-covered assistant path, mobile/remote access served through the Cloudflare Tunnel or equivalent, multi-node remote execution, and Sivants-billed AI spend covered by the subscription cap. Remote/tunnel access is therefore part of the gated Pro behavior after the trial and is surfaced to the user when the active plan does not include it.
+## What happens after 14 days
+
+**If you have an alpha account:** Orbit is free for you now and no trial is running. Your 14-day trial starts when alpha ends.
+
+The trial gives you everything in Pro. You don't enter a card, and nothing is charged when it ends. The sidebar shows how many days are left.
+
+After 14 days you move to the free plan unless you subscribe:
+
+- Everything on this machine still works with your own agent logins.
+- AI checks on Sivants's account stop. Add your own key to keep them.
+- Connections that need Pro stop: extra machines, the relay and the managed tunnel, including phone access through it.
+
+You can subscribe at any time in **Settings → Account → Billing**.
 
 ## Sivants Credits
 

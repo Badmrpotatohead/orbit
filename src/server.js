@@ -78225,7 +78225,7 @@ Apollo handles most tasks. When you're ready for bigger projects, connect a codi
 
 ## Pricing
 
-Orbit's core is free. Orbit Pro is $9.99/month after a 14-day free trial and adds: AI checks on Sivants's account with no key needed, unlimited nodes, the Sivants relay (your PC, Mac, and phone all talk to each other: queue from your phone, Mac builds the iOS version, PC handles everything else) and the tunnel.
+Orbit's core is free: one machine, your own coding agent logins, and independent AI checks on your own provider key. Orbit is free during alpha. After alpha you get 14 days of Pro. No card is needed and nothing is charged when they end: you move to the free plan unless you subscribe. Orbit Pro is $9.99/month and adds: AI checks on Sivants's account with no key needed, unlimited nodes, the Sivants relay (your PC, Mac, and phone all talk to each other: queue from your phone, Mac builds the iOS version, PC handles everything else) and the tunnel.
 
 Sivants Credits power Sivants Studio generations â€” priced at cost plus 12%, never expire. Bring your own API keys via Vault to bypass credits for those providers.
 

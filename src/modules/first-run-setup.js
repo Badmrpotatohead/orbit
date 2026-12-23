@@ -501,6 +501,11 @@
     return stepShell('prove', 4, 'Prove it works', done, body, ready ? 'Waiting' : 'To do');
   }
 
+  // #8749 — information only: no control, no step, never counted in "of 4 ready".
+  // The wording holds both during and after alpha.
+  const FREE_NOTE_HTML = `<section class="frs-free-note" aria-labelledby="frs-free-title"><h3 id="frs-free-title">How Orbit stays free</h3>
+      <p>Orbit runs your agents on the subscriptions you already have. Add your own AI key if you want independent checks. Pro is optional.</p></section>`;
+
   function panelHtml() {
     const doneCount = STEP_IDS.filter(stepDone).length;
     const current = STEP_IDS.find((id) => !stepDone(id));
@@ -514,7 +519,7 @@
         <div><h2 id="frs-title">Connect your agent to Orbit</h2>
         <p class="frs-muted">Choose an agent and give it a project to try.</p></div>
       </div>
-      <div class="frs-steps">${renderServerStep()}${renderAgentsStep()}${renderRepoStep()}${renderProveStep()}</div>
+      <div class="frs-steps">${FREE_NOTE_HTML}${renderServerStep()}${renderAgentsStep()}${renderRepoStep()}${renderProveStep()}</div>
       <div class="frs-footer"><span class="frs-muted">${doneCount} of 4 ready</span>
         <span class="frs-footer-actions"><button type="button" class="frs-link" data-frs-action="skip">Skip for now</button>
         <button type="button" class="frs-btn frs-btn-primary"${action ? ` data-frs-action="${action}"` : ' disabled'}>${label}</button></span></div>`;
@@ -582,6 +587,8 @@
 .frs-header{display:flex;gap:12px;align-items:flex-start;padding:14px 16px;border-bottom:1px solid var(--theme-color-outline-variant)}
 .frs-header>div{flex:1;min-width:0}
 .frs-steps{flex:1;overflow-y:auto;padding:8px 16px}
+.frs-free-note{margin:8px 0 4px;padding:10px 12px;border-radius:10px;background:var(--theme-color-surface);border:1px solid var(--theme-color-outline-variant)}
+.first-run-setup .frs-free-note p{margin:2px 0 0;color:var(--theme-color-on-surface-variant)}
 .frs-step{padding:10px 0;border-bottom:1px solid var(--theme-color-outline-variant)}
 .frs-step:last-child{border-bottom:0}
 .frs-step-head{display:flex;gap:8px;align-items:center;margin-bottom:6px}
